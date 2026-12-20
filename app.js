@@ -105,7 +105,7 @@
       if (!parts.length) pageWelcome();
       else if (parts[0] === 'signup') pageSignup(parts[1] === 'teacher' ? 'teacher' : 'student');
       else if (parts[0] === 'signin') pageSignin(parts[1]);
-      else if (parts[0] === 'account') pageAccount();
+      else if (parts[0] === 'account') (parts[1] === 'edit' ? pageAccountEdit() : pageAccount());
       else if (parts[0] === 'home') pageHome();
       else if (parts[0] === 'soon' || parts[0] === 'subject') pageSubject(+parts[1], parts[2]);
       else if (parts[0] === 'c' && parts[2] === 'math' && +parts[1] === 6) {
@@ -168,6 +168,63 @@
     NEXT = u ? { href: '/home', label: 'আমার পাতা' } : null;
   }
 
+  // ---------- location (registration) ----------
+  const BD = {
+    'বরিশাল': ['বরগুনা', 'বরিশাল', 'ভোলা', 'ঝালকাঠি', 'পটুয়াখালী', 'পিরোজপুর'],
+    'চট্টগ্রাম': ['বান্দরবান', 'ব্রাহ্মণবাড়িয়া', 'চাঁদপুর', 'চট্টগ্রাম', 'কক্সবাজার', 'কুমিল্লা', 'ফেনী', 'খাগড়াছড়ি', 'লক্ষ্মীপুর', 'নোয়াখালী', 'রাঙ্গামাটি'],
+    'ঢাকা': ['ঢাকা', 'ফরিদপুর', 'গাজীপুর', 'গোপালগঞ্জ', 'কিশোরগঞ্জ', 'মাদারীপুর', 'মানিকগঞ্জ', 'মুন্সীগঞ্জ', 'নারায়ণগঞ্জ', 'নরসিংদী', 'রাজবাড়ী', 'শরীয়তপুর', 'টাঙ্গাইল'],
+    'খুলনা': ['বাগেরহাট', 'চুয়াডাঙ্গা', 'যশোর', 'ঝিনাইদহ', 'খুলনা', 'কুষ্টিয়া', 'মাগুরা', 'মেহেরপুর', 'নড়াইল', 'সাতক্ষীরা'],
+    'ময়মনসিংহ': ['জামালপুর', 'ময়মনসিংহ', 'নেত্রকোনা', 'শেরপুর'],
+    'রাজশাহী': ['বগুড়া', 'চাঁপাইনবাবগঞ্জ', 'জয়পুরহাট', 'নওগাঁ', 'নাটোর', 'পাবনা', 'রাজশাহী', 'সিরাজগঞ্জ'],
+    'রংপুর': ['দিনাজপুর', 'গাইবান্ধা', 'কুড়িগ্রাম', 'লালমনিরহাট', 'নীলফামারী', 'পঞ্চগড়', 'রংপুর', 'ঠাকুরগাঁও'],
+    'সিলেট': ['হবিগঞ্জ', 'মৌলভীবাজার', 'সুনামগঞ্জ', 'সিলেট'],
+  };
+  const COUNTRIES = ['বাংলাদেশ', 'সৌদি আরব', 'সংযুক্ত আরব আমিরাত', 'কাতার', 'কুয়েত', 'ওমান', 'বাহরাইন', 'মালয়েশিয়া', 'সিঙ্গাপুর', 'ভারত', 'যুক্তরাজ্য', 'যুক্তরাষ্ট্র', 'কানাডা', 'ইতালি', 'অস্ট্রেলিয়া', 'জাপান'];
+  const opt = (v, sel) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(v)}</option>`;
+  function locFields(acc = {}) {
+    const l = acc.loc || {};
+    const country = l.country || 'বাংলাদেশ', known = COUNTRIES.includes(country);
+    const div = l.region && BD[l.region] ? l.region : '';
+    return `<fieldset class="locset"><legend>${L(T('বিদ্যালয় ও ঠিকানা', 'School and address', 'المدرسة والعنوان'), true)}</legend>
+      <div><label for="su-school">বিদ্যালয়ের নাম</label><input class="in" id="su-school" maxlength="100" value="${esc(acc.school || '')}" placeholder="যেমন: আদর্শ উচ্চ বিদ্যালয়"></div>
+      <div><label for="su-country">দেশ</label><select class="in" id="su-country">${COUNTRIES.map(c => opt(c, known ? country : '')).join('')}<option value="__other"${known ? '' : ' selected'}>অন্য দেশ…</option></select>
+        <input class="in" id="su-country2" maxlength="60" placeholder="দেশের নাম লেখো" value="${known ? '' : esc(country)}" style="margin-top:.4rem" ${known ? 'hidden' : ''}></div>
+      <div class="bd-only"><label for="su-div">বিভাগ</label><select class="in" id="su-div"><option value="">বিভাগ বেছে নাও</option>${Object.keys(BD).map(d => opt(d, div)).join('')}</select></div>
+      <div class="bd-only"><label for="su-dist">জেলা</label><select class="in" id="su-dist"><option value="">আগে বিভাগ বেছে নাও</option>${div ? BD[div].map(d => opt(d, l.district)).join('') : ''}</select></div>
+      <div class="bd-only"><label for="su-upz">উপজেলা / থানা</label><input class="in" id="su-upz" maxlength="60" value="${esc(l.upazila || '')}" placeholder="যেমন: সাভার"></div>
+      <div class="intl-only"><label for="su-region">অঞ্চল / প্রদেশ / কাউন্টি</label><input class="in" id="su-region" maxlength="60" value="${esc(div ? '' : l.region || '')}" placeholder="যেমন: Riyadh Province, Middlesex County"></div>
+      <div class="intl-only"><label for="su-city">শহর / জেলা</label><input class="in" id="su-city" maxlength="60" value="${esc(div ? '' : l.district || '')}" placeholder="যেমন: Riyadh, Boston"></div>
+      <div class="intl-only"><label for="su-area">এলাকা / উপজেলা (থাকলে)</label><input class="in" id="su-area" maxlength="60" value="${esc(div ? '' : l.upazila || '')}"></div>
+    </fieldset>`;
+  }
+  function wireLoc() {
+    const c = $('su-country'), c2 = $('su-country2'), dv = $('su-div'), ds = $('su-dist');
+    const isBD = () => c.value === 'বাংলাদেশ';
+    const sync = () => { c2.hidden = c.value !== '__other'; app.querySelectorAll('.bd-only').forEach(e => { e.hidden = !isBD(); }); app.querySelectorAll('.intl-only').forEach(e => { e.hidden = isBD(); }); };
+    c.addEventListener('change', sync);
+    dv.addEventListener('change', () => { ds.innerHTML = dv.value ? '<option value="">জেলা বেছে নাও</option>' + BD[dv.value].map(d => opt(d)).join('') : '<option value="">আগে বিভাগ বেছে নাও</option>'; });
+    sync();
+  }
+  function readLoc(err) {
+    const school = $('su-school').value.trim();
+    const country = $('su-country').value === '__other' ? $('su-country2').value.trim() : $('su-country').value;
+    if (!school) return err('বিদ্যালয়ের নাম লেখো।');
+    if (!country) return err('দেশের নাম লেখো।');
+    let loc;
+    if (country === 'বাংলাদেশ') {
+      loc = { country, region: $('su-div').value, district: $('su-dist').value, upazila: $('su-upz').value.trim() };
+      if (!loc.region) return err('বিভাগ বেছে নাও।');
+      if (!loc.district) return err('জেলা বেছে নাও।');
+      if (!loc.upazila) return err('উপজেলা বা থানার নাম লেখো।');
+    } else {
+      loc = { country, region: $('su-region').value.trim(), district: $('su-city').value.trim(), upazila: $('su-area').value.trim() };
+      if (!loc.region) return err('অঞ্চল, প্রদেশ বা কাউন্টির নাম লেখো।');
+      if (!loc.district) return err('শহর বা জেলার নাম লেখো।');
+    }
+    return { school, loc };
+  }
+  const locText = a => a.loc ? [a.school, a.loc.upazila, a.loc.district, a.loc.region, a.loc.country].filter(Boolean).map(esc).join(', ') : esc(a.school || '');
+
   function pageSignup(role) {
     WHERE = role === 'teacher' ? 'শিক্ষকের অ্যাকাউন্ট' : 'শিক্ষার্থীর অ্যাকাউন্ট';
     const isT = role === 'teacher';
@@ -179,7 +236,7 @@
           <div><label for="su-name">${isT ? 'আপনার নাম' : 'তোমার নাম'}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name"></div>
           ${isT ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" placeholder="যেমন: গণিত"></div>`
                  : `<div><label for="su-cls">তোমার শ্রেণি</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}">${c.name.bn}</option>`).join('')}</select></div>`}
-          <div><label for="su-school">বিদ্যালয়ের নাম (ইচ্ছা হলে)</label><input class="in" id="su-school" maxlength="80"></div>
+          ${locFields()}
           <div><label for="su-pin">৪ অঙ্কের পিন (গোপন নম্বর)</label><input class="in" id="su-pin" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="যেমন: ৪৭২৯"></div>
           <div><label for="su-pin2">পিনটি আবার লেখো</label><input class="in" id="su-pin2" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
           <p class="err" id="su-err" role="alert"></p>
@@ -199,12 +256,14 @@
       if (!name) { err.textContent = 'নাম লেখো।'; return; }
       if (!/^\d{4}$/.test(pin)) { err.textContent = 'পিন হবে ঠিক ৪টি অঙ্ক।'; return; }
       if (pin !== pin2) { err.textContent = 'দুটি পিন মেলেনি।'; return; }
-      const acc = { id: 'u' + Date.now().toString(36), role, name, school: $('su-school').value.trim(), pin: await hashPin(pin), created: Date.now() };
+      const where = readLoc(m => { err.textContent = m; return null; }); if (!where) return;
+      const acc = { id: 'u' + Date.now().toString(36), role, name, school: where.school, loc: where.loc, pin: await hashPin(pin), created: Date.now() };
       if (isT) acc.subject = $('su-sub').value.trim(); else acc.cls = +$('su-cls').value;
       const all = accounts(); all.push(acc); saveAccounts(all);
       LS.set('aal.cur', acc.id); LS.set('aal.cls', acc.cls || 6);
       go('/home');
     });
+    wireLoc();
   }
 
   function pageSignin(uid) {
@@ -217,7 +276,7 @@
       ${sel ? `<form class="card form" id="si" style="margin-top:1rem"><p><b>${esc(sel.name)}</b> (${sel.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'})</p>
           <div><label for="si-pin">পিন</label><input class="in" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
           <p class="err" id="si-err" role="alert"></p><button class="btn btn-solid" type="submit">ঢোকো →</button></form>`
-        : `<div class="acct-list" style="margin-top:1rem;max-width:560px">${list.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${a.school ? ' · ' + esc(a.school) : ''}</span></span></a>`).join('') || '<p>এই ডিভাইসে কোনো অ্যাকাউন্ট নেই।</p>'}</div>
+        : `<div class="acct-list" style="margin-top:1rem;max-width:560px">${list.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${a.school ? ' · ' + esc(a.school) : ''}${a.loc && a.loc.district ? ', ' + esc(a.loc.district) : ''}</span></span></a>`).join('') || '<p>এই ডিভাইসে কোনো অ্যাকাউন্ট নেই।</p>'}</div>
           <p style="margin-top:1rem"><a href="#/">নতুন অ্যাকাউন্ট খোলো</a></p>`}
     </div>`;
     if (sel) $('si').addEventListener('submit', async e => {
@@ -233,10 +292,36 @@
     const p = prog(); const total = Object.values(p).reduce((a, b) => a + b, 0);
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [WHERE]])}
       <h1 class="pt">${esc(u.name)}</h1>
-      <div class="card" style="max-width:560px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''}${u.school ? ' · ' + esc(u.school) : ''}</p>
+      <div class="card" style="max-width:560px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''}</p>
+      <p class="muted" style="margin-top:.3rem">🏫 ${locText(u) || 'বিদ্যালয় ও ঠিকানা দেওয়া হয়নি'}</p>
       <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-quiet" id="lo">লগ আউট</button><a class="btn btn-quiet" href="#/signin">অন্য অ্যাকাউন্টে যাও</a></div></div></div>`;
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button><a class="btn btn-quiet" href="#/signin">অন্য অ্যাকাউন্টে যাও</a></div></div></div>`;
     $('lo').addEventListener('click', () => { LS.del('aal.cur'); go('/', true); });
+  }
+
+  function pageAccountEdit() {
+    const u = me(); WHERE = 'তথ্য সম্পাদনা';
+    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], ['আমার অ্যাকাউন্ট', '/account'], [WHERE]])}
+      <h1 class="pt">${L(T('তথ্য সম্পাদনা', 'Edit details', 'تعديل البيانات'))}</h1>
+      <form class="card form" id="su" novalidate style="margin-top:1rem">
+        <div><label for="su-name">নাম</label><input class="in" id="su-name" maxlength="40" value="${esc(u.name)}"></div>
+        ${u.role === 'teacher' ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" value="${esc(u.subject || '')}"></div>`
+          : `<div><label for="su-cls">শ্রেণি</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${c.id === u.cls ? ' selected' : ''}>${c.name.bn}</option>`).join('')}</select></div>`}
+        ${locFields(u)}
+        <p class="err" id="su-err" role="alert"></p>
+        <button class="btn btn-solid" type="submit">সংরক্ষণ করো</button>
+      </form></div>`;
+    wireLoc();
+    $('su').addEventListener('submit', e => {
+      e.preventDefault();
+      const err = $('su-err'); const name = $('su-name').value.trim();
+      if (!name) { err.textContent = 'নাম লেখো।'; return; }
+      const where = readLoc(m => { err.textContent = m; return null; }); if (!where) return;
+      const all = accounts(); const a = all.find(x => x.id === u.id);
+      a.name = name; a.school = where.school; a.loc = where.loc;
+      if (a.role === 'teacher') a.subject = $('su-sub').value.trim(); else { a.cls = +$('su-cls').value; LS.set('aal.cls', a.cls); }
+      saveAccounts(all); go('/account', true);
+    });
   }
 
   function pageHome() {
