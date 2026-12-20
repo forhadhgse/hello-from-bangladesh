@@ -80,7 +80,7 @@ async function loadProgress(userId) {
   const p = {}; rows.forEach(r => { p[r.pid] = r.stars; }); return p;
 }
 // Quiz attempts: each has a client id (cid) so a retried upload is never saved twice.
-const QID = /^[a-z0-9-]{1,30}$/, CID = /^[a-z0-9]{8,40}$/, LVL = /^(remember|understand|apply|analyze|evaluate|create)$/, OUT = /^[1-8]-[0-9]$/;
+const QID = /^[a-z0-9-]{1,30}$/, CID = /^[a-z0-9]{8,40}$/, LVL = /^(remember|understand|apply|analyze|evaluate|create)$/, OUT = /^[0-9]{1,2}-[0-9]$/;
 function cleanTally(o, re) {
   const r = {}; if (!o || typeof o !== 'object') return r;
   Object.entries(o).slice(0, 40).forEach(([k, v]) => {

@@ -292,6 +292,15 @@
   .outrow .tag { font-weight: 700; font-size: .85rem; }
   .outrow.ok .tag { color: var(--green); } .outrow.mid .tag { color: #A86A00; } .outrow.low .tag { color: #B3122A; }
   .outrow a { display: inline-block; margin-top: .3rem; font-weight: 600; }
+  .scn { background: var(--white); border: 2px solid var(--line); border-radius: 20px; padding: 1rem; }
+  .scn-stage { min-height: 11rem; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .scn-pics { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; font-size: 3.2rem; line-height: 1.2; margin-bottom: .6rem; }
+  .scn-s.go .scn-pics span { display: inline-block; opacity: 0; animation: scnPop .6s ease forwards; }
+  .scn-s.go .scn-cap { animation: scnFade .7s ease both; }
+  @keyframes scnPop { 0% { opacity: 0; transform: translateY(14px) scale(.6); } 70% { transform: translateY(-4px) scale(1.08); } 100% { opacity: 1; transform: none; } }
+  @keyframes scnFade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .scn-s.go .scn-pics span, .scn-s.go .scn-cap { animation: none; opacity: 1; } }
+  .scn-ctl { display: flex; gap: .5rem; align-items: center; justify-content: center; margin-top: .8rem; flex-wrap: wrap; }
   .btn-solid .tri .t-en, .btn-solid .tri .t-ar, .btn-solid .tri .t-pr { color: #fff !important; }
   .btn-solid .tri .t-pr { opacity: .85; }
   .assess-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1rem; }
@@ -329,6 +338,7 @@
   </div>
 </nav>
 <script src="data/subjects.js"></script>
+<script src="data/build.js"></script>
 <script src="data/c6-math-1.js"></script>
 <script src="data/c6-math-2.js"></script>
 <script src="data/c6-math-3.js"></script>
@@ -339,6 +349,7 @@
 <script src="data/c6-math-8.js"></script>
 <script src="data/c6-math-assess-a.js"></script>
 <script src="data/c6-math-assess-b.js"></script>
+<script src="data/c6-science-1.js"></script>
 <script src="pron.js"></script>
 <script src="anims.js"></script>
 <script src="app.js"></script>

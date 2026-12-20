@@ -123,7 +123,8 @@ window.CHAPTERS = window.CHAPTERS || {};
   ];
   window.bookUrl = id => `https://drive.google.com/file/d/${id}/view`;
   window.subjectStatus = (cls, sid) => {
-    if (cls === 6 && sid === 'math') return 'live';
+    const ch = (window.CHAPTERS || {})[`${cls}-${sid}`];
+    if (ch && ch.filter(Boolean).length) return 'live';
     if (sid === 'math') return 'lab';
     return 'soon';
   };

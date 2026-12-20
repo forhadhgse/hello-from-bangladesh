@@ -6,7 +6,15 @@ tpl = tpl.replace("""        if (w.length === 1 && (prevNum || /[xyzmnkb]/.test(
         else if (/^[a-z]$/.test(w) && w !== 'a') out.push(LETTER[w]);
         else out.push(enWord(w));""", """        if (w.length === 1 && w !== 'I' && (w !== 'a' || prevNum)) out.push(LETTER[w.toLowerCase()]);
         else out.push(enWord(w));""")
+import glob, re
 words = open('tools/en_words.txt', encoding='utf-8').read().split()
+# every English word used in the lesson data and the app (only those the dictionary knows are kept)
+seen = set(w.lower() for w in words)
+for f in sorted(glob.glob('data/*.js')) + ['app.js']:
+    for m in re.finditer(r"T\(\s*(['`])(?:\\.|(?!\1).)*\1\s*,\s*(['`])((?:\\.|(?!\2).)*)\2", open(f, encoding='utf-8').read()):
+        for w in re.findall(r"[A-Za-z]+(?:'[a-z]+)?", m.group(3).replace('\\n', ' ')):
+            lw = w.lower().replace("'s", '')
+            if lw not in seen: seen.add(lw); words.append(lw)
 extra = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion point over plus minus times divided by percent degrees squared cubed is less than greater perpendicular to angle equals first second third fourth fifth sixth seventh eighth ninth tenth".split()
 en = {}
 for w in words + extra:

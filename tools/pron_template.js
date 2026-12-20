@@ -74,12 +74,84 @@
   const arNum = s => { const [i, d] = s.replace(/,/g, '').split('.'); let w = arInt(parseInt(i, 10) || 0); if (d) w += ' ফাসিলা ' + d.split('').map(x => AO[+x]).join(' '); return w; };
   const AR_SYM = { '=': 'ইউসাবী', '+': 'যাইদ', '−': 'নাকিস', '×': 'ফী', '÷': 'আলা', '%': 'বিল-মিআ', '°': 'দারাজা', '²': 'তারবী', '³': 'তাকঈব', '<': 'আসগারু মিন', '>': 'আকবারু মিন', '⟂': 'আমূদী আলা', '∠': 'যাবিয়া', '←': '', '→': '' };
   const strip = w => w.replace(/[\u064B-\u0652\u0640\u0670]/g, '');
+  // Rule-based reading of fully vowelled Arabic (with harakat) in Bangla script, pausal style.
+  // Used only when a word is not in the hand-made table.
+  const AC = { 'ب': 'ব', 'ت': 'ত', 'ث': 'স', 'ج': 'জ', 'ح': 'হ', 'خ': 'খ', 'د': 'দ', 'ذ': 'য', 'ر': 'র', 'ز': 'য', 'س': 'স', 'ش': 'শ', 'ص': 'স', 'ض': 'দ', 'ط': 'ত', 'ظ': 'য', 'غ': 'গ', 'ف': 'ফ', 'ق': 'ক', 'ك': 'ক', 'ل': 'ল', 'م': 'ম', 'ن': 'ন', 'ه': 'হ', 'ة': 'ত', 'پ': 'প', 'چ': 'চ', 'گ': 'গ', 'ڤ': 'ভ' };
+  const SUN = 'تثدذرزسشصضطظلن';
+  const HAMZA = 'ءأإآؤئٱ';
+  const VS = { a: 'া', i: 'ি', u: 'ু', A: 'া', I: 'ী', U: 'ূ' }, VI = { a: 'আ', i: 'ই', u: 'উ', A: 'আ', I: 'ঈ', U: 'ঊ' };
+  function arTranslit(word) {
+    // tokens: [base letter, marks]
+    const t = []; for (const ch of word) { if (/[\u064B-\u0652\u0670]/.test(ch)) { if (t.length) t[t.length - 1].m += ch; } else if (ch !== '\u0640') t.push({ c: ch, m: '' }); }
+    if (!t.length) return '';
+    let out = '', i = 0;
+    const vowel = m => /\u064E/.test(m) ? 'a' : /\u0650/.test(m) ? 'i' : /\u064F/.test(m) ? 'u' : /\u064B/.test(m) ? 'an' : /\u064D/.test(m) ? 'in' : /\u064C/.test(m) ? 'un' : /\u0670/.test(m) ? 'A' : '';
+    // prefixes before the article: و ف ب ك ل (one letter with a short vowel)
+    const art = j => t[j] && (t[j].c === 'ا' || t[j].c === 'ٱ') && t[j + 1] && t[j + 1].c === 'ل' && t.length > j + 3;
+    if (['و', 'ف', 'ب', 'ك', 'ل'].includes(t[0].c) && vowel(t[0].m) && t[1] && (art(1) || (t[0].c === 'ل' && t[1].c === 'ل'))) {
+      const v = vowel(t[0].m); out += t[0].c === 'و' ? 'ওয়া' : AC[t[0].c] + VS[v[0]]; i = 1;
+      if (t[0].c === 'ل' && t[1].c === 'ل') { i = 1; t.splice(1, 0, { c: 'ا', m: '' }); }
+    }
+    if (art(i)) {
+      const nx = t[i + 2];
+      if (SUN.includes(nx.c) && /\u0651/.test(nx.m)) { out += (out ? 'ল' : 'আ') + (out ? '' : '') ; out = out.endsWith('ল') ? out.slice(0, -1) + AC[nx.c] + '-' : out + AC[nx.c] + '-'; nx.m = nx.m.replace('\u0651', ''); }
+      else out += (out ? 'ল-' : 'আল-');
+      i += 2;
+    }
+    if (!out && t[0].c === 'و' && vowel(t[0].m) === 'a' && t.length > 3 && t[1].c !== 'ا') { out = 'ওয়া '; i = 1; }
+    let first = out === '' || out.endsWith('-') || out.endsWith(' ');
+    for (; i < t.length; i++) {
+      const { c, m } = t[i], nx = t[i + 1], last = i === t.length - 1;
+      let v = vowel(m); const sh = /\u0651/.test(m);
+      // tanwin -an written before a final alif
+      if (v === 'an' && nx && nx.c === 'ا' && i + 1 === t.length - 1) { i++; }
+      // long vowels
+      if (v === 'a' && nx && (nx.c === 'ا' || nx.c === 'ى') && !vowel(nx.m)) { v = 'A'; i++; }
+      else if (v === 'i' && nx && nx.c === 'ي' && !vowel(nx.m) && !/\u0651/.test(nx.m)) { v = 'I'; i++; }
+      else if (v === 'u' && nx && nx.c === 'و' && !vowel(nx.m) && !/\u0651/.test(nx.m)) { v = 'U'; i++; }
+      const lastNow = i === t.length - 1;
+      if (c === 'ا' || c === 'ى' || c === 'ٱ') { if (first) { out += VI[v === 'A' ? 'A' : (v || 'a')[0]] || 'আ'; } else if (!v) out += 'া'; first = false; continue; }
+      if (c === 'آ') { out += first ? 'আ' : 'আ'; first = false; continue; }
+      if (HAMZA.includes(c) || c === 'ع') {
+        if (lastNow && !first) { out += "'"; first = false; continue; }
+        if (v) out += (c === 'ع' && !first ? "'" : '') === "'" ? VI[v[0]] : VI[v[0] === 'a' ? 'a' : v[0]] ;
+        else if (!first) out += "'";
+        if (v === 'A' || v === 'I' || v === 'U') { out = out.slice(0, -1) + VI[v]; }
+        first = false; continue;
+      }
+      if (c === 'ة') { if (!/া$/.test(out)) out += 'া'; first = false; continue; }
+      let cons = c === 'و' ? 'ওয়' : c === 'ي' ? 'য়' : AC[c];
+      if (!cons) { first = false; continue; }
+      if (c === 'و' && !v && !first) { out += 'ও'; continue; }           // diphthong aw / glide
+      if (c === 'ي' && !v && !first) { out += 'ই'; continue; }           // diphthong ay
+      if (first && c === 'ي') cons = 'ইয়';
+      if (first && c === 'و') cons = 'ওয়';
+      let base = sh ? (c === 'ي' ? 'য়্য' : cons + '্' + cons) : cons;
+      if (sh && c === 'و') base = 'ওয়্‌ওয়';
+      // pausal ending: drop final short vowel and tanwin (except -an → ান)
+      if (lastNow || (nx && nx.c === 'ة' && i + 1 === t.length - 1)) {
+        if (nx && nx.c === 'ة') { out += base + 'া'; i++; first = false; continue; }
+        if (v === 'an') { out += base + 'ান'; first = false; continue; }
+        if (v === 'A' || v === 'I' || v === 'U') { out += base + VS[v]; first = false; continue; }
+        out += base; first = false; continue;
+      }
+      if (v === 'an' || v === 'in' || v === 'un') v = v[0];
+      if (c === 'و' && v) { out += (v === 'a' || v === 'A') ? 'ওয়া' : v === 'i' || v === 'I' ? 'উই' : 'উ'; first = false; continue; }
+      out += base + (v ? VS[v] : '');
+      first = false;
+    }
+    return out.replace(/্$/, '');
+  }
+
   function arWord(w) {
     const k = strip(w);
     if (AR[k]) return AR[k];
     // fallback: prefix و / ب / ل / ف + known word
     const pre = { 'و': 'ওয়া ', 'ب': 'বি', 'ل': 'লি', 'ف': 'ফা' };
     if (pre[k[0]] && AR[k.slice(1)]) return pre[k[0]] + AR[k.slice(1)];
+    // a vowelled word not in the table: read it by rule
+    const marks = (w.match(/[\u064B-\u0652\u0670]/g) || []).length;
+    if (marks && marks * 3 >= k.length) return arTranslit(w);
     return '';
   }
   window.pronAr = text => {
