@@ -30,6 +30,8 @@
     return `<span class="tri${inline ? ' inl' : ''}">${h}</span>`;
   };
   const bn = n => digits(n, 'bn');
+  // Starting page of each chapter in the NCTB 2026 Class 6 Mathematics book (Bangla version); PDF page = book page + 5
+  const BOOK_PAGE = [1, 38, 59, 76, 95, 106, 124, 137], BOOK_ANS = 150, PDF_OFF = 5;
   const BN_ORD = ['প্রথম', 'দ্বিতীয়', 'তৃতীয়', 'চতুর্থ', 'পঞ্চম', 'ষষ্ঠ', 'সপ্তম', 'অষ্টম'];
 
   const MSG = {
@@ -104,7 +106,7 @@
       else if (parts[0] === 'signin') pageSignin(parts[1]);
       else if (parts[0] === 'account') pageAccount();
       else if (parts[0] === 'home') pageHome();
-      else if (parts[0] === 'soon') pageSoon(+parts[1], parts[2]);
+      else if (parts[0] === 'soon' || parts[0] === 'subject') pageSubject(+parts[1], parts[2]);
       else if (parts[0] === 'c' && parts[2] === 'math' && +parts[1] === 6) {
         const n = +parts[3];
         if (!n) pageChapters();
@@ -250,8 +252,8 @@
       ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে। অ্যানিমেশন প্রজেক্টরে দেখাতে পারেন। উত্তরপত্রসহ ছাপার উপযোগী ওয়ার্কশিট বানাতে <a href="lab.html#worksheets">গণিত ল্যাবের ওয়ার্কশিট মেকার</a> ব্যবহার করুন।</div>` : ''}
       <div class="subj-grid">${C.subjects.map(s => {
         const stt = subjectStatus(C.id, s.id);
-        const href = stt === 'live' ? `#/c/${C.id}/math` : stt === 'lab' ? `lab.html` : `#/soon/${C.id}/${s.id}`;
-        const badge = stt === 'live' ? '<span class="badge b-live">সম্পূর্ণ পাঠ</span>' : stt === 'lab' ? '<span class="badge b-lab">গণিত ল্যাব</span>' : '<span class="badge b-soon">শীঘ্রই আসছে</span>';
+        const href = stt === 'live' ? `#/c/${C.id}/math` : `#/subject/${C.id}/${s.id}`;
+        const badge = stt === 'live' ? '<span class="badge b-live">সম্পূর্ণ পাঠ + পাঠ্যবই</span>' : stt === 'lab' ? '<span class="badge b-lab">পাঠ্যবই + গণিত ল্যাব</span>' : '<span class="badge b-soon">পাঠ্যবই · পাঠ শীঘ্রই</span>';
         return `<a class="subj" href="${href}"><span class="ic" aria-hidden="true">${s.ic}</span><span><span class="nm">${L(s.name)}</span>${badge}</span></a>`;
       }).join('')}</div>
     </div>`;
@@ -259,14 +261,22 @@
     if (C.id === 6) NEXT = { href: '/c/6/math', label: 'গণিত' };
   }
 
-  function pageSoon(cls, sid) {
+  const bookButtons = s => `<div class="books">
+      <a class="btn btn-solid" href="${bookUrl(s.bv)}" target="_blank" rel="noopener">📘 পাঠ্যবই পড়ো (বাংলা ভার্সন)</a>
+      ${s.ev !== s.bv ? `<a class="btn" href="${bookUrl(s.ev)}" target="_blank" rel="noopener" lang="en">📘 English version</a>` : ''}
+    </div><p class="muted" style="font-size:.9rem;margin-top:.5rem">${L(T('বইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল কপি, NCTB-র ওয়েবসাইট থেকে খুলবে। ২০২৬ শিক্ষাবর্ষ।', 'The book is the official copy from the National Curriculum and Textbook Board (NCTB) and opens from NCTB\'s link. 2026 academic year.', 'الكتاب هو النسخة الرسمية من المجلس الوطني للمناهج والكتب المدرسية (NCTB) ويُفتح من رابطه. العام الدراسي 2026.'))}</p>`;
+  function pageSubject(cls, sid) {
     const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
-    const s = C.subjects.find(x => x.id === sid) || { name: T('বিষয়') };
-    WHERE = s.name.bn;
+    const s = C.subjects.find(x => x.id === sid);
+    if (!s) return pageHome();
+    WHERE = `${C.name.bn} · ${s.name.bn}`;
+    const stt = subjectStatus(C.id, s.id);
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [C.name.bn], [s.name.bn]])}
-      <h1 class="pt">${L(s.name)}</h1>
-      <div class="card"><p>${L(T('এই বিষয়ের পাঠ তৈরি হচ্ছে। পরীক্ষামূলকভাবে এখন ষষ্ঠ শ্রেণির গণিত সম্পূর্ণ চালু আছে।', 'Lessons for this subject are being prepared. As a pilot, Class Six Mathematics is fully available now.', 'دروس هذه المادة قيد الإعداد. كتجربة أولى، رياضيات الصف السادس متاحة بالكامل الآن.'))}</p>
-      <p style="margin-top:1rem"><a class="btn btn-solid" href="#/c/6/math">ষষ্ঠ শ্রেণির গণিত দেখো →</a></p></div></div>`;
+      <h1 class="pt"><span aria-hidden="true">${s.ic}</span> ${L(s.name)}</h1>
+      <div class="card">${bookButtons(s)}</div>
+      ${stt === 'lab' ? `<div class="card" style="margin-top:1rem"><p>${L(T('এই শ্রেণির গণিতের অনুশীলন, লেখচিত্র ও ওয়ার্কশিট গণিত ল্যাবে আছে।', 'Practice, graph tools and worksheets for this class\'s maths are in the Maths Lab.', 'التمارين وأدوات الرسم البياني وأوراق العمل لرياضيات هذا الصف موجودة في مختبر الرياضيات.'))}</p><p style="margin-top:.8rem"><a class="btn btn-solid" href="lab.html">গণিত ল্যাবে যাও →</a></p></div>` : ''}
+      <div class="card" style="margin-top:1rem"><p>${L(T('Aalonova-তে এই বিষয়ের অ্যানিমেশনসহ পাঠ তৈরি হচ্ছে। পরীক্ষামূলকভাবে এখন ষষ্ঠ শ্রেণির গণিত সম্পূর্ণ চালু আছে।', 'Animated lessons for this subject are being prepared on Aalonova. As a pilot, Class Six Mathematics is fully available now.', 'دروس هذه المادة مع الرسوم المتحركة قيد الإعداد على Aalonova. كتجربة أولى، رياضيات الصف السادس متاحة بالكامل الآن.'))}</p>
+      <p style="margin-top:1rem"><a class="btn btn-quiet" href="#/c/6/math">ষষ্ঠ শ্রেণির গণিত দেখো →</a></p></div></div>`;
     NEXT = { href: '/c/6/math', label: 'ষষ্ঠ শ্রেণির গণিত' };
   }
 
@@ -276,6 +286,7 @@
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], ['ষষ্ঠ শ্রেণি'], ['গণিত']])}
       <h1 class="pt">${L(T('ষষ্ঠ শ্রেণি: গণিত', 'Class Six: Mathematics', 'الصف السادس: الرياضيات'))}</h1>
       <p class="muted">${L(T('NCTB-র ষষ্ঠ শ্রেণির গণিত বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন।', 'Following the chapters of the NCTB Class Six Mathematics book. Each chapter: Learn → Examples → Practice.', 'وفق فصول كتاب الرياضيات للصف السادس من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين.'))}</p>
+      <div class="card" style="margin-top:1rem">${bookButtons(CLASSES[0].subjects.find(x => x.id === 'math'))}</div>
       <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#/c/6/math/${i + 1}"><span class="num">${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span><span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
     </div>`;
     const firstUndone = list.findIndex((c, i) => { const [s, m] = chStars(i + 1); return s < m; });
@@ -293,6 +304,7 @@
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n)}
       <p class="muted" style="font-weight:600">${BN_ORD[n - 1]} অধ্যায়</p>
       <h1 class="pt">${L(c.title)}</h1>
+      <p style="margin-top:.4rem"><a href="${bookUrl(CLASSES[0].subjects.find(x => x.id === 'math').bv)}" target="_blank" rel="noopener">📘 পাঠ্যবইয়ে এই অধ্যায় পড়ো (NCTB)</a> <span class="muted">· ${L(T(`বইয়ের পৃষ্ঠা ${BOOK_PAGE[n - 1]} (PDF-এর ${BOOK_PAGE[n - 1] + PDF_OFF} নম্বর পাতা)`, `book page ${BOOK_PAGE[n - 1]} (page ${BOOK_PAGE[n - 1] + PDF_OFF} of the PDF)`, `صفحة الكتاب ${BOOK_PAGE[n - 1]} (الصفحة ${BOOK_PAGE[n - 1] + PDF_OFF} من ملف PDF)`), true)}</span></p>
       <div class="card why" style="margin-top:.8rem"><b>${L(T('কেন শিখব?', 'Why learn this?', 'لماذا نتعلّم هذا؟'), true)}</b><div style="margin-top:.4rem">${L(c.why)}</div></div>
       <div class="path">
         <a href="#/c/6/math/${n}/learn/1"><div class="ic">🎬</div><div class="nm">${L(T('১. শিখি', '1. Learn', '١. نتعلّم'))}</div><p class="muted">${bn(c.concepts.length)}টি ধারণা: গল্প, অ্যানিমেশন, বাস্তব প্রয়োগ</p></a>
@@ -365,6 +377,7 @@
         ${L(T(`এই অধ্যায়ে ${c.problems.length}টি অঙ্ক। নিজে নিজে করলে ৩টি তারা, ইঙ্গিত নিলে ২টি, ব্যাখ্যা দেখলে ১টি। সব তারা জিতে অধ্যায়ের ব্যাজ নাও!`, `There are ${c.problems.length} sums in this chapter. Solve alone for 3 stars, with hints for 2, after an explanation for 1. Win all the stars to earn the chapter badge!`, `في هذا الفصل ${c.problems.length} مسائل. حُلَّ وحدك لتربح 3 نجوم، ومع التلميحات نجمتين، وبعد الشرح نجمة واحدة. اربح كل النجوم لتحصل على شارة الفصل!`))}
         <p style="margin-top:.6rem;font-size:1.3rem"><span class="stars">★ ${bn(s)} / ${bn(m)}</span> ${s === m && m ? ' 🎖️ ব্যাজ জিতেছ!' : ''}</p>
       </div>
+      <p class="note" style="margin-top:1rem">📘 ${L(T(`এখানকার অঙ্কগুলো পাঠ্যবইয়ের অনুশীলনীর ধরনে বানানো। এরপর বইয়ের অনুশীলনী (পৃষ্ঠা ${BOOK_PAGE[n - 1]} থেকে) খাতায় করো, আর উত্তর মিলিয়ে নাও বইয়ের উত্তরমালায় (পৃষ্ঠা ${BOOK_ANS})।`, `These sums follow the style of the textbook exercises. Next, do the book's exercises (from page ${BOOK_PAGE[n - 1]}) in your notebook and check them in the book's answer section (page ${BOOK_ANS}).`, `هذه المسائل على نمط تمارين الكتاب المدرسي. بعدها حُلَّ تمارين الكتاب (من الصفحة ${BOOK_PAGE[n - 1]}) في دفترك، وتحقّق من إجاباتك في قسم الإجابات في الكتاب (الصفحة ${BOOK_ANS}).`))} <a href="${bookUrl(CLASSES[0].subjects.find(x => x.id === 'math').bv)}" target="_blank" rel="noopener">বই খোলো</a></p>
       <div class="prob-list">${c.problems.map((q, i) => { const st = p[`6-math-${n}-p${i + 1}`] || 0; return `<a class="prob" href="#/c/6/math/${n}/p/${i + 1}"><span class="n">${bn(i + 1)}</span><span class="q">${L(q.q)}</span><span class="stars">${starStr(st)}</span></a>`; }).join('')}</div>
     </div>`;
     const nextP = c.problems.findIndex((_, i) => !p[`6-math-${n}-p${i + 1}`]);

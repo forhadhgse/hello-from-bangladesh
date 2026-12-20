@@ -9,7 +9,7 @@ Live: https://www.aalonova.com
 - `index.html` – app shell and styles
 - `app.js` – pages, routing with Back/Forward, on-device accounts, lessons, step-by-step practice with help
 - `anims.js` – SVG animations for each concept
-- `data/subjects.js` – classes and subjects (NCTB book list)
+- `data/subjects.js` – classes and the NCTB 2026 textbook list, with links to the official book PDFs
 - `data/c6-math-1.js` … `c6-math-8.js` – Class 6 Mathematics, one file per chapter: concepts (story, animation, real-life use, rule), worked examples, practice problems with steps and hints, three-language word bank, teacher notes
 - `lab.html` – the earlier maths lab (Classes 6–10 practice generators, graph tools, worksheet maker)
 
