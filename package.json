@@ -1,0 +1,9 @@
+{
+  "name": "aalonova",
+  "private": true,
+  "description": "Aalonova learning platform: static site plus small Vercel functions for synced accounts",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "bcryptjs": "^2.4.3"
+  }
+}

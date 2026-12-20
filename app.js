@@ -41,10 +41,11 @@
   };
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
-  // ---------- accounts (stored on this device) ----------
-  const accounts = () => LS.get('aal.accounts', []);
-  const saveAccounts = a => LS.set('aal.accounts', a);
-  const me = () => { const id = LS.get('aal.cur', null); return accounts().find(a => a.id === id) || null; };
+  // ---------- accounts (online, synced through /api) ----------
+  // Older device-only accounts (aal.accounts) are kept only so they can be moved online once.
+  const legacy = () => LS.get('aal.accounts', []);
+  const me = () => LS.get('aal.user', null);
+  const token = () => LS.get('aal.token', null);
   async function hashPin(pin) {
     const data = new TextEncoder().encode('aalonova:' + pin);
     if (window.crypto && crypto.subtle) {
@@ -53,9 +54,53 @@
     }
     let h = 2166136261; for (const b of data) { h ^= b; h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(16);
   }
+  async function api(path, method = 'GET', body) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (token()) headers.Authorization = 'Bearer ' + token();
+    let r;
+    try { r = await fetch('/api/' + path, { method, headers, body: body ? JSON.stringify(body) : undefined }); }
+    catch (e) { return { ok: false, error: 'offline' }; }
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.status === 401 && path !== 'login') { if (token()) { LS.del('aal.token'); LS.del('aal.user'); } }
+    return r.ok ? j : { ok: false, error: j.error || 'server', status: r.status };
+  }
   const progKey = () => 'aal.prog.' + (me() ? me().id : 'x');
   const prog = () => LS.get(progKey(), {});
-  const setStars = (pid, s) => { const p = prog(); if (!p[pid] || p[pid] < s) { p[pid] = s; LS.set(progKey(), p); } };
+  const mergeProg = (a, b) => { const p = { ...a }; Object.entries(b || {}).forEach(([k, v]) => { if (!p[k] || p[k] < v) p[k] = v; }); return p; };
+  const setStars = (pid, s) => {
+    const p = prog(); if (!p[pid] || p[pid] < s) { p[pid] = s; LS.set(progKey(), p); }
+    const pend = LS.get('aal.pending', {}); pend[pid] = Math.max(pend[pid] || 0, s); LS.set('aal.pending', pend);
+    syncPending();
+  };
+  async function syncPending() {
+    const pend = LS.get('aal.pending', {});
+    if (!token() || !Object.keys(pend).length) return;
+    const r = await api('progress', 'POST', { progress: pend });
+    if (r.ok) { LS.set('aal.pending', {}); LS.set(progKey(), mergeProg(prog(), r.progress)); }
+  }
+  function signedIn(r) {
+    LS.set('aal.token', r.token); LS.set('aal.user', r.user);
+    LS.set(progKey(), mergeProg(prog(), r.progress)); LS.set('aal.pending', {});
+    if (r.user.cls) LS.set('aal.cls', r.user.cls);
+  }
+  async function refreshMe() {
+    if (!token()) return;
+    const r = await api('me');
+    if (r.ok) { LS.set('aal.user', r.user); LS.set(progKey(), mergeProg(prog(), r.progress)); syncPending(); }
+  }
+  const ERR = {
+    offline: 'ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করো।',
+    taken: 'এই ইউজারনেম আগেই কেউ নিয়েছে। অন্য একটি বেছে নাও।',
+    username: 'ইউজারনেম ৩ থেকে ২০ অক্ষরের হবে: ইংরেজি ছোট হাতের অক্ষর (a-z), সংখ্যা (0-9), _ বা .',
+    password: 'পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।',
+    consent: 'সম্মতির ঘরে টিক দাও।',
+    wrong: 'ইউজারনেম বা পাসওয়ার্ড মেলেনি।',
+    too_many: 'অনেকবার ভুল হয়েছে। ১৫ মিনিট পর আবার চেষ্টা করো।',
+    db_not_configured: 'সার্ভার এখনো প্রস্তুত নয়। একটু পরে চেষ্টা করো।',
+    server: 'সার্ভারে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করো।',
+    name: 'নাম লেখো।', school: 'বিদ্যালয়ের নাম লেখো।', location: 'ঠিকানার ঘরগুলো পূরণ করো।',
+  };
+  const errText = e => ERR[e] || ERR.server;
 
   // ---------- routing with our own Back / Forward ----------
   let idx = 0, maxIdx = Number(sessionStorage.getItem('aal.max') || 0);
@@ -99,11 +144,12 @@
     const parts = p.split('/').filter(Boolean);
     NEXT = null; WHERE = '';
     stopAnims();
-    const open = ['', 'signup', 'signin'];
+    const open = ['', 'signup', 'signin', 'privacy'];
     if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/'); return render(); }
     try {
       if (!parts.length) pageWelcome();
-      else if (parts[0] === 'signup') pageSignup(parts[1] === 'teacher' ? 'teacher' : 'student');
+      else if (parts[0] === 'signup') pageSignup(parts[1] === 'teacher' ? 'teacher' : 'student', parts[2]);
+      else if (parts[0] === 'privacy') pagePrivacy();
       else if (parts[0] === 'signin') pageSignin(parts[1]);
       else if (parts[0] === 'account') (parts[1] === 'edit' ? pageAccountEdit() : pageAccount());
       else if (parts[0] === 'home') pageHome();
@@ -142,7 +188,7 @@
     WHERE = 'শুরু';
     const u = me();
     const how = [
-      ['👤', T('প্রথমে অ্যাকাউন্ট খোলো: "আমি শিক্ষার্থী" বা "আমি শিক্ষক" বেছে নাম ও ৪ অঙ্কের পিন দাও।', 'First create an account: choose "Student" or "Teacher", then give your name and a 4-digit PIN.', 'أولًا أنشئ حسابًا: اختر "طالب" أو "معلّم"، ثم اكتب اسمك ورقمًا سريًا من 4 أرقام.')],
+      ['👤', T('প্রথমে অ্যাকাউন্ট খোলো: "আমি শিক্ষার্থী" বা "আমি শিক্ষক" বেছে নাম, বিদ্যালয়, ঠিকানা, ইউজারনেম ও পাসওয়ার্ড দাও। যেকোনো ডিভাইস থেকে ঢুকতে পারবে।', 'First create an account: choose "Student" or "Teacher", then give your name, school, address, a username and a password. You can sign in from any device.', 'أولًا أنشئ حسابًا: اختر "طالب" أو "معلّم"، ثم اكتب اسمك ومدرستك وعنوانك واسم مستخدم وكلمة مرور. يمكنك الدخول من أي جهاز.')],
       ['🏫', T('পরের পাতায় ওপরে তোমার শ্রেণি বাছো, তারপর বিষয় বাছো।', 'On the next page choose your class at the top, then choose a subject.', 'في الصفحة التالية اختر صفّك في الأعلى، ثم اختر المادة.')],
       ['🎬', T('অধ্যায় খুলে আগে "শিখি": গল্প, অ্যানিমেশন আর বাস্তব উদাহরণে বোঝো।', 'Open a chapter and start with "Learn": understand through stories, animations and real-life examples.', 'افتح فصلًا وابدأ بـ "نتعلّم": افهم من خلال القصص والرسوم المتحركة والأمثلة الواقعية.')],
       ['✏️', T('তারপর "উদাহরণ" দেখে "অনুশীলন" করো। নিজে করলে ৩টি তারা!', 'Then study the "Examples" and do the "Practice". Solve it yourself to earn 3 stars!', 'ثم ادرس "الأمثلة" وقم بـ "التمارين". حُلَّها بنفسك لتربح 3 نجوم!')],
@@ -163,7 +209,7 @@
         <a class="role-card" href="#/signup/student">${roleSVG.student}<span><span class="rn">আমি শিক্ষার্থী</span>${L(T('পাঠ দেখো, অনুশীলন করো, তারা জেতো।', 'Watch lessons, practise, win stars.', 'شاهد الدروس، تدرّب، واربح النجوم.'))}</span></a>
         <a class="role-card" href="#/signup/teacher">${roleSVG.teacher}<span><span class="rn">আমি শিক্ষক</span>${L(T('ক্লাসে পাঠ দেখান, শিক্ষক-নির্দেশনা পান।', 'Show lessons in class and get teaching notes.', 'اعرض الدروس في الصف واحصل على إرشادات التدريس.'))}</span></a>
       </div>
-      <p style="text-align:center;margin-top:1.2rem">${accounts().length ? `আগেই অ্যাকাউন্ট আছে? <a href="#/signin">এখানে ঢোকো</a>` : ''}</p>
+      <p style="text-align:center;margin-top:1.2rem">আগেই অ্যাকাউন্ট আছে? <a href="#/signin">এখানে ঢোকো</a> · <a href="#/privacy">গোপনীয়তা নীতি</a></p>
     </div>`;
     NEXT = u ? { href: '/home', label: 'আমার পাতা' } : null;
   }
@@ -225,42 +271,56 @@
   }
   const locText = a => a.loc ? [a.school, a.loc.upazila, a.loc.district, a.loc.region, a.loc.country].filter(Boolean).map(esc).join(', ') : esc(a.school || '');
 
-  function pageSignup(role) {
+  const credFields = () => `
+          <div><label for="su-user">ইউজারনেম (ইংরেজি ছোট হাতের অক্ষর ও সংখ্যা)</label><input class="in" id="su-user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="যেমন: rafi2014" lang="en"></div>
+          <div><label for="su-pass">পাসওয়ার্ড (অন্তত ৬ অক্ষর)</label><input class="in" id="su-pass" type="password" maxlength="100" autocomplete="new-password"></div>
+          <div><label for="su-pass2">পাসওয়ার্ডটি আবার লেখো</label><input class="in" id="su-pass2" type="password" maxlength="100" autocomplete="new-password"></div>`;
+
+  function pageSignup(role, fromId) {
     WHERE = role === 'teacher' ? 'শিক্ষকের অ্যাকাউন্ট' : 'শিক্ষার্থীর অ্যাকাউন্ট';
     const isT = role === 'teacher';
+    const old = fromId ? legacy().find(a => a.id === fromId && sessionStorage.getItem('aal.unlocked') === a.id) : null;
     app.innerHTML = `<div class="wrap">
       ${crumbs([['শুরু', '/'], [WHERE]])}
       <h1 class="pt">${isT ? L(T('শিক্ষকের অ্যাকাউন্ট খুলুন', 'Create a teacher account', 'أنشئ حساب معلّم')) : L(T('তোমার অ্যাকাউন্ট খোলো', 'Create your account', 'أنشئ حسابك'))}</h1>
+      ${old ? `<p class="note" style="margin-top:.6rem">এই ডিভাইসের পুরনো অ্যাকাউন্ট "<b>${esc(old.name)}</b>" অনলাইনে নেওয়া হচ্ছে। তারাগুলোও সাথে যাবে। শুধু একটি ইউজারনেম ও পাসওয়ার্ড বেছে নাও।</p>` : ''}
       <div class="grid2" style="align-items:start;margin-top:1rem">
         <form class="card form" id="su" novalidate>
-          <div><label for="su-name">${isT ? 'আপনার নাম' : 'তোমার নাম'}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name"></div>
-          ${isT ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" placeholder="যেমন: গণিত"></div>`
-                 : `<div><label for="su-cls">তোমার শ্রেণি</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}">${c.name.bn}</option>`).join('')}</select></div>`}
-          ${locFields()}
-          <div><label for="su-pin">৪ অঙ্কের পিন (গোপন নম্বর)</label><input class="in" id="su-pin" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="যেমন: ৪৭২৯"></div>
-          <div><label for="su-pin2">পিনটি আবার লেখো</label><input class="in" id="su-pin2" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+          <div><label for="su-name">${isT ? 'আপনার নাম' : 'তোমার নাম'}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name" value="${esc(old ? old.name : '')}"></div>
+          ${isT ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" placeholder="যেমন: গণিত" value="${esc(old && old.subject || '')}"></div>`
+                 : `<div><label for="su-cls">তোমার শ্রেণি</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${old && old.cls === c.id ? ' selected' : ''}>${c.name.bn}</option>`).join('')}</select></div>`}
+          ${locFields(old || {})}
+          ${credFields()}
+          <label class="consent"><input type="checkbox" id="su-ok"> <span>${isT ? 'আমি <a href="#/privacy">গোপনীয়তা নীতি</a> পড়েছি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।' : 'আমি ও আমার মা-বাবা/অভিভাবক <a href="#/privacy">গোপনীয়তা নীতি</a> জানি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।'}</span></label>
           <p class="err" id="su-err" role="alert"></p>
-          <button class="btn btn-solid btn-lg" type="submit">অ্যাকাউন্ট খুলে শুরু করো →</button>
+          <button class="btn btn-solid btn-lg" type="submit" id="su-go">অ্যাকাউন্ট খুলে শুরু করো →</button>
         </form>
         <div>
-          <p class="note">🔒 ${L(T('এই অ্যাকাউন্ট ও তোমার অগ্রগতি শুধু এই ফোন বা কম্পিউটারের ব্রাউজারে সংরক্ষিত থাকে। অন্য ডিভাইসে আবার অ্যাকাউন্ট খুলতে হবে। একই ডিভাইসে একাধিক জন আলাদা অ্যাকাউন্ট রাখতে পারে।', 'This account and your progress are saved only in this phone or computer\'s browser. On another device you will need a new account. Several people can keep separate accounts on one device.', 'يُحفَظ هذا الحساب وتقدّمك في متصفح هذا الهاتف أو الحاسوب فقط. ستحتاج إلى حساب جديد على جهاز آخر. يمكن لعدة أشخاص الاحتفاظ بحسابات منفصلة على جهاز واحد.'))}</p>
-          ${accounts().length ? `<p style="margin-top:1rem">এই ডিভাইসে আগেই অ্যাকাউন্ট আছে? <a href="#/signin">সেখানে ঢোকো</a></p>` : ''}
+          <p class="note">🌐 ${L(T('অ্যাকাউন্টটি অনলাইনে সংরক্ষিত থাকে। যেকোনো ফোন বা কম্পিউটার থেকে ইউজারনেম আর পাসওয়ার্ড দিয়ে ঢুকলে তোমার সব তারা ও অগ্রগতি পাবে। পাসওয়ার্ড কাউকে বলবে না।', 'Your account is saved online. Sign in with your username and password on any phone or computer to get all your stars and progress. Never tell anyone your password.', 'يُحفَظ حسابك على الإنترنت. سجّل الدخول باسم المستخدم وكلمة المرور من أي هاتف أو حاسوب لتجد كل نجومك وتقدّمك. لا تُخبر أحدًا بكلمة المرور.'))}</p>
+          <p style="margin-top:1rem">আগেই অ্যাকাউন্ট আছে? <a href="#/signin">এখানে ঢোকো</a></p>
         </div>
       </div>
     </div>`;
     $('su').addEventListener('submit', async e => {
       e.preventDefault();
-      const toAscii = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-      const name = $('su-name').value.trim(), pin = toAscii($('su-pin').value.trim()), pin2 = toAscii($('su-pin2').value.trim());
-      const err = $('su-err');
-      if (!name) { err.textContent = 'নাম লেখো।'; return; }
-      if (!/^\d{4}$/.test(pin)) { err.textContent = 'পিন হবে ঠিক ৪টি অঙ্ক।'; return; }
-      if (pin !== pin2) { err.textContent = 'দুটি পিন মেলেনি।'; return; }
+      const err = $('su-err'); err.textContent = '';
+      const name = $('su-name').value.trim();
+      const username = $('su-user').value.trim().toLowerCase(), pass = $('su-pass').value, pass2 = $('su-pass2').value;
+      if (!name) { err.textContent = ERR.name; return; }
       const where = readLoc(m => { err.textContent = m; return null; }); if (!where) return;
-      const acc = { id: 'u' + Date.now().toString(36), role, name, school: where.school, loc: where.loc, pin: await hashPin(pin), created: Date.now() };
-      if (isT) acc.subject = $('su-sub').value.trim(); else acc.cls = +$('su-cls').value;
-      const all = accounts(); all.push(acc); saveAccounts(all);
-      LS.set('aal.cur', acc.id); LS.set('aal.cls', acc.cls || 6);
+      if (!/^[a-z0-9_.]{3,20}$/.test(username)) { err.textContent = ERR.username; return; }
+      if (pass.length < 6) { err.textContent = ERR.password; return; }
+      if (pass !== pass2) { err.textContent = 'দুটি পাসওয়ার্ড মেলেনি।'; return; }
+      if (!$('su-ok').checked) { err.textContent = ERR.consent; return; }
+      const body = { username, password: pass, consent: true, role, name, school: where.school, loc: where.loc };
+      if (isT) body.subject = $('su-sub').value.trim(); else body.cls = +$('su-cls').value;
+      if (old) body.progress = LS.get('aal.prog.' + old.id, {});
+      $('su-go').disabled = true; $('su-go').textContent = 'অপেক্ষা করো…';
+      const r = await api('signup', 'POST', body);
+      $('su-go').disabled = false; $('su-go').textContent = 'অ্যাকাউন্ট খুলে শুরু করো →';
+      if (!r.ok) { err.textContent = errText(r.error); return; }
+      signedIn(r);
+      if (old) { LS.set('aal.accounts', legacy().filter(a => a.id !== old.id)); LS.del('aal.prog.' + old.id); sessionStorage.removeItem('aal.unlocked'); }
       go('/home');
     });
     wireLoc();
@@ -268,22 +328,46 @@
 
   function pageSignin(uid) {
     WHERE = 'অ্যাকাউন্টে ঢোকো';
-    const list = accounts();
-    const sel = list.find(a => a.id === uid);
+    const olds = legacy(); const sel = olds.find(a => a.id === uid);
+    if (sel) {
+      app.innerHTML = `<div class="wrap">${crumbs([['শুরু', '/'], ['অ্যাকাউন্টে ঢোকো', '/signin'], ['পুরনো অ্যাকাউন্ট']])}
+        <h1 class="pt">${L(T('পুরনো অ্যাকাউন্ট অনলাইনে নাও', 'Move your old account online', 'انقل حسابك القديم إلى الإنترنت'))}</h1>
+        <form class="card form" id="si" style="margin-top:1rem"><p><b>${esc(sel.name)}</b> (${sel.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'})</p>
+          <div><label for="si-pin">পুরনো ৪ অঙ্কের পিন</label><input class="in" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+          <p class="err" id="si-err" role="alert"></p><button class="btn btn-solid" type="submit">পরের ধাপ →</button></form></div>`;
+      $('si').addEventListener('submit', async e => {
+        e.preventDefault();
+        const v = $('si-pin').value.trim().replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+        if (await hashPin(v) === sel.pin) { try { sessionStorage.setItem('aal.unlocked', sel.id); } catch (x) {} go(`/signup/${sel.role}/${sel.id}`); }
+        else $('si-err').textContent = 'পিন মেলেনি, আবার চেষ্টা করো।';
+      });
+      return;
+    }
     app.innerHTML = `<div class="wrap">
       ${crumbs([['শুরু', '/'], [WHERE]])}
-      <h1 class="pt">${L(T('কোন অ্যাকাউন্টে ঢুকবে?', 'Which account?', 'أيّ حساب؟'))}</h1>
-      ${sel ? `<form class="card form" id="si" style="margin-top:1rem"><p><b>${esc(sel.name)}</b> (${sel.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'})</p>
-          <div><label for="si-pin">পিন</label><input class="in" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
-          <p class="err" id="si-err" role="alert"></p><button class="btn btn-solid" type="submit">ঢোকো →</button></form>`
-        : `<div class="acct-list" style="margin-top:1rem;max-width:560px">${list.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${a.school ? ' · ' + esc(a.school) : ''}${a.loc && a.loc.district ? ', ' + esc(a.loc.district) : ''}</span></span></a>`).join('') || '<p>এই ডিভাইসে কোনো অ্যাকাউন্ট নেই।</p>'}</div>
-          <p style="margin-top:1rem"><a href="#/">নতুন অ্যাকাউন্ট খোলো</a></p>`}
+      <h1 class="pt">${L(T('অ্যাকাউন্টে ঢোকো', 'Sign in', 'تسجيل الدخول'))}</h1>
+      <div class="grid2" style="align-items:start;margin-top:1rem">
+        <form class="card form" id="si" novalidate>
+          <div><label for="si-user">ইউজারনেম</label><input class="in" id="si-user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" lang="en"></div>
+          <div><label for="si-pass">পাসওয়ার্ড</label><input class="in" id="si-pass" type="password" maxlength="100" autocomplete="current-password"></div>
+          <p class="err" id="si-err" role="alert"></p>
+          <button class="btn btn-solid btn-lg" type="submit" id="si-go">ঢোকো →</button>
+          <p>নতুন? <a href="#/">অ্যাকাউন্ট খোলো</a></p>
+        </form>
+        ${olds.length ? `<div class="card"><p><b>এই ডিভাইসের পুরনো অ্যাকাউন্ট</b></p><p class="muted" style="font-size:.95rem">আগে পিন দিয়ে খোলা অ্যাকাউন্ট একবার অনলাইনে নিয়ে নাও, তারাগুলো হারাবে না।</p>
+          <div class="acct-list" style="margin-top:.6rem">${olds.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${a.school ? ' · ' + esc(a.school) : ''}</span></span></a>`).join('')}</div></div>` : ''}
+      </div>
     </div>`;
-    if (sel) $('si').addEventListener('submit', async e => {
+    $('si').addEventListener('submit', async e => {
       e.preventDefault();
-      const v = $('si-pin').value.trim().replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-      if (await hashPin(v) === sel.pin) { LS.set('aal.cur', sel.id); if (sel.cls) LS.set('aal.cls', sel.cls); go('/home'); }
-      else $('si-err').textContent = 'পিন মেলেনি, আবার চেষ্টা করো।';
+      const err = $('si-err'); err.textContent = '';
+      const username = $('si-user').value.trim().toLowerCase(), password = $('si-pass').value;
+      if (!username || !password) { err.textContent = 'ইউজারনেম ও পাসওয়ার্ড লেখো।'; return; }
+      $('si-go').disabled = true;
+      const r = await api('login', 'POST', { username, password });
+      $('si-go').disabled = false;
+      if (!r.ok) { err.textContent = errText(r.error); return; }
+      signedIn(r); go('/home');
     });
   }
 
@@ -292,11 +376,22 @@
     const p = prog(); const total = Object.values(p).reduce((a, b) => a + b, 0);
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [WHERE]])}
       <h1 class="pt">${esc(u.name)}</h1>
-      <div class="card" style="max-width:560px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''}</p>
+      <div class="card" style="max-width:600px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''} · ইউজারনেম: <b lang="en">${esc(u.username || '')}</b></p>
       <p class="muted" style="margin-top:.3rem">🏫 ${locText(u) || 'বিদ্যালয় ও ঠিকানা দেওয়া হয়নি'}</p>
-      <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button><a class="btn btn-quiet" href="#/signin">অন্য অ্যাকাউন্টে যাও</a></div></div></div>`;
-    $('lo').addEventListener('click', () => { LS.del('aal.cur'); go('/', true); });
+      <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span> <span class="muted" style="font-size:.9rem">· অনলাইনে সংরক্ষিত</span></p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
+      <details style="margin-top:1.2rem"><summary class="muted">অ্যাকাউন্ট মুছে ফেলো</summary>
+        <p class="muted" style="margin-top:.5rem">অ্যাকাউন্ট মুছলে তোমার নাম, ঠিকানা ও সব তারা সার্ভার থেকে চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</p>
+        <p style="margin-top:.5rem"><label><input type="checkbox" id="del-ok"> আমি বুঝেছি, মুছে ফেলতে চাই</label></p>
+        <p style="margin-top:.5rem"><button class="btn btn-quiet" id="del" style="border-color:var(--red);color:#B3122A">চিরতরে মুছে ফেলো</button></p><p class="err" id="del-err"></p></details>
+      </div></div>`;
+    $('lo').addEventListener('click', async () => { await api('logout', 'POST'); LS.del('aal.token'); LS.del('aal.user'); go('/', true); });
+    $('del').addEventListener('click', async () => {
+      if (!$('del-ok').checked) { $('del-err').textContent = 'আগে টিক দাও।'; return; }
+      const r = await api('me', 'DELETE');
+      if (!r.ok) { $('del-err').textContent = errText(r.error); return; }
+      LS.del(progKey()); LS.del('aal.token'); LS.del('aal.user'); go('/', true);
+    });
   }
 
   function pageAccountEdit() {
@@ -312,16 +407,32 @@
         <button class="btn btn-solid" type="submit">সংরক্ষণ করো</button>
       </form></div>`;
     wireLoc();
-    $('su').addEventListener('submit', e => {
+    $('su').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('su-err'); const name = $('su-name').value.trim();
-      if (!name) { err.textContent = 'নাম লেখো।'; return; }
+      if (!name) { err.textContent = ERR.name; return; }
       const where = readLoc(m => { err.textContent = m; return null; }); if (!where) return;
-      const all = accounts(); const a = all.find(x => x.id === u.id);
-      a.name = name; a.school = where.school; a.loc = where.loc;
-      if (a.role === 'teacher') a.subject = $('su-sub').value.trim(); else { a.cls = +$('su-cls').value; LS.set('aal.cls', a.cls); }
-      saveAccounts(all); go('/account', true);
+      const body = { name, school: where.school, loc: where.loc };
+      if (u.role === 'teacher') body.subject = $('su-sub').value.trim(); else body.cls = +$('su-cls').value;
+      const r = await api('me', 'PUT', body);
+      if (!r.ok) { err.textContent = errText(r.error); return; }
+      LS.set('aal.user', r.user); if (r.user.cls) LS.set('aal.cls', r.user.cls);
+      go('/account', true);
     });
+  }
+
+  function pagePrivacy() {
+    WHERE = 'গোপনীয়তা নীতি';
+    app.innerHTML = `<div class="wrap">${crumbs([['শুরু', '/'], [WHERE]])}
+      <h1 class="pt">${L(T('গোপনীয়তা নীতি', 'Privacy policy', 'سياسة الخصوصية'))}</h1>
+      <div class="card" style="max-width:760px;display:grid;gap:.8rem">
+        <p><b>কী সংরক্ষণ করি:</b> নাম, ইউজারনেম, শ্রেণি (শিক্ষকের ক্ষেত্রে বিষয়), বিদ্যালয়ের নাম ও ঠিকানা (দেশ, বিভাগ/অঞ্চল, জেলা/শহর, উপজেলা), আর কোন অঙ্কে কয়টি তারা পেয়েছ। পাসওয়ার্ড সরাসরি রাখা হয় না, শুধু তার নিরাপদ এনক্রিপ্ট করা রূপ (hash) রাখা হয়।</p>
+        <p><b>কেন:</b> যেকোনো ডিভাইস থেকে তোমার অগ্রগতি দেখাতে, আর কোন এলাকায় কতজন শিখছে তা বুঝে প্ল্যাটফর্ম উন্নত করতে।</p>
+        <p><b>কে দেখতে পারে:</b> তুমি নিজে, আর প্ল্যাটফর্ম পরিচালনাকারী। তোমার তথ্য বিক্রি করা হয় না, বিজ্ঞাপনে ব্যবহার করা হয় না। তথ্য রাখা হয় Neon (সিঙ্গাপুর সার্ভার) ডেটাবেসে, ওয়েবসাইট চলে Vercel-এ।</p>
+        <p><b>অভিভাবকের সম্মতি:</b> ১৮ বছরের কম বয়সী শিক্ষার্থীরা মা-বাবা বা অভিভাবককে জানিয়ে তাদের সম্মতি নিয়ে অ্যাকাউন্ট খুলবে।</p>
+        <p><b>মুছে ফেলা:</b> "আমার অ্যাকাউন্ট" পাতা থেকে যেকোনো সময় অ্যাকাউন্ট ও সব তথ্য চিরতরে মুছে ফেলা যায়।</p>
+        <p class="muted">Aalonova একটি স্বাধীন, অবাণিজ্যিক শিক্ষা-উদ্যোগ।</p>
+      </div></div>`;
   }
 
   function pageHome() {
@@ -616,4 +727,6 @@
 
   window.addEventListener('hashchange', () => { if (!history.state || typeof history.state.i !== 'number') { idx += 1; history.replaceState({ i: idx }, '', location.hash); setMax(idx); render(); } });
   render();
+  refreshMe().then(() => { if (me()) chrome(); });
+  window.addEventListener('online', syncPending);
 })();

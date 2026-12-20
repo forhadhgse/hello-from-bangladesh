@@ -15,3 +15,10 @@ Live: https://www.aalonova.com
 
 Accounts and progress are stored in the browser on each device (localStorage); there is no server.
 - `pron.js` – Bangla-script pronunciation shown in brackets under every English and Arabic line. English comes from the CMU Pronouncing Dictionary converted to Bangla script (`tools/en2bn.py`) plus hand-written names and local words (`tools/en_manual.json`); Arabic is a hand-written word list (`tools/ar_pron.tsv`), read in pausal form without case endings. Rebuild with `python3 tools/build_pron.py` (needs `pip install cmudict`).
+
+## Online accounts
+
+- `api/` – Vercel Node functions: `signup`, `login`, `me` (GET profile, PUT edit, DELETE account), `progress`, `logout`. Shared code in `api/_lib.js`.
+- Database: Neon Postgres (free plan, Singapore), connected through the Vercel integration (`DATABASE_URL` / `POSTGRES_URL`). Tables are created automatically on first use: `users`, `progress`, `sessions`, `login_fail`.
+- Passwords are hashed with bcrypt; sessions use random tokens stored as SHA-256 hashes (180 days). Ten wrong passwords in 15 minutes locks that username for a while.
+- Older device-only PIN accounts can be moved online once from the sign-in page; their stars come along.
