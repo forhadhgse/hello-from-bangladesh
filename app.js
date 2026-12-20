@@ -25,8 +25,9 @@
     if (typeof t === 'string') t = { bn: t };
     const sep = inline ? '<span class="sep" aria-hidden="true"> · </span>' : '';
     let h = `<span class="t-bn">${fmt(t.bn, 'bn')}</span>`;
-    if ((LANG === 'en' || LANG === 'all') && t.en) h += `${sep}<span class="t-en" lang="en">${fmt(t.en, 'en')}</span>`;
-    if (LANG === 'all' && t.ar) h += `${sep}<bdi class="t-ar" lang="ar" dir="rtl">${fmt(t.ar, 'ar')}</bdi>`;
+    const pr = (fn, s, cls) => { const v = window[fn] ? window[fn](s) : ''; return v ? `<span class="t-pr ${cls}" lang="bn">(${esc(v)})</span>` : ''; };
+    if ((LANG === 'en' || LANG === 'all') && t.en) h += `${sep}<span class="t-en" lang="en">${fmt(t.en, 'en')}</span>${pr('pronEn', t.en, 'pr-en')}`;
+    if (LANG === 'all' && t.ar) h += `${sep}<bdi class="t-ar" lang="ar" dir="rtl">${fmt(t.ar, 'ar')}</bdi>${pr('pronAr', t.ar, 'pr-ar')}`;
     return `<span class="tri${inline ? ' inl' : ''}">${h}</span>`;
   };
   const bn = n => digits(n, 'bn');

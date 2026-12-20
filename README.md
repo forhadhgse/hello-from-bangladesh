@@ -14,3 +14,4 @@ Live: https://www.aalonova.com
 - `lab.html` – the earlier maths lab (Classes 6–10 practice generators, graph tools, worksheet maker)
 
 Accounts and progress are stored in the browser on each device (localStorage); there is no server.
+- `pron.js` – Bangla-script pronunciation shown in brackets under every English and Arabic line. English comes from the CMU Pronouncing Dictionary converted to Bangla script (`tools/en2bn.py`) plus hand-written names and local words (`tools/en_manual.json`); Arabic is a hand-written word list (`tools/ar_pron.tsv`), read in pausal form without case endings. Rebuild with `python3 tools/build_pron.py` (needs `pip install cmudict`).
