@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aalonova গণিত: ষষ্ঠ থেকে দশম শ্রেণি</title>
+<title>Aalonova | জাতীয় পাঠ্যক্রম: ষষ্ঠ থেকে দশম শ্রেণি</title>
 <meta name="description" content="বাংলা মাধ্যমের শিক্ষার্থীদের জন্য NCTB বইয়ের অধ্যায় মিলিয়ে গণিত: অ্যানিমেশনসহ পাঠ, অসংখ্য অনুশীলনী, ধাপে ধাপে সমাধান, সূত্র ও ওয়ার্কশিট। বিনামূল্যে।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,8 +33,8 @@
   /* Header */
   header.site { position: sticky; top: 0; z-index: 30; background: rgba(244,247,242,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
-  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
-  .brand-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px var(--green); }
+  .brand { display: flex; align-items: center; gap: .95rem; text-decoration: none; color: var(--ink); }
+  .brand-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 8px var(--green); margin-left: 8px; }
   .brand-name { font-family: var(--display); font-weight: 800; font-size: 1.35rem; }
   .brand-name span { font-weight: 500; color: var(--muted); font-size: .95rem; margin-left: .35rem; }
   .nav ul { list-style: none; display: flex; gap: 1.1rem; }
@@ -291,6 +291,38 @@
   .rise { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   .rise.in { opacity: 1; transform: none; }
 
+
+  /* Role chooser (Teacher / Student) */
+  body.choosing { overflow: hidden; }
+  .role-screen { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1.5rem; overflow-y: auto; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
+  .role-screen[hidden] { display: none; }
+  .role-box { width: min(760px, 100%); text-align: center; animation: pop .5s cubic-bezier(.2,.8,.2,1.2) both; }
+  .role-logo { display: inline-flex; align-items: center; gap: .95rem; font-family: var(--display); font-weight: 800; font-size: 1.6rem; }
+  .role-logo .brand-dot { width: 24px; height: 24px; box-shadow: 0 0 0 9px var(--green); margin-left: 9px; }
+  .role-logo small { font-weight: 500; color: var(--muted); font-size: 1rem; }
+  .role-box h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin-top: 1.6rem; }
+  .role-box > p { color: var(--muted); margin-top: .4rem; }
+  .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.8rem; }
+  .role-card { background: var(--white); border: 2px solid var(--line); border-radius: 24px; padding: 1.6rem 1.2rem 1.4rem; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: .5rem; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .role-card:hover, .role-card:focus-visible { border-color: var(--green); transform: translateY(-3px); box-shadow: 0 24px 40px -30px rgba(16,37,29,.5); }
+  .role-card svg { width: 150px; height: 120px; }
+  .role-card .rn { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+  .role-card .rs { color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .role-card .go { margin-top: .4rem; }
+  .role-switch { font: inherit; font-weight: 600; font-size: .9rem; background: var(--white); border: 1.5px solid var(--line); color: var(--ink); padding: .25rem .8rem; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .role-switch:hover { border-color: var(--green); color: var(--green); }
+  .teacher-only { display: none; }
+  body.role-teacher .teacher-only { display: block; }
+  body.role-teacher .student-only { display: none; }
+  body.role-teacher .teacher-actions { display: flex; }
+  .teacher-actions { flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; }
+  @media (max-width: 640px) {
+    .role-cards { grid-template-columns: 1fr; gap: .8rem; }
+    .role-card { flex-direction: row; text-align: left; padding: 1rem; gap: 1rem; }
+    .role-card svg { width: 84px; height: 70px; flex: none; }
+    .role-card .go { display: none; }
+    .role-switch .rl { display: none; }
+  }
   @media (max-width: 1100px) { .nav ul { display: none; } }
   @media (max-width: 980px) {
     .hero-top, .lesson, .practice, .tools, .ws-form, .builder { grid-template-columns: 1fr; }
@@ -326,12 +358,23 @@
 <body>
 <a class="skip" href="#main">মূল অংশে যাও</a>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div class="role-screen" id="role-screen" role="dialog" aria-modal="true" aria-labelledby="role-title" hidden>
+  <div class="role-box">
+    <div class="role-logo"><span class="brand-dot" aria-hidden="true"></span><span>Aalonova <small>জাতীয় পাঠ্যক্রম</small></span></div>
+    <h2 id="role-title">আপনি কে?</h2>
+    <p>শুরু করতে একটি বেছে নিন। পরে ওপরের মেনু থেকে বদলাতে পারবেন।</p>
+    <div class="role-cards">
+      <button class="role-card" type="button" data-role="student"><svg viewBox="0 0 150 120" aria-hidden="true"><rect x="10" y="96" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="75" cy="34" r="17" fill="#F4C9A0"/><path d="M58 30 q17 -22 34 0 q-6 -10 -17 -10 q-11 0 -17 10z" fill="#10251D"/><path d="M47 96 q0 -38 28 -38 q28 0 28 38z" fill="#006A4E"/><path d="M45 74 l30 8 l30 -8 v22 l-30 6 l-30 -6z" fill="#FFFFFF" stroke="#10251D" stroke-width="2"/><path d="M75 82 v20" stroke="#10251D" stroke-width="2"/><path d="M52 82 h14 M52 88 h14 M84 82 h14 M84 88 h14" stroke="#E3A82B" stroke-width="2" stroke-linecap="round"/></svg><span><span class="rn">আমি শিক্ষার্থী</span><br><span class="rs">পাঠ দেখো, অনুশীলন করো, নিজের অগ্রগতি দেখো।</span></span><span class="btn btn-solid go">শিক্ষার্থী হিসেবে শুরু</span></button>
+      <button class="role-card" type="button" data-role="teacher"><svg viewBox="0 0 150 120" aria-hidden="true"><rect x="62" y="10" width="80" height="56" rx="6" fill="#004A37"/><path d="M72 46 q10 -26 20 0 t20 0" fill="none" stroke="#E3A82B" stroke-width="3" stroke-linecap="round"/><text x="116" y="34" font-size="15" font-family="sans-serif" fill="#FFFFFF">π</text><rect x="10" y="104" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="40" cy="40" r="15" fill="#E0B088"/><path d="M25 38 q15 -20 30 0 q-4 -9 -15 -9 q-11 0 -15 9z" fill="#10251D"/><path d="M16 104 q0 -44 24 -44 q24 0 24 44z" fill="#F42A41"/><path d="M58 72 l14 -18" stroke="#10251D" stroke-width="4" stroke-linecap="round"/></svg><span><span class="rn">আমি শিক্ষক</span><br><span class="rs">ক্লাসে পাঠ দেখান, ওয়ার্কশিট ও সূত্র-শিট তৈরি করুন।</span></span><span class="btn go">শিক্ষক হিসেবে শুরু</span></button>
+    </div>
+  </div>
+</div>
 
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Aalonova গণিত, প্রথম পাতা">
+    <a class="brand" href="#top" aria-label="Aalonova জাতীয় পাঠ্যক্রম, প্রথম পাতা">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-name">Aalonova <span>গণিত</span></span>
+      <span class="brand-name">Aalonova <span>জাতীয় পাঠ্যক্রম</span></span>
     </a>
     <nav aria-label="প্রধান মেনু">
       <ul>
@@ -345,7 +388,10 @@
         <li><a href="#progress">অগ্রগতি</a></li>
       </ul>
     </nav>
-    <span class="class-pill" id="class-pill" aria-live="polite">ষষ্ঠ শ্রেণি</span>
+    <span style="display:flex;gap:.5rem;align-items:center">
+      <button class="role-switch" type="button" id="role-switch" aria-label="ভূমিকা বদলাও"><span class="rl">ভূমিকা: </span><span id="role-name">শিক্ষার্থী</span> ⇄</button>
+      <span class="class-pill" id="class-pill" aria-live="polite">ষষ্ঠ শ্রেণি</span>
+    </span>
   </div>
 </header>
 
@@ -355,10 +401,18 @@
     <div class="wrap">
       <div class="hero-top">
         <div>
-          <h1>ষষ্ঠ থেকে দশম শ্রেণির গণিত, ছবি আর অ্যানিমেশনে সহজ করে।</h1>
+          <h1 class="student-only">ষষ্ঠ থেকে দশম শ্রেণির গণিত, ছবি আর অ্যানিমেশনে সহজ করে।</h1>
+          <h1 class="teacher-only">ক্লাসে গণিত পড়ানো আরও সহজ, ছবি আর অ্যানিমেশনে।</h1>
           <svg class="squiggle" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 37 -6, 72 30, 107 12 S 177 -6, 212 12 S 282 30, 317 12 S 387 -6, 418 12"/></svg>
           <p class="en-line" lang="en">Bangla-medium maths, matched to the NCTB textbooks</p>
-          <p class="lede">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) বাংলা মাধ্যমের গণিত বইয়ের অধ্যায় মিলিয়ে সাজানো পাঠ, অ্যানিমেশন, অসংখ্য অনুশীলনী, ধাপে ধাপে সমাধান, সূত্র ও ওয়ার্কশিট। সম্পূর্ণ বিনামূল্যে, কোনো অ্যাকাউন্ট ছাড়াই।</p>
+          <p class="lede teacher-only">NCTB বইয়ের অধ্যায় মিলিয়ে সাজানো অ্যানিমেটেড পাঠ ক্লাসে প্রজেক্টরে দেখান, এক ক্লিকে উত্তরপত্রসহ ওয়ার্কশিট ছাপুন, আর সূত্র ও অনুশীলনী দিয়ে শিক্ষার্থীদের চর্চা করান। সম্পূর্ণ বিনামূল্যে, কোনো অ্যাকাউন্ট ছাড়াই।</p>
+          <div class="teacher-actions teacher-only">
+            <a class="btn btn-solid" href="#worksheets">ওয়ার্কশিট তৈরি করুন</a>
+            <a class="btn" href="#lessons">ক্লাসে পাঠ দেখান</a>
+            <a class="btn btn-quiet" href="#formulas">সূত্র-শিট</a>
+            <a class="btn btn-quiet" href="#resources">শিক্ষক সহায়িকা</a>
+          </div>
+          <p class="lede student-only">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) বাংলা মাধ্যমের গণিত বইয়ের অধ্যায় মিলিয়ে সাজানো পাঠ, অ্যানিমেশন, অসংখ্য অনুশীলনী, ধাপে ধাপে সমাধান, সূত্র ও ওয়ার্কশিট। সম্পূর্ণ বিনামূল্যে, কোনো অ্যাকাউন্ট ছাড়াই।</p>
           <div class="hero-stats">
             <div><b data-count="14">১৪</b><span>অ্যানিমেটেড পাঠ</span></div>
             <div><b data-count="31">৩১</b><span>অনুশীলনের বিষয়</span></div>
@@ -370,7 +424,7 @@
           <figcaption>বিন্দুটি বৃত্তে ঘুরলে তার উচ্চতা আঁকে <b>sin θ</b> এর লেখচিত্র।</figcaption>
         </figure>
       </div>
-      <p class="picker-label" id="picker-label">তুমি কোন শ্রেণিতে পড়ো?</p>
+      <p class="picker-label" id="picker-label"><span class="student-only">তুমি কোন শ্রেণিতে পড়ো?</span><span class="teacher-only">আপনি কোন শ্রেণিতে পড়ান?</span></p>
       <div class="classes" role="group" aria-labelledby="picker-label">
         <button class="class-btn" type="button" data-class="6"><span class="num">৬</span><span class="nm">ষষ্ঠ শ্রেণি</span><span class="sub">ভগ্নাংশ, ল.সা.গু., শতকরা</span></button>
         <button class="class-btn" type="button" data-class="7"><span class="num">৭</span><span class="nm">সপ্তম শ্রেণি</span><span class="sub">সমীকরণ, অনুপাত, ত্রিভুজ</span></button>
@@ -1615,6 +1669,33 @@
   drawGraph(); drawFrac(); renderProgress();
   setClass([6, 7, 8, 9].includes(mem.cls) ? mem.cls : 6, false);
   if (lessonsSeen && curVis) curVis.play(++runId);
+})();
+</script>
+<script>
+(() => {
+  const screen = document.getElementById('role-screen');
+  const nameEl = document.getElementById('role-name');
+  const KEY = 'aalonova-role';
+  const NAMES = { student: 'শিক্ষার্থী', teacher: 'শিক্ষক' };
+  const apply = r => {
+    document.body.classList.toggle('role-teacher', r === 'teacher');
+    document.body.classList.toggle('role-student', r !== 'teacher');
+    nameEl.textContent = NAMES[r] || NAMES.student;
+  };
+  const open = () => {
+    screen.hidden = false; document.body.classList.add('choosing');
+    let last = null; try { last = localStorage.getItem(KEY); } catch (e) {}
+    const b = screen.querySelector(`[data-role="${last || 'student'}"]`); if (b) b.focus();
+  };
+  const close = () => { screen.hidden = true; document.body.classList.remove('choosing'); };
+  screen.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => {
+    const r = b.dataset.role; try { localStorage.setItem(KEY, r); } catch (e) {}
+    apply(r); close(); window.scrollTo(0, 0);
+  }));
+  document.getElementById('role-switch').addEventListener('click', open);
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved || 'student');
+  open();
 })();
 </script>
 </body>
