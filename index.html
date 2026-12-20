@@ -3,1700 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aalonova | জাতীয় পাঠ্যক্রম: ষষ্ঠ থেকে দশম শ্রেণি</title>
-<meta name="description" content="বাংলা মাধ্যমের শিক্ষার্থীদের জন্য NCTB বইয়ের অধ্যায় মিলিয়ে গণিত: অ্যানিমেশনসহ পাঠ, অসংখ্য অনুশীলনী, ধাপে ধাপে সমাধান, সূত্র ও ওয়ার্কশিট। বিনামূল্যে।">
+<title>Aalonova | জাতীয় পাঠ্যক্রম</title>
+<meta name="description" content="জাতীয় শিক্ষাক্রম (NCTB) অনুযায়ী ষষ্ঠ থেকে দশম শ্রেণির শিক্ষা-প্ল্যাটফর্ম: অ্যানিমেশন, জীবনভিত্তিক উদাহরণ, ধাপে ধাপে অনুশীলন। বাংলার সাথে ইংরেজি ও আরবি।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --green: #006A4E; --green-deep: #004A37; --green-soft: #E3EFE8;
     --ink: #10251D; --paper: #F4F7F2; --line: #DCE6DE; --grid: #E3EBE4; --muted: #56695F;
     --red: #F42A41; --red-soft: #FDE7EA; --turmeric: #E3A82B; --turmeric-soft: #FBF1DA; --white: #FFFFFF;
+    --blue: #1D5FA8; --blue-soft: #E5EEF8; --plum: #7A3E8E; --plum-soft: #F2E9F5;
     --display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
     --body: "Hind Siliguri", "Anek Bangla", system-ui, sans-serif;
+    --arabic: "Noto Naskh Arabic", "Amiri", "Tahoma", serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { font-family: var(--body); font-size: 1.08rem; line-height: 1.7; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); font-size: 1.08rem; line-height: 1.7; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  body.gridbg { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
   a { color: var(--green); text-underline-offset: 3px; }
-  :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; border-radius: 6px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
-  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--white); padding: .5rem 1rem; z-index: 60; }
-  .skip:focus { left: 1rem; top: 1rem; }
   button { font-family: inherit; }
-  sup, sub { font-size: .7em; line-height: 0; }
-  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .92em; margin: 0 .1em; }
+  :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .92em; margin: 0 .12em; }
   .fr > span:first-child { border-bottom: 1.5px solid currentColor; }
   .fr > span { padding: 0 .2em; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  /* Header */
-  header.site { position: sticky; top: 0; z-index: 30; background: rgba(244,247,242,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
-  .brand { display: flex; align-items: center; gap: .95rem; text-decoration: none; color: var(--ink); }
-  .brand-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 8px var(--green); margin-left: 8px; }
-  .brand-name { font-family: var(--display); font-weight: 800; font-size: 1.35rem; }
-  .brand-name span { font-weight: 500; color: var(--muted); font-size: .95rem; margin-left: .35rem; }
-  .nav ul { list-style: none; display: flex; gap: 1.1rem; }
-  .nav ul a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: .98rem; }
-  .nav ul a:hover { color: var(--green); }
-  .class-pill { font-weight: 600; font-size: .95rem; background: var(--green-soft); color: var(--green); padding: .3rem .85rem; border-radius: 999px; white-space: nowrap; }
+  /* Top bar */
+  header.top { position: sticky; top: 0; z-index: 30; background: rgba(244,247,242,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: .6rem; height: 62px; }
+  .brand { display: flex; align-items: center; gap: .95rem; text-decoration: none; color: var(--ink); margin-right: auto; min-width: 0; }
+  .brand-dot { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 8px var(--green); margin-left: 8px; }
+  .brand-name { font-family: var(--display); font-weight: 800; font-size: 1.3rem; white-space: nowrap; }
+  .brand-name small { font-weight: 500; color: var(--muted); font-size: .9rem; margin-left: .3rem; }
+  .navbtn { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; font-size: .95rem; padding: .35rem .8rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .navbtn:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+  .navbtn:disabled { opacity: .4; cursor: default; }
+  .lang-sel { font: inherit; font-size: .92rem; font-weight: 600; padding: .32rem .5rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); }
+  .user-chip { font-size: .9rem; font-weight: 600; background: var(--green-soft); color: var(--green); padding: .3rem .75rem; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 600; font-size: 1rem; padding: .55rem 1.15rem; border-radius: 999px; text-decoration: none; border: 2px solid var(--green); cursor: pointer; background: transparent; color: var(--green); transition: background .15s, color .15s; }
+  .crumbs { font-size: .92rem; color: var(--muted); margin: 1rem 0 .2rem; }
+  .crumbs a { color: var(--muted); }
+  main { padding-bottom: 6rem; }
+  h1.pt { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; margin: .4rem 0 .3rem; }
+  h2.st { font-family: var(--display); font-weight: 800; font-size: 1.45rem; margin: 1.6rem 0 .6rem; }
+  .muted { color: var(--muted); }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  /* Trilingual text */
+  .tri { display: block; }
+  .tri > span { display: block; }
+  .tri .t-en { color: var(--blue); font-size: .9em; margin-top: .15rem; line-height: 1.55; }
+  .tri .t-ar { color: var(--plum); font-family: var(--arabic); font-size: 1.02em; direction: rtl; text-align: right; margin-top: .2rem; line-height: 1.9; }
+  .tri.inl { display: inline; }
+  .tri.inl > span { display: inline; }
+  .tri.inl .sep { color: var(--muted); }
+  .tri > bdi { display: block; }
+  .tri.inl > bdi { display: inline; text-align: start; }
+  .langtag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; border-radius: 5px; padding: 0 .3rem; margin-right: .35rem; vertical-align: 2px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 700; font-size: 1rem; padding: .6rem 1.2rem; border-radius: 999px; text-decoration: none; border: 2px solid var(--green); cursor: pointer; background: transparent; color: var(--green); transition: background .15s, color .15s, transform .15s; }
   .btn:hover { background: var(--green); color: var(--white); }
   .btn-solid { background: var(--green); color: var(--white); }
   .btn-solid:hover { background: var(--green-deep); border-color: var(--green-deep); }
   .btn-quiet { border-color: var(--line); color: var(--ink); background: var(--white); }
   .btn-quiet:hover { border-color: var(--green); background: var(--white); color: var(--green); }
+  .btn-help { border-color: var(--turmeric); color: #7A5200; background: var(--turmeric-soft); }
+  .btn-help:hover { background: var(--turmeric); color: var(--ink); }
+  .btn-lg { font-size: 1.12rem; padding: .8rem 1.6rem; }
 
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding: 3.5rem 0 4rem; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; border-bottom: 1px solid var(--line); }
-  .hero .wrap { position: relative; z-index: 1; }
-  .hero-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
-  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.12; letter-spacing: -.01em; max-width: 16ch; }
-  .squiggle { display: block; width: min(420px, 80%); height: 22px; margin-top: .3rem; }
-  .squiggle path { fill: none; stroke: var(--turmeric); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.6s .4s cubic-bezier(.6,.1,.2,1) forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .hero .en-line { color: var(--green); font-weight: 600; margin-top: .6rem; font-size: 1.05rem; }
-  .hero .lede { margin-top: .8rem; color: var(--muted); font-size: 1.12rem; max-width: 52ch; }
-  .hero-stats { display: flex; gap: 2.2rem; margin-top: 1.4rem; flex-wrap: wrap; }
-  .hero-stats b { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1.1; display: block; color: var(--green); }
-  .hero-stats span { color: var(--muted); font-size: .98rem; }
-  .wave-wrap { margin: 0; }
-  #wave { width: 100%; height: auto; display: block; background: rgba(255,255,255,.8); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 30px 60px -35px rgba(16,37,29,.45); }
-  .wave-wrap figcaption { font-size: .95rem; color: var(--muted); margin-top: .6rem; text-align: center; }
-  .wave-wrap figcaption b { color: var(--red); }
-  .floaters { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-  .floaters span { position: absolute; font-family: var(--display); font-weight: 700; color: var(--green); opacity: .09; animation: drift var(--d, 9s) ease-in-out infinite alternate; }
-  @keyframes drift { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-34px) rotate(14deg); } }
-  .picker-label { margin-top: 2.2rem; font-weight: 700; font-size: 1.1rem; }
-  .classes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: .8rem; }
-  .class-btn { background: var(--white); border: 2px solid var(--line); border-radius: 22px; padding: 1rem 1rem .9rem; cursor: pointer; text-align: left; color: var(--ink); transition: border-color .15s, transform .15s; animation: pop .6s cubic-bezier(.2,.8,.2,1.2) both; animation-delay: calc(var(--i, 0) * 90ms + .5s); }
-  @keyframes pop { from { opacity: 0; transform: translateY(22px) scale(.94); } to { opacity: 1; transform: none; } }
-  .class-btn:hover { border-color: var(--green); transform: translateY(-2px); }
-  .class-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: var(--white); }
-  .class-btn .num { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; display: block; }
-  .class-btn .nm { font-family: var(--display); font-weight: 700; font-size: 1.15rem; display: block; margin-top: .3rem; }
-  .class-btn .sub { font-size: .9rem; color: var(--muted); display: block; line-height: 1.4; }
-  .class-btn[aria-pressed="true"] .sub { color: #CDE5DA; }
+  /* Bottom Go/Back bar */
+  .gobar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .gobar .wrap { display: flex; align-items: center; gap: .6rem; height: 64px; }
+  .gobar .grow { flex: 1; text-align: center; font-size: .9rem; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
-  .ticker { background: var(--green); color: var(--white); overflow: hidden; padding: .8rem 0; border-top: 4px solid var(--red); }
-  .ticker-track { display: flex; gap: 3rem; width: max-content; animation: scroll-x 50s linear infinite; font-family: var(--display); font-weight: 600; font-size: 1.15rem; white-space: nowrap; }
-  .ticker-track span::after { content: "•"; margin-left: 3rem; color: var(--turmeric); }
-  .ticker:hover .ticker-track { animation-play-state: paused; }
-  @keyframes scroll-x { to { transform: translateX(-50%); } }
-
-  /* Sections */
-  section.block { padding: 4.25rem 0; }
-  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .head { max-width: 720px; margin-bottom: 2rem; }
-  .head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 3.8vw, 2.6rem); line-height: 1.15; }
-  .head h2::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: var(--red); margin-top: .5rem; transform-origin: left; transform: scaleX(0); transition: transform .8s .2s cubic-bezier(.2,.7,.2,1); }
-  .head.in h2::after { transform: scaleX(1); }
-  .head p { margin-top: .7rem; color: var(--muted); font-size: 1.08rem; }
-  .status { font-size: .95rem; color: var(--muted); }
-
-  /* Lessons */
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
-  .chip { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: .4rem 1rem; font-size: 1rem; cursor: pointer; color: var(--ink); font-weight: 500; }
-  .chip:hover { border-color: var(--green); }
-  .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
-  .lesson { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2rem; align-items: start; }
-  .ch-tag { display: inline-block; font-size: .9rem; font-weight: 600; color: var(--green); background: var(--green-soft); padding: .15rem .75rem; border-radius: 999px; }
-  .lesson h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; margin: .5rem 0 .6rem; }
-  .lesson .intro { font-size: 1.1rem; }
-  .box { border-radius: 16px; padding: 1rem 1.2rem; margin-top: 1.1rem; }
-  .box h4 { font-family: var(--display); font-size: 1.1rem; font-weight: 700; margin-bottom: .3rem; }
-  .box ul { padding-left: 1.2rem; }
-  .box li { margin: .15rem 0; }
-  .outcomes { background: var(--green-soft); }
-  .keypoints { background: var(--turmeric-soft); }
-  .example { border: 1.5px solid var(--line); background: var(--white); }
-  .example .eq-q { font-weight: 600; }
-  .example ol { padding-left: 1.4rem; margin-top: .4rem; }
-  .example ol li { display: none; }
-  .example ol li.on { display: list-item; animation: slide-in .35s ease; }
-  .example .row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .7rem; }
-  .visual { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 1.2rem; position: sticky; top: 84px; }
-  .stage { min-height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-  .stage svg { width: 100%; height: auto; max-height: 380px; display: block; }
-  .vis-cap { color: var(--muted); font-size: .98rem; text-align: center; margin-top: .6rem; min-height: 3em; }
-  .vis-ctrl { display: flex; gap: .6rem; justify-content: center; margin-top: .5rem; flex-wrap: wrap; align-items: center; }
-  .vis-ctrl input[type=range] { accent-color: var(--green); width: 200px; }
-  /* visual pieces */
-  .mrow { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .5rem 0; width: 100%; }
-  .mrow .lbl { width: 100%; font-weight: 700; }
-  .mchip { min-width: 2.6rem; padding: .2rem .45rem; border-radius: 8px; background: var(--paper); border: 1.5px solid var(--line); text-align: center; font-weight: 600; transition: background .3s, border-color .3s, color .3s; }
-  .mchip.common { background: var(--turmeric-soft); border-color: var(--turmeric); }
-  .mchip.lcm { background: var(--red); border-color: var(--red); color: var(--white); }
-  .vres { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin-top: .8rem; text-align: center; min-height: 1.6em; }
-  .pgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(290px, 100%); }
-  .pgrid i { aspect-ratio: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; transition: background .12s; }
-  .pgrid i.on { background: var(--green); border-color: var(--green); }
-  .bal { width: 100%; max-width: 470px; }
-  .pans { display: flex; justify-content: space-between; gap: 8%; align-items: flex-end; }
-  .pan { flex: 1; min-height: 130px; display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-end; justify-content: center; padding: .4rem; border-bottom: 6px solid var(--ink); border-radius: 0 0 26px 26px; background: linear-gradient(transparent 60%, var(--paper)); }
-  .beam { height: 8px; background: var(--ink); border-radius: 4px; margin: 0 4%; }
-  .fulcrum { width: 0; height: 0; margin: 0 auto; border-left: 26px solid transparent; border-right: 26px solid transparent; border-bottom: 42px solid var(--green); }
-  .xbox { width: 42px; height: 42px; background: var(--green); color: var(--white); border-radius: 9px; font-weight: 700; display: grid; place-items: center; font-size: 1.1rem; }
-  .unit { width: 28px; height: 28px; border-radius: 50%; background: var(--turmeric); display: grid; place-items: center; font-size: .82rem; font-weight: 700; transition: opacity .5s, transform .5s, background .3s; }
-  .unit.rm { background: var(--red); color: var(--white); }
-  .unit.gone { opacity: 0; transform: translateY(-24px) scale(.5); }
-  .unit.g0 { background: #9ED3BE; } .unit.g1 { background: #F6C9CF; } .unit.g2 { background: #F4DB9C; } .unit.g3 { background: #BCD7F2; }
-  .rstage { position: relative; width: 100%; max-width: 460px; height: 320px; }
-  .rdot { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); transition: left .5s cubic-bezier(.2,.7,.2,1), top .5s cubic-bezier(.2,.7,.2,1), background .3s; }
-  .rdot.l { background: var(--green); } .rdot.r { background: var(--turmeric); }
-  .rbox { position: absolute; bottom: 0; width: 47%; height: 150px; border: 2px dashed var(--line); border-radius: 14px; }
-  .rbox span { position: absolute; top: -1.7rem; left: 0; right: 0; text-align: center; font-weight: 700; }
-  .lrow { display: flex; align-items: center; gap: .7rem; margin: .3rem 0; width: 100%; }
-  .lrow .lab { width: 6.6rem; font-family: var(--display); font-weight: 700; flex: none; }
-  .lrow .sq { display: flex; flex-wrap: wrap; gap: 2px; max-width: 320px; }
-  .lrow .sq i { width: 13px; height: 13px; background: var(--green); border-radius: 2px; }
-  .trig-read { display: grid; gap: .1rem; font-size: 1rem; margin-top: .5rem; text-align: center; }
-  .trig-read b { font-family: var(--display); }
-
-  /* Practice */
-  .practice { display: grid; grid-template-columns: 290px 1fr; gap: 2rem; align-items: start; }
-  .topics h3 { font-size: 1rem; font-weight: 700; color: var(--muted); margin-bottom: .5rem; }
-  .topic-list { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
-  .topic-btn { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 12px; padding: .5rem .8rem; font-size: 1.02rem; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; gap: .5rem; align-items: center; line-height: 1.35; }
-  .topic-btn small { display: block; font-size: .8rem; color: var(--muted); }
-  .topic-btn:hover { background: var(--green-soft); }
-  .topic-btn[aria-pressed="true"] { background: var(--green); color: var(--white); }
-  .topic-btn[aria-pressed="true"] small { color: #CDE5DA; }
-  .topic-btn .score { font-size: .82rem; opacity: .85; white-space: nowrap; }
-  .mix-btn { margin-top: .75rem; width: 100%; }
-  .card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 1.75rem; }
-  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
-  .crumb { font-size: .95rem; color: var(--muted); }
-  .crumb strong { color: var(--green); font-weight: 600; }
-  .streak { font-size: .95rem; font-weight: 700; }
-  .question { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.5; min-height: 3.5rem; }
-  .q-note { color: var(--muted); font-size: .97rem; margin-top: .4rem; }
-  .answer-row { display: flex; gap: .75rem; margin-top: 1.3rem; flex-wrap: wrap; align-items: center; }
-  .answer-row label { font-weight: 700; }
-  #answer { font: 600 1.2rem var(--body); padding: .55rem .9rem; border: 2px solid var(--line); border-radius: 12px; width: min(18rem, 100%); color: var(--ink); background: var(--paper); }
-  #answer:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px var(--green-soft); }
-  .confidence { margin-top: 1.1rem; }
-  .confidence p { font-size: .98rem; font-weight: 700; margin-bottom: .4rem; }
-  .seg { display: inline-flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; flex-wrap: wrap; }
-  .seg button { border: 0; background: var(--white); padding: .38rem .95rem; font-size: .97rem; font-weight: 500; cursor: pointer; color: var(--ink); }
-  .seg button + button { border-left: 2px solid var(--line); }
-  .seg button[aria-pressed="true"] { background: var(--turmeric); font-weight: 700; }
-  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.3rem; }
-  .feedback { margin-top: 1.2rem; border-radius: 14px; padding: .85rem 1.1rem; font-weight: 500; display: none; }
-  .feedback.show { display: block; animation: slide-in .35s ease; }
-  .feedback.good { background: var(--green-soft); color: var(--green-deep); }
-  .feedback.bad { background: var(--red-soft); color: #8E1424; }
-  .feedback.info { background: var(--turmeric-soft); color: #6B4A0C; }
-  .reveal { margin-top: 1rem; border-left: 4px solid var(--turmeric); padding: .4rem 0 .4rem 1rem; display: none; }
-  .reveal.show { display: block; animation: slide-in .35s ease; }
-  .reveal h4 { font-size: 1rem; font-weight: 700; margin-bottom: .2rem; }
-  .reveal ol { padding-left: 1.3rem; }
-  .claude-help { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: .97rem; color: var(--muted); display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
-  @keyframes slide-in { from { opacity: 0; transform: translateY(-6px); } }
-  .question.swap { animation: q-in .45s ease; }
-  @keyframes q-in { from { opacity: 0; transform: translateX(14px); } }
-  #answer.shake { animation: shake .45s; border-color: var(--red); }
-  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
-  .streak.bump { animation: bump .5s; color: var(--green); }
-  @keyframes bump { 40% { transform: scale(1.35); } }
-
-  /* Tools */
-  .tools { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; }
-  .tool h3 { font-family: var(--display); font-size: 1.5rem; font-weight: 700; }
-  .tool .tool-sub { color: var(--muted); font-size: .98rem; margin: .1rem 0 1rem; }
-  #graph { width: 100%; height: auto; display: block; border-radius: 14px; background: var(--white); border: 1px solid var(--line); }
-  .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
-  .sliders label { font-weight: 700; font-size: .98rem; display: flex; justify-content: space-between; }
-  .sliders input { width: 100%; accent-color: var(--green); }
-  .eq { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin-top: .9rem; }
-  .facts { list-style: none; margin-top: .4rem; display: grid; gap: .15rem; font-size: 1rem; color: var(--muted); }
-  .facts b { color: var(--ink); font-weight: 700; }
-  .frac-inputs { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
-  .frac-in { display: inline-flex; flex-direction: column; align-items: center; gap: .2rem; }
-  .frac-in input { width: 4.2rem; text-align: center; font: 600 1.1rem var(--body); padding: .3rem; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); }
-  .frac-in hr { width: 4.2rem; border: 0; border-top: 2px solid var(--ink); }
-  .bar { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 2px solid var(--ink); margin-top: .6rem; background: var(--white); }
-  .bar span { flex: 1; border-right: 1.5px solid var(--ink); }
-  .bar span:last-child { border-right: 0; }
-  .bar span.on-a { background: var(--green); } .bar span.on-b { background: var(--turmeric); }
-  .bar-label { font-size: .95rem; color: var(--muted); margin-top: .2rem; }
-  .frac-result { margin-top: 1rem; font-weight: 600; }
-
-  /* Formulas */
-  .formula-controls { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.4rem; }
-  .formula-controls input { font: 1rem var(--body); padding: .5rem .9rem; border: 2px solid var(--line); border-radius: 999px; width: min(340px, 100%); background: var(--white); }
-  .formulas { columns: 2 340px; column-gap: 2.5rem; }
-  .formula { break-inside: avoid; padding: .8rem 0; border-top: 1px solid var(--line); }
-  .formula h4 { font-size: .97rem; font-weight: 600; color: var(--muted); }
-  .formula p { font-family: var(--display); font-weight: 600; font-size: 1.22rem; }
-  .formula small { display: block; color: var(--muted); font-size: .92rem; }
-  .empty { color: var(--muted); padding: 1rem 0; }
-
-  /* Worksheets */
-  .ws-form { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; }
-  fieldset { border: 0; }
-  legend { font-weight: 700; margin-bottom: .5rem; }
-  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem 1rem; }
-  .checks label { display: flex; gap: .5rem; align-items: flex-start; font-size: 1rem; cursor: pointer; }
-  .checks input { margin-top: .45rem; accent-color: var(--green); }
-  .ws-opts { display: grid; gap: 1rem; align-content: start; }
-  .ws-opts label, .builder label { font-weight: 700; display: block; margin-bottom: .25rem; }
-  select, .txt-in { font: 1rem var(--body); padding: .5rem .8rem; border: 2px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); min-width: 12rem; width: 100%; }
-  .row-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .4rem; }
-  #worksheet-out { margin-top: 2rem; display: none; }
-  #worksheet-out.show { display: block; }
-  .ws-paper { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 2rem; }
-  .ws-paper h3 { font-family: var(--display); font-size: 1.6rem; font-weight: 800; }
-  .ws-meta { display: flex; gap: 2rem; flex-wrap: wrap; color: var(--muted); margin: .4rem 0 1.2rem; font-size: .98rem; }
-  .ws-paper ol { padding-left: 1.6rem; }
-  .ws-paper > ol > li { padding: .5rem 0 1.6rem; border-bottom: 1px dashed var(--line); }
-  .ws-key { margin-top: 2rem; }
-  .ws-key h4 { font-family: var(--display); font-size: 1.2rem; }
-  .ws-key ol li { padding: .1rem 0; }
-
-  /* Claude builder */
-  .builder { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; }
-  .builder .opts { display: grid; gap: 1rem; align-content: start; }
-  .prompt-out { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.35rem; white-space: pre-wrap; font-size: 1.02rem; min-height: 12rem; }
-
-  /* Resources */
-  .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 3rem; }
-  .res-group h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; padding-bottom: .4rem; border-bottom: 2px solid var(--green); }
-  .res-group ul { list-style: none; }
-  .res-group li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
-  .res-group li a { font-weight: 700; font-size: 1.05rem; }
-  .res-group li span { display: block; color: var(--muted); font-size: .97rem; margin-top: .1rem; }
-  .how { margin-top: 2.4rem; background: var(--green-soft); border-radius: 18px; padding: 1.3rem 1.5rem; }
-  .how h3 { font-family: var(--display); font-size: 1.25rem; }
-  .how ul { padding-left: 1.2rem; margin-top: .3rem; }
-
-  /* Progress */
-  .stats { display: flex; gap: 3rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
-  .stat b { font-family: var(--display); font-size: 2.6rem; font-weight: 800; display: block; line-height: 1.1; }
-  .stat span { color: var(--muted); }
-  .calib { background: var(--turmeric-soft); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1.8rem; color: #5A3E08; }
-  .progress-table { width: 100%; border-collapse: collapse; }
-  .progress-table th, .progress-table td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--line); font-size: 1rem; }
-  .progress-table th { color: var(--muted); font-weight: 600; font-size: .95rem; }
-  .meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; min-width: 90px; }
-  .meter i { display: block; height: 100%; background: var(--green); transition: width 1s cubic-bezier(.2,.7,.2,1); }
-
-  footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
-  .foot { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-  .foot p { max-width: 66ch; }
-
-  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; width: 100%; height: 100%; }
-  .rise { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .rise.in { opacity: 1; transform: none; }
-
-
-  /* Role chooser (Teacher / Student) */
-  body.choosing { overflow: hidden; }
-  .role-screen { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1.5rem; overflow-y: auto; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
-  .role-screen[hidden] { display: none; }
-  .role-box { width: min(760px, 100%); text-align: center; animation: pop .5s cubic-bezier(.2,.8,.2,1.2) both; }
-  .role-logo { display: inline-flex; align-items: center; gap: .95rem; font-family: var(--display); font-weight: 800; font-size: 1.6rem; }
-  .role-logo .brand-dot { width: 24px; height: 24px; box-shadow: 0 0 0 9px var(--green); margin-left: 9px; }
-  .role-logo small { font-weight: 500; color: var(--muted); font-size: 1rem; }
-  .role-box h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin-top: 1.6rem; }
-  .role-box > p { color: var(--muted); margin-top: .4rem; }
-  .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.8rem; }
-  .role-card { background: var(--white); border: 2px solid var(--line); border-radius: 24px; padding: 1.6rem 1.2rem 1.4rem; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: .5rem; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  /* Welcome */
+  .hero { padding: 2.4rem 0 1rem; text-align: center; }
+  .hero .big-logo { display: inline-flex; align-items: center; gap: 1.1rem; font-family: var(--display); font-weight: 800; font-size: 2rem; }
+  .hero .big-logo .brand-dot { width: 28px; height: 28px; box-shadow: 0 0 0 10px var(--green); margin-left: 10px; }
+  .hero .big-logo small { font-weight: 500; color: var(--muted); font-size: 1.05rem; margin-left: .2rem; }
+  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.2; margin-top: 1.2rem; }
+  .steps-howto { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1rem; }
+  .howto { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.1rem; position: relative; }
+  .howto b.n { position: absolute; top: -12px; left: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--white); font-family: var(--display); display: grid; place-items: center; font-size: 1rem; }
+  .howto .ic { font-size: 1.6rem; }
+  .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
+  .role-card { background: var(--white); border: 2px solid var(--line); border-radius: 24px; padding: 1.5rem 1.2rem; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; transition: border-color .15s, transform .15s, box-shadow .15s; font-size: 1rem; }
   .role-card:hover, .role-card:focus-visible { border-color: var(--green); transform: translateY(-3px); box-shadow: 0 24px 40px -30px rgba(16,37,29,.5); }
   .role-card svg { width: 150px; height: 120px; }
-  .role-card .rn { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
-  .role-card .rs { color: var(--muted); font-size: .95rem; line-height: 1.45; }
-  .role-card .go { margin-top: .4rem; }
-  .role-switch { font: inherit; font-weight: 600; font-size: .9rem; background: var(--white); border: 1.5px solid var(--line); color: var(--ink); padding: .25rem .8rem; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-  .role-switch:hover { border-color: var(--green); color: var(--green); }
-  .teacher-only { display: none; }
-  body.role-teacher .teacher-only { display: block; }
-  body.role-teacher .student-only { display: none; }
-  body.role-teacher .teacher-actions { display: flex; }
-  .teacher-actions { flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; }
+  .role-card .rn { font-family: var(--display); font-weight: 800; font-size: 1.45rem; }
+
+  /* Forms */
+  .form { display: grid; gap: .9rem; max-width: 560px; }
+  .form label { font-weight: 600; display: block; margin-bottom: .25rem; }
+  .in { font: inherit; width: 100%; padding: .6rem .85rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); }
+  .in:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px var(--green-soft); }
+  .note { font-size: .92rem; color: var(--muted); background: var(--turmeric-soft); border-radius: 12px; padding: .7rem .9rem; }
+  .err { color: #B3122A; font-weight: 600; font-size: .95rem; }
+  .acct-list { display: grid; gap: .6rem; }
+  .acct { display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border: 1.5px solid var(--line); border-radius: 14px; background: var(--white); cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+  .acct:hover { border-color: var(--green); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; color: var(--white); background: var(--green); flex: none; }
+
+  /* Class picker + subjects */
+  .class-row { display: flex; gap: .6rem; flex-wrap: wrap; margin: .6rem 0 0; }
+  .cls { font-family: var(--display); font-weight: 800; font-size: 1.15rem; padding: .55rem 1.1rem; border-radius: 16px; border: 2px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+  .cls[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
+  .cls:hover { border-color: var(--green); }
+  .subj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .9rem; margin-top: 1rem; }
+  .subj { display: flex; gap: .8rem; align-items: flex-start; background: var(--white); border: 2px solid var(--line); border-radius: 18px; padding: 1rem; text-align: left; cursor: pointer; color: var(--ink); font: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .subj:hover { border-color: var(--green); transform: translateY(-2px); }
+  .subj .ic { font-size: 1.8rem; line-height: 1; flex: none; }
+  .subj .nm { font-family: var(--display); font-weight: 800; font-size: 1.1rem; }
+  .badge { display: inline-block; font-size: .78rem; font-weight: 700; padding: .05rem .55rem; border-radius: 999px; margin-top: .3rem; }
+  .b-live { background: var(--green); color: var(--white); }
+  .b-lab { background: var(--blue-soft); color: var(--blue); }
+  .b-soon { background: var(--grid); color: var(--muted); }
+
+  /* Chapters */
+  .ch-list { display: grid; gap: .8rem; margin-top: 1rem; }
+  .ch { display: flex; align-items: center; gap: 1rem; background: var(--white); border: 2px solid var(--line); border-radius: 18px; padding: .9rem 1.1rem; text-decoration: none; color: var(--ink); transition: border-color .15s; }
+  .ch:hover { border-color: var(--green); }
+  .ch .num { font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--green); width: 2.4rem; text-align: center; flex: none; }
+  .ch .body { flex: 1; min-width: 0; }
+  .ch .nm { font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+  .meter { height: 8px; border-radius: 99px; background: var(--grid); overflow: hidden; margin-top: .35rem; }
+  .meter > i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+  .stars { color: var(--turmeric); letter-spacing: .05em; white-space: nowrap; }
+
+  /* Chapter hub */
+  .path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  .path a { text-decoration: none; color: var(--ink); background: var(--white); border: 2px solid var(--line); border-radius: 20px; padding: 1.2rem; display: block; transition: border-color .15s, transform .15s; }
+  .path a:hover { border-color: var(--green); transform: translateY(-2px); }
+  .path .ic { font-size: 2rem; }
+  .path .nm { font-family: var(--display); font-weight: 800; font-size: 1.2rem; }
+  .why { border-left: 5px solid var(--turmeric); }
+  .gloss { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: 1rem; }
+  .gloss th, .gloss td { border-bottom: 1px solid var(--line); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  .gloss th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .gloss td.ar { font-family: var(--arabic); direction: rtl; text-align: right; color: var(--plum); font-size: 1.1rem; }
+  .gloss td.en { color: var(--blue); }
+  .gloss .tr { display: block; font-family: var(--body); font-size: .82rem; color: var(--muted); direction: ltr; text-align: right; }
+  .teacher-box { display: none; background: var(--blue-soft); border: 1px solid #C9DAEE; border-radius: 16px; padding: 1rem 1.1rem; margin-top: 1rem; }
+  body.role-teacher .teacher-box { display: block; }
+  .teacher-box b.h { color: var(--blue); }
+
+  /* Concept page */
+  .tabs { display: flex; gap: .45rem; flex-wrap: wrap; margin: .8rem 0 0; }
+  .tab { font: inherit; font-weight: 600; font-size: .95rem; padding: .35rem .9rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; text-decoration: none; }
+  .tab[aria-current="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .way { margin-top: 1rem; }
+  .way-h { display: flex; align-items: center; gap: .55rem; font-family: var(--display); font-weight: 800; font-size: 1.15rem; margin-bottom: .5rem; }
+  .way-h .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; }
+  .w-story .ic { background: var(--turmeric-soft); }
+  .w-anim .ic { background: var(--green-soft); }
+  .w-apply .ic { background: var(--blue-soft); }
+  .w-rule .ic { background: var(--red-soft); }
+  .w-rule .card { border-left: 5px solid var(--red); }
+  .anim { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 1rem; }
+  .anim svg { width: 100%; height: auto; display: block; background: #FBFDFB; border-radius: 14px; border: 1px solid var(--grid); }
+  .anim .cap { margin-top: .7rem; min-height: 3.2em; }
+  .anim .ctl { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .6rem; align-items: center; }
+  .anim .dots { margin-left: auto; display: flex; gap: .3rem; }
+  .anim .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .anim .dots i.on { background: var(--green); }
+  svg text { font-family: var(--body); }
+
+  /* Examples */
+  .ex-step { display: none; margin-top: .6rem; padding: .7rem .9rem; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); }
+  .ex-step.show { display: block; animation: rise .35s ease both; }
+  .ex-step b.k { color: var(--green); font-family: var(--display); }
+  .think { background: var(--turmeric-soft); border-radius: 14px; padding: .7rem .9rem; margin-top: .8rem; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Practice */
+  .prob-list { display: grid; gap: .7rem; margin-top: 1rem; }
+  .prob { display: flex; gap: .9rem; align-items: center; background: var(--white); border: 2px solid var(--line); border-radius: 16px; padding: .8rem 1rem; text-decoration: none; color: var(--ink); }
+  .prob:hover { border-color: var(--green); }
+  .prob .n { font-family: var(--display); font-weight: 800; font-size: 1.4rem; color: var(--green); width: 2rem; text-align: center; flex: none; }
+  .prob .q { flex: 1; min-width: 0; }
+  .challenge { background: linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%); color: var(--white); border: 0; }
+  .challenge .tri .t-en { color: #CFE7DC; }
+  .challenge .tri .t-ar { color: #F3DDF9; }
+  .question { font-size: 1.15rem; }
+  .question .tri .t-bn { font-weight: 600; }
+  .direct { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .6rem; }
+  .direct .in { max-width: 240px; }
+  .stepbox { margin-top: .9rem; border: 2px solid var(--line); border-radius: 18px; padding: 1rem; background: var(--white); }
+  .stepbox.active { border-color: var(--green); box-shadow: 0 16px 30px -26px rgba(0,106,78,.7); }
+  .stepbox.done { border-color: var(--green-soft); background: #F7FBF8; }
+  .stepbox.locked { opacity: .5; }
+  .stepbox .sh { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+  .stepbox .sh .k { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); font-family: var(--display); flex: none; }
+  .stepbox.done .sh .k { background: var(--green); color: var(--white); }
+  .stepbox .row { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; margin-top: .6rem; }
+  .stepbox .row .in { max-width: 220px; }
+  .opts { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+  .opt { font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 12px; border: 2px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; text-align: left; }
+  .opt:hover { border-color: var(--green); }
+  .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+  .opt.right { border-color: var(--green); background: var(--green-soft); }
+  .fb { margin-top: .55rem; font-weight: 600; }
+  .fb.ok { color: var(--green); }
+  .fb.no { color: #B3122A; }
+  .hint { margin-top: .6rem; padding: .7rem .9rem; border-radius: 14px; background: var(--turmeric-soft); border: 1px dashed var(--turmeric); }
+  .hint.explain { background: var(--blue-soft); border-color: #9DBDE0; }
+  .win { text-align: center; padding: 1.6rem 1rem; }
+  .win .big { font-size: 3rem; line-height: 1; }
+  .fig { margin: .8rem 0; max-width: 460px; }
+  .fig svg { width: 100%; height: auto; background: #FBFDFB; border: 1px solid var(--grid); border-radius: 14px; }
+
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+
+  @media (max-width: 860px) {
+    .steps-howto, .path, .grid3 { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 640px) {
-    .role-cards { grid-template-columns: 1fr; gap: .8rem; }
+    .brand-name small { display: none; }
+    .steps-howto, .path, .grid2, .grid3, .role-cards { grid-template-columns: 1fr; }
     .role-card { flex-direction: row; text-align: left; padding: 1rem; gap: 1rem; }
     .role-card svg { width: 84px; height: 70px; flex: none; }
-    .role-card .go { display: none; }
-    .role-switch .rl { display: none; }
+    .navbtn .lbl { display: none; }
+    .bar { gap: .4rem; }
+    .lang-sel { max-width: 7.5rem; }
+    .user-chip { max-width: 6rem; }
   }
-  @media (max-width: 1100px) { .nav ul { display: none; } }
-  @media (max-width: 980px) {
-    .hero-top, .lesson, .practice, .tools, .ws-form, .builder { grid-template-columns: 1fr; }
-    .visual { position: static; }
-    .topic-list { flex-direction: row; flex-wrap: wrap; }
-    .topic-btn { width: auto; border: 1px solid var(--line); background: var(--white); }
-    .res-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 640px) {
-    .classes { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
-    .card { padding: 1.2rem; }
-    .sliders, .checks, .res-grid { grid-template-columns: 1fr; }
-    section.block { padding: 3.2rem 0; }
-    .brand-name span { display: none; }
+  @media (max-width: 430px) {
+    .brand-name { display: none; }
+    .lang-sel { max-width: 9.5rem; }
+    .card { padding: 1.1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
     html { scroll-behavior: auto; }
-    .rise { opacity: 1; transform: none; }
-    .squiggle path { stroke-dashoffset: 0; }
-    .head h2::after { transform: scaleX(1); }
-  }
-  @media print {
-    body.print-ws > *:not(main), body.print-ws main > *:not(#worksheets) { display: none !important; }
-    body.print-ws #worksheets .head, body.print-ws #worksheets .ws-form, body.print-ws .no-print { display: none !important; }
-    body.print-ws section.block { padding: 0; border: 0; }
-    body.print-ws .ws-paper { border: 0; padding: 0; }
-    body.print-ws .ws-key { break-before: page; }
-    body.print-ws .rise { opacity: 1; transform: none; }
   }
 </style>
 </head>
-<body>
-<a class="skip" href="#main">মূল অংশে যাও</a>
+<body class="gridbg">
 <canvas id="confetti" aria-hidden="true"></canvas>
-<div class="role-screen" id="role-screen" role="dialog" aria-modal="true" aria-labelledby="role-title" hidden>
-  <div class="role-box">
-    <div class="role-logo"><span class="brand-dot" aria-hidden="true"></span><span>Aalonova <small>জাতীয় পাঠ্যক্রম</small></span></div>
-    <h2 id="role-title">আপনি কে?</h2>
-    <p>শুরু করতে একটি বেছে নিন। পরে ওপরের মেনু থেকে বদলাতে পারবেন।</p>
-    <div class="role-cards">
-      <button class="role-card" type="button" data-role="student"><svg viewBox="0 0 150 120" aria-hidden="true"><rect x="10" y="96" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="75" cy="34" r="17" fill="#F4C9A0"/><path d="M58 30 q17 -22 34 0 q-6 -10 -17 -10 q-11 0 -17 10z" fill="#10251D"/><path d="M47 96 q0 -38 28 -38 q28 0 28 38z" fill="#006A4E"/><path d="M45 74 l30 8 l30 -8 v22 l-30 6 l-30 -6z" fill="#FFFFFF" stroke="#10251D" stroke-width="2"/><path d="M75 82 v20" stroke="#10251D" stroke-width="2"/><path d="M52 82 h14 M52 88 h14 M84 82 h14 M84 88 h14" stroke="#E3A82B" stroke-width="2" stroke-linecap="round"/></svg><span><span class="rn">আমি শিক্ষার্থী</span><br><span class="rs">পাঠ দেখো, অনুশীলন করো, নিজের অগ্রগতি দেখো।</span></span><span class="btn btn-solid go">শিক্ষার্থী হিসেবে শুরু</span></button>
-      <button class="role-card" type="button" data-role="teacher"><svg viewBox="0 0 150 120" aria-hidden="true"><rect x="62" y="10" width="80" height="56" rx="6" fill="#004A37"/><path d="M72 46 q10 -26 20 0 t20 0" fill="none" stroke="#E3A82B" stroke-width="3" stroke-linecap="round"/><text x="116" y="34" font-size="15" font-family="sans-serif" fill="#FFFFFF">π</text><rect x="10" y="104" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="40" cy="40" r="15" fill="#E0B088"/><path d="M25 38 q15 -20 30 0 q-4 -9 -15 -9 q-11 0 -15 9z" fill="#10251D"/><path d="M16 104 q0 -44 24 -44 q24 0 24 44z" fill="#F42A41"/><path d="M58 72 l14 -18" stroke="#10251D" stroke-width="4" stroke-linecap="round"/></svg><span><span class="rn">আমি শিক্ষক</span><br><span class="rs">ক্লাসে পাঠ দেখান, ওয়ার্কশিট ও সূত্র-শিট তৈরি করুন।</span></span><span class="btn go">শিক্ষক হিসেবে শুরু</span></button>
-    </div>
-  </div>
-</div>
-
-<header class="site">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Aalonova জাতীয় পাঠ্যক্রম, প্রথম পাতা">
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/" data-go="/" aria-label="Aalonova জাতীয় পাঠ্যক্রম, প্রথম পাতা">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-name">Aalonova <span>জাতীয় পাঠ্যক্রম</span></span>
+      <span class="brand-name">Aalonova <small>জাতীয় পাঠ্যক্রম</small></span>
     </a>
-    <nav aria-label="প্রধান মেনু">
-      <ul>
-        <li><a href="#lessons">পাঠ</a></li>
-        <li><a href="#practice">অনুশীলন</a></li>
-        <li><a href="#tools">লেখচিত্র</a></li>
-        <li><a href="#formulas">সূত্র</a></li>
-        <li><a href="#worksheets">ওয়ার্কশিট</a></li>
-        <li><a href="#claude">Claude-এর সাথে</a></li>
-        <li><a href="#resources">আরও শিখি</a></li>
-        <li><a href="#progress">অগ্রগতি</a></li>
-      </ul>
-    </nav>
-    <span style="display:flex;gap:.5rem;align-items:center">
-      <button class="role-switch" type="button" id="role-switch" aria-label="ভূমিকা বদলাও"><span class="rl">ভূমিকা: </span><span id="role-name">শিক্ষার্থী</span> ⇄</button>
-      <span class="class-pill" id="class-pill" aria-live="polite">ষষ্ঠ শ্রেণি</span>
-    </span>
+    <label class="sr" for="lang-sel">ভাষা</label>
+    <select class="lang-sel" id="lang-sel" title="ভাষা · Language · اللغة">
+      <option value="bn">বাংলা</option>
+      <option value="en">বাংলা + English</option>
+      <option value="all">বাংলা + English + العربية</option>
+    </select>
+    <button class="user-chip" id="user-chip" type="button" hidden></button>
   </div>
 </header>
-
-<main id="main">
-  <section class="hero" id="top">
-    <div class="floaters" id="floaters" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero-top">
-        <div>
-          <h1 class="student-only">ষষ্ঠ থেকে দশম শ্রেণির গণিত, ছবি আর অ্যানিমেশনে সহজ করে।</h1>
-          <h1 class="teacher-only">ক্লাসে গণিত পড়ানো আরও সহজ, ছবি আর অ্যানিমেশনে।</h1>
-          <svg class="squiggle" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 37 -6, 72 30, 107 12 S 177 -6, 212 12 S 282 30, 317 12 S 387 -6, 418 12"/></svg>
-          <p class="en-line" lang="en">Bangla-medium maths, matched to the NCTB textbooks</p>
-          <p class="lede teacher-only">NCTB বইয়ের অধ্যায় মিলিয়ে সাজানো অ্যানিমেটেড পাঠ ক্লাসে প্রজেক্টরে দেখান, এক ক্লিকে উত্তরপত্রসহ ওয়ার্কশিট ছাপুন, আর সূত্র ও অনুশীলনী দিয়ে শিক্ষার্থীদের চর্চা করান। সম্পূর্ণ বিনামূল্যে, কোনো অ্যাকাউন্ট ছাড়াই।</p>
-          <div class="teacher-actions teacher-only">
-            <a class="btn btn-solid" href="#worksheets">ওয়ার্কশিট তৈরি করুন</a>
-            <a class="btn" href="#lessons">ক্লাসে পাঠ দেখান</a>
-            <a class="btn btn-quiet" href="#formulas">সূত্র-শিট</a>
-            <a class="btn btn-quiet" href="#resources">শিক্ষক সহায়িকা</a>
-          </div>
-          <p class="lede student-only">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) বাংলা মাধ্যমের গণিত বইয়ের অধ্যায় মিলিয়ে সাজানো পাঠ, অ্যানিমেশন, অসংখ্য অনুশীলনী, ধাপে ধাপে সমাধান, সূত্র ও ওয়ার্কশিট। সম্পূর্ণ বিনামূল্যে, কোনো অ্যাকাউন্ট ছাড়াই।</p>
-          <div class="hero-stats">
-            <div><b data-count="14">১৪</b><span>অ্যানিমেটেড পাঠ</span></div>
-            <div><b data-count="31">৩১</b><span>অনুশীলনের বিষয়</span></div>
-            <div><b>∞</b><span>নতুন নতুন প্রশ্ন</span></div>
-          </div>
-        </div>
-        <figure class="wave-wrap">
-          <canvas id="wave" width="520" height="340" role="img" aria-label="অ্যানিমেশন: বৃত্তে ঘুরতে থাকা একটি বিন্দু sin θ এর লেখচিত্র আঁকছে"></canvas>
-          <figcaption>বিন্দুটি বৃত্তে ঘুরলে তার উচ্চতা আঁকে <b>sin θ</b> এর লেখচিত্র।</figcaption>
-        </figure>
-      </div>
-      <p class="picker-label" id="picker-label"><span class="student-only">তুমি কোন শ্রেণিতে পড়ো?</span><span class="teacher-only">আপনি কোন শ্রেণিতে পড়ান?</span></p>
-      <div class="classes" role="group" aria-labelledby="picker-label">
-        <button class="class-btn" type="button" data-class="6"><span class="num">৬</span><span class="nm">ষষ্ঠ শ্রেণি</span><span class="sub">ভগ্নাংশ, ল.সা.গু., শতকরা</span></button>
-        <button class="class-btn" type="button" data-class="7"><span class="num">৭</span><span class="nm">সপ্তম শ্রেণি</span><span class="sub">সমীকরণ, অনুপাত, ত্রিভুজ</span></button>
-        <button class="class-btn" type="button" data-class="8"><span class="num">৮</span><span class="nm">অষ্টম শ্রেণি</span><span class="sub">মুনাফা, সূত্র, পিথাগোরাস</span></button>
-        <button class="class-btn" type="button" data-class="9"><span class="num">৯–১০</span><span class="nm">নবম-দশম</span><span class="sub">লগারিদম, ত্রিকোণমিতি, এসএসসি</span></button>
-      </div>
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
-
-  <section class="block" id="lessons">
-    <div class="wrap">
-      <div class="head">
-        <h2>পাঠ: দেখে বুঝি</h2>
-        <p>প্রতিটি পাঠ বইয়ের অধ্যায় অনুযায়ী সাজানো এবং শিক্ষক বাতায়নের পাঠ-কাঠামো অনুসরণ করে: শিখনফল, ধারণা, অ্যানিমেশন, ধাপে ধাপে উদাহরণ, তারপর অনুশীলন।</p>
-      </div>
-      <div class="chips" id="lesson-chips" role="group" aria-label="পাঠ বাছাই করো"></div>
-      <div class="lesson" id="lesson"></div>
-    </div>
-  </section>
-
-  <section class="block alt" id="practice">
-    <div class="wrap">
-      <div class="head">
-        <h2>অনুশীলন</h2>
-        <p>একটি বিষয় বেছে নাও আর সমাধান করো। প্রতিবার নতুন প্রশ্ন আসবে। উত্তর মেলানোর আগে বলো তুমি কতটা নিশ্চিত; নিজের বোঝাপড়া নিজে যাচাই করতে পারাটাও একটি দক্ষতা।</p>
-      </div>
-      <div class="practice">
-        <div class="topics">
-          <h3 id="topics-title">বিষয়সমূহ</h3>
-          <ul class="topic-list" id="topic-list"></ul>
-          <button class="btn btn-quiet mix-btn" type="button" id="mix-btn">মিশ্র অনুশীলন</button>
-        </div>
-        <div class="card" aria-live="polite">
-          <div class="card-top">
-            <p class="crumb" id="crumb"></p>
-            <p class="streak" id="streak">ধারাবাহিক সঠিক: ০</p>
-          </div>
-          <p class="question" id="question"></p>
-          <p class="q-note" id="q-note"></p>
-          <form class="answer-row" id="answer-form" autocomplete="off">
-            <label for="answer">তোমার উত্তর</label>
-            <input id="answer" type="text" inputmode="decimal" placeholder="যেমন ১২, −৩, ২.৫ বা ৩/৪">
-          </form>
-          <div class="confidence">
-            <p id="conf-label">তুমি কতটা নিশ্চিত?</p>
-            <div class="seg" role="group" aria-labelledby="conf-label" id="conf">
-              <button type="button" data-c="guess" aria-pressed="false">আন্দাজে বলছি</button>
-              <button type="button" data-c="fair" aria-pressed="false">মোটামুটি নিশ্চিত</button>
-              <button type="button" data-c="sure" aria-pressed="false">পুরোপুরি নিশ্চিত</button>
-            </div>
-          </div>
-          <div class="actions">
-            <button class="btn btn-solid" type="button" id="check-btn">উত্তর মেলাও</button>
-            <button class="btn" type="button" id="hint-btn">একটি সংকেত দাও</button>
-            <button class="btn" type="button" id="sol-btn">সমাধান দেখাও</button>
-            <button class="btn btn-quiet" type="button" id="next-btn">পরের প্রশ্ন</button>
-          </div>
-          <div class="feedback" id="feedback" role="status"></div>
-          <div class="reveal" id="hint-box"><h4>সংকেত</h4><p id="hint-text"></p></div>
-          <div class="reveal" id="sol-box"><h4>ধাপে ধাপে সমাধান</h4><ol id="sol-steps"></ol></div>
-          <div class="claude-help">
-            <span>এখনো বুঝতে কষ্ট হচ্ছে? Claude-কে ধাপে ধাপে বুঝিয়ে দিতে বলো।</span>
-            <button class="btn btn-quiet" type="button" id="ask-claude-btn">Claude-এর জন্য প্রম্পট কপি করো</button>
-            <span class="status" id="ask-status" role="status"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="tools">
-    <div class="wrap">
-      <div class="head">
-        <h2>লেখচিত্র ও ভগ্নাংশ যন্ত্র</h2>
-        <p>স্লাইডার সরাও আর দেখো লেখচিত্র কীভাবে বদলায়। দুটি ভগ্নাংশ ছবিতে তুলনা করো।</p>
-      </div>
-      <div class="tools">
-        <div class="tool card">
-          <h3>লেখচিত্র আঁকার যন্ত্র</h3>
-          <p class="tool-sub">সরলরেখার জন্য a = ০ রাখো, পরাবৃত্তের জন্য a বদলাও। অষ্টম থেকে দশম শ্রেণি।</p>
-          <canvas id="graph" width="640" height="440" aria-label="সমীকরণের লেখচিত্র"></canvas>
-          <div class="sliders">
-            <div><label for="ga">a <output id="ga-v">১</output></label><input id="ga" type="range" min="-3" max="3" step="0.5" value="1"></div>
-            <div><label for="gb">b <output id="gb-v">০</output></label><input id="gb" type="range" min="-8" max="8" step="1" value="0"></div>
-            <div><label for="gc">c <output id="gc-v">−৪</output></label><input id="gc" type="range" min="-10" max="10" step="1" value="-4"></div>
-          </div>
-          <p class="eq" id="g-eq"></p>
-          <ul class="facts" id="g-facts"></ul>
-        </div>
-        <div class="tool card">
-          <h3>ভগ্নাংশ দেখার যন্ত্র</h3>
-          <p class="tool-sub">দুটি ভগ্নাংশ তুলনা করো ও যোগ করো। ষষ্ঠ ও সপ্তম শ্রেণি।</p>
-          <div class="frac-inputs">
-            <div class="frac-in"><input id="fa-n" type="number" min="0" max="12" value="2" aria-label="প্রথম ভগ্নাংশের লব"><hr><input id="fa-d" type="number" min="1" max="12" value="3" aria-label="প্রথম ভগ্নাংশের হর"></div>
-            <span style="font-weight:700;font-size:1.3rem">এবং</span>
-            <div class="frac-in"><input id="fb-n" type="number" min="0" max="12" value="3" aria-label="দ্বিতীয় ভগ্নাংশের লব"><hr><input id="fb-d" type="number" min="1" max="12" value="4" aria-label="দ্বিতীয় ভগ্নাংশের হর"></div>
-          </div>
-          <div id="bar-a" class="bar" aria-hidden="true"></div>
-          <p class="bar-label" id="bar-a-label"></p>
-          <div id="bar-b" class="bar" aria-hidden="true"></div>
-          <p class="bar-label" id="bar-b-label"></p>
-          <p class="frac-result" id="frac-result"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" id="formulas">
-    <div class="wrap">
-      <div class="head">
-        <h2>সূত্রসমূহ</h2>
-        <p>তোমার শ্রেণির গুরুত্বপূর্ণ সূত্রগুলো এক জায়গায়। খুঁজে দেখতে নিচে লেখো।</p>
-      </div>
-      <div class="formula-controls">
-        <label for="f-search" style="font-weight:700">খোঁজো</label>
-        <input id="f-search" type="search" placeholder="যেমন “ক্ষেত্রফল”, “মুনাফা” বা “sin”">
-        <span class="status" id="f-count"></span>
-      </div>
-      <div class="formulas" id="formula-list"></div>
-    </div>
-  </section>
-
-  <section class="block" id="worksheets">
-    <div class="wrap">
-      <div class="head">
-        <h2>ওয়ার্কশিট তৈরি</h2>
-        <p>শিক্ষক ও অভিভাবকদের জন্য: বিষয় বেছে নিয়ে উত্তরমালাসহ নতুন ওয়ার্কশিট তৈরি করুন ও প্রিন্ট করুন। প্রতিবার প্রশ্ন আলাদা হয়, তাই প্রত্যেক শিক্ষার্থী নিজের আলাদা ওয়ার্কশিট পেতে পারে।</p>
-      </div>
-      <form class="ws-form" id="ws-form">
-        <fieldset>
-          <legend id="ws-legend">বিষয়সমূহ</legend>
-          <div class="checks" id="ws-topics"></div>
-        </fieldset>
-        <div class="ws-opts">
-          <div><label for="ws-count">প্রশ্নের সংখ্যা</label><select id="ws-count"><option value="10">১০</option><option value="15" selected>১৫</option><option value="20">২০</option><option value="30">৩০</option></select></div>
-          <div><label for="ws-title">ওয়ার্কশিটের শিরোনাম</label><input class="txt-in" id="ws-title" type="text" value="গণিত অনুশীলনী"></div>
-          <div class="row-actions"><button class="btn btn-solid" type="submit">ওয়ার্কশিট তৈরি করো</button><span class="status" id="ws-status" role="status"></span></div>
-        </div>
-      </form>
-      <div id="worksheet-out">
-        <div class="row-actions no-print" style="margin-bottom:1rem"><button class="btn btn-solid" type="button" id="ws-print">প্রিন্ট করো</button><button class="btn btn-quiet" type="button" id="ws-again">আরেকটি তৈরি করো</button></div>
-        <div class="ws-paper" id="ws-paper"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" id="claude">
-    <div class="wrap">
-      <div class="head">
-        <h2>Claude-এর সাথে গণিত শেখো</h2>
-        <p>Claude একটি এআই সহকারী, যে বাংলা বা ইংরেজিতে গণিত বুঝিয়ে দিতে পারে। ঠিকভাবে ব্যবহার করলে এটি একজন ধৈর্যশীল শিক্ষকের মতো। নিচে প্রম্পট তৈরি করে কপি করো, তারপর <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>-তে পেস্ট করো।</p>
-      </div>
-      <div class="builder">
-        <div class="opts">
-          <div><label for="pb-class">শ্রেণি</label><select id="pb-class"><option value="6">ষষ্ঠ শ্রেণি</option><option value="7">সপ্তম শ্রেণি</option><option value="8">অষ্টম শ্রেণি</option><option value="9">নবম-দশম শ্রেণি</option></select></div>
-          <div><label for="pb-topic">বিষয় বা অধ্যায়</label><input class="txt-in" id="pb-topic" type="text" value="ভগ্নাংশ"></div>
-          <div><label for="pb-mode">আমি চাই Claude</label>
-            <select id="pb-mode">
-              <option value="explain">শুরু থেকে বিষয়টি বুঝিয়ে দিক</option>
-              <option value="hints">উত্তর না দিয়ে শুধু সংকেত দিক</option>
-              <option value="check">আমার সমাধান দেখে ভুল খুঁজে দিক</option>
-              <option value="test">একটি অনুশীলন পরীক্ষা নিক</option>
-              <option value="life">বাস্তব জীবনে ব্যবহার দেখাক</option>
-            </select></div>
-          <div><label for="pb-lang">ভাষা</label><select id="pb-lang"><option value="সহজ বাংলায়">বাংলা</option><option value="সহজ বাংলায়, তবে গণিতের শব্দগুলো ইংরেজিতেও লিখে">বাংলা, গণিতের শব্দ ইংরেজিসহ</option><option value="সহজ ইংরেজিতে">ইংরেজি</option></select></div>
-        </div>
-        <div>
-          <p class="prompt-out" id="pb-out" aria-live="polite"></p>
-          <div class="row-actions" style="margin-top:.9rem">
-            <button class="btn btn-solid" type="button" id="pb-copy">প্রম্পট কপি করো</button>
-            <a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Claude খোলো</a>
-            <span class="status" id="pb-status" role="status"></span>
-          </div>
-          <p class="status" style="margin-top:1rem">Claude দিয়ে বোঝার চেষ্টা করো, বাড়ির কাজের উত্তর কপি করার জন্য নয়। Claude ভুলও করতে পারে, তাই গুরুত্বপূর্ণ উত্তর পাঠ্যবইয়ের সাথে মিলিয়ে নাও। এই সাইটটি স্বাধীন, Anthropic-এর সাথে যুক্ত নয়।</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="resources">
-    <div class="wrap">
-      <div class="head">
-        <h2>আরও শিখি</h2>
-        <p>আরও গভীরে শিখতে নির্ভরযোগ্য উৎস। প্রতিটি লিংক অন্য ওয়েবসাইটে খুলবে, যা নিজ নিজ প্রতিষ্ঠান পরিচালনা করে।</p>
-      </div>
-      <div class="res-grid">
-        <div class="res-group"><h3>পাঠ্যবই</h3><ul>
-          <li><a href="https://nctb.gov.bd" target="_blank" rel="noopener">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)</a><span>প্রতিটি শ্রেণির সরকারি পাঠ্যবই বিনামূল্যে PDF আকারে, বাংলা ও ইংরেজি ভার্সনে।</span></li>
-        </ul></div>
-        <div class="res-group"><h3>ভিডিও পাঠ ও অনুশীলন</h3><ul>
-          <li><a href="https://www.khanacademy.org/math/grade-7-bangla" target="_blank" rel="noopener">খান একাডেমি বাংলা</a><span>NCTB শিক্ষাক্রম অনুযায়ী সাজানো বাংলা ভিডিও ও অনুশীলনী, বিনামূল্যে।</span></li>
-          <li><a href="https://www.khanacademy.org/math" target="_blank" rel="noopener">খান একাডেমি গণিত (ইংরেজি)</a><span>পাটিগণিত থেকে বীজগণিত, জ্যামিতি ও পরিসংখ্যান পর্যন্ত বিনামূল্যে পাঠ।</span></li>
-          <li><a href="https://10minuteschool.com" target="_blank" rel="noopener">টেন মিনিট স্কুল</a><span>পঞ্চম থেকে দশম শ্রেণি ও এসএসসির পাঠ। কিছু বিনামূল্যে, কিছু কোর্স টাকা দিয়ে।</span></li>
-        </ul></div>
-        <div class="res-group"><h3>নিজে আঁকো, নিজে দেখো</h3><ul>
-          <li><a href="https://www.geogebra.org" target="_blank" rel="noopener">জিওজেব্রা (GeoGebra)</a><span>লেখচিত্র, জ্যামিতি ও ত্রিমাত্রিক আকৃতি নিজে আঁকার বিনামূল্যের যন্ত্র।</span></li>
-          <li><a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">ডেসমস লেখচিত্র ক্যালকুলেটর</a><span>যেকোনো সমীকরণের লেখচিত্র সাথে সাথে আঁকো।</span></li>
-        </ul></div>
-        <div class="res-group"><h3>চ্যালেঞ্জ নিতে চাও?</h3><ul>
-          <li><a href="https://matholympiad.org.bd" target="_blank" rel="noopener">বাংলাদেশ গণিত অলিম্পিয়াড</a><span>আঞ্চলিক ও জাতীয় অলিম্পিয়াড, আগের প্রশ্ন ও বইয়ের তালিকা।</span></li>
-        </ul></div>
-        <div class="res-group"><h3>শিক্ষকদের জন্য</h3><ul>
-          <li><a href="https://www.teachers.gov.bd" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a><span>শিক্ষকদের জাতীয় প্ল্যাটফর্ম: পাঠ, কনটেন্ট ও পেশাগত উন্নয়ন।</span></li>
-          <li><a href="https://muktopaath.gov.bd" target="_blank" rel="noopener">মুক্তপাঠ</a><span>বিনামূল্যে বাংলা অনলাইন কোর্স, শিক্ষক প্রশিক্ষণসহ।</span></li>
-        </ul></div>
-        <div class="res-group"><h3>এআই দিয়ে শেখা</h3><ul>
-          <li><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" target="_blank" rel="noopener">AI Fluency: Framework and Foundations</a><span>এআই কার্যকর, নৈতিক ও নিরাপদভাবে ব্যবহারের ওপর Anthropic-এর বিনামূল্যের কোর্স (ইংরেজি)।</span></li>
-          <li><a href="https://www.coursera.org/learn/ai-fluency-for-students" target="_blank" rel="noopener">AI Fluency for Students</a><span>নিজের চিন্তাশক্তি বজায় রেখে শেখার কাজে এআই ব্যবহার (ইংরেজি)।</span></li>
-          <li><a href="https://www.coursera.org/learn/ai-fluency-for-educators" target="_blank" rel="noopener">AI Fluency for Educators</a><span>শিক্ষকদের জন্য এআই দিয়ে পাঠ ও মূল্যায়ন তৈরি (ইংরেজি)।</span></li>
-        </ul></div>
-      </div>
-      <div class="how">
-        <h3>এই উৎসগুলো থেকে আমরা কী নিয়েছি</h3>
-        <ul>
-          <li>অধ্যায়ের নাম ও ক্রম NCTB-র বাংলা ভার্সন গণিত বই অনুযায়ী; নবম ও দশম শ্রেণির বই একটিই, তাই এখানে একসাথে।</li>
-          <li>পাঠের কাঠামো (শিখনফল → ধারণা → ছবি → উদাহরণ → অনুশীলনী) শিক্ষক বাতায়নের পাঠ থেকে অনুপ্রাণিত।</li>
-          <li>ধাপে ধাপে সংকেত ও তাৎক্ষণিক মতামতের ধারণা খান একাডেমির অনুশীলন পদ্ধতি থেকে।</li>
-          <li>লেখচিত্র যন্ত্রের ধারণা জিওজেব্রা ও ডেসমসের মতো “নিজে বদলে দেখো” পদ্ধতি থেকে।</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" id="progress">
-    <div class="wrap">
-      <div class="head">
-        <h2>আমার অগ্রগতি</h2>
-        <p>শুধু এই ব্রাউজারে, এই ডিভাইসেই সংরক্ষিত থাকে। কোথাও পাঠানো হয় না।</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><b id="st-total">০</b><span>প্রশ্নের উত্তর দিয়েছ</span></div>
-        <div class="stat"><b id="st-acc">০%</b><span>সঠিক</span></div>
-        <div class="stat"><b id="st-best">০</b><span>সর্বোচ্চ ধারাবাহিক সঠিক</span></div>
-      </div>
-      <p class="calib" id="calib"></p>
-      <table class="progress-table">
-        <thead><tr><th>বিষয়</th><th>শ্রেণি</th><th>উত্তর</th><th>সঠিক</th><th>নির্ভুলতা</th></tr></thead>
-        <tbody id="progress-body"></tbody>
-      </table>
-      <div class="row-actions" style="margin-top:1.2rem"><button class="btn btn-quiet" type="button" id="reset-btn">অগ্রগতি মুছে ফেলো</button><span class="status" id="reset-status" role="status"></span></div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <p>Aalonova একটি স্বাধীন, অবাণিজ্যিক শিক্ষা-ওয়েবসাইট, বাংলাদেশে তৈরি। অধ্যায়ের নাম NCTB-র বাংলা ভার্সন গণিত বই অনুযায়ী দেওয়া হয়েছে; তোমার বইয়ের সাথে মিলিয়ে নিও। এটি Anthropic-এর সাথে যুক্ত বা তাদের অনুমোদিত নয়। Claude হলো Anthropic-এর একটি পণ্য।</p>
-    <p><a href="#top">ওপরে ফিরে যাও</a></p>
+<main id="app" tabindex="-1"></main>
+<nav class="gobar" aria-label="সামনে-পেছনে যাও">
+  <div class="wrap">
+    <button class="navbtn" id="nav-back" type="button" aria-label="পেছনে যাও">← <span class="lbl">পেছনে</span></button>
+    <a class="navbtn" id="nav-home" href="#/home" aria-label="প্রথম পাতা">⌂ <span class="lbl">হোম</span></a>
+    <span class="grow" id="nav-where"></span>
+    <button class="navbtn" id="nav-fwd" type="button" aria-label="সামনে যাও"><span class="lbl">সামনে</span> →</button>
+    <a class="btn btn-solid" id="nav-next" href="#" hidden>এরপর →</a>
   </div>
-</footer>
-
-<script>
-(() => {
-  // ---------- helpers ----------
-  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const BD = '০১২৩৪৫৬৭৮৯';
-  const bn = s => String(s).replace(/[0-9]/g, d => BD[d]);
-  const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
-  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-  const lcm = (a, b) => a / gcd(a, b) * b;
-  const r2 = x => Math.round(x * 100) / 100;
-  const fmt = x => (Math.round(x * 100) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 });
-  const sgn = x => String(x).replace('-', '−');
-  const neg = x => x < 0 ? `(${sgn(x)})` : String(x);
-  const F = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return d === 1 ? sgn(n) : `<span class="fr"><span>${sgn(n)}</span><span>${d}</span></span>`; };
-  function Fr(n, d) { return `<span class="fr"><span>${sgn(n)}</span><span>${d}</span></span>`; }
-  const term = (coef, v, first) => { if (coef === 0) return ''; const s = coef < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); const a = Math.abs(coef); return s + (a === 1 && v ? '' : a) + v; };
-  const names = ['রিনা', 'করিম', 'তানিয়া', 'রাফি', 'নুসরাত', 'সাকিব', 'মীম', 'আরিফ', 'জয়া', 'ইমরান', 'শুভ', 'লাবনী'];
-  const places = ['ঢাকা', 'চট্টগ্রাম', 'সিলেট', 'রাজশাহী', 'খুলনা', 'বরিশাল', 'রংপুর', 'ময়মনসিংহ', 'কুমিল্লা'];
-  const two = () => { const a = pick(names); let b = pick(names); while (b === a) b = pick(names); return [a, b]; };
-  const CLS = { 6: 'ষষ্ঠ শ্রেণি', 7: 'সপ্তম শ্রেণি', 8: 'অষ্টম শ্রেণি', 9: 'নবম-দশম শ্রেণি' };
-  const CLS_SHORT = { 6: '৬', 7: '৭', 8: '৮', 9: '৯–১০' };
-  const $ = id => document.getElementById(id);
-  const sleep = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
-  const anim = (el, kf, dur, delay = 0) => el.animate(kf, { duration: RM ? 0 : dur, delay: RM ? 0 : delay, fill: 'both', easing: 'cubic-bezier(.2,.7,.2,1)' });
-
-  // ---------- practice topics (NCTB chapters) ----------
-  const T = [
-    // Class 6
-    { id: 'c6-int', c: 6, ch: 'পূর্ণসংখ্যা', name: 'পূর্ণসংখ্যার যোগ-বিয়োগ', gen() {
-      const a = ri(-15, 15), b = ri(2, 15), c = ri(-12, -1), ans = a + b - c;
-      return { q: `মান নির্ণয় করো: ${neg(a)} + ${b} − ${neg(c)}`, a: ans,
-        hint: 'কোনো ঋণাত্মক সংখ্যা বিয়োগ করা মানে তার সমান ধনাত্মক সংখ্যা যোগ করা।',
-        steps: [`− ${neg(c)} = + ${-c}`, `${neg(a)} + ${b} = ${sgn(a + b)}`, `${sgn(a + b)} + ${-c} = <b>${sgn(ans)}</b>`] }; } },
-    { id: 'c6-frac', c: 6, ch: 'স্বাভাবিক সংখ্যা ও ভগ্নাংশ', name: 'ভগ্নাংশের যোগ', gen() {
-      const b = pick([2, 3, 4, 5, 6, 8]); let d = pick([3, 4, 5, 6, 9, 10]); if (d === b) d = b + 1;
-      const a = ri(1, b - 1), c = ri(1, d - 1), l = lcm(b, d), n = a * l / b + c * l / d;
-      return { q: `যোগ করো: ${F(a, b)} + ${F(c, d)}`, a: n / l, note: 'উত্তর লঘিষ্ঠ আকারে ভগ্নাংশে লেখো, যেমন 7/12।',
-        hint: `${b} ও ${d} এর ল.সা.গু. বের করে সেটিকে সাধারণ হর হিসেবে নাও।`,
-        steps: [`${b} ও ${d} এর ল.সা.গু. = ${l}`, `${F(a, b)} = ${Fr(a * l / b, l)} এবং ${F(c, d)} = ${Fr(c * l / d, l)}`, `লবগুলো যোগ করে পাই ${Fr(n, l)}`, `লঘিষ্ঠ আকারে: <b>${F(n, l)}</b>`] }; } },
-    { id: 'c6-lcm', c: 6, ch: 'স্বাভাবিক সংখ্যা ও ভগ্নাংশ', name: 'ল.সা.গু.', gen() {
-      const h = pick([2, 3, 4, 5, 6]), x = h * ri(2, 9), y = h * ri(2, 9); if (x === y) return this.gen();
-      const L = lcm(x, y), G = gcd(x, y);
-      return { q: `${x} ও ${y} এর ল.সা.গু. নির্ণয় করো।`, a: L,
-        hint: 'ল.সা.গু. × গ.সা.গু. = সংখ্যা দুটির গুণফল। আগে গ.সা.গু. বের করো।',
-        steps: [`${x} ও ${y} এর গ.সা.গু. = ${G}`, `ল.সা.গু. = (${x} × ${y}) ÷ ${G}`, `= ${x * y} ÷ ${G} = <b>${L}</b>`] }; } },
-    { id: 'c6-hcf', c: 6, ch: 'স্বাভাবিক সংখ্যা ও ভগ্নাংশ', name: 'গ.সা.গু.', gen() {
-      const h = ri(2, 12), x = h * ri(2, 9), y = h * ri(2, 9); if (x === y) return this.gen(); const G = gcd(x, y);
-      return { q: `${x} ও ${y} এর গ.সা.গু. নির্ণয় করো।`, a: G,
-        hint: 'ছোট সংখ্যাটির গুণনীয়কগুলো লেখো। যেগুলো দিয়ে বড় সংখ্যাটিও নিঃশেষে বিভাজ্য, তাদের মধ্যে সবচেয়ে বড়টিই গ.সা.গু.।',
-        steps: [`${x} = ${G} × ${x / G}`, `${y} = ${G} × ${y / G}`, `${x / G} ও ${y / G} এর ১ ছাড়া কোনো সাধারণ গুণনীয়ক নেই, তাই গ.সা.গু. = <b>${G}</b>`] }; } },
-    { id: 'c6-ratio', c: 6, ch: 'অনুপাত ও শতকরা', name: 'অনুপাত', gen() {
-      const [a, b] = pick([[2, 3], [3, 4], [3, 5], [4, 5], [2, 5], [5, 7]]), k = ri(3, 9);
-      return { q: `একটি শ্রেণিতে ছাত্র ও ছাত্রীর অনুপাত ${a} : ${b}। ছাত্রী ${b * k} জন হলে ছাত্র কত জন?`, a: a * k,
-        hint: `অনুপাতের এক অংশের মান বের করো: ${b * k} ÷ ${b}।`,
-        steps: [`এক অংশ = ${b * k} ÷ ${b} = ${k} জন`, `ছাত্র = ${a} অংশ = ${a} × ${k} = <b>${a * k} জন</b>`] }; } },
-    { id: 'c6-pct', c: 6, ch: 'অনুপাত ও শতকরা', name: 'শতকরা', gen() {
-      const p = pick([5, 10, 12, 15, 20, 25, 30, 40, 50, 75]), y = ri(2, 40) * 20, n = pick(names), ans = p * y / 100;
-      return { q: `${n} তার ${fmt(y)} টাকার বৃত্তির ${p}% সঞ্চয় করল। সে কত টাকা সঞ্চয় করল?`, a: ans, note: 'উত্তর টাকায় লেখো (শুধু সংখ্যা)।',
-        hint: `${p}% মানে প্রতি 100 এ ${p}। ${y} কে ${p} দিয়ে গুণ করে 100 দিয়ে ভাগ করো।`,
-        steps: [`${y} এর ${p}% = ${y} × ${p} ÷ 100`, `= ${y * p} ÷ 100 = <b>${fmt(ans)} টাকা</b>`] }; } },
-    { id: 'c6-eq', c: 6, ch: 'সরল সমীকরণ', name: 'সরল সমীকরণ', gen() {
-      if (Math.random() < .5) { const x = ri(2, 30), a = ri(2, 25);
-        return { q: `সমাধান করো: x + ${a} = ${x + a}`, a: x, hint: `দুই পক্ষ থেকে ${a} বিয়োগ করো।`, steps: [`x = ${x + a} − ${a}`, `x = <b>${x}</b>`] }; }
-      const x = ri(2, 15), a = ri(2, 9);
-      return { q: `সমাধান করো: ${a}x = ${a * x}`, a: x, hint: `দুই পক্ষকে ${a} দিয়ে ভাগ করো।`, steps: [`x = ${a * x} ÷ ${a}`, `x = <b>${x}</b>`] }; } },
-    // Class 7
-    { id: 'c7-rat', c: 7, ch: 'মূলদ ও অমূলদ সংখ্যা', name: 'মূলদ সংখ্যার গুণ', gen() {
-      const a = -ri(1, 7), b = ri(2, 9), c = ri(1, 9), d = ri(2, 9);
-      return { q: `গুণ করো: ${F(a, b)} × ${F(c, d)}`, a: (a * c) / (b * d), note: 'উত্তর লঘিষ্ঠ আকারে লেখো, যেমন −2/3।',
-        hint: 'লবের সাথে লব এবং হরের সাথে হর গুণ করো। ঋণাত্মক × ধনাত্মক = ঋণাত্মক।',
-        steps: [`লব: ${sgn(a)} × ${c} = ${sgn(a * c)}`, `হর: ${b} × ${d} = ${b * d}`, `${Fr(a * c, b * d)} কে লঘিষ্ঠ আকারে লিখে পাই <b>${F(a * c, b * d)}</b>`] }; } },
-    { id: 'c7-sqrt', c: 7, ch: 'মূলদ ও অমূলদ সংখ্যা', name: 'বর্গমূল', gen() {
-      const n = ri(4, 35);
-      return { q: `√${n * n} এর মান নির্ণয় করো।`, a: n, hint: `কোন পূর্ণসংখ্যাকে সেই সংখ্যা দিয়েই গুণ করলে ${n * n} হয়?`,
-        steps: [`${n} × ${n} = ${n * n}`, `তাই √${n * n} = <b>${n}</b>`] }; } },
-    { id: 'c7-ratio', c: 7, ch: 'সমানুপাত ও লাভ-ক্ষতি', name: 'অনুপাতে ভাগ', gen() {
-      const a = ri(1, 5), b = ri(a + 1, 9), k = ri(3, 25) * 10, N = (a + b) * k, [p1, p2] = two();
-      return { q: `${p1} ও ${p2} ${fmt(N)} টাকা ${a} : ${b} অনুপাতে ভাগ করে নিল। ${p2} কত টাকা পেল?`, a: b * k, note: 'উত্তর টাকায় লেখো।',
-        hint: `অনুপাতের রাশিগুলো যোগ করো (${a} + ${b}), তারপর এক অংশের মান বের করো।`,
-        steps: [`মোট অংশ = ${a} + ${b} = ${a + b}`, `এক অংশ = ${N} ÷ ${a + b} = ${k} টাকা`, `${p2} পায় ${b} × ${k} = <b>${fmt(b * k)} টাকা</b>`] }; } },
-    { id: 'c7-profit', c: 7, ch: 'সমানুপাত ও লাভ-ক্ষতি', name: 'লাভ-ক্ষতি', gen() {
-      const cp = ri(4, 40) * 50, p = pick([5, 10, 15, 20, 25, 30, 40]), gain = Math.random() < .6, sp = cp * (1 + (gain ? p : -p) / 100), w = gain ? 'লাভ' : 'ক্ষতি';
-      return { q: `${pick(places)}-এর একজন দোকানদার ${fmt(cp)} টাকায় একটি পাখা কিনে ${fmt(sp)} টাকায় বিক্রি করলেন। শতকরা কত ${w} হলো?`, a: p, note: 'উত্তর শতকরা হিসেবে (শুধু সংখ্যা) লেখো।',
-        hint: `${w}% = (${w} ÷ ক্রয়মূল্য) × 100।`,
-        steps: [`${w} = ${gain ? `${sp} − ${cp}` : `${cp} − ${sp}`} = ${Math.abs(sp - cp)} টাকা`, `${w}% = (${Math.abs(sp - cp)} ÷ ${cp}) × 100 = <b>${p}%</b>`] }; } },
-    { id: 'c7-pow', c: 7, ch: 'বীজগণিতীয় রাশির গুণ ও ভাগ', name: 'সূচকের গুণ', gen() {
-      const base = pick([2, 2, 3, 5, 10]), max = { 2: 10, 3: 6, 5: 4, 10: 5 }[base], m = ri(1, max - 1), n = ri(1, max - m), ans = base ** (m + n);
-      return { q: `মান নির্ণয় করো: ${base}<sup>${m}</sup> × ${base}<sup>${n}</sup>`, a: ans,
-        hint: 'একই ভিত্তির ঘাত গুণ করলে সূচকগুলো যোগ হয়: aᵐ × aⁿ = aᵐ⁺ⁿ।',
-        steps: [`${base}<sup>${m}</sup> × ${base}<sup>${n}</sup> = ${base}<sup>${m}+${n}</sup> = ${base}<sup>${m + n}</sup>`, `= <b>${fmt(ans)}</b>`] }; } },
-    { id: 'c7-lin', c: 7, ch: 'সরল সমীকরণ', name: 'সরল সমীকরণ', gen() {
-      const x = ri(-9, 12), a = ri(2, 9), b = ri(-20, 20) || 5, c = a * x + b;
-      return { q: `সমাধান করো: ${a}x ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${sgn(c)}`, a: x,
-        hint: `ধ্রুবক পদটিকে ডান পক্ষে নাও, তারপর ${a} দিয়ে ভাগ করো।`,
-        steps: [`${a}x = ${sgn(c)} ${b < 0 ? '+' : '−'} ${Math.abs(b)} = ${sgn(c - b)}`, `x = ${sgn(c - b)} ÷ ${a} = <b>${sgn(x)}</b>`] }; } },
-    { id: 'c7-angle', c: 7, ch: 'ত্রিভুজ', name: 'ত্রিভুজের কোণ', gen() {
-      const A = ri(25, 95), B = ri(20, 155 - A), C = 180 - A - B;
-      return { q: `একটি ত্রিভুজের দুটি কোণ ${A}° ও ${B}°। তৃতীয় কোণটি কত?`, a: C, note: 'উত্তর ডিগ্রিতে লেখো।',
-        hint: 'যেকোনো ত্রিভুজের তিন কোণের সমষ্টি 180°।',
-        steps: [`${A}° + ${B}° = ${A + B}°`, `তৃতীয় কোণ = 180° − ${A + B}° = <b>${C}°</b>`] }; } },
-    { id: 'c7-rect', c: 7, ch: 'পরিমাপ', name: 'ক্ষেত্রফল ও পরিসীমা', gen() {
-      const l = ri(6, 40), w = ri(3, l - 1), area = Math.random() < .5, ans = area ? l * w : 2 * (l + w);
-      return { q: `গ্রামের একটি আয়তাকার পুকুরের দৈর্ঘ্য ${l} মিটার ও প্রস্থ ${w} মিটার। পুকুরটির ${area ? 'ক্ষেত্রফল' : 'পরিসীমা'} কত?`, a: ans, note: area ? 'উত্তর বর্গমিটারে লেখো।' : 'উত্তর মিটারে লেখো।',
-        hint: area ? 'আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।' : 'আয়তক্ষেত্রের পরিসীমা = 2 × (দৈর্ঘ্য + প্রস্থ)।',
-        steps: area ? [`ক্ষেত্রফল = ${l} × ${w}`, `= <b>${ans} বর্গমিটার</b>`] : [`পরিসীমা = 2 × (${l} + ${w})`, `= 2 × ${l + w} = <b>${ans} মিটার</b>`] }; } },
-    // Class 8
-    { id: 'c8-si', c: 8, ch: 'মুনাফা', name: 'সরল মুনাফা', gen() {
-      const P = ri(2, 50) * 1000, r = pick([5, 6, 8, 10, 12]), n = ri(2, 5), I = P * r * n / 100;
-      return { q: `${pick(names)} একটি ব্যাংকে ${fmt(P)} টাকা বার্ষিক ${r}% সরল মুনাফায় ${n} বছরের জন্য জমা রাখল। সে কত টাকা মুনাফা পাবে?`, a: I, note: 'উত্তর টাকায় লেখো।',
-        hint: 'সরল মুনাফা = (আসল × মুনাফার হার × সময়) ÷ 100।',
-        steps: [`মুনাফা = ${fmt(P)} × ${r} × ${n} ÷ 100`, `= <b>${fmt(I)} টাকা</b>`] }; } },
-    { id: 'c8-ci', c: 8, ch: 'মুনাফা', name: 'চক্রবৃদ্ধি মুনাফা', gen() {
-      const P = ri(1, 20) * 1000, r = pick([5, 10]), f = Number(((1 + r / 100) ** 2).toFixed(4)), A = r2(P * f), CI = r2(A - P);
-      return { q: `${pick(names)} ${fmt(P)} টাকা বার্ষিক ${r}% চক্রবৃদ্ধি মুনাফায় ব্যাংকে জমা রাখল। 2 বছর পর চক্রবৃদ্ধি মুনাফা কত হবে?`, a: CI, tol: 0.011, note: 'উত্তর টাকায় লেখো।',
-        hint: 'চক্রবৃদ্ধি মূলধন = P(1 + r/100)ⁿ। মুনাফা = মূলধন − আসল।',
-        steps: [`মূলধন = ${fmt(P)} × (1 + ${r}/100)²`, `= ${fmt(P)} × ${f}`, `= ${fmt(A)} টাকা`, `মুনাফা = ${fmt(A)} − ${fmt(P)} = <b>${fmt(CI)} টাকা</b>`] }; } },
-    { id: 'c8-ident', c: 8, ch: 'বীজগণিতীয় সূত্রাবলি ও প্রয়োগ', name: 'বীজগণিতীয় সূত্র', gen() {
-      const s = ri(3, 12), p = ri(2, Math.floor(s * s / 4)), ans = s * s - 2 * p;
-      return { q: `x + y = ${s} এবং xy = ${p} হলে x² + y² এর মান কত?`, a: ans,
-        hint: '(x + y)² = x² + 2xy + y², তাই x² + y² = (x + y)² − 2xy।',
-        steps: ['x² + y² = (x + y)² − 2xy', `= ${s}² − 2 × ${p}`, `= ${s * s} − ${2 * p} = <b>${ans}</b>`] }; } },
-    { id: 'c8-simul', c: 8, ch: 'সরল সহসমীকরণ', name: 'সরল সহসমীকরণ', gen() {
-      const x = ri(2, 15), y = ri(1, 14), s = x + y, d = x - y;
-      return { q: `সমাধান করে x এর মান নির্ণয় করো:<br>x + y = ${s}<br>x − y = ${sgn(d)}`, a: x,
-        hint: 'সমীকরণ দুটি যোগ করলে y বাদ পড়ে যায়।',
-        steps: [`যোগ করে: 2x = ${s} + ${neg(d)} = ${s + d}`, `x = ${s + d} ÷ 2 = <b>${x}</b> (আর y = ${y})`] }; } },
-    { id: 'c8-sets', c: 8, ch: 'সেট', name: 'সেট', gen() {
-      const both = ri(3, 15), oa = ri(5, 25), ob = ri(5, 25), A = oa + both, B = ob + both, total = oa + ob + both;
-      return { q: `একটি শ্রেণিতে ${A} জন ক্রিকেট, ${B} জন ফুটবল এবং ${both} জন দুটোই পছন্দ করে। প্রত্যেকে অন্তত একটি খেলা পছন্দ করলে শ্রেণিতে মোট কত জন শিক্ষার্থী?`, a: total,
-        hint: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)।', steps: [`n(A ∪ B) = ${A} + ${B} − ${both}`, `= <b>${total} জন</b>`] }; } },
-    { id: 'c8-pyth', c: 8, ch: 'পিথাগোরাসের উপপাদ্য', name: 'পিথাগোরাসের উপপাদ্য', gen() {
-      const [x, y, z] = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]]), k = ri(1, 3), A = x * k, B = y * k, C = z * k;
-      if (Math.random() < .5) return { q: `একটি মইয়ের গোড়া দেয়াল থেকে ${A} মিটার দূরে এবং মইটি দেয়ালের ${B} মিটার উচ্চতায় পৌঁছায়। মইটির দৈর্ঘ্য কত?`, a: C, note: 'উত্তর মিটারে লেখো।',
-        hint: 'মইটি সমকোণী ত্রিভুজের অতিভুজ: c² = a² + b²।', steps: [`c² = ${A}² + ${B}² = ${A * A} + ${B * B} = ${C * C}`, `c = √${C * C} = <b>${C} মিটার</b>`] };
-      return { q: `একটি সমকোণী ত্রিভুজের অতিভুজ ${C} সেমি এবং একটি বাহু ${A} সেমি। অপর বাহুটির দৈর্ঘ্য কত?`, a: B, note: 'উত্তর সেন্টিমিটারে লেখো।',
-        hint: 'c² = a² + b² থেকে b² = c² − a²।', steps: [`b² = ${C}² − ${A}² = ${C * C} − ${A * A} = ${B * B}`, `b = √${B * B} = <b>${B} সেমি</b>`] }; } },
-    { id: 'c8-circle', c: 8, ch: 'পরিমাপ', name: 'বৃত্তের ক্ষেত্রফল', gen() {
-      const r = ri(2, 20), ans = r2(3.14 * r * r);
-      return { q: `একটি বৃত্তাকার মাঠের ব্যাসার্ধ ${r} মিটার। মাঠটির ক্ষেত্রফল কত?`, a: ans, tol: 0.011, note: 'π = 3.14 ধরো। উত্তর বর্গমিটারে লেখো।',
-        hint: 'বৃত্তের ক্ষেত্রফল = πr²।', steps: [`ক্ষেত্রফল = 3.14 × ${r}²`, `= 3.14 × ${r * r} = <b>${fmt(ans)} বর্গমিটার</b>`] }; } },
-    { id: 'c8-mean', c: 8, ch: 'তথ্য ও উপাত্ত', name: 'গড়', gen() {
-      const m = ri(35, 80), d = [ri(-12, 12), ri(-12, 12), ri(-12, 12), ri(-12, 12)]; d.push(-d.reduce((s, v) => s + v, 0));
-      const marks = d.map(v => m + v); if (marks.some(v => v < 0 || v > 100)) return this.gen();
-      return { q: `${pick(names)} পাঁচটি পরীক্ষায় পেয়েছে ${marks.join(', ')} নম্বর। তার গড় নম্বর কত?`, a: m,
-        hint: 'গড় = রাশিগুলোর সমষ্টি ÷ রাশির সংখ্যা।', steps: [`সমষ্টি = ${marks.join(' + ')} = ${m * 5}`, `গড় = ${m * 5} ÷ 5 = <b>${m}</b>`] }; } },
-    // Class 9–10
-    { id: 'c9-log', c: 9, ch: 'সূচক ও লগারিদম', name: 'লগারিদম', gen() {
-      const base = pick([2, 3, 5, 10]), max = { 2: 10, 3: 6, 5: 4, 10: 6 }[base], k = ri(1, max), v = base ** k;
-      return { q: `log<sub>${base}</sub> ${fmt(v)} এর মান নির্ণয় করো।`, a: k, hint: `${base} এর ঘাত কত হলে ${fmt(v)} হয়?`,
-        steps: [`${fmt(v)} = ${base}<sup>${k}</sup>`, `log<sub>${base}</sub> ${base}<sup>${k}</sup> = ${k} × log<sub>${base}</sub> ${base} = <b>${k}</b>`] }; } },
-    { id: 'c9-quad', c: 9, ch: 'এক চলকবিশিষ্ট সমীকরণ', name: 'দ্বিঘাত সমীকরণ', gen() {
-      const r1 = ri(-9, 9); let q2 = ri(-9, 9); if (q2 === r1) q2 = r1 + ri(1, 4);
-      const b = -(r1 + q2), c = r1 * q2;
-      const eq = 'x²' + term(b, 'x', false) + (c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : '') + ' = 0';
-      const fac = r => r === 0 ? 'x' : `(x ${r > 0 ? '−' : '+'} ${Math.abs(r)})`;
-      return { q: `সমাধান করো: ${eq}`, a: Math.max(r1, q2), note: 'বড় মূলটি লেখো।',
-        hint: `এমন দুটি সংখ্যা খোঁজো যাদের গুণফল ${sgn(c)} এবং যোগফল ${sgn(b)}।`,
-        steps: [`গুণফল ${sgn(c)} ও যোগফল ${sgn(b)}: সংখ্যা দুটি ${sgn(-r1)} ও ${sgn(-q2)}`, `${fac(r1)}${fac(q2)} = 0`, `x = ${sgn(r1)} অথবা x = ${sgn(q2)}`, `বড় মূল: <b>${sgn(Math.max(r1, q2))}</b>`] }; } },
-    { id: 'c9-simul', c: 9, ch: 'দুই চলকবিশিষ্ট সরল সহসমীকরণ', name: 'সরল সহসমীকরণ', gen() {
-      const x = ri(-6, 8), y = ri(-6, 8); let a, b, d, e;
-      do { a = ri(1, 6); b = pick([-1, 1]) * ri(1, 6); d = pick([-1, 1]) * ri(1, 6); e = ri(1, 6); } while (a * e - b * d === 0);
-      const c = a * x + b * y, f = d * x + e * y, det = a * e - b * d;
-      const eq = (p, q, r) => term(p, 'x', true) + term(q, 'y', false) + ' = ' + sgn(r);
-      return { q: `সমাধান করে x এর মান নির্ণয় করো:<br>${eq(a, b, c)}<br>${eq(d, e, f)}`, a: x,
-        hint: 'দুটি সমীকরণকে এমন সংখ্যা দিয়ে গুণ করো যাতে y এর সহগ সমান হয়, তারপর বিয়োগ করে y অপনয়ন করো।',
-        steps: [`y অপনয়নের জন্য প্রথম সমীকরণকে ${e} এবং দ্বিতীয়টিকে ${neg(b)} দিয়ে গুণ করে বিয়োগ করি।`, `(${a}×${e} − ${neg(b)}×${neg(d)})x = ${sgn(c)}×${e} − ${neg(b)}×${neg(f)}`, `${sgn(det)}x = ${sgn(c * e - b * f)}`, `x = <b>${sgn(x)}</b> (আর y = ${sgn(y)})`] }; } },
-    { id: 'c9-ap', c: 9, ch: 'সসীম ধারা', name: 'সমান্তর ধারার n-তম পদ', gen() {
-      const a = ri(-5, 12), d = pick([-4, -3, -2, 2, 3, 4, 5, 6, 7]), n = ri(8, 25), t = a + (n - 1) * d;
-      const seq = [0, 1, 2, 3].map(i => sgn(a + i * d)).join(', ');
-      return { q: `${seq}, … ধারাটির ${n}-তম পদ নির্ণয় করো।`, a: t, hint: 'n-তম পদ = a + (n − 1)d, যেখানে a প্রথম পদ এবং d সাধারণ অন্তর।',
-        steps: [`a = ${sgn(a)}, d = ${sgn(d)}, n = ${n}`, `পদ = ${sgn(a)} + (${n} − 1) × ${neg(d)}`, `= ${sgn(a)} + ${neg((n - 1) * d)} = <b>${sgn(t)}</b>`] }; } },
-    { id: 'c9-apsum', c: 9, ch: 'সসীম ধারা', name: 'সমান্তর ধারার সমষ্টি', gen() {
-      const a = ri(1, 15), d = ri(1, 6), n = ri(10, 30), S = n * (2 * a + (n - 1) * d) / 2;
-      return { q: `${a} + ${a + d} + ${a + 2 * d} + … ধারাটির প্রথম ${n}টি পদের সমষ্টি নির্ণয় করো।`, a: S, hint: 'Sₙ = n/2 × [2a + (n − 1)d]।',
-        steps: [`a = ${a}, d = ${d}, n = ${n}`, `S = ${n}/2 × [2 × ${a} + ${n - 1} × ${d}]`, `= ${n}/2 × ${2 * a + (n - 1) * d} = <b>${fmt(S)}</b>`] }; } },
-    { id: 'c9-trig', c: 9, ch: 'ত্রিকোণমিতিক অনুপাত', name: 'ত্রিকোণমিতিক অনুপাত', gen() {
-      const parts = [['sin 30°', 1, 2], ['cos 60°', 1, 2], ['tan 45°', 1, 1], ['sin 90°', 1, 1], ['cos 0°', 1, 1], ['sin² 60°', 3, 4], ['cos² 30°', 3, 4], ['tan² 60°', 3, 1], ['sin² 45°', 1, 2]];
-      const p1 = pick(parts); let p2 = pick(parts); while (p2 === p1) p2 = pick(parts);
-      const k = ri(2, 4), n = k * p1[1] * p2[2] + p2[1] * p1[2], d = p1[2] * p2[2];
-      return { q: `${k} ${p1[0]} + ${p2[0]} এর মান নির্ণয় করো।`, a: n / d, note: 'সঠিক মান লেখো, যেমন 5/2 বা 2.5।',
-        hint: 'আদর্শ মান: sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2, tan 45° = 1, tan 60° = √3।',
-        steps: [`${p1[0]} = ${F(p1[1], p1[2])}, ${p2[0]} = ${F(p2[1], p2[2])}`, `${k} × ${F(p1[1], p1[2])} + ${F(p2[1], p2[2])}`, `= <b>${F(n, d)}</b>`] }; } },
-    { id: 'c9-cyl', c: 9, ch: 'পরিমিতি', name: 'বেলনের আয়তন', gen() {
-      const r = 7 * ri(1, 3), h = ri(2, 20), V = 22 / 7 * r * r * h;
-      return { q: `একটি বেলনাকার পানির ট্যাংকের ব্যাসার্ধ ${r} মিটার ও উচ্চতা ${h} মিটার। ট্যাংকটির আয়তন কত?`, a: V, note: 'π = 22/7 ধরো। উত্তর ঘনমিটারে লেখো।',
-        hint: 'বেলনের আয়তন = πr²h।', steps: [`V = 22/7 × ${r}² × ${h}`, `= 22/7 × ${r * r} × ${h}`, `= <b>${fmt(V)} ঘনমিটার</b>`] }; } },
-    { id: 'c9-median', c: 9, ch: 'পরিসংখ্যান', name: 'মধ্যক', gen() {
-      const n = pick([7, 8]), vals = Array.from({ length: n }, () => ri(20, 95)), s = [...vals].sort((x, y) => x - y);
-      const med = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
-      return { q: `নিচের নম্বরগুলোর মধ্যক নির্ণয় করো: ${vals.join(', ')}`, a: med,
-        hint: n % 2 ? 'সংখ্যাগুলো ছোট থেকে বড় ক্রমে সাজাও। পদসংখ্যা বিজোড় হলে মাঝের পদটিই মধ্যক।' : 'সংখ্যাগুলো ছোট থেকে বড় ক্রমে সাজাও। পদসংখ্যা জোড় হলে মাঝের দুটি পদের গড়ই মধ্যক।',
-        steps: n % 2 ? [`ক্রমে সাজিয়ে: ${s.join(', ')}`, `মাঝের (4র্থ) পদ = <b>${med}</b>`] : [`ক্রমে সাজিয়ে: ${s.join(', ')}`, `মাঝের দুটি পদ ${s[n / 2 - 1]} ও ${s[n / 2]}`, `মধ্যক = (${s[n / 2 - 1]} + ${s[n / 2]}) ÷ 2 = <b>${fmt(med)}</b>`] }; } },
-  ];
-  const byId = Object.fromEntries(T.map(t => [t.id, t]));
-  const topicsFor = c => T.filter(t => t.c === c);
-
-  // ---------- storage ----------
-  const KEY = 'shekha-ganit-bn-v1';
-  const fresh = cls => ({ cls, topics: {}, total: 0, correct: 0, best: 0, streak: 0, conf: { guess: [0, 0], fair: [0, 0], sure: [0, 0] }, lesson: {} });
-  let mem = fresh(6);
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) mem = Object.assign(mem, s); } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
-
-  // ---------- lessons ----------
-  const L = [
-    { id: 'l-frac', c: 6, ch: 'স্বাভাবিক সংখ্যা ও ভগ্নাংশ', title: 'ভিন্ন হরের ভগ্নাংশ যোগ', vis: 'fraction', practice: 'c6-frac',
-      outcomes: ['সমহর ও ভিন্ন হরের ভগ্নাংশ চিনতে পারবে।', 'ল.সা.গু. ব্যবহার করে ভিন্ন হরের ভগ্নাংশ যোগ করতে পারবে।'],
-      intro: 'একটি পূর্ণ জিনিসকে সমান কয়েক ভাগে ভাগ করলে তার এক বা একাধিক ভাগকে ভগ্নাংশ বলে। দুটি ভগ্নাংশের হর ভিন্ন হলে সরাসরি যোগ করা যায় না, কারণ ভাগগুলোর মাপ আলাদা। তাই আগে দুটিকেই একই মাপের ভাগে, অর্থাৎ সাধারণ হরে, রূপান্তর করতে হয়।',
-      points: ['হরগুলোর ল.সা.গু.-ই হলো সাধারণ হর।', 'লব ও হরকে একই সংখ্যা দিয়ে গুণ করলে ভগ্নাংশের মান বদলায় না।', 'সাধারণ হর পেলে শুধু লবগুলো যোগ করো, হর একই থাকে।', 'শেষে উত্তরকে লঘিষ্ঠ আকারে লেখো।'],
-      ex: { q: `${Fr(1, 2)} + ${Fr(1, 3)} = কত?`, steps: ['2 ও 3 এর ল.সা.গু. = 6', `${Fr(1, 2)} = ${Fr(3, 6)} (লব ও হরকে 3 দিয়ে গুণ করে)`, `${Fr(1, 3)} = ${Fr(2, 6)} (লব ও হরকে 2 দিয়ে গুণ করে)`, `${Fr(3, 6)} + ${Fr(2, 6)} = <b>${Fr(5, 6)}</b>`] },
-      cap: 'ছবিতে দেখো: ভাগগুলোকে ছোট করে একই মাপের করা হলো, তারপর পাশাপাশি বসিয়ে যোগ করা হলো।' },
-    { id: 'l-int', c: 6, ch: 'পূর্ণসংখ্যা', title: 'সংখ্যারেখায় যোগ-বিয়োগ', vis: 'numberline', practice: 'c6-int',
-      outcomes: ['সংখ্যারেখায় ধনাত্মক ও ঋণাত্মক পূর্ণসংখ্যা দেখাতে পারবে।', 'ঋণাত্মক সংখ্যা যোগ-বিয়োগ করতে পারবে।'],
-      intro: 'সংখ্যারেখায় শূন্যের ডান দিকের সংখ্যাগুলো ধনাত্মক আর বাম দিকেরগুলো ঋণাত্মক। ধনাত্মক সংখ্যা যোগ করা মানে ডান দিকে যাওয়া, আর বিয়োগ করা মানে বাম দিকে যাওয়া।',
-      points: ['a + b: a থেকে b ঘর ডানে যাও।', 'a − b: a থেকে b ঘর বামে যাও।', 'a − (−b) = a + b: ঋণাত্মক সংখ্যা বিয়োগ মানে দিক উল্টে ডানে যাওয়া।', '(−a) + (−b) = −(a + b)'],
-      ex: { q: '(−3) + 5 − (−2) = কত?', steps: ['−3 থেকে শুরু করি।', '+5: 5 ঘর ডানে গিয়ে পাই 2।', '− (−2) = + 2: আরও 2 ঘর ডানে গিয়ে পাই 4।', 'উত্তর: <b>4</b>'] },
-      cap: 'লাফগুলো দেখো: ডানে যাওয়া মানে যোগ, বামে যাওয়া মানে বিয়োগ।' },
-    { id: 'l-lcm', c: 6, ch: 'স্বাভাবিক সংখ্যা ও ভগ্নাংশ', title: 'ল.সা.গু. ও গ.সা.গু.', vis: 'multiples', practice: 'c6-lcm',
-      outcomes: ['গুণিতক ও গুণনীয়কের পার্থক্য বলতে পারবে।', 'দুটি সংখ্যার ল.সা.গু. ও গ.সা.গু. নির্ণয় করতে পারবে।'],
-      intro: 'দুই বা ততোধিক সংখ্যার সাধারণ গুণিতকগুলোর মধ্যে সবচেয়ে ছোটটি হলো লঘিষ্ঠ সাধারণ গুণিতক (ল.সা.গু.)। আর সাধারণ গুণনীয়কগুলোর মধ্যে সবচেয়ে বড়টি হলো গরিষ্ঠ সাধারণ গুণনীয়ক (গ.সা.গু.)।',
-      points: ['গুণিতক: সংখ্যাটিকে 1, 2, 3, … দিয়ে গুণ করে পাওয়া সংখ্যা।', 'গুণনীয়ক: যে সংখ্যাগুলো দিয়ে সংখ্যাটি নিঃশেষে বিভাজ্য।', 'দুটি সংখ্যার ল.সা.গু. × গ.সা.গু. = সংখ্যা দুটির গুণফল।', 'বাস্তব উদাহরণ: দুটি ঘণ্টা 4 ও 6 মিনিট পরপর বাজলে 12 মিনিট পর আবার একসাথে বাজবে।'],
-      ex: { q: '4 ও 6 এর ল.সা.গু. ও গ.সা.গু. নির্ণয় করো।', steps: ['4 এর গুণিতক: 4, 8, 12, 16, …', '6 এর গুণিতক: 6, 12, 18, …', 'প্রথম সাধারণ গুণিতক 12, তাই ল.সা.গু. = <b>12</b>', 'গ.সা.গু. = (4 × 6) ÷ 12 = <b>2</b>'] },
-      cap: 'দুই সারির গুণিতকের মধ্যে প্রথম যেটি দুই সারিতেই আছে, সেটিই ল.সা.গু.।' },
-    { id: 'l-pct', c: 6, ch: 'অনুপাত ও শতকরা', title: 'শতকরা মানে প্রতি ১০০ তে', vis: 'percent', practice: 'c6-pct',
-      outcomes: ['শতকরাকে ভগ্নাংশে প্রকাশ করতে পারবে।', 'কোনো রাশির শতকরা অংশ নির্ণয় করতে পারবে।'],
-      intro: 'শতকরা (%) মানে প্রতি 100 ভাগের মধ্যে কত ভাগ। 100টি ঘরের মধ্যে 25টি রং করা থাকলে আমরা বলি 25% রং করা। স্লাইডার সরিয়ে নিজে দেখো।',
-      points: ['x% = x/100', 'কোনো রাশির x% = রাশি × x ÷ 100', '50% মানে অর্ধেক, 25% মানে এক-চতুর্থাংশ।', '10% বের করতে রাশিকে 10 দিয়ে ভাগ করো।'],
-      ex: { q: '800 টাকার 25% কত?', steps: ['25% = 25/100', '800 × 25 ÷ 100', '= <b>200 টাকা</b>'] },
-      cap: '' },
-    { id: 'l-eq', c: 7, ch: 'সরল সমীকরণ', title: 'দাঁড়িপাল্লায় সমীকরণ', vis: 'balance', practice: 'c7-lin',
-      outcomes: ['সমীকরণের দুই পক্ষের সমতার ধারণা ব্যাখ্যা করতে পারবে।', 'এক চলকবিশিষ্ট সরল সমীকরণ সমাধান করতে পারবে।'],
-      intro: 'সমীকরণ একটি দাঁড়িপাল্লার মতো: সমান চিহ্নের দুই পাশ সবসময় সমান ওজনের। দুই পাশ থেকে একই জিনিস সরালে বা দুই পাশকে একই সংখ্যা দিয়ে ভাগ করলে পাল্লা সমান থাকে।',
-      points: ['দুই পক্ষে একই সংখ্যা যোগ বা বিয়োগ করা যায়।', 'দুই পক্ষকে একই অশূন্য সংখ্যা দিয়ে গুণ বা ভাগ করা যায়।', 'লক্ষ্য: এক পাশে শুধু x রাখা।', 'উত্তর পেলে মূল সমীকরণে বসিয়ে যাচাই করো।'],
-      ex: { q: '2x + 3 = 11 সমাধান করো।', steps: ['দুই পক্ষ থেকে 3 বিয়োগ করি: 2x = 8', 'দুই পক্ষকে 2 দিয়ে ভাগ করি: <b>x = 4</b>', 'যাচাই: 2 × 4 + 3 = 11 ✓'] },
-      cap: '' },
-    { id: 'l-tri', c: 7, ch: 'ত্রিভুজ', title: 'ত্রিভুজের তিন কোণের সমষ্টি ১৮০°', vis: 'triangle', practice: 'c7-angle',
-      outcomes: ['ত্রিভুজের তিন কোণের সমষ্টি যে 180° তা ব্যাখ্যা করতে পারবে।', 'দুটি কোণ জেনে তৃতীয় কোণ নির্ণয় করতে পারবে।'],
-      intro: 'যেকোনো ত্রিভুজের তিনটি কোণ কেটে পাশাপাশি বসালে একটি সরলরেখা তৈরি হয়। সরলরেখায় কোণের পরিমাণ 180°, তাই ত্রিভুজের তিন কোণের সমষ্টিও 180°। প্রতিবার “আবার দেখো” চাপলে নতুন ত্রিভুজ আসবে।',
-      points: ['∠A + ∠B + ∠C = 180°', 'দুটি কোণ জানলে তৃতীয়টি = 180° − (দুই কোণের যোগফল)', 'সমবাহু ত্রিভুজের প্রতিটি কোণ 60°।', 'সমকোণী ত্রিভুজের বাকি দুই কোণের সমষ্টি 90°।'],
-      ex: { q: 'একটি ত্রিভুজের দুটি কোণ 50° ও 70°। তৃতীয় কোণ কত?', steps: ['50° + 70° = 120°', 'তৃতীয় কোণ = 180° − 120° = <b>60°</b>'] },
-      cap: 'তিনটি রঙিন কোণ সরে গিয়ে একটি সরলরেখায় মিলে যায়।' },
-    { id: 'l-ratio', c: 7, ch: 'সমানুপাত ও লাভ-ক্ষতি', title: 'অনুপাতে ভাগ করা', vis: 'ratio', practice: 'c7-ratio',
-      outcomes: ['অনুপাতের অর্থ ব্যাখ্যা করতে পারবে।', 'কোনো রাশিকে প্রদত্ত অনুপাতে ভাগ করতে পারবে।'],
-      intro: 'অনুপাত দুটি রাশির তুলনা। রিনা ও করিম 3 : 2 অনুপাতে চকলেট ভাগ করলে, প্রতি 5টির মধ্যে রিনা পায় 3টি আর করিম পায় 2টি।',
-      points: ['মোট অংশ = অনুপাতের রাশিগুলোর যোগফল', 'এক অংশের মান = মোট পরিমাণ ÷ মোট অংশ', 'প্রত্যেকের ভাগ = তার অংশ × এক অংশের মান', 'a : b = c : d হলে ad = bc (সমানুপাত)'],
-      ex: { q: '20টি চকলেট রিনা ও করিমের মধ্যে 3 : 2 অনুপাতে ভাগ করো।', steps: ['মোট অংশ = 3 + 2 = 5', 'এক অংশ = 20 ÷ 5 = 4টি', 'রিনা পায় 3 × 4 = <b>12টি</b>', 'করিম পায় 2 × 4 = <b>8টি</b>'] },
-      cap: '' },
-    { id: 'l-pyth', c: 8, ch: 'পিথাগোরাসের উপপাদ্য', title: 'পিথাগোরাসের উপপাদ্য', vis: 'pyth', practice: 'c8-pyth',
-      outcomes: ['সমকোণী ত্রিভুজের অতিভুজ চিনতে পারবে।', 'পিথাগোরাসের উপপাদ্য ব্যবহার করে অজানা বাহু নির্ণয় করতে পারবে।'],
-      intro: 'সমকোণী ত্রিভুজের অতিভুজের ওপর আঁকা বর্গের ক্ষেত্রফল অপর দুই বাহুর ওপর আঁকা বর্গের ক্ষেত্রফলের সমষ্টির সমান। ছবিতে ঘর গুনে দেখো: 9 + 16 = 25।',
-      points: ['অতিভুজ² = লম্ব² + ভূমি²  (c² = a² + b²)', 'অতিভুজ সবসময় সমকোণের বিপরীত বাহু এবং সবচেয়ে বড় বাহু।', 'পরিচিত ত্রয়ী: (3, 4, 5), (5, 12, 13), (8, 15, 17)', 'একটি বাহু অজানা হলে: a² = c² − b²'],
-      ex: { q: 'একটি মই দেয়াল থেকে 6 মিটার দূরে রেখে দেয়ালের 8 মিটার উচ্চতায় পৌঁছায়। মইয়ের দৈর্ঘ্য কত?', steps: ['c² = 6² + 8² = 36 + 64 = 100', 'c = √100 = <b>10 মিটার</b>'] },
-      cap: 'প্রতিটি বর্গের ছোট ঘরগুলো গুনে দেখো।' },
-    { id: 'l-sq', c: 8, ch: 'বীজগণিতীয় সূত্রাবলি ও প্রয়োগ', title: '(a + b)² সূত্রটি ছবিতে', vis: 'square', practice: 'c8-ident',
-      outcomes: ['(a + b)² সূত্রটি জ্যামিতিকভাবে ব্যাখ্যা করতে পারবে।', 'বীজগণিতীয় সূত্র প্রয়োগ করে মান নির্ণয় করতে পারবে।'],
-      intro: '(a + b) বাহুবিশিষ্ট একটি বর্গকে চার টুকরো করা যায়: একটি a² বর্গ, একটি b² বর্গ এবং দুটি ab আয়তক্ষেত্র। চার টুকরোর ক্ষেত্রফল যোগ করলেই পাই (a + b)² = a² + 2ab + b²।',
-      points: ['(a + b)² = a² + 2ab + b²', '(a − b)² = a² − 2ab + b²', 'a² − b² = (a + b)(a − b)', 'a² + b² = (a + b)² − 2ab'],
-      ex: { q: 'a + b = 7 এবং ab = 10 হলে a² + b² কত?', steps: ['a² + b² = (a + b)² − 2ab', '= 7² − 2 × 10', '= 49 − 20 = <b>29</b>'] },
-      cap: 'বড় বর্গটি চারটি টুকরো দিয়ে তৈরি।' },
-    { id: 'l-int8', c: 8, ch: 'মুনাফা', title: 'সরল মুনাফা বনাম চক্রবৃদ্ধি মুনাফা', vis: 'interest', practice: 'c8-ci',
-      outcomes: ['সরল ও চক্রবৃদ্ধি মুনাফার পার্থক্য বলতে পারবে।', 'সূত্র ব্যবহার করে মুনাফা ও মূলধন নির্ণয় করতে পারবে।'],
-      intro: 'সরল মুনাফায় প্রতি বছর শুধু আসলের ওপর মুনাফা হয়। চক্রবৃদ্ধি মুনাফায় প্রতি বছরের মুনাফা আসলের সাথে যোগ হয়, ফলে পরের বছর তার ওপরও মুনাফা হয়। তাই সময় যত যায়, চক্রবৃদ্ধিতে টাকা তত দ্রুত বাড়ে।',
-      points: ['সরল মুনাফা I = (P × r × n) ÷ 100', 'সবৃদ্ধিমূল = আসল + মুনাফা', 'চক্রবৃদ্ধি মূলধন C = P(1 + r/100)ⁿ', 'চক্রবৃদ্ধি মুনাফা = C − P'],
-      ex: { q: '10,000 টাকার 10% হারে 2 বছরের সরল ও চক্রবৃদ্ধি মুনাফা কত?', steps: ['সরল: 10000 × 10 × 2 ÷ 100 = <b>2,000 টাকা</b>', 'চক্রবৃদ্ধি মূলধন: 10000 × (1.1)² = 12,100 টাকা', 'চক্রবৃদ্ধি মুনাফা: 12,100 − 10,000 = <b>2,100 টাকা</b>', 'পার্থক্য 100 টাকা: প্রথম বছরের মুনাফার ওপর পাওয়া মুনাফা।'] },
-      cap: '10,000 টাকা, বার্ষিক 10% হারে প্রতি বছরের মোট মুনাফা।' },
-    { id: 'l-quad', c: 9, ch: 'এক চলকবিশিষ্ট সমীকরণ', title: 'দ্বিঘাত সমীকরণ ও লেখচিত্র', vis: 'quad', practice: 'c9-quad',
-      outcomes: ['দ্বিঘাত সমীকরণকে উৎপাদকে বিশ্লেষণ করে সমাধান করতে পারবে।', 'লেখচিত্রে সমীকরণের মূল চিহ্নিত করতে পারবে।'],
-      intro: 'ax² + bx + c = 0 আকারের সমীকরণকে দ্বিঘাত সমীকরণ বলে। y = ax² + bx + c এর লেখচিত্র একটি পরাবৃত্ত। পরাবৃত্তটি x-অক্ষকে যে বিন্দুগুলোতে ছেদ করে, সেগুলোই সমীকরণের মূল।',
-      points: ['উৎপাদকে বিশ্লেষণ (a = 1 হলে): গুণফল c ও যোগফল b এমন দুটি সংখ্যা খোঁজো।', 'সূত্র: x = [−b ± √(b² − 4ac)] ÷ 2a', 'নিশ্চায়ক b² − 4ac > 0 হলে দুটি বাস্তব মূল।', 'b² − 4ac < 0 হলে লেখচিত্র x-অক্ষকে ছেদ করে না।'],
-      ex: { q: 'x² − 5x + 6 = 0 সমাধান করো।', steps: ['গুণফল 6 ও যোগফল −5: সংখ্যা দুটি −2 ও −3', '(x − 2)(x − 3) = 0', 'x = <b>2</b> অথবা x = <b>3</b>', 'লেখচিত্রে পরাবৃত্তটি x-অক্ষকে 2 ও 3 বিন্দুতে ছেদ করে।'] },
-      cap: '' },
-    { id: 'l-trig', c: 9, ch: 'ত্রিকোণমিতিক অনুপাত', title: 'ত্রিকোণমিতিক অনুপাত', vis: 'trig', practice: 'c9-trig',
-      outcomes: ['সমকোণী ত্রিভুজে লম্ব, ভূমি ও অতিভুজ চিহ্নিত করতে পারবে।', 'sin, cos ও tan অনুপাত নির্ণয় করতে পারবে।'],
-      intro: 'সমকোণী ত্রিভুজে একটি সূক্ষ্মকোণ θ এর সাপেক্ষে বাহুগুলোর নাম: θ এর বিপরীত বাহু লম্ব, θ সংলগ্ন বাহু ভূমি, আর সমকোণের বিপরীত বাহু অতিভুজ। কোণ বদলালে বাহুগুলোর অনুপাতও বদলায়। স্লাইডার সরিয়ে দেখো।',
-      points: ['sin θ = লম্ব ÷ অতিভুজ', 'cos θ = ভূমি ÷ অতিভুজ', 'tan θ = লম্ব ÷ ভূমি = sin θ ÷ cos θ', 'sin²θ + cos²θ = 1'],
-      ex: { q: 'sin 30° + cos 60° এর মান কত?', steps: [`sin 30° = ${Fr(1, 2)}`, `cos 60° = ${Fr(1, 2)}`, `যোগফল = ${Fr(1, 2)} + ${Fr(1, 2)} = <b>1</b>`] },
-      cap: '' },
-    { id: 'l-ap', c: 9, ch: 'সসীম ধারা', title: 'সমান্তর ধারার সমষ্টি', vis: 'series', practice: 'c9-apsum',
-      outcomes: ['সমান্তর ধারার সাধারণ অন্তর নির্ণয় করতে পারবে।', 'সমান্তর ধারার n পদের সমষ্টি নির্ণয় করতে পারবে।'],
-      intro: '1 + 2 + 3 + … + 10 যোগ করার একটি সুন্দর কৌশল আছে। ধারাটিকে উল্টো করে আরেকবার বসালে প্রতিটি কলামের উচ্চতা হয় 11, আর কলাম আছে 10টি। তাই দুই ধারার মোট 10 × 11 = 110, আর আসল সমষ্টি তার অর্ধেক, 55।',
-      points: ['সাধারণ অন্তর d = যেকোনো পদ − তার আগের পদ', 'n-তম পদ = a + (n − 1)d', 'প্রথম n পদের সমষ্টি Sₙ = n/2 × [2a + (n − 1)d]', 'অথবা Sₙ = n/2 × (প্রথম পদ + শেষ পদ)'],
-      ex: { q: '3 + 7 + 11 + … ধারাটির প্রথম 10টি পদের সমষ্টি কত?', steps: ['a = 3, d = 4, n = 10', 'S = 10/2 × [2 × 3 + 9 × 4]', '= 5 × (6 + 36) = 5 × 42 = <b>210</b>'] },
-      cap: 'সবুজ ধারা আর উল্টো করে বসানো হলুদ ধারা মিলে একটি আয়তক্ষেত্র।' },
-    { id: 'l-log', c: 9, ch: 'সূচক ও লগারিদম', title: 'লগারিদম মানে কতবার গুণ', vis: 'log', practice: 'c9-log',
-      outcomes: ['সূচক ও লগারিদমের সম্পর্ক ব্যাখ্যা করতে পারবে।', 'লগারিদমের মান নির্ণয় করতে পারবে।'],
-      intro: '2 কে বারবার গুণ করলে পাই 2, 4, 8, 16, 32…। “2 কে কতবার গুণ করলে 32 হয়?” এই প্রশ্নের উত্তরই লগারিদম: log₂ 32 = 5, কারণ 2⁵ = 32।',
-      points: ['aˣ = N হলে logₐ N = x', 'logₐ (MN) = logₐ M + logₐ N', 'logₐ (Mʳ) = r logₐ M', 'logₐ a = 1 এবং logₐ 1 = 0'],
-      ex: { q: 'log₃ 81 এর মান নির্ণয় করো।', steps: ['81 = 3 × 3 × 3 × 3 = 3⁴', 'log₃ 3⁴ = 4 log₃ 3 = 4 × 1 = <b>4</b>'] },
-      cap: 'প্রতিটি সারিতে বর্গের সংখ্যা দ্বিগুণ হয়।' },
-  ];
-
-  // ---------- lesson visuals ----------
-  const NS = 'http://www.w3.org/2000/svg';
-  const C = { green: '#006A4E', red: '#F42A41', tur: '#E3A82B', ink: '#10251D', muted: '#56695F', line: '#DCE6DE', paper: '#F4F7F2' };
-  let runId = 0;
-  const VIS = {
-    fraction(stage, cap) {
-      const exs = [[1, 2, 1, 3], [1, 4, 2, 3], [2, 5, 1, 2], [3, 4, 1, 6]]; let i = 0;
-      return { async play(my) {
-        const [a, b, c, d] = exs[i++ % exs.length], Lc = lcm(b, d), W = 400, x0 = 60, H = 46;
-        const row = (y, n, den, col, id) => { let s = `<rect x="${x0}" y="${y}" width="${W}" height="${H}" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`;
-          for (let k = 0; k < n; k++) s += `<rect x="${x0 + k * W / den}" y="${y}" width="${W / den}" height="${H}" fill="${col}"/>`;
-          for (let k = 1; k < den; k++) s += `<line x1="${x0 + k * W / den}" y1="${y}" x2="${x0 + k * W / den}" y2="${y + H}" stroke="${C.ink}" stroke-width="2"/>`;
-          for (let k = 1; k < Lc; k++) if ((k * den) % Lc) s += `<line class="fine-${id}" x1="${x0 + k * W / Lc}" y1="${y}" x2="${x0 + k * W / Lc}" y2="${y + H}" stroke="${C.ink}" stroke-dasharray="4 4" opacity="0"/>`;
-          return s; };
-        const an = a * Lc / b, cn = c * Lc / d;
-        let sum = `<rect x="${x0}" y="230" width="${W}" height="${H}" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`;
-        for (let k = 0; k < an + cn; k++) sum += `<rect class="sc" x="${x0 + k * W / Lc}" y="230" width="${W / Lc}" height="${H}" fill="${k < an ? C.green : C.tur}" opacity="0"/>`;
-        for (let k = 1; k < Lc; k++) sum += `<line x1="${x0 + k * W / Lc}" y1="230" x2="${x0 + k * W / Lc}" y2="276" stroke="${C.ink}" stroke-width="1.5"/>`;
-        stage.innerHTML = `<svg viewBox="0 0 480 300" role="img" aria-label="ভগ্নাংশ যোগের ছবি">
-          <text x="${x0}" y="28" font-size="20" font-weight="700" fill="${C.ink}" id="fa">${bn(a)}/${bn(b)}</text>${row(36, a, b, C.green, 'a')}
-          <text x="${x0}" y="128" font-size="20" font-weight="700" fill="${C.ink}" id="fb">${bn(c)}/${bn(d)}</text>${row(136, c, d, C.tur, 'b')}
-          <text x="${x0}" y="222" font-size="20" font-weight="700" fill="${C.ink}" id="fs">যোগফল</text>${sum}</svg>`;
-        cap.textContent = `${bn(b)} ও ${bn(d)} এর ল.সা.গু. ${bn(Lc)}। তাই দুটি দণ্ডকেই ${bn(Lc)} সমান ভাগে ভাগ করি।`;
-        await sleep(900); if (my !== runId) return;
-        stage.querySelectorAll('[class^=fine]').forEach(l => anim(l, [{ opacity: 0 }, { opacity: 1 }], 500));
-        stage.querySelector('#fa').textContent = `${bn(a)}/${bn(b)} = ${bn(an)}/${bn(Lc)}`;
-        stage.querySelector('#fb').textContent = `${bn(c)}/${bn(d)} = ${bn(cn)}/${bn(Lc)}`;
-        await sleep(1100); if (my !== runId) return;
-        stage.querySelectorAll('.sc').forEach((r, k) => anim(r, [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], 350, k * 140));
-        await sleep((an + cn) * 140 + 400); if (my !== runId) return;
-        const g = gcd(an + cn, Lc);
-        stage.querySelector('#fs').textContent = `যোগফল = ${bn(an + cn)}/${bn(Lc)}` + (g > 1 ? ` = ${bn((an + cn) / g)}/${bn(Lc / g)}` : '');
-        cap.textContent = `${bn(an)}টি সবুজ আর ${bn(cn)}টি হলুদ ভাগ মিলে ${bn(an + cn)}টি ভাগ।`;
-      } };
-    },
-    numberline(stage, cap) {
-      const exs = [[-3, 5, -2], [4, -6, 3], [-2, -3, -1]]; let i = 0;
-      return { async play(my) {
-        const [a, b, c] = exs[i++ % exs.length], X = v => 40 + (v + 8) * 25, Y = 170;
-        let t = ''; for (let v = -8; v <= 8; v++) t += `<line x1="${X(v)}" y1="${Y - 7}" x2="${X(v)}" y2="${Y + 7}" stroke="${C.ink}" stroke-width="${v === 0 ? 3 : 1.5}"/><text x="${X(v)}" y="${Y + 28}" text-anchor="middle" font-size="14" fill="${v === 0 ? C.ink : C.muted}">${bn(sgn(v))}</text>`;
-        const p1 = a + b, p2 = p1 - c;
-        const arc = (x1, x2, col, id, lab) => `<path id="${id}" d="M${X(x1)} ${Y} Q ${(X(x1) + X(x2)) / 2} ${Y - 70} ${X(x2)} ${Y}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/><text id="${id}t" x="${(X(x1) + X(x2)) / 2}" y="${Y - 44}" text-anchor="middle" font-size="17" font-weight="700" fill="${col}" opacity="0">${lab}</text>`;
-        stage.innerHTML = `<svg viewBox="0 0 480 230" role="img" aria-label="সংখ্যারেখা">
-          <text x="240" y="30" text-anchor="middle" font-size="22" font-weight="700" fill="${C.ink}" id="nl-eq">${bn(neg(a))} + ${bn(neg(b))} − ${bn(neg(c))}</text>
-          <line x1="25" y1="${Y}" x2="455" y2="${Y}" stroke="${C.ink}" stroke-width="2"/>${t}
-          ${arc(a, p1, b >= 0 ? C.green : C.red, 'j1', (b >= 0 ? '+' : '−') + bn(Math.abs(b)))}
-          ${arc(p1, p2, -c >= 0 ? C.green : C.red, 'j2', `− ${bn(neg(c))}`)}
-          <circle id="dot" cx="0" cy="${Y}" r="9" fill="${C.red}"/></svg>`;
-        const dot = stage.querySelector('#dot');
-        [stage.querySelector('#j1'), stage.querySelector('#j2')].forEach(p => { const len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
-        anim(dot, [{ transform: `translate(${X(a)}px,0)` }, { transform: `translate(${X(a)}px,0)` }], 10);
-        cap.textContent = `${bn(sgn(a))} থেকে শুরু করি।`;
-        const hop = async (from, to, id, txt) => {
-          const p = stage.querySelector('#' + id), len = p.getTotalLength();
-          anim(p, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], 800);
-          anim(dot, [{ transform: `translate(${X(from)}px,0)` }, { transform: `translate(${(X(from) + X(to)) / 2}px,-36px)` }, { transform: `translate(${X(to)}px,0)` }], 800);
-          anim(stage.querySelector('#' + id + 't'), [{ opacity: 0 }, { opacity: 1 }], 400, 400);
-          cap.textContent = txt; await sleep(1100);
-        };
-        await sleep(800); if (my !== runId) return;
-        await hop(a, p1, 'j1', `${b >= 0 ? '+' : ''}${bn(sgn(b))}: ${bn(Math.abs(b))} ঘর ${b >= 0 ? 'ডানে' : 'বামে'} গিয়ে পাই ${bn(sgn(p1))}।`); if (my !== runId) return;
-        await hop(p1, p2, 'j2', `− ${bn(neg(c))} মানে ${-c >= 0 ? `+ ${bn(-c)}: ${bn(-c)} ঘর ডানে` : `${bn(c)} ঘর বামে`} গিয়ে পাই ${bn(sgn(p2))}।`); if (my !== runId) return;
-        stage.querySelector('#nl-eq').textContent += ` = ${bn(sgn(p2))}`;
-      } };
-    },
-    multiples(stage, cap) {
-      const exs = [[4, 6], [6, 8], [3, 5], [9, 12]]; let i = 0;
-      return { async play(my) {
-        const [a, b] = exs[i++ % exs.length], Lc = lcm(a, b), G = gcd(a, b);
-        const count = n => Math.min(12, Lc / n + 2);
-        const row = n => `<div class="mrow"><span class="lbl">${bn(n)} এর গুণিতক:</span>${Array.from({ length: count(n) }, (_, k) => `<span class="mchip" data-v="${n * (k + 1)}" style="opacity:0">${bn(n * (k + 1))}</span>`).join('')}</div>`;
-        stage.innerHTML = `<div style="width:100%">${row(a)}${row(b)}<p class="vres" id="mres"></p></div>`;
-        cap.textContent = 'দুই সংখ্যার গুণিতকগুলো একে একে লিখি।';
-        const chips = [...stage.querySelectorAll('.mchip')];
-        chips.forEach((ch, k) => anim(ch, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], 300, k * 90));
-        await sleep(chips.length * 90 + 500); if (my !== runId) return;
-        const vals = v => chips.filter(ch => +ch.dataset.v === v);
-        chips.forEach(ch => { const v = +ch.dataset.v; if (v % a === 0 && v % b === 0) ch.classList.add('common'); });
-        cap.textContent = 'হলুদ ঘরগুলো দুই সারিতেই আছে: এগুলো সাধারণ গুণিতক।';
-        await sleep(1200); if (my !== runId) return;
-        vals(Lc).forEach(ch => { ch.classList.add('lcm'); anim(ch, [{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 600); });
-        stage.querySelector('#mres').textContent = `ল.সা.গু. = ${bn(Lc)},  গ.সা.গু. = (${bn(a)} × ${bn(b)}) ÷ ${bn(Lc)} = ${bn(G)}`;
-        cap.textContent = 'প্রথম সাধারণ গুণিতকটিই লঘিষ্ঠ সাধারণ গুণিতক।';
-      } };
-    },
-    percent(stage, cap, ctrl) {
-      stage.innerHTML = `<div class="pgrid" id="pg">${'<i></i>'.repeat(100)}</div><p class="vres" id="pres"></p>`;
-      ctrl.insertAdjacentHTML('afterbegin', `<label for="pslide" style="font-weight:700">শতকরা</label><input id="pslide" type="range" min="0" max="100" value="25">`);
-      const cells = [...stage.querySelectorAll('#pg i')], sl = ctrl.querySelector('#pslide');
-      const show = p => { cells.forEach((c, k) => c.classList.toggle('on', k < p)); stage.querySelector('#pres').textContent = `${bn(p)}% = ${bn(p)}/১০০`; cap.textContent = `১০০টি ঘরের মধ্যে ${bn(p)}টি রং করা। তাই ৮০০ টাকার ${bn(p)}% = ${bn(fmt(800 * p / 100))} টাকা।`; };
-      sl.addEventListener('input', () => { runId++; show(+sl.value); });
-      return { async play(my) {
-        const target = pick([25, 40, 75, 12, 60]); sl.value = target;
-        for (let p = 0; p <= target; p++) { if (my !== runId) return; show(p); await sleep(28); }
-      } };
-    },
-    balance(stage, cap) {
-      const exs = [[2, 3, 11], [3, 2, 14], [4, 1, 9]]; let i = 0;
-      return { async play(my) {
-        const [a, b, c] = exs[i++ % exs.length], x = (c - b) / a;
-        stage.innerHTML = `<div class="bal"><p class="vres" id="beq">${bn(a)}x + ${bn(b)} = ${bn(c)}</p>
-          <div class="pans"><div class="pan" id="lp">${'<span class="xbox">x</span>'.repeat(a)}${'<span class="unit lu">১</span>'.repeat(b)}</div><div class="pan" id="rp">${Array.from({ length: c }, () => '<span class="unit ru">১</span>').join('')}</div></div>
-          <div class="beam"></div><div class="fulcrum"></div></div>`;
-        cap.textContent = 'বাম পাল্লা আর ডান পাল্লা সমান ভারী।';
-        await sleep(1300); if (my !== runId) return;
-        const lu = [...stage.querySelectorAll('.lu')], ru = [...stage.querySelectorAll('.ru')];
-        lu.forEach(u => u.classList.add('rm')); ru.slice(0, b).forEach(u => u.classList.add('rm'));
-        cap.textContent = `দুই পাশ থেকেই ${bn(b)}টি করে একক সরাই।`;
-        await sleep(900); if (my !== runId) return;
-        lu.forEach(u => u.classList.add('gone')); ru.slice(0, b).forEach(u => u.classList.add('gone'));
-        await sleep(600); if (my !== runId) return;
-        lu.forEach(u => u.remove()); ru.slice(0, b).forEach(u => u.remove());
-        stage.querySelector('#beq').textContent = `${bn(a)}x = ${bn(c - b)}`;
-        await sleep(900); if (my !== runId) return;
-        ru.slice(b).forEach((u, k) => u.classList.add('g' + Math.floor(k / x)));
-        cap.textContent = `ডান পাশের ${bn(c - b)}টি একককে ${bn(a)}টি সমান দলে ভাগ করি: প্রতিটি x এর সমান ${bn(x)}টি।`;
-        await sleep(1200); if (my !== runId) return;
-        stage.querySelector('#beq').textContent = `x = ${bn(c - b)} ÷ ${bn(a)} = ${bn(x)}`;
-      } };
-    },
-    triangle(stage, cap) {
-      return { async play(my) {
-        const A = [70, 250], B = [410, 250], Cp = [ri(150, 330), ri(55, 95)];
-        const ang = (p, q) => Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI;
-        const interior = (P, Q, R) => { let d1 = ang(P, Q), d2 = ang(P, R); let sw = ((d2 - d1) % 360 + 360) % 360; if (sw > 180) { [d1, d2] = [d2, d1]; sw = 360 - sw; } return { start: d1, sw }; };
-        const iA = interior(A, B, Cp), iB = interior(B, Cp, A), iC = interior(Cp, A, B);
-        const R = 42, wedge = (sw, col) => { const e = sw * Math.PI / 180; return `<path d="M0 0 L ${R} 0 A ${R} ${R} 0 0 0 ${R * Math.cos(e)} ${-R * Math.sin(e)} Z" fill="${col}" stroke="#fff" stroke-width="1.5"/>`; };
-        const P = [240, 315];
-        const items = [[iA, A, C.green, 'A'], [iC, Cp, C.tur, 'C'], [iB, B, C.red, 'B']];
-        let acc = 0; const targets = items.map(([it]) => { const t = acc; acc += it.sw; return t; });
-        stage.innerHTML = `<svg viewBox="0 0 480 340" role="img" aria-label="ত্রিভুজের কোণ">
-          <polygon points="${A} ${B} ${Cp}" fill="${C.paper}" stroke="${C.ink}" stroke-width="2.5"/>
-          <line x1="90" y1="${P[1]}" x2="390" y2="${P[1]}" stroke="${C.ink}" stroke-width="2" stroke-dasharray="6 5" opacity=".5"/>
-          ${items.map(([it, v, col], k) => `<g class="wd" data-k="${k}" style="transform:translate(${v[0]}px,${v[1]}px) rotate(${-it.start}deg)">${wedge(it.sw, col)}</g>`).join('')}
-          <text x="${A[0] - 22}" y="${A[1] + 6}" font-weight="700" font-size="18">A</text><text x="${B[0] + 10}" y="${B[1] + 6}" font-weight="700" font-size="18">B</text><text x="${Cp[0] - 6}" y="${Cp[1] - 12}" font-weight="700" font-size="18">C</text>
-          <text id="tsum" x="240" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="${C.ink}">∠A = ${bn(Math.round(iA.sw))}°, ∠B = ${bn(Math.round(iB.sw))}°, ∠C = ${bn(Math.round(iC.sw))}°</text></svg>`;
-        cap.textContent = 'ত্রিভুজের তিনটি কোণ তিন রঙে।';
-        await sleep(1200); if (my !== runId) return;
-        stage.querySelectorAll('.wd').forEach((g, k) => { const [it, v] = items[k];
-          anim(g, [{ transform: `translate(${v[0]}px,${v[1]}px) rotate(${-it.start}deg)` }, { transform: `translate(${P[0]}px,${P[1]}px) rotate(${-targets[k]}deg)` }], 1100, k * 500); });
-        cap.textContent = 'কোণগুলোকে কেটে একটি বিন্দুতে পাশাপাশি বসাই…';
-        await sleep(2700); if (my !== runId) return;
-        stage.querySelector('#tsum').textContent = `${bn(Math.round(iA.sw))}° + ${bn(Math.round(iC.sw))}° + ${bn(Math.round(iB.sw))}° = ১৮০°`;
-        cap.textContent = 'তিনটি কোণ মিলে একটি সরলকোণ (১৮০°) তৈরি করেছে।';
-      } };
-    },
-    ratio(stage, cap) {
-      const exs = [[3, 2, 20], [1, 3, 16], [2, 5, 21]]; let i = 0;
-      return { async play(my) {
-        const [a, b, N] = exs[i++ % exs.length], W = Math.min(460, stage.clientWidth || 460);
-        stage.innerHTML = `<div class="rstage" id="rs"><div class="rbox" style="left:0"><span>রিনা: <b id="ra">০</b></span></div><div class="rbox" style="right:0"><span>করিম: <b id="rb">০</b></span></div></div><p class="vres" id="rres">অনুপাত ${bn(a)} : ${bn(b)}</p>`;
-        const rs = stage.querySelector('#rs'), bw = W * .47;
-        const dots = Array.from({ length: N }, (_, k) => { const d = document.createElement('span'); d.className = 'rdot'; d.style.left = (W / 2 - 110 + (k % 10) * 22) + 'px'; d.style.top = (10 + Math.floor(k / 10) * 22) + 'px'; rs.appendChild(d); return d; });
-        cap.textContent = `${bn(N)}টি চকলেট ${bn(a)} : ${bn(b)} অনুপাতে ভাগ করব। প্রতি দফায় রিনা ${bn(a)}টি, করিম ${bn(b)}টি।`;
-        await sleep(1000); let la = 0, lb = 0, k = 0;
-        while (k < N) {
-          if (my !== runId) return;
-          for (let j = 0; j < a; j++, k++) { const d = dots[k]; d.classList.add('l'); d.style.left = (10 + (la % 8) * 22) + 'px'; d.style.top = (175 + Math.floor(la / 8) * 22) + 'px'; la++; }
-          for (let j = 0; j < b; j++, k++) { const d = dots[k]; d.classList.add('r'); d.style.left = (W - bw + 10 + (lb % 8) * 22) + 'px'; d.style.top = (175 + Math.floor(lb / 8) * 22) + 'px'; lb++; }
-          stage.querySelector('#ra').textContent = bn(la); stage.querySelector('#rb').textContent = bn(lb);
-          await sleep(650);
-        }
-        stage.querySelector('#rres').textContent = `রিনা ${bn(la)}টি, করিম ${bn(lb)}টি (মোট ${bn(N)}টি)`;
-        cap.textContent = `মোট ${bn(N / (a + b))} দফায় ভাগ হলো, তাই এক অংশ = ${bn(N / (a + b))}টি।`;
-      } };
-    },
-    pyth(stage, cap) {
-      return { async play(my) {
-        const u = 26, O = [160, 220], P1 = [160, 220 - 3 * u], P2 = [160 + 4 * u, 220], v = [4 * u, 3 * u], n = [3 * u, -4 * u];
-        let gb = '', ga = '', gc = '';
-        for (let k = 1; k < 3; k++) gb += `<line x1="${160 - k * u}" y1="${220 - 3 * u}" x2="${160 - k * u}" y2="220" /><line x1="${160 - 3 * u}" y1="${220 - k * u}" x2="160" y2="${220 - k * u}" />`;
-        for (let k = 1; k < 4; k++) ga += `<line x1="${160 + k * u}" y1="220" x2="${160 + k * u}" y2="${220 + 4 * u}" /><line x1="160" y1="${220 + k * u}" x2="${160 + 4 * u}" y2="${220 + k * u}" />`;
-        for (let k = 1; k < 5; k++) { const p = [P1[0] + v[0] * k / 5, P1[1] + v[1] * k / 5], q = [P1[0] + n[0] * k / 5, P1[1] + n[1] * k / 5]; gc += `<line x1="${p[0]}" y1="${p[1]}" x2="${p[0] + n[0]}" y2="${p[1] + n[1]}" /><line x1="${q[0]}" y1="${q[1]}" x2="${q[0] + v[0]}" y2="${q[1] + v[1]}" />`; }
-        const hyp = [P1, P2, [P2[0] + n[0], P2[1] + n[1]], [P1[0] + n[0], P1[1] + n[1]]].map(p => p.join(',')).join(' ');
-        stage.innerHTML = `<svg viewBox="40 20 400 320" role="img" aria-label="পিথাগোরাসের উপপাদ্য">
-          <g class="sqb" opacity="0"><rect x="${160 - 3 * u}" y="${220 - 3 * u}" width="${3 * u}" height="${3 * u}" fill="#F6C9CF" stroke="${C.red}" stroke-width="2"/><g stroke="${C.red}" stroke-width=".8">${gb}</g><text x="${160 - 1.5 * u}" y="${220 - 1.3 * u}" text-anchor="middle" font-size="17" font-weight="700">a² = ৯</text></g>
-          <g class="sqa" opacity="0"><rect x="160" y="220" width="${4 * u}" height="${4 * u}" fill="#F4DB9C" stroke="${C.tur}" stroke-width="2"/><g stroke="#B7841A" stroke-width=".8">${ga}</g><text x="${160 + 2 * u}" y="${220 + 2.2 * u}" text-anchor="middle" font-size="17" font-weight="700">b² = ১৬</text></g>
-          <g class="sqc" opacity="0"><polygon points="${hyp}" fill="#BFE0D2" stroke="${C.green}" stroke-width="2"/><g stroke="${C.green}" stroke-width=".8">${gc}</g><text x="${(P1[0] + P2[0] + n[0]) / 2}" y="${(P1[1] + P2[1] + n[1]) / 2 + 6}" text-anchor="middle" font-size="18" font-weight="700">c² = ২৫</text></g>
-          <polygon points="${O} ${P1} ${P2}" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
-          <polyline points="160,${220 - 14} 174,${220 - 14} 174,220" fill="none" stroke="${C.ink}" stroke-width="1.5"/>
-          <text x="168" y="${220 - 1.1 * u}" font-size="16" font-weight="700">a = ৩</text><text x="${160 + 2 * u}" y="212" text-anchor="middle" font-size="16" font-weight="700">b = ৪</text><text x="${160 + 2.3 * u}" y="${220 - 1.9 * u}" font-size="16" font-weight="700">c = ৫</text>
-          <text id="peq" x="430" y="330" text-anchor="end" font-size="20" font-weight="800" fill="${C.green}"></text></svg>`;
-        cap.textContent = 'একটি সমকোণী ত্রিভুজ, যার বাহু ৩, ৪ ও ৫।';
-        const show = async (cls, txt) => { await sleep(900); if (my !== runId) return false; anim(stage.querySelector('.' + cls), [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], 700); cap.textContent = txt; return true; };
-        if (!await show('sqb', 'লম্বের ওপর বর্গ: ৩ × ৩ = ৯টি ঘর।')) return;
-        if (!await show('sqa', 'ভূমির ওপর বর্গ: ৪ × ৪ = ১৬টি ঘর।')) return;
-        if (!await show('sqc', 'অতিভুজের ওপর বর্গ: ৫ × ৫ = ২৫টি ঘর।')) return;
-        await sleep(900); if (my !== runId) return;
-        stage.querySelector('#peq').textContent = '৯ + ১৬ = ২৫';
-        cap.textContent = 'ছোট দুই বর্গের ঘর মিলিয়ে ঠিক বড় বর্গের সমান: a² + b² = c²';
-      } };
-    },
-    square(stage, cap) {
-      return { async play(my) {
-        const x = 60, y = 40, a = 180, b = 110;
-        const piece = (cls, px, py, w, h, col, lab, dx, dy) => `<g class="pc ${cls}" data-dx="${dx}" data-dy="${dy}" opacity="0"><rect x="${px}" y="${py}" width="${w}" height="${h}" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${px + w / 2}" y="${py + h / 2 + 8}" text-anchor="middle" font-size="24" font-weight="800" fill="${C.ink}">${lab}</text></g>`;
-        stage.innerHTML = `<svg viewBox="0 0 400 360" role="img" aria-label="(a+b)² এর ক্ষেত্রফল মডেল">
-          <rect x="${x}" y="${y}" width="${a + b}" height="${a + b}" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="6 5"/>
-          ${piece('p1', x, y, a, a, '#9ED3BE', 'a²', -40, -30)}${piece('p2', x + a, y, b, a, '#F4DB9C', 'ab', 40, -30)}${piece('p3', x, y + a, a, b, '#F4DB9C', 'ab', -40, 30)}${piece('p4', x + a, y + a, b, b, '#F6C9CF', 'b²', 40, 30)}
-          <text x="${x + a / 2}" y="${y - 10}" text-anchor="middle" font-size="18" font-weight="700">a</text><text x="${x + a + b / 2}" y="${y - 10}" text-anchor="middle" font-size="18" font-weight="700">b</text>
-          <text x="${x - 14}" y="${y + a / 2}" text-anchor="middle" font-size="18" font-weight="700">a</text><text x="${x - 14}" y="${y + a + b / 2}" text-anchor="middle" font-size="18" font-weight="700">b</text>
-        </svg><p class="vres" id="sqeq">(a + b)² = ?</p>`;
-        cap.textContent = '(a + b) বাহুর একটি বর্গ।';
-        const labels = ['a²', 'a² + ab', 'a² + ab + ab', 'a² + ab + ab + b²'];
-        const pcs = [...stage.querySelectorAll('.pc')];
-        for (let k = 0; k < 4; k++) {
-          await sleep(850); if (my !== runId) return;
-          const g = pcs[k]; anim(g, [{ opacity: 0, transform: `translate(${g.dataset.dx}px,${g.dataset.dy}px)` }, { opacity: 1, transform: 'none' }], 650);
-          stage.querySelector('#sqeq').textContent = '(a + b)² = ' + labels[k];
-        }
-        await sleep(900); if (my !== runId) return;
-        stage.querySelector('#sqeq').textContent = '(a + b)² = a² + ২ab + b²';
-        cap.textContent = 'দুটি ab টুকরো একসাথে ২ab।';
-      } };
-    },
-    interest(stage, cap) {
-      return { async play(my) {
-        const yrs = [0, 1, 2, 3, 4, 5], si = yrs.map(n => 1000 * n), ci = yrs.map(n => Math.round(10000 * 1.1 ** n - 10000));
-        const base = 280, H = 210, max = 7000, bw = 26, gx = k => 70 + k * 68;
-        let s = '';
-        for (let v = 0; v <= 6000; v += 2000) s += `<line x1="50" y1="${base - v / max * H}" x2="470" y2="${base - v / max * H}" stroke="${C.line}"/><text x="44" y="${base - v / max * H + 5}" text-anchor="end" font-size="12" fill="${C.muted}">${bn(fmt(v))}</text>`;
-        yrs.forEach((n, k) => {
-          s += `<rect class="bs" x="${gx(k)}" y="${base - si[k] / max * H}" width="${bw}" height="${si[k] / max * H}" fill="${C.green}" style="transform-box:fill-box;transform-origin:bottom"/>`;
-          s += `<rect class="bc" x="${gx(k) + bw + 3}" y="${base - ci[k] / max * H}" width="${bw}" height="${ci[k] / max * H}" fill="${C.tur}" style="transform-box:fill-box;transform-origin:bottom"/>`;
-          s += `<text x="${gx(k) + bw}" y="${base + 20}" text-anchor="middle" font-size="13" fill="${C.ink}">${bn(n)} বছর</text>`;
-        });
-        stage.innerHTML = `<svg viewBox="0 0 480 320" role="img" aria-label="সরল ও চক্রবৃদ্ধি মুনাফার তুলনা">${s}
-          <line x1="50" y1="${base}" x2="470" y2="${base}" stroke="${C.ink}" stroke-width="2"/>
-          <rect x="70" y="18" width="14" height="14" fill="${C.green}"/><text x="90" y="30" font-size="14">সরল মুনাফা</text>
-          <rect x="200" y="18" width="14" height="14" fill="${C.tur}"/><text x="220" y="30" font-size="14">চক্রবৃদ্ধি মুনাফা</text>
-          <text id="ival" x="470" y="58" text-anchor="end" font-size="15" font-weight="700" fill="${C.ink}"></text></svg>`;
-        const bs = [...stage.querySelectorAll('.bs')], bc = [...stage.querySelectorAll('.bc')];
-        for (let k = 0; k < 6; k++) {
-          if (my !== runId) return;
-          anim(bs[k], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 500); anim(bc[k], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 500, 150);
-          stage.querySelector('#ival').textContent = `${bn(k)} বছরে: সরল ${bn(fmt(si[k]))}, চক্রবৃদ্ধি ${bn(fmt(ci[k]))} টাকা`;
-          cap.textContent = k < 2 ? 'প্রথম বছরে দুটো সমান।' : `পার্থক্য বাড়ছে: ${bn(fmt(ci[k] - si[k]))} টাকা।`;
-          await sleep(750);
-        }
-        cap.textContent = `৫ বছরে চক্রবৃদ্ধিতে ${bn(fmt(ci[5] - si[5]))} টাকা বেশি, কারণ মুনাফার ওপরও মুনাফা হয়।`;
-      } };
-    },
-    quad(stage, cap, ctrl) {
-      const exs = [[2, 3], [-1, 3], [1, 4], [-3, 1]]; let i = 0, cur = exs[0];
-      ctrl.insertAdjacentHTML('beforeend', '<button class="btn btn-quiet" type="button" id="to-graph">লেখচিত্র যন্ত্রে খোলো</button>');
-      ctrl.querySelector('#to-graph').addEventListener('click', () => { const [p, q] = cur; $('ga').value = 1; $('gb').value = -(p + q); $('gc').value = p * q; drawGraph(); $('tools').scrollIntoView(); });
-      return { async play(my) {
-        const [p, q] = cur = exs[i++ % exs.length], b = -(p + q), c = p * q, vx = (p + q) / 2, vy = vx * vx + b * vx + c;
-        const xmin = Math.min(p, q) - 2.5, xmax = Math.max(p, q) + 2.5, ymin = Math.min(vy - 1, -1), ymax = 7;
-        const W = 480, H = 320, X = x => 20 + (x - xmin) / (xmax - xmin) * (W - 40), Y = y => H - 20 - (y - ymin) / (ymax - ymin) * (H - 40);
-        let grid = ''; for (let x = Math.ceil(xmin); x <= xmax; x++) grid += `<line x1="${X(x)}" y1="20" x2="${X(x)}" y2="${H - 20}" stroke="${C.line}"/><text x="${X(x)}" y="${Y(0) + 16}" text-anchor="middle" font-size="12" fill="${C.muted}">${x ? bn(sgn(x)) : ''}</text>`;
-        let d = ''; for (let k = 0; k <= 120; k++) { const x = xmin + (xmax - xmin) * k / 120, y = x * x + b * x + c; if (y > ymax + 1) continue; d += (d ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); }
-        const eq = 'x²' + term(b, 'x', false) + (c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : '') + ' = 0';
-        stage.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="পরাবৃত্তের লেখচিত্র">${grid}
-          <line x1="20" y1="${Y(0)}" x2="${W - 20}" y2="${Y(0)}" stroke="${C.ink}" stroke-width="2"/><line x1="${X(0)}" y1="20" x2="${X(0)}" y2="${H - 20}" stroke="${C.ink}" stroke-width="2"/>
-          <path id="qp" d="${d}" fill="none" stroke="${C.green}" stroke-width="4" stroke-linecap="round"/>
-          <circle class="rt" cx="${X(p)}" cy="${Y(0)}" r="8" fill="${C.red}" opacity="0"/><circle class="rt" cx="${X(q)}" cy="${Y(0)}" r="8" fill="${C.red}" opacity="0"/>
-          <rect x="${W - 250}" y="16" width="232" height="60" rx="10" fill="#fff" opacity=".92"/>
-          <text x="${W - 24}" y="40" text-anchor="end" font-size="20" font-weight="800" fill="${C.ink}">${bn(eq)}</text>
-          <text id="qr" x="${W - 24}" y="66" text-anchor="end" font-size="17" font-weight="700" fill="${C.red}"></text></svg>`;
-        const path = stage.querySelector('#qp'), len = path.getTotalLength(); path.style.strokeDasharray = len;
-        cap.textContent = `y = ${bn(eq.replace(' = 0', ''))} এর লেখচিত্র আঁকছি…`;
-        anim(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], 1600);
-        await sleep(1800); if (my !== runId) return;
-        stage.querySelectorAll('.rt').forEach((r, k) => anim(r, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.4)' }, { opacity: 1, transform: 'scale(1)' }], 600, k * 300).effect.target.style.transformBox = 'fill-box');
-        stage.querySelectorAll('.rt').forEach(r => { r.style.transformOrigin = 'center'; });
-        stage.querySelector('#qr').textContent = `মূল: x = ${bn(sgn(Math.min(p, q)))} ও x = ${bn(sgn(Math.max(p, q)))}`;
-        cap.textContent = 'পরাবৃত্তটি x-অক্ষকে যেখানে ছেদ করে (লাল বিন্দু), সেগুলোই সমীকরণের মূল।';
-      } };
-    },
-    trig(stage, cap, ctrl) {
-      ctrl.insertAdjacentHTML('afterbegin', '<label for="tslide" style="font-weight:700">θ</label><input id="tslide" type="range" min="10" max="80" value="30">');
-      stage.innerHTML = `<svg viewBox="0 0 480 300" role="img" aria-label="সমকোণী ত্রিভুজে ত্রিকোণমিতিক অনুপাত"><g id="tg"></g></svg><div class="trig-read" id="tr"></div>`;
-      const sl = ctrl.querySelector('#tslide');
-      const draw = th => {
-        const t = th * Math.PI / 180, Hh = 250, A = [60, 280], Cc = [60 + Hh * Math.cos(t), 280], B = [Cc[0], 280 - Hh * Math.sin(t)], opp = 10 * Math.sin(t), adj = 10 * Math.cos(t);
-        stage.querySelector('#tg').innerHTML = `<polygon points="${A} ${Cc} ${B}" fill="${C.paper}"/>
-          <line x1="${A[0]}" y1="${A[1]}" x2="${Cc[0]}" y2="${Cc[1]}" stroke="${C.green}" stroke-width="5"/><line x1="${Cc[0]}" y1="${Cc[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${C.red}" stroke-width="5"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${C.ink}" stroke-width="4"/>
-          <path d="M ${A[0] + 40} ${A[1]} A 40 40 0 0 0 ${A[0] + 40 * Math.cos(t)} ${A[1] - 40 * Math.sin(t)}" fill="none" stroke="${C.tur}" stroke-width="4"/>
-          <text x="${A[0] + 50}" y="${A[1] - 10}" font-size="18" font-weight="700" fill="#7A5410">θ</text>
-          <polyline points="${Cc[0] - 14},280 ${Cc[0] - 14},266 ${Cc[0]},266" fill="none" stroke="${C.ink}" stroke-width="1.5"/>
-          <text x="${(A[0] + Cc[0]) / 2}" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="${C.green}">ভূমি = ${bn(adj.toFixed(2))}</text>
-          <text x="${Cc[0] + 8}" y="${(Cc[1] + B[1]) / 2}" font-size="15" font-weight="700" fill="${C.red}">লম্ব = ${bn(opp.toFixed(2))}</text>
-          <text x="${(A[0] + B[0]) / 2 - 12}" y="${(A[1] + B[1]) / 2 - 10}" text-anchor="end" font-size="15" font-weight="700">অতিভুজ = ১০</text>`;
-        stage.querySelector('#tr').innerHTML = `<div>θ = <b>${bn(th)}°</b></div><div>sin θ = লম্ব ÷ অতিভুজ = <b>${bn(Math.sin(t).toFixed(3))}</b></div><div>cos θ = ভূমি ÷ অতিভুজ = <b>${bn(Math.cos(t).toFixed(3))}</b></div><div>tan θ = লম্ব ÷ ভূমি = <b>${bn(Math.tan(t).toFixed(3))}</b></div>`;
-        cap.textContent = th === 30 ? 'θ = ৩০° হলে লম্ব ঠিক অতিভুজের অর্ধেক: sin ৩০° = ১/২।' : th === 45 ? 'θ = ৪৫° হলে লম্ব ও ভূমি সমান: tan ৪৫° = ১।' : th === 60 ? 'θ = ৬০° হলে ভূমি অতিভুজের অর্ধেক: cos ৬০° = ১/২।' : 'অতিভুজ একই থাকে, কোণ বদলালে লম্ব ও ভূমি বদলায়।';
-      };
-      sl.addEventListener('input', () => { runId++; draw(+sl.value); });
-      draw(30);
-      return { async play(my) {
-        const seq = []; for (let v = 10; v <= 75; v++) seq.push(v); for (let v = 75; v >= 30; v--) seq.push(v);
-        for (const v of seq) { if (my !== runId) return; sl.value = v; draw(v); await sleep(28); }
-      } };
-    },
-    series(stage, cap) {
-      return { async play(my) {
-        const n = 10, u = 21, w = 34, base = 290, x0 = 50;
-        let s = '';
-        for (let k = 0; k < n; k++) {
-          const hO = (k + 1) * u, hC = (n - k) * u;
-          s += `<rect class="so" x="${x0 + k * (w + 4)}" y="${base - hO}" width="${w}" height="${hO}" fill="${C.green}" style="transform-box:fill-box;transform-origin:bottom"/>`;
-          s += `<rect class="sc" x="${x0 + k * (w + 4)}" y="${base - hO - hC}" width="${w}" height="${hC}" fill="${C.tur}" opacity="0"/>`;
-          s += `<text x="${x0 + k * (w + 4) + w / 2}" y="${base - hO + 16}" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">${bn(k + 1)}</text>`;
-        }
-        stage.innerHTML = `<svg viewBox="0 0 480 320" role="img" aria-label="সমান্তর ধারার সমষ্টি">${s}
-          <line x1="${x0 - 6}" y1="${base}" x2="${x0 + n * (w + 4)}" y2="${base}" stroke="${C.ink}" stroke-width="2"/>
-          <rect id="srect" x="${x0 - 2}" y="${base - (n + 1) * u - 2}" width="${n * (w + 4) + 0}" height="${(n + 1) * u + 4}" fill="none" stroke="${C.red}" stroke-width="3" stroke-dasharray="8 5" opacity="0"/>
-          <text id="stx" x="465" y="30" text-anchor="end" font-size="18" font-weight="800" fill="${C.ink}">১ + ২ + ৩ + … + ১০ = ?</text></svg>`;
-        cap.textContent = 'সবুজ স্তম্ভগুলোর উচ্চতা ১, ২, ৩, …, ১০।';
-        stage.querySelectorAll('.so').forEach((r, k) => anim(r, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 400, k * 110));
-        await sleep(1700); if (my !== runId) return;
-        cap.textContent = 'একই ধারা উল্টো করে (১০, ৯, …, ১) ওপরে বসাই।';
-        stage.querySelectorAll('.sc').forEach((r, k) => anim(r, [{ opacity: 0, transform: 'translateY(-30px)' }, { opacity: 1, transform: 'none' }], 450, (n - 1 - k) * 110));
-        await sleep(1800); if (my !== runId) return;
-        anim(stage.querySelector('#srect'), [{ opacity: 0 }, { opacity: 1 }], 500);
-        stage.querySelector('#stx').textContent = '২ × সমষ্টি = ১০ × ১১ = ১১০';
-        cap.textContent = 'প্রতিটি স্তম্ভ এখন ১১ উঁচু, স্তম্ভ ১০টি।';
-        await sleep(1400); if (my !== runId) return;
-        stage.querySelector('#stx').textContent = 'সমষ্টি = ১১০ ÷ ২ = ৫৫';
-        cap.textContent = 'সাধারণ সূত্র: Sₙ = n(n + ১) ÷ ২, বা n/২ × (প্রথম পদ + শেষ পদ)।';
-      } };
-    },
-    log(stage, cap) {
-      return { async play(my) {
-        stage.innerHTML = `<div style="width:100%" id="lg"></div><p class="vres" id="lres"></p>`;
-        const host = stage.querySelector('#lg'); cap.textContent = '১ থেকে শুরু করে প্রতিবার ২ দিয়ে গুণ করি।';
-        for (let k = 0; k <= 5; k++) {
-          if (my !== runId) return;
-          const v = 2 ** k, row = document.createElement('div'); row.className = 'lrow';
-          row.innerHTML = `<span class="lab">২<sup>${bn(k)}</sup> = ${bn(v)}</span><span class="sq">${'<i></i>'.repeat(v)}</span>`;
-          host.appendChild(row);
-          row.querySelectorAll('i').forEach((q, j) => anim(q, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'none' }], 250, j * 18));
-          if (k) cap.textContent = `${bn(k)} বার গুণ করে পেলাম ${bn(v)}।`;
-          await sleep(Math.max(650, v * 18 + 300));
-        }
-        stage.querySelector('#lres').textContent = '২⁵ = ৩২, তাই log₂ ৩২ = ৫';
-        cap.textContent = 'লগারিদম বলে দেয় ভিত্তিকে কতবার গুণ করতে হয়।';
-      } };
-    },
-  };
-
-  let curLesson = null, curVis = null;
-  function renderLessonChips() {
-    const ls = L.filter(l => l.c === mem.cls), host = $('lesson-chips');
-    host.innerHTML = ls.map(l => `<button class="chip" type="button" data-id="${l.id}" aria-pressed="false">${l.title}</button>`).join('');
-    host.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => openLesson(b.dataset.id, true)));
-    openLesson((mem.lesson[mem.cls] && ls.some(l => l.id === mem.lesson[mem.cls])) ? mem.lesson[mem.cls] : ls[0].id, false);
-  }
-  function openLesson(id, user) {
-    const l = L.find(x => x.id === id); curLesson = l; mem.lesson[mem.cls] = id; save();
-    document.querySelectorAll('#lesson-chips .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
-    $('lesson').innerHTML = `<div>
-        <span class="ch-tag">${CLS[l.c]} · অধ্যায়: ${l.ch}</span>
-        <h3>${l.title}</h3>
-        <div class="box outcomes"><h4>শিখনফল: এই পাঠ শেষে তুমি</h4><ul>${l.outcomes.map(o => `<li>${bn(o)}</li>`).join('')}</ul></div>
-        <p class="intro" style="margin-top:1rem">${bn(l.intro)}</p>
-        <div class="box keypoints"><h4>মনে রাখো</h4><ul>${l.points.map(p => `<li>${bn(p)}</li>`).join('')}</ul></div>
-        <div class="box example"><h4>উদাহরণ</h4><p class="eq-q">${bn(l.ex.q)}</p><ol id="ex-steps">${l.ex.steps.map(s => `<li>${bn(s)}</li>`).join('')}</ol>
-          <div class="row"><button class="btn" type="button" id="ex-next">প্রথম ধাপ দেখাও</button><button class="btn btn-solid" type="button" id="ex-practice">এই বিষয়ে অনুশীলন করো</button></div></div>
-      </div>
-      <div class="visual"><div class="stage" id="stage"></div><p class="vis-cap" id="vis-cap" aria-live="polite">${l.cap}</p><div class="vis-ctrl" id="vis-ctrl"><button class="btn btn-quiet" type="button" id="vis-replay">আবার দেখো</button></div></div>`;
-    const lis = [...$('lesson').querySelectorAll('#ex-steps li')]; let shown = 0;
-    $('ex-next').addEventListener('click', () => {
-      if (shown < lis.length) { lis[shown++].classList.add('on'); }
-      $('ex-next').textContent = shown < lis.length ? 'পরের ধাপ দেখাও' : 'আবার শুরু করো';
-      if (shown === lis.length && $('ex-next').dataset.done) { lis.forEach(li => li.classList.remove('on')); shown = 0; $('ex-next').textContent = 'প্রথম ধাপ দেখাও'; delete $('ex-next').dataset.done; return; }
-      if (shown === lis.length) $('ex-next').dataset.done = '1';
-    });
-    $('ex-practice').addEventListener('click', () => { topicId = l.practice; mixed = false; markTopic(); newProblem(); $('practice').scrollIntoView(); setTimeout(() => $('answer').focus({ preventScroll: true }), 500); });
-    curVis = VIS[l.vis]($('stage'), $('vis-cap'), $('vis-ctrl'));
-    $('vis-replay').addEventListener('click', () => curVis.play(++runId));
-    if (lessonsSeen || user) curVis.play(++runId);
-  }
-  let lessonsSeen = false;
-
-  // ---------- class selection ----------
-  const classBtns = document.querySelectorAll('.class-btn');
-  let current = null, topicId = null, mixed = false, conf = null, attempted = false;
-  function setClass(c, scroll) {
-    mem.cls = c; save();
-    classBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.class === c)));
-    $('class-pill').textContent = CLS[c];
-    $('topics-title').textContent = `${CLS[c]}: বিষয়সমূহ`;
-    $('pb-class').value = String(c);
-    renderTopics(); renderFormulas(); renderWsTopics(); renderLessonChips();
-    $('pb-topic').value = L.find(l => l.c === c).ch; buildPrompt();
-    topicId = topicsFor(c)[0].id; mixed = false; markTopic(); newProblem();
-    if (scroll) $('lessons').scrollIntoView();
-  }
-  classBtns.forEach((b, i) => { b.style.setProperty('--i', i); b.addEventListener('click', () => setClass(+b.dataset.class, true)); });
-
-  // ---------- practice ----------
-  function topicScore(id) { const s = mem.topics[id]; return s && s.n ? bn(`${s.k}/${s.n}`) : ''; }
-  function renderTopics() {
-    const ul = $('topic-list'); ul.innerHTML = '';
-    topicsFor(mem.cls).forEach(t => {
-      const li = document.createElement('li');
-      li.innerHTML = `<button class="topic-btn" type="button" data-id="${t.id}" aria-pressed="false"><span>${t.name}<small>${t.ch}</small></span><span class="score">${topicScore(t.id)}</span></button>`;
-      ul.appendChild(li);
-    });
-    ul.querySelectorAll('.topic-btn').forEach(b => b.addEventListener('click', () => { topicId = b.dataset.id; mixed = false; markTopic(); newProblem(); }));
-  }
-  function markTopic() {
-    document.querySelectorAll('.topic-btn').forEach(b => b.setAttribute('aria-pressed', String(!mixed && b.dataset.id === topicId)));
-    $('mix-btn').classList.toggle('btn-solid', mixed);
-  }
-  $('mix-btn').addEventListener('click', () => { mixed = true; markTopic(); newProblem(); });
-  function newProblem() {
-    const t = mixed ? pick(topicsFor(mem.cls)) : byId[topicId];
-    current = Object.assign({ topic: t }, t.gen.call(t));
-    attempted = false; conf = null;
-    document.querySelectorAll('#conf button').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    $('crumb').innerHTML = `${CLS[t.c]} · অধ্যায়: ${t.ch} · <strong>${t.name}</strong>${mixed ? ' (মিশ্র)' : ''}`;
-    const qEl = $('question'); qEl.innerHTML = bn(current.q); qEl.classList.remove('swap'); void qEl.offsetWidth; qEl.classList.add('swap');
-    $('answer').classList.remove('shake');
-    $('q-note').textContent = bn(current.note || '');
-    $('answer').value = '';
-    $('feedback').className = 'feedback'; $('feedback').textContent = '';
-    $('hint-box').classList.remove('show'); $('sol-box').classList.remove('show');
-    $('hint-text').textContent = bn(current.hint);
-    $('sol-steps').innerHTML = current.steps.map(s => `<li>${bn(s)}</li>`).join('');
-    $('ask-status').textContent = '';
-    $('streak').textContent = 'ধারাবাহিক সঠিক: ' + bn(mem.streak);
-  }
-  function parseAnswer(raw) {
-    let s = raw.trim().replace(/[০-৯]/g, ch => BD.indexOf(ch)).replace(/[−–]/g, '-').replace(/,/g, '').replace(/\s+/g, ' ');
-    s = s.replace(/\s*(টাকা|বর্গমিটার|ঘনমিটার|মিটার|সেমি|সেন্টিমিটার|কিমি|ডিগ্রি|জন|টি|একক|°|%|m²|m³|m)$/i, '').trim();
-    let m;
-    if ((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))) { const v = +m[2] + (+m[3]) / (+m[4]); return m[1] ? -v : v; }
-    if ((m = s.match(/^(-?\d*\.?\d+)\s*\/\s*(-?\d*\.?\d+)$/))) return +m[2] === 0 ? NaN : +m[1] / +m[2];
-    if (s === '' || isNaN(+s)) return NaN;
-    return +s;
-  }
-  document.querySelectorAll('#conf button').forEach(b => b.addEventListener('click', () => { conf = b.dataset.c; document.querySelectorAll('#conf button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
-  function check() {
-    const v = parseAnswer($('answer').value), fb = $('feedback');
-    if (isNaN(v)) { fb.className = 'feedback show info'; fb.textContent = 'মেলানোর জন্য একটি সংখ্যা লেখো, যেমন ১২, −৩, ২.৫ বা ৩/৪।'; $('answer').focus(); return; }
-    const ok = Math.abs(v - current.a) <= (current.tol || 1e-6);
-    if (!attempted) {
-      attempted = true;
-      const id = current.topic.id, s = mem.topics[id] || { n: 0, k: 0 }; s.n++; if (ok) s.k++; mem.topics[id] = s;
-      mem.total++; if (ok) mem.correct++;
-      mem.streak = ok ? mem.streak + 1 : 0; mem.best = Math.max(mem.best, mem.streak);
-      if (conf) { mem.conf[conf][0]++; if (ok) mem.conf[conf][1]++; }
-      save(); renderTopics(); markTopic(); renderProgress();
-      $('streak').textContent = 'ধারাবাহিক সঠিক: ' + bn(mem.streak);
-    }
-    if (ok) {
-      const r = $('check-btn').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
-      const st = $('streak'); st.classList.remove('bump'); void st.offsetWidth; st.classList.add('bump');
-      fb.className = 'feedback show good';
-      fb.textContent = conf === 'guess' ? 'সঠিক! তবে তুমি আন্দাজে বলেছিলে; কেন সঠিক তা বুঝতে সমাধানটি একবার পড়ে নাও।' : 'সঠিক! চমৎকার।';
-    } else {
-      const an = $('answer'); an.classList.remove('shake'); void an.offsetWidth; an.classList.add('shake');
-      fb.className = 'feedback show bad';
-      fb.textContent = conf === 'sure' ? 'হয়নি, যদিও তুমি পুরোপুরি নিশ্চিত ছিলে। এই ধরনের ভুল থেকেই সবচেয়ে বেশি শেখা যায়। সংকেত বা সমাধান দেখো।' : 'হয়নি। আবার চেষ্টা করো, অথবা সংকেত দেখো।';
-    }
-  }
-  $('answer-form').addEventListener('submit', e => { e.preventDefault(); check(); });
-  $('check-btn').addEventListener('click', check);
-  $('hint-btn').addEventListener('click', () => $('hint-box').classList.add('show'));
-  $('sol-btn').addEventListener('click', () => { $('sol-box').classList.add('show'); if (!attempted) { attempted = true; mem.streak = 0; save(); $('streak').textContent = 'ধারাবাহিক সঠিক: ০'; } });
-  $('next-btn').addEventListener('click', () => { newProblem(); $('answer').focus(); });
-
-  async function copyText(text, statusEl, msg) {
-    let ok = false;
-    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'absolute'; ta.style.left = '-9999px';
-      document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } document.body.removeChild(ta);
-    }
-    statusEl.textContent = ok ? msg : 'এই ব্রাউজারে কপি করা যাচ্ছে না। লেখাটি সিলেক্ট করে নিজে কপি করো।';
-  }
-  const plain = html => { const d = document.createElement('div'); d.innerHTML = html.replace(/<br>/g, '\n').replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, '$1/$2').replace(/<sup>([^<]*)<\/sup>/g, '^$1').replace(/<sub>([^<]*)<\/sub>/g, '_$1'); return d.textContent; };
-  $('ask-claude-btn').addEventListener('click', () => {
-    const p = `আমি বাংলাদেশের ${CLS[mem.cls]}র একজন শিক্ষার্থী (বাংলা মাধ্যম)। “${current.topic.ch}” অধ্যায়ের এই প্রশ্নটিতে আটকে গেছি:\n\n${plain(bn(current.q))}\n\nদয়া করে সরাসরি উত্তর দিও না। সহজ বাংলায় ধাপে ধাপে পদ্ধতিটি বুঝিয়ে দাও, প্রতিটি ধাপ আমাকে নিজে চেষ্টা করতে বলো, আর আমার কাজ মিলিয়ে দেখো।`;
-    copyText(p, $('ask-status'), 'কপি হয়েছে। Claude-এ পেস্ট করো।');
-  });
-
-  // ---------- graph plotter ----------
-  const cv = $('graph'), ctx = cv.getContext('2d'), gCur = { a: 1, b: 0, c: -4 }; let gAnim = null;
-  function drawGraph() {
-    const t = { a: +$('ga').value, b: +$('gb').value, c: +$('gc').value };
-    $('ga-v').textContent = bn(sgn(t.a)); $('gb-v').textContent = bn(sgn(t.b)); $('gc-v').textContent = bn(sgn(t.c));
-    if (RM) { Object.assign(gCur, t); renderGraph(t.a, t.b, t.c, 1); return; }
-    const from = { ...gCur }, start = performance.now(), dur = 320;
-    cancelAnimationFrame(gAnim);
-    const step = now => { const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
-      gCur.a = from.a + (t.a - from.a) * e; gCur.b = from.b + (t.b - from.b) * e; gCur.c = from.c + (t.c - from.c) * e;
-      renderGraph(gCur.a, gCur.b, gCur.c, 1, k < 1); if (k < 1) gAnim = requestAnimationFrame(step); };
-    gAnim = requestAnimationFrame(step);
-  }
-  function renderGraph(a, b, c, prog, moving) {
-    const W = cv.width, H = cv.height, xmin = -10, xmax = 10, ymin = -10, ymax = 10;
-    const X = x => (x - xmin) / (xmax - xmin) * W, Y = y => H - (y - ymin) / (ymax - ymin) * H;
-    ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1; ctx.strokeStyle = '#E3EBE4';
-    for (let i = xmin; i <= xmax; i++) { ctx.beginPath(); ctx.moveTo(X(i), 0); ctx.lineTo(X(i), H); ctx.stroke(); }
-    for (let j = ymin; j <= ymax; j++) { ctx.beginPath(); ctx.moveTo(0, Y(j)); ctx.lineTo(W, Y(j)); ctx.stroke(); }
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
-    ctx.fillStyle = C.muted; ctx.font = '13px "Hind Siliguri", sans-serif';
-    for (let i = -8; i <= 8; i += 2) if (i) { ctx.fillText(bn(sgn(i)), X(i) - 5, Y(0) + 15); ctx.fillText(bn(sgn(i)), X(0) + 5, Y(i) + 4); }
-    ctx.strokeStyle = C.green; ctx.lineWidth = 3; ctx.beginPath(); let started = false;
-    for (let px = 0; px <= W * prog; px++) { const x = xmin + px / W * (xmax - xmin), y = a * x * x + b * x + c;
-      if (y < ymin - 5 || y > ymax + 5) { started = false; continue; } if (!started) { ctx.moveTo(px, Y(y)); started = true; } else ctx.lineTo(px, Y(y)); }
-    ctx.stroke();
-    if (moving || prog < 1) return;
-    const facts = [], roots = [], cs = c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : '';
-    if (a === 0) {
-      $('g-eq').textContent = bn(`y = ${b === 0 ? sgn(c) : term(b, 'x', true) + cs}`);
-      facts.push(`<b>সরলরেখা।</b> ঢাল = ${bn(sgn(b))}`);
-      if (b !== 0) roots.push(-c / b);
-      facts.push(b === 0 ? (c === 0 ? 'রেখাটি x-অক্ষের ওপরেই।' : 'রেখাটি x-অক্ষকে ছেদ করে না।') : `x-অক্ষকে ছেদ করে x = ${bn(sgn(fmt(-c / b)))} বিন্দুতে`);
-    } else {
-      $('g-eq').textContent = bn(`y = ${a === 1 ? '' : a === -1 ? '−' : sgn(a)}x²${term(b, 'x', false)}${cs}`);
-      const D = b * b - 4 * a * c, vx = -b / (2 * a), vy = a * vx * vx + b * vx + c;
-      facts.push(`<b>পরাবৃত্ত</b>, মুখ ${a > 0 ? 'উপরের' : 'নিচের'} দিকে। শীর্ষবিন্দু (${bn(sgn(fmt(vx)))}, ${bn(sgn(fmt(vy)))})`);
-      facts.push(`নিশ্চায়ক b² − 4ac = ${bn(sgn(fmt(D)))}: ${D > 0 ? 'দুটি বাস্তব মূল' : D === 0 ? 'একটি পুনরাবৃত্ত মূল' : 'কোনো বাস্তব মূল নেই'}`.replace('4ac', '৪ac'));
-      if (D >= 0) { const s = Math.sqrt(D); roots.push((-b - s) / (2 * a)); if (D > 0) roots.push((-b + s) / (2 * a)); facts.push(`মূল: x = ${roots.map(r => bn(sgn(fmt(r)))).join(' ও x = ')}`); }
-      ctx.fillStyle = C.tur; ctx.beginPath(); ctx.arc(X(vx), Y(vy), 6, 0, 7); ctx.fill();
-    }
-    facts.push(`y-অক্ষকে ছেদ করে y = ${bn(sgn(c))} বিন্দুতে`);
-    ctx.fillStyle = C.red; roots.forEach(r => { if (r >= xmin && r <= xmax) { ctx.beginPath(); ctx.arc(X(r), Y(0), 6, 0, 7); ctx.fill(); } });
-    $('g-facts').innerHTML = facts.map(f => `<li>${f}</li>`).join('');
-    cv.setAttribute('aria-label', $('g-eq').textContent + ' এর লেখচিত্র');
-  }
-  ['ga', 'gb', 'gc'].forEach(id => $(id).addEventListener('input', drawGraph));
-
-  // ---------- fraction tool ----------
-  function bar(el, n, d, cls) { el.innerHTML = ''; for (let i = 0; i < d; i++) { const s = document.createElement('span'); if (i < n) s.className = cls; el.appendChild(s); } }
-  function drawFrac() {
-    const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(+v || 0)));
-    const an = cl($('fa-n').value, 0, 12), ad = cl($('fa-d').value, 1, 12), bnn = cl($('fb-n').value, 0, 12), bd = cl($('fb-d').value, 1, 12);
-    bar($('bar-a'), Math.min(an, ad), ad, 'on-a'); bar($('bar-b'), Math.min(bnn, bd), bd, 'on-b');
-    $('bar-a-label').textContent = bn(`${an}/${ad} = ${fmt(an / ad)}`) + (an > ad ? ' (একের বেশি; দণ্ডে প্রথম পূর্ণ অংশ দেখানো হয়েছে)' : '');
-    $('bar-b-label').textContent = bn(`${bnn}/${bd} = ${fmt(bnn / bd)}`) + (bnn > bd ? ' (একের বেশি; দণ্ডে প্রথম পূর্ণ অংশ দেখানো হয়েছে)' : '');
-    const cmp = an * bd === bnn * ad ? 'দুটি ভগ্নাংশ সমান।' : an * bd > bnn * ad ? `${an}/${ad} বড়।` : `${bnn}/${bd} বড়।`;
-    const Lc = lcm(ad, bd), sumN = an * Lc / ad + bnn * Lc / bd;
-    $('frac-result').innerHTML = bn(`${cmp}<br>যোগফল: ${an}/${ad} + ${bnn}/${bd} = ${an * Lc / ad}/${Lc} + ${bnn * Lc / bd}/${Lc} = ${F(sumN, Lc)}`);
-  }
-  ['fa-n', 'fa-d', 'fb-n', 'fb-d'].forEach(id => $(id).addEventListener('input', drawFrac));
-
-  // ---------- formulas ----------
-  const FORM = {
-    6: [['ল.সা.গু. ও গ.সা.গু.', 'ল.সা.গু. × গ.সা.গু. = সংখ্যা দুটির গুণফল'], ['ভগ্নাংশের যোগ', 'a/b + c/d = (ad + bc) / bd'], ['শতকরা', 'রাশির x% = রাশি × x ÷ 100'], ['অনুপাত', 'a : b = a/b'], ['ঋণাত্মক সংখ্যা বিয়োগ', 'a − (−b) = a + b'], ['সরল সমীকরণ', 'x + a = b হলে x = b − a'], ['গড়', 'গড় = রাশিগুলোর সমষ্টি ÷ রাশির সংখ্যা']],
-    7: [['বর্গমূল', '√(a²) = a'], ['সমানুপাত', 'a : b = c : d হলে ad = bc'], ['লাভ-ক্ষতি', 'লাভ% = (লাভ ÷ ক্রয়মূল্য) × 100'], ['সূচকের গুণ ও ভাগ', 'aᵐ × aⁿ = aᵐ⁺ⁿ,  aᵐ ÷ aⁿ = aᵐ⁻ⁿ'], ['ত্রিভুজের কোণ', '∠A + ∠B + ∠C = 180°'], ['আয়তক্ষেত্র', 'ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ,  পরিসীমা = 2(দৈর্ঘ্য + প্রস্থ)'], ['ত্রিভুজের ক্ষেত্রফল', 'ক্ষেত্রফল = ½ × ভূমি × উচ্চতা']],
-    8: [['সরল মুনাফা', 'I = Pnr / 100'], ['সবৃদ্ধিমূল', 'A = P + I'], ['চক্রবৃদ্ধি মূলধন', 'C = P(1 + r/100)ⁿ'], ['বর্গের সূত্র', '(a + b)² = a² + 2ab + b²'], ['বর্গের সূত্র', '(a − b)² = a² − 2ab + b²'], ['বর্গের অন্তর', 'a² − b² = (a + b)(a − b)'], ['পিথাগোরাসের উপপাদ্য', 'অতিভুজ² = লম্ব² + ভূমি²'], ['বৃত্ত', 'ক্ষেত্রফল = πr²,  পরিধি = 2πr'], ['সেট', 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)']],
-    9: [['দ্বিঘাত সমীকরণের সূত্র', 'x = [−b ± √(b² − 4ac)] / 2a'], ['নিশ্চায়ক', 'D = b² − 4ac'], ['সূচকের নিয়ম', 'a⁰ = 1,  a⁻ⁿ = 1/aⁿ'], ['লগারিদমের নিয়ম', 'logₐ(MN) = logₐM + logₐN,  logₐ(Mʳ) = r logₐM'], ['ঘনের সূত্র', '(a + b)³ = a³ + 3a²b + 3ab² + b³'], ['সমান্তর ধারার n-তম পদ', 'tₙ = a + (n − 1)d'], ['সমান্তর ধারার সমষ্টি', 'Sₙ = n/2 [2a + (n − 1)d]'], ['গুণোত্তর ধারার সমষ্টি', 'Sₙ = a(rⁿ − 1)/(r − 1),  r ≠ 1'], ['ত্রিকোণমিতিক অনুপাত', 'sin θ = লম্ব/অতিভুজ,  cos θ = ভূমি/অতিভুজ,  tan θ = লম্ব/ভূমি'], ['ত্রিকোণমিতিক অভেদ', 'sin²θ + cos²θ = 1'], ['আদর্শ মান', 'sin 30° = ½,  sin 45° = 1/√2,  sin 60° = √3/2,  tan 45° = 1'], ['বেলন', 'আয়তন = πr²h,  বক্রতলের ক্ষেত্রফল = 2πrh'], ['গোলক', 'আয়তন = ⁴⁄₃πr³,  পৃষ্ঠতল = 4πr²'], ['গাণিতিক গড়', 'x̄ = Σfx / n']]
-  };
-  function renderFormulas() {
-    const q = $('f-search').value.trim().toLowerCase();
-    const list = q ? Object.entries(FORM).flatMap(([c, fs]) => fs.map(f => [+c, ...f])) : FORM[mem.cls].map(f => [mem.cls, ...f]);
-    const shown = list.filter(([c, t, f]) => !q || (t + ' ' + f).toLowerCase().includes(q));
-    $('formula-list').innerHTML = shown.length ? shown.map(([c, t, f]) => `<div class="formula"><h4>${t}${q ? ` · ${CLS[c]}` : ''}</h4><p>${bn(f)}</p></div>`).join('') : '<p class="empty">এই নামে কোনো সূত্র পাওয়া যায়নি। ছোট একটি শব্দ দিয়ে খোঁজো, যেমন “ক্ষেত্রফল”।</p>';
-    $('f-count').textContent = q ? `সব শ্রেণি মিলিয়ে ${bn(shown.length)}টি পাওয়া গেছে` : `${CLS[mem.cls]}র সূত্র`;
-  }
-  $('f-search').addEventListener('input', renderFormulas);
-
-  // ---------- worksheets ----------
-  function renderWsTopics() {
-    $('ws-legend').textContent = `${CLS[mem.cls]}: বিষয়সমূহ`;
-    $('ws-topics').innerHTML = topicsFor(mem.cls).map(t => `<label><input type="checkbox" value="${t.id}" checked> ${t.name}</label>`).join('');
-    $('worksheet-out').classList.remove('show');
-  }
-  function makeWorksheet() {
-    const ids = [...document.querySelectorAll('#ws-topics input:checked')].map(i => i.value);
-    if (!ids.length) { $('ws-status').textContent = 'অন্তত একটি বিষয় বেছে নিন।'; return; }
-    $('ws-status').textContent = '';
-    const n = +$('ws-count').value, items = [];
-    for (let i = 0; i < n; i++) { const t = byId[ids[i % ids.length]]; items.push(Object.assign({ t }, t.gen.call(t))); }
-    items.sort(() => Math.random() - .5);
-    const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-    const ans = it => { const m = it.steps[it.steps.length - 1].match(/<b>(.*?)<\/b>/); return m ? m[1] : fmt(it.a); };
-    $('ws-paper').innerHTML = `<h3>${esc($('ws-title').value.trim() || 'গণিত অনুশীলনী')}</h3><div class="ws-meta"><span>${CLS[mem.cls]}</span><span>নাম: ____________________</span><span>রোল: ______</span><span>তারিখ: __________</span></div>
-      <ol>${items.map(it => `<li>${bn(it.q)}${it.note ? `<br><small>${bn(it.note)}</small>` : ''}</li>`).join('')}</ol>
-      <div class="ws-key"><h4>উত্তরমালা</h4><ol>${items.map(it => `<li>${bn(ans(it))}</li>`).join('')}</ol></div>`;
-    $('worksheet-out').classList.add('show');
-    $('worksheet-out').scrollIntoView({ block: 'start' });
-  }
-  $('ws-form').addEventListener('submit', e => { e.preventDefault(); makeWorksheet(); });
-  $('ws-again').addEventListener('click', makeWorksheet);
-  $('ws-print').addEventListener('click', () => { document.body.classList.add('print-ws'); window.print(); });
-  window.addEventListener('afterprint', () => document.body.classList.remove('print-ws'));
-
-  // ---------- Claude prompt builder ----------
-  function buildPrompt() {
-    const c = +$('pb-class').value, topic = $('pb-topic').value.trim() || 'এই বিষয়', lang = $('pb-lang').value, mode = $('pb-mode').value, cl = CLS[c], exam = c === 9 ? 'এসএসসি' : 'বিদ্যালয়ের পরীক্ষা';
-    const P = {
-      explain: `আমি বাংলাদেশের ${cl}র একজন শিক্ষার্থী (বাংলা মাধ্যম, NCTB বই)। আমাকে “${topic}” শুরু থেকে ${lang} শেখাও।\n\n১. মূল ধারণাটি বাংলাদেশের দৈনন্দিন জীবনের একটি উদাহরণ দিয়ে সহজ ভাষায় বুঝিয়ে দাও।\n২. একটি উদাহরণ ধাপে ধাপে সমাধান করে দেখাও।\n৩. সহজ থেকে কঠিন, এমন ৩টি অনুশীলনের প্রশ্ন দাও।\n\nপ্রতিটি প্রশ্নের উত্তর আমি না দেওয়া পর্যন্ত সমাধান দেখিও না। ভুল করলে ঠিক কোথায় ভুল হয়েছে তা বলে দিও।`,
-      hints: `আমি বাংলাদেশের ${cl}র একজন শিক্ষার্থী। “${topic}” অধ্যায়ের এই প্রশ্নটিতে আটকে গেছি:\n\n[এখানে তোমার প্রশ্নটি লেখো]\n\nদয়া করে সমাধান করে দিও না। ${lang} একবারে একটি করে সংকেত দাও, আর প্রতিটি সংকেতের পর আমাকে চেষ্টা করতে দাও। আমি চাইলে তখনই পূর্ণ সমাধান দেখাও।`,
-      check: `আমি বাংলাদেশের ${cl}র একজন শিক্ষার্থী। “${topic}” অধ্যায়ের একটি প্রশ্ন ও আমার সমাধান দিচ্ছি:\n\nপ্রশ্ন: [প্রশ্নটি লেখো]\nআমার সমাধান: [তোমার লেখা প্রতিটি ধাপ লেখো]\n\n${lang} প্রতিটি ধাপ যাচাই করো। প্রথম কোন ধাপে ভুল হয়েছে, কেন ভুল তা বুঝিয়ে বলো, আর আমাকে নিজে ঠিক করতে দাও। পুরো সমাধান নতুন করে করে দিও না।`,
-      test: `বাংলাদেশের ${cl}র জন্য “${topic}” অধ্যায়ের ওপর ১০টি প্রশ্নের একটি অনুশীলন পরীক্ষা তৈরি করো, ${exam}র প্রশ্নের ধরনে (বহুনির্বাচনি ও সৃজনশীল মিলিয়ে)। সহজ, মাঝারি ও কঠিন প্রশ্ন মেশাও। ${lang} লেখো।\n\nপ্রথমে শুধু প্রশ্নগুলো দাও, উত্তর ছাড়া। আমি উত্তর পাঠালে নম্বর দাও, ভুলগুলো বুঝিয়ে দাও, আর কোন দক্ষতা আরও অনুশীলন করতে হবে তা বলো।`,
-      life: `আমি বাংলাদেশের ${cl}র একজন শিক্ষার্থী। ${lang} দেখাও “${topic}” বাংলাদেশের বাস্তব জীবনে কোথায় কাজে লাগে: যেমন দোকানে কেনাকাটা, কৃষিকাজ, ঘরবাড়ি নির্মাণ, যাতায়াত, ক্রিকেট বা মোবাইল ব্যাংকিংয়ে।\n\nছোট ৩টি বাস্তব সমস্যা দাও, আমাকে সমাধান করতে বলো, তারপর আমার উত্তর মিলিয়ে দেখো।`
-    };
-    $('pb-out').textContent = P[mode];
-  }
-  ['pb-mode', 'pb-lang'].forEach(id => $(id).addEventListener('change', buildPrompt));
-  $('pb-topic').addEventListener('input', buildPrompt);
-  $('pb-class').addEventListener('change', () => { const l = L.find(x => x.c === +$('pb-class').value); $('pb-topic').value = l.ch; buildPrompt(); });
-  $('pb-copy').addEventListener('click', () => copyText($('pb-out').textContent, $('pb-status'), 'কপি হয়েছে। Claude-এ পেস্ট করো।'));
-
-  // ---------- progress ----------
-  function renderProgress() {
-    $('st-total').textContent = bn(mem.total);
-    $('st-acc').textContent = bn(mem.total ? Math.round(mem.correct / mem.total * 100) : 0) + '%';
-    $('st-best').textContent = bn(mem.best);
-    const rows = T.filter(t => mem.topics[t.id]).map(t => { const s = mem.topics[t.id], p = Math.round(s.k / s.n * 100); return `<tr><td>${t.name}</td><td>${CLS_SHORT[t.c]}</td><td>${bn(s.n)}</td><td>${bn(s.k)}</td><td><div class="meter" role="img" aria-label="${bn(p)}% সঠিক"><i style="width:${p}%"></i></div></td></tr>`; });
-    $('progress-body').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="5" class="empty">এখনো কোনো প্রশ্নের উত্তর দাওনি। ওপরে শ্রেণি বেছে নিয়ে অনুশীলন শুরু করো।</td></tr>';
-    const c = mem.conf, line = (k, label) => c[k][0] ? `${label}: ${bn(Math.round(c[k][1] / c[k][0] * 100))}% সঠিক (${bn(c[k][0])}টি উত্তর)` : null;
-    const parts = [line('sure', 'পুরোপুরি নিশ্চিত থাকলে'), line('fair', 'মোটামুটি নিশ্চিত থাকলে'), line('guess', 'আন্দাজে বললে')].filter(Boolean);
-    let msg = 'উত্তর মেলানোর আগে কতটা নিশ্চিত তা বেছে নাও; তাহলে এখানে দেখবে তোমার আত্মবিশ্বাস আর ফলাফল কতটা মেলে।';
-    if (parts.length) {
-      msg = parts.join('। ') + '।';
-      if (c.sure[0] >= 5 && c.sure[1] / c.sure[0] < 0.7) msg += ' পুরোপুরি নিশ্চিত থাকলেও প্রায়ই ভুল হচ্ছে: উত্তর দেওয়ার আগে ধাপগুলো আরেকবার মিলিয়ে নাও।';
-      else if (c.guess[0] >= 5 && c.guess[1] / c.guess[0] > 0.7) msg += ' আন্দাজে বললেও বেশিরভাগ সময় সঠিক হচ্ছ: নিজের ওপর আরেকটু ভরসা রাখো।';
-    }
-    $('calib').textContent = msg;
-  }
-  $('reset-btn').addEventListener('click', () => { mem = Object.assign(fresh(mem.cls), { lesson: mem.lesson }); save(); renderProgress(); renderTopics(); markTopic(); $('streak').textContent = 'ধারাবাহিক সঠিক: ০'; $('reset-status').textContent = 'অগ্রগতি মুছে ফেলা হয়েছে।'; });
-
-  // ---------- motion and graphics ----------
-  const cf = $('confetti'), cctx = cf.getContext('2d'); let parts = [], cfRun = false;
-  function sizeCf() { cf.width = innerWidth * devicePixelRatio; cf.height = innerHeight * devicePixelRatio; }
-  sizeCf(); addEventListener('resize', sizeCf);
-  function burst(x, y) {
-    if (RM) return;
-    const cols = ['#006A4E', '#F42A41', '#E3A82B', '#1F8A68'];
-    for (let i = 0; i < 70; i++) { const ang = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 7;
-      parts.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 4, s: 4 + Math.random() * 6, c: pick(cols), r: Math.random() * 6, vr: (Math.random() - .5) * .4, life: 70 + Math.random() * 30, circ: Math.random() < .35 }); }
-    if (!cfRun) { cfRun = true; requestAnimationFrame(tickCf); }
-  }
-  function tickCf() {
-    const d = devicePixelRatio; cctx.clearRect(0, 0, cf.width, cf.height);
-    parts = parts.filter(p => p.life > 0);
-    parts.forEach(p => { p.vy += .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--;
-      cctx.save(); cctx.globalAlpha = Math.min(1, p.life / 25); cctx.translate(p.x * d, p.y * d); cctx.rotate(p.r); cctx.fillStyle = p.c;
-      if (p.circ) { cctx.beginPath(); cctx.arc(0, 0, p.s * d / 2, 0, 7); cctx.fill(); } else cctx.fillRect(-p.s * d / 2, -p.s * d / 4, p.s * d, p.s * d / 2);
-      cctx.restore(); });
-    if (parts.length) requestAnimationFrame(tickCf); else { cfRun = false; cctx.clearRect(0, 0, cf.width, cf.height); }
-  }
-  (function wave() {
-    const wv = $('wave'), w = wv.getContext('2d'), W = 520, H = 340, d = devicePixelRatio || 1; wv.width = W * d; wv.height = H * d; w.scale(d, d);
-    const cx = 120, cy = 175, R = 86, x0 = 250, x1 = 500; let th = 0.6;
-    function frame() {
-      w.clearRect(0, 0, W, H);
-      w.strokeStyle = C.line; w.lineWidth = 1; w.beginPath(); w.moveTo(20, cy); w.lineTo(W - 10, cy); w.moveTo(cx, cy - R - 30); w.lineTo(cx, cy + R + 30); w.stroke();
-      [-1, 1].forEach(s => { w.setLineDash([4, 5]); w.beginPath(); w.moveTo(x0, cy - s * R); w.lineTo(x1, cy - s * R); w.stroke(); w.setLineDash([]); });
-      w.strokeStyle = C.green; w.lineWidth = 3; w.beginPath(); w.arc(cx, cy, R, 0, 7); w.stroke();
-      const px = cx + R * Math.cos(th), py = cy - R * Math.sin(th), tm = th % (Math.PI * 2);
-      w.strokeStyle = C.tur; w.lineWidth = 3; w.beginPath(); w.arc(cx, cy, 26, 0, -tm, true); w.stroke();
-      w.strokeStyle = C.ink; w.lineWidth = 2; w.beginPath(); w.moveTo(cx, cy); w.lineTo(px, py); w.stroke();
-      w.strokeStyle = C.red; w.lineWidth = 3; w.beginPath(); w.moveTo(px, cy); w.lineTo(px, py); w.stroke();
-      w.strokeStyle = 'rgba(16,37,29,.35)'; w.setLineDash([3, 4]); w.lineWidth = 1.5; w.beginPath(); w.moveTo(px, py); w.lineTo(x0, py); w.stroke(); w.setLineDash([]);
-      w.strokeStyle = C.green; w.lineWidth = 3; w.beginPath();
-      for (let x = x0; x <= x1; x++) { const a = th - (x - x0) * 0.035, y = cy - R * Math.sin(a); x === x0 ? w.moveTo(x, y) : w.lineTo(x, y); }
-      w.stroke();
-      w.fillStyle = C.red; w.beginPath(); w.arc(px, py, 7, 0, 7); w.fill(); w.beginPath(); w.arc(x0, py, 6, 0, 7); w.fill();
-      w.fillStyle = C.muted; w.font = '500 14px "Hind Siliguri", sans-serif'; w.fillText('১', x1 - 4, cy - R - 6); w.fillText('−১', x1 - 12, cy + R + 18);
-      const deg = Math.round(((tm + Math.PI * 2) % (Math.PI * 2)) * 180 / Math.PI);
-      w.fillStyle = C.ink; w.font = '700 17px "Anek Bangla", sans-serif'; w.fillText(`θ = ${bn(deg)}°    sin θ = ${bn(sgn(Math.sin(th).toFixed(2)))}`, 24, 32);
-      if (!RM) { th += 0.022; requestAnimationFrame(frame); }
-    }
-    frame();
-  })();
-  (function floaters() {
-    const host = $('floaters'), sy = ['π', '√', 'Σ', 'θ', '÷', '×', '∞', '%', 'x²', '∠', '≈', 'Δ', '½', '৫', '৯', '১০'];
-    for (let i = 0; i < 18; i++) { const s = document.createElement('span'); s.textContent = sy[i % sy.length];
-      s.style.left = (Math.random() * 96) + '%'; s.style.top = (Math.random() * 92) + '%'; s.style.fontSize = (1.4 + Math.random() * 3.2) + 'rem';
-      s.style.setProperty('--d', (6 + Math.random() * 8) + 's'); s.style.animationDelay = (-Math.random() * 8) + 's'; host.appendChild(s); }
-  })();
-  (function ticker() {
-    const items = ['অতিভুজ² = লম্ব² + ভূমি²', 'বৃত্তের ক্ষেত্রফল = πr²', 'x = [−b ± √(b² − ৪ac)] ÷ ২a', 'sin²θ + cos²θ = ১', 'C = P(১ + r/১০০)ⁿ', 'tₙ = a + (n − ১)d', 'বেলনের আয়তন = πr²h', 'log(MN) = log M + log N', '(a + b)² = a² + ২ab + b²', 'ল.সা.গু. × গ.সা.গু. = গুণফল', '∠A + ∠B + ∠C = ১৮০°', 'সরল মুনাফা = Pnr ÷ ১০০'];
-    const html = items.map(t => `<span>${t}</span>`).join(''); $('ticker').innerHTML = html + html;
-  })();
-  function countUp(el) {
-    const end = +el.dataset.count; if (RM) { el.textContent = bn(end); return; }
-    const t0 = performance.now(), dur = 1200;
-    const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = bn(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }
-  function drawOnGraph() {
-    if (RM) return; const t0 = performance.now(), dur = 1100;
-    const step = now => { const k = Math.min(1, (now - t0) / dur); renderGraph(gCur.a, gCur.b, gCur.c, k, false); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }
-  document.querySelectorAll('main > section.block .head, .lesson, .practice, .tools, .formulas, .ws-form, .builder, .res-grid, .how, .stats, .progress-table').forEach(el => el.classList.add('rise'));
-  if ('IntersectionObserver' in window && !RM) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (!en.isIntersecting) return; en.target.classList.add('in'); io.unobserve(en.target);
-      if (en.target.classList.contains('tools')) drawOnGraph();
-      if (en.target.classList.contains('lesson') && !lessonsSeen) { lessonsSeen = true; curVis && curVis.play(++runId); }
-    }), { threshold: 0.12 });
-    document.querySelectorAll('.rise').forEach(el => io.observe(el));
-  } else { document.querySelectorAll('.rise').forEach(el => el.classList.add('in')); lessonsSeen = true; }
-  document.querySelectorAll('[data-count]').forEach(countUp);
-
-  // ---------- start ----------
-  window.__shekha = { T, L, VIS, parseAnswer, bn, openLesson, setClass };
-  drawGraph(); drawFrac(); renderProgress();
-  setClass([6, 7, 8, 9].includes(mem.cls) ? mem.cls : 6, false);
-  if (lessonsSeen && curVis) curVis.play(++runId);
-})();
-</script>
-<script>
-(() => {
-  const screen = document.getElementById('role-screen');
-  const nameEl = document.getElementById('role-name');
-  const KEY = 'aalonova-role';
-  const NAMES = { student: 'শিক্ষার্থী', teacher: 'শিক্ষক' };
-  const apply = r => {
-    document.body.classList.toggle('role-teacher', r === 'teacher');
-    document.body.classList.toggle('role-student', r !== 'teacher');
-    nameEl.textContent = NAMES[r] || NAMES.student;
-  };
-  const open = () => {
-    screen.hidden = false; document.body.classList.add('choosing');
-    let last = null; try { last = localStorage.getItem(KEY); } catch (e) {}
-    const b = screen.querySelector(`[data-role="${last || 'student'}"]`); if (b) b.focus();
-  };
-  const close = () => { screen.hidden = true; document.body.classList.remove('choosing'); };
-  screen.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => {
-    const r = b.dataset.role; try { localStorage.setItem(KEY, r); } catch (e) {}
-    apply(r); close(); window.scrollTo(0, 0);
-  }));
-  document.getElementById('role-switch').addEventListener('click', open);
-  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved || 'student');
-  open();
-})();
-</script>
+</nav>
+<script src="data/subjects.js"></script>
+<script src="data/c6-math-1.js"></script>
+<script src="data/c6-math-2.js"></script>
+<script src="data/c6-math-3.js"></script>
+<script src="data/c6-math-4.js"></script>
+<script src="data/c6-math-5.js"></script>
+<script src="data/c6-math-6.js"></script>
+<script src="data/c6-math-7.js"></script>
+<script src="data/c6-math-8.js"></script>
+<script src="anims.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

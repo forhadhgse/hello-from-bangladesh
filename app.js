@@ -1,0 +1,520 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const app = $('app');
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------- language ----------
+  let LANG = LS.get('aal.lang', 'all');
+  const DIG = { bn: '০১২৩৪৫৬৭৮৯', ar: '٠١٢٣٤٥٦٧٨٩' };
+  const digits = (s, lang) => DIG[lang] ? String(s).replace(/[0-9]/g, d => DIG[lang][d]) : String(s);
+  const fmt = (s, lang) => {
+    let t = esc(digits(s, lang));
+    t = t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    return t.replace(/\n/g, '<br>');
+  };
+  // L(): show a text in Bangla, plus English and Arabic when the reader has chosen them
+  const L = (t, inline) => {
+    if (t == null) return '';
+    if (typeof t === 'string') t = { bn: t };
+    const sep = inline ? '<span class="sep" aria-hidden="true"> · </span>' : '';
+    let h = `<span class="t-bn">${fmt(t.bn, 'bn')}</span>`;
+    if ((LANG === 'en' || LANG === 'all') && t.en) h += `${sep}<span class="t-en" lang="en">${fmt(t.en, 'en')}</span>`;
+    if (LANG === 'all' && t.ar) h += `${sep}<bdi class="t-ar" lang="ar" dir="rtl">${fmt(t.ar, 'ar')}</bdi>`;
+    return `<span class="tri${inline ? ' inl' : ''}">${h}</span>`;
+  };
+  const bn = n => digits(n, 'bn');
+  const BN_ORD = ['প্রথম', 'দ্বিতীয়', 'তৃতীয়', 'চতুর্থ', 'পঞ্চম', 'ষষ্ঠ', 'সপ্তম', 'অষ্টম'];
+
+  const MSG = {
+    right: [T('দারুণ! একদম ঠিক।', 'Excellent! Exactly right.', 'ممتاز! إجابة صحيحة تمامًا.'), T('বাহ! তুমি পেরেছ।', 'Wow! You did it.', 'رائع! لقد نجحت.'), T('চমৎকার! এগিয়ে চলো।', 'Great! Keep going.', 'أحسنت! واصل التقدّم.')],
+    wrong: [T('প্রায় হয়েছে! আরেকবার ভেবে দেখো।', 'Almost! Think once more.', 'اقتربت! فكّر مرة أخرى.'), T('এখনো মেলেনি। ভয় নেই, আবার চেষ্টা করো।', 'Not yet. No worries, try again.', 'ليس بعد. لا بأس، حاول مرة أخرى.')],
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  // ---------- accounts (stored on this device) ----------
+  const accounts = () => LS.get('aal.accounts', []);
+  const saveAccounts = a => LS.set('aal.accounts', a);
+  const me = () => { const id = LS.get('aal.cur', null); return accounts().find(a => a.id === id) || null; };
+  async function hashPin(pin) {
+    const data = new TextEncoder().encode('aalonova:' + pin);
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 2166136261; for (const b of data) { h ^= b; h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(16);
+  }
+  const progKey = () => 'aal.prog.' + (me() ? me().id : 'x');
+  const prog = () => LS.get(progKey(), {});
+  const setStars = (pid, s) => { const p = prog(); if (!p[pid] || p[pid] < s) { p[pid] = s; LS.set(progKey(), p); } };
+
+  // ---------- routing with our own Back / Forward ----------
+  let idx = 0, maxIdx = Number(sessionStorage.getItem('aal.max') || 0);
+  const st0 = history.state;
+  if (st0 && typeof st0.i === 'number') idx = st0.i; else history.replaceState({ i: 0 }, '', location.hash || '#/');
+  const setMax = v => { maxIdx = v; try { sessionStorage.setItem('aal.max', String(v)); } catch (e) {} };
+  function go(path, replace) {
+    if (replace) history.replaceState({ i: idx }, '', '#' + path);
+    else { idx += 1; history.pushState({ i: idx }, '', '#' + path); setMax(idx); }
+    render();
+  }
+  window.addEventListener('popstate', e => { idx = e.state && typeof e.state.i === 'number' ? e.state.i : 0; render(); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); go(a.getAttribute('href').slice(1));
+  });
+  $('nav-back').addEventListener('click', () => { if (idx > 0) history.back(); else go('/', true); });
+  $('nav-fwd').addEventListener('click', () => { if (idx < maxIdx) history.forward(); });
+  $('lang-sel').value = LANG;
+  $('lang-sel').addEventListener('change', e => { LANG = e.target.value; LS.set('aal.lang', LANG); render(true); });
+  $('user-chip').addEventListener('click', () => go('/account'));
+
+  let NEXT = null, WHERE = '';
+  function chrome() {
+    $('nav-back').disabled = idx <= 0 && path() === '/';
+    $('nav-fwd').disabled = idx >= maxIdx;
+    $('nav-where').textContent = WHERE;
+    const nb = $('nav-next');
+    if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
+    const u = me();
+    const chip = $('user-chip');
+    if (u) { chip.hidden = false; chip.textContent = (u.role === 'teacher' ? '👩‍🏫 ' : '🧒 ') + u.name; } else chip.hidden = true;
+    document.body.classList.toggle('role-teacher', !!u && u.role === 'teacher');
+    $('nav-home').setAttribute('href', u ? '#/home' : '#/');
+  }
+  const path = () => (location.hash || '#/').slice(1) || '/';
+
+  function render(keepScroll) {
+    const p = path();
+    const parts = p.split('/').filter(Boolean);
+    NEXT = null; WHERE = '';
+    stopAnims();
+    const open = ['', 'signup', 'signin'];
+    if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/'); return render(); }
+    try {
+      if (!parts.length) pageWelcome();
+      else if (parts[0] === 'signup') pageSignup(parts[1] === 'teacher' ? 'teacher' : 'student');
+      else if (parts[0] === 'signin') pageSignin(parts[1]);
+      else if (parts[0] === 'account') pageAccount();
+      else if (parts[0] === 'home') pageHome();
+      else if (parts[0] === 'soon') pageSoon(+parts[1], parts[2]);
+      else if (parts[0] === 'c' && parts[2] === 'math' && +parts[1] === 6) {
+        const n = +parts[3];
+        if (!n) pageChapters();
+        else if (!parts[4]) pageChapter(n);
+        else if (parts[4] === 'learn') pageConcept(n, +parts[5] || 1);
+        else if (parts[4] === 'ex') pageExample(n, +parts[5] || 1);
+        else if (parts[4] === 'practice') pagePractice(n);
+        else if (parts[4] === 'p') pageProblem(n, +parts[5] || 1);
+        else pageChapters();
+      } else pageWelcome();
+    } catch (err) {
+      console.error(err);
+      app.innerHTML = `<div class="wrap"><h1 class="pt">দুঃখিত, পাতাটি খুলতে সমস্যা হয়েছে।</h1><p><a href="#/home">হোমে ফিরে যাও</a></p></div>`;
+    }
+    chrome();
+    if (!keepScroll) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
+    mountAnims();
+  }
+
+  // ---------- small view helpers ----------
+  const crumbs = items => `<nav class="crumbs" aria-label="অবস্থান">${items.map(([t, h]) => h ? `<a href="#${h}">${esc(t)}</a>` : esc(t)).join(' › ')}</nav>`;
+  const ch = n => (window.CHAPTERS['6-math'] || [])[n - 1];
+  const chStars = n => { const c = ch(n); if (!c) return [0, 0]; const p = prog(); let s = 0; c.problems.forEach((_, i) => { s += p[`6-math-${n}-p${i + 1}`] || 0; }); return [s, c.problems.length * 3]; };
+  const starStr = s => '★'.repeat(s) + '☆'.repeat(3 - s);
+  const roleSVG = {
+    student: '<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="10" y="96" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="75" cy="34" r="17" fill="#F4C9A0"/><path d="M58 30 q17 -22 34 0 q-6 -10 -17 -10 q-11 0 -17 10z" fill="#10251D"/><path d="M47 96 q0 -38 28 -38 q28 0 28 38z" fill="#006A4E"/><path d="M45 74 l30 8 l30 -8 v22 l-30 6 l-30 -6z" fill="#FFFFFF" stroke="#10251D" stroke-width="2"/><path d="M75 82 v20" stroke="#10251D" stroke-width="2"/><path d="M52 82 h14 M52 88 h14 M84 82 h14 M84 88 h14" stroke="#E3A82B" stroke-width="2" stroke-linecap="round"/></svg>',
+    teacher: '<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="62" y="10" width="80" height="56" rx="6" fill="#004A37"/><path d="M72 46 q10 -26 20 0 t20 0" fill="none" stroke="#E3A82B" stroke-width="3" stroke-linecap="round"/><text x="116" y="34" font-size="15" fill="#FFFFFF">π</text><rect x="10" y="104" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="40" cy="40" r="15" fill="#E0B088"/><path d="M25 38 q15 -20 30 0 q-4 -9 -15 -9 q-11 0 -15 9z" fill="#10251D"/><path d="M16 104 q0 -44 24 -44 q24 0 24 44z" fill="#F42A41"/><path d="M58 72 l14 -18" stroke="#10251D" stroke-width="4" stroke-linecap="round"/></svg>',
+  };
+
+  // ---------- pages ----------
+  function pageWelcome() {
+    WHERE = 'শুরু';
+    const u = me();
+    const how = [
+      ['👤', T('প্রথমে অ্যাকাউন্ট খোলো: "আমি শিক্ষার্থী" বা "আমি শিক্ষক" বেছে নাম ও ৪ অঙ্কের পিন দাও।', 'First create an account: choose "Student" or "Teacher", then give your name and a 4-digit PIN.', 'أولًا أنشئ حسابًا: اختر "طالب" أو "معلّم"، ثم اكتب اسمك ورقمًا سريًا من 4 أرقام.')],
+      ['🏫', T('পরের পাতায় ওপরে তোমার শ্রেণি বাছো, তারপর বিষয় বাছো।', 'On the next page choose your class at the top, then choose a subject.', 'في الصفحة التالية اختر صفّك في الأعلى، ثم اختر المادة.')],
+      ['🎬', T('অধ্যায় খুলে আগে "শিখি": গল্প, অ্যানিমেশন আর বাস্তব উদাহরণে বোঝো।', 'Open a chapter and start with "Learn": understand through stories, animations and real-life examples.', 'افتح فصلًا وابدأ بـ "نتعلّم": افهم من خلال القصص والرسوم المتحركة والأمثلة الواقعية.')],
+      ['✏️', T('তারপর "উদাহরণ" দেখে "অনুশীলন" করো। নিজে করলে ৩টি তারা!', 'Then study the "Examples" and do the "Practice". Solve it yourself to earn 3 stars!', 'ثم ادرس "الأمثلة" وقم بـ "التمارين". حُلَّها بنفسك لتربح 3 نجوم!')],
+      ['🆘', T('আটকে গেলে "আটকে গেছি" বোতাম চাপো। যেখানে আটকেছ, সেখান থেকে ইঙ্গিত পাবে, কিন্তু অঙ্কটা তুমিই শেষ করবে।', 'Stuck? Press "I\'m stuck". You get a hint right where you stopped, but you finish the sum yourself.', 'هل توقفت؟ اضغط "توقفت". ستحصل على تلميح في المكان الذي توقفت فيه، لكنك أنت من يُكمل المسألة.')],
+      ['🌐', T('ওপরের ভাষা-বোতামে বাংলার সাথে English ও العربية দেখো, তিন ভাষা একসাথে শেখো।', 'Use the language button at the top to see English and Arabic with Bangla, and learn three languages together.', 'استخدم زر اللغة في الأعلى لترى الإنجليزية والعربية مع البنغالية، وتعلّم ثلاث لغات معًا.')],
+    ];
+    app.innerHTML = `<div class="wrap">
+      <section class="hero">
+        <div class="big-logo"><span class="brand-dot" aria-hidden="true"></span><span>Aalonova <small>জাতীয় পাঠ্যক্রম</small></span></div>
+        <h1>${L(T('দেখে বুঝি, নিজে করি, তিন ভাষায় শিখি।', 'See it, do it yourself, learn in three languages.', 'نرى ونفهم، نعمل بأنفسنا، نتعلّم بثلاث لغات.'))}</h1>
+        <p class="muted" style="max-width:60ch;margin:.6rem auto 0">${L(T('জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) বই অনুযায়ী ষষ্ঠ থেকে দশম শ্রেণির জন্য। সম্পূর্ণ বিনামূল্যে।', 'For Classes 6 to 10, following the National Curriculum and Textbook Board (NCTB) books. Completely free.', 'للصفوف من السادس إلى العاشر، وفق كتب المجلس الوطني للمناهج والكتب المدرسية (NCTB). مجانًا بالكامل.'))}</p>
+      </section>
+      <h2 class="st">${L(T('কীভাবে ব্যবহার করবে', 'How to use', 'طريقة الاستخدام'))}</h2>
+      <div class="steps-howto">${how.map(([ic, t], i) => `<div class="howto"><b class="n">${bn(i + 1)}</b><div class="ic" aria-hidden="true">${ic}</div>${L(t)}</div>`).join('')}</div>
+      <h2 class="st">${L(T('তুমি কে? বেছে নাও', 'Who are you? Choose one', 'من أنت؟ اختر'))}</h2>
+      ${u ? `<p class="note">তুমি এখন <b>${esc(u.name)}</b> হিসেবে ঢুকে আছ। <a href="#/home">সরাসরি তোমার পাতায় যাও →</a></p>` : ''}
+      <div class="role-cards">
+        <a class="role-card" href="#/signup/student">${roleSVG.student}<span><span class="rn">আমি শিক্ষার্থী</span>${L(T('পাঠ দেখো, অনুশীলন করো, তারা জেতো।', 'Watch lessons, practise, win stars.', 'شاهد الدروس، تدرّب، واربح النجوم.'))}</span></a>
+        <a class="role-card" href="#/signup/teacher">${roleSVG.teacher}<span><span class="rn">আমি শিক্ষক</span>${L(T('ক্লাসে পাঠ দেখান, শিক্ষক-নির্দেশনা পান।', 'Show lessons in class and get teaching notes.', 'اعرض الدروس في الصف واحصل على إرشادات التدريس.'))}</span></a>
+      </div>
+      <p style="text-align:center;margin-top:1.2rem">${accounts().length ? `আগেই অ্যাকাউন্ট আছে? <a href="#/signin">এখানে ঢোকো</a>` : ''}</p>
+    </div>`;
+    NEXT = u ? { href: '/home', label: 'আমার পাতা' } : null;
+  }
+
+  function pageSignup(role) {
+    WHERE = role === 'teacher' ? 'শিক্ষকের অ্যাকাউন্ট' : 'শিক্ষার্থীর অ্যাকাউন্ট';
+    const isT = role === 'teacher';
+    app.innerHTML = `<div class="wrap">
+      ${crumbs([['শুরু', '/'], [WHERE]])}
+      <h1 class="pt">${isT ? L(T('শিক্ষকের অ্যাকাউন্ট খুলুন', 'Create a teacher account', 'أنشئ حساب معلّم')) : L(T('তোমার অ্যাকাউন্ট খোলো', 'Create your account', 'أنشئ حسابك'))}</h1>
+      <div class="grid2" style="align-items:start;margin-top:1rem">
+        <form class="card form" id="su" novalidate>
+          <div><label for="su-name">${isT ? 'আপনার নাম' : 'তোমার নাম'}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name"></div>
+          ${isT ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" placeholder="যেমন: গণিত"></div>`
+                 : `<div><label for="su-cls">তোমার শ্রেণি</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}">${c.name.bn}</option>`).join('')}</select></div>`}
+          <div><label for="su-school">বিদ্যালয়ের নাম (ইচ্ছা হলে)</label><input class="in" id="su-school" maxlength="80"></div>
+          <div><label for="su-pin">৪ অঙ্কের পিন (গোপন নম্বর)</label><input class="in" id="su-pin" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="যেমন: ৪৭২৯"></div>
+          <div><label for="su-pin2">পিনটি আবার লেখো</label><input class="in" id="su-pin2" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+          <p class="err" id="su-err" role="alert"></p>
+          <button class="btn btn-solid btn-lg" type="submit">অ্যাকাউন্ট খুলে শুরু করো →</button>
+        </form>
+        <div>
+          <p class="note">🔒 ${L(T('এই অ্যাকাউন্ট ও তোমার অগ্রগতি শুধু এই ফোন বা কম্পিউটারের ব্রাউজারে সংরক্ষিত থাকে। অন্য ডিভাইসে আবার অ্যাকাউন্ট খুলতে হবে। একই ডিভাইসে একাধিক জন আলাদা অ্যাকাউন্ট রাখতে পারে।', 'This account and your progress are saved only in this phone or computer\'s browser. On another device you will need a new account. Several people can keep separate accounts on one device.', 'يُحفَظ هذا الحساب وتقدّمك في متصفح هذا الهاتف أو الحاسوب فقط. ستحتاج إلى حساب جديد على جهاز آخر. يمكن لعدة أشخاص الاحتفاظ بحسابات منفصلة على جهاز واحد.'))}</p>
+          ${accounts().length ? `<p style="margin-top:1rem">এই ডিভাইসে আগেই অ্যাকাউন্ট আছে? <a href="#/signin">সেখানে ঢোকো</a></p>` : ''}
+        </div>
+      </div>
+    </div>`;
+    $('su').addEventListener('submit', async e => {
+      e.preventDefault();
+      const toAscii = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      const name = $('su-name').value.trim(), pin = toAscii($('su-pin').value.trim()), pin2 = toAscii($('su-pin2').value.trim());
+      const err = $('su-err');
+      if (!name) { err.textContent = 'নাম লেখো।'; return; }
+      if (!/^\d{4}$/.test(pin)) { err.textContent = 'পিন হবে ঠিক ৪টি অঙ্ক।'; return; }
+      if (pin !== pin2) { err.textContent = 'দুটি পিন মেলেনি।'; return; }
+      const acc = { id: 'u' + Date.now().toString(36), role, name, school: $('su-school').value.trim(), pin: await hashPin(pin), created: Date.now() };
+      if (isT) acc.subject = $('su-sub').value.trim(); else acc.cls = +$('su-cls').value;
+      const all = accounts(); all.push(acc); saveAccounts(all);
+      LS.set('aal.cur', acc.id); LS.set('aal.cls', acc.cls || 6);
+      go('/home');
+    });
+  }
+
+  function pageSignin(uid) {
+    WHERE = 'অ্যাকাউন্টে ঢোকো';
+    const list = accounts();
+    const sel = list.find(a => a.id === uid);
+    app.innerHTML = `<div class="wrap">
+      ${crumbs([['শুরু', '/'], [WHERE]])}
+      <h1 class="pt">${L(T('কোন অ্যাকাউন্টে ঢুকবে?', 'Which account?', 'أيّ حساب؟'))}</h1>
+      ${sel ? `<form class="card form" id="si" style="margin-top:1rem"><p><b>${esc(sel.name)}</b> (${sel.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'})</p>
+          <div><label for="si-pin">পিন</label><input class="in" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
+          <p class="err" id="si-err" role="alert"></p><button class="btn btn-solid" type="submit">ঢোকো →</button></form>`
+        : `<div class="acct-list" style="margin-top:1rem;max-width:560px">${list.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${a.school ? ' · ' + esc(a.school) : ''}</span></span></a>`).join('') || '<p>এই ডিভাইসে কোনো অ্যাকাউন্ট নেই।</p>'}</div>
+          <p style="margin-top:1rem"><a href="#/">নতুন অ্যাকাউন্ট খোলো</a></p>`}
+    </div>`;
+    if (sel) $('si').addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = $('si-pin').value.trim().replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+      if (await hashPin(v) === sel.pin) { LS.set('aal.cur', sel.id); if (sel.cls) LS.set('aal.cls', sel.cls); go('/home'); }
+      else $('si-err').textContent = 'পিন মেলেনি, আবার চেষ্টা করো।';
+    });
+  }
+
+  function pageAccount() {
+    const u = me(); WHERE = 'আমার অ্যাকাউন্ট';
+    const p = prog(); const total = Object.values(p).reduce((a, b) => a + b, 0);
+    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [WHERE]])}
+      <h1 class="pt">${esc(u.name)}</h1>
+      <div class="card" style="max-width:560px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''}${u.school ? ' · ' + esc(u.school) : ''}</p>
+      <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span></p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-quiet" id="lo">লগ আউট</button><a class="btn btn-quiet" href="#/signin">অন্য অ্যাকাউন্টে যাও</a></div></div></div>`;
+    $('lo').addEventListener('click', () => { LS.del('aal.cur'); go('/', true); });
+  }
+
+  function pageHome() {
+    const u = me(); WHERE = 'শ্রেণি ও বিষয়';
+    let cls = LS.get('aal.cls', u.cls || 6); if (cls === 10) cls = 9;
+    const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
+    app.innerHTML = `<div class="wrap">
+      <section class="card" style="margin-top:1rem">
+        <p class="muted" style="font-weight:600">${L(T('শ্রেণি নির্বাচন করো', 'Choose your class', 'اختر صفّك'), true)}</p>
+        <div class="class-row" role="group" aria-label="শ্রেণি">${CLASSES.map(c => `<button class="cls" type="button" data-cls="${c.id}" aria-pressed="${c.id === C.id}">${c.name.bn}</button>`).join('')}</div>
+      </section>
+      <h1 class="pt" style="margin-top:1.4rem">${L(T(`স্বাগতম, ${u.name}!`, `Welcome, ${u.name}!`, `مرحبًا، \u2068${u.name}\u2069!`))}</h1>
+      <p class="muted">${L(T(`${C.name.bn}: একটি বিষয় বেছে নাও`, `${C.name.en}: choose a subject`, `${C.name.ar}: اختر مادة`))}</p>
+      ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে। অ্যানিমেশন প্রজেক্টরে দেখাতে পারেন। উত্তরপত্রসহ ছাপার উপযোগী ওয়ার্কশিট বানাতে <a href="lab.html#worksheets">গণিত ল্যাবের ওয়ার্কশিট মেকার</a> ব্যবহার করুন।</div>` : ''}
+      <div class="subj-grid">${C.subjects.map(s => {
+        const stt = subjectStatus(C.id, s.id);
+        const href = stt === 'live' ? `#/c/${C.id}/math` : stt === 'lab' ? `lab.html` : `#/soon/${C.id}/${s.id}`;
+        const badge = stt === 'live' ? '<span class="badge b-live">সম্পূর্ণ পাঠ</span>' : stt === 'lab' ? '<span class="badge b-lab">গণিত ল্যাব</span>' : '<span class="badge b-soon">শীঘ্রই আসছে</span>';
+        return `<a class="subj" href="${href}"><span class="ic" aria-hidden="true">${s.ic}</span><span><span class="nm">${L(s.name)}</span>${badge}</span></a>`;
+      }).join('')}</div>
+    </div>`;
+    app.querySelectorAll('[data-cls]').forEach(b => b.addEventListener('click', () => { LS.set('aal.cls', +b.dataset.cls); render(true); }));
+    if (C.id === 6) NEXT = { href: '/c/6/math', label: 'গণিত' };
+  }
+
+  function pageSoon(cls, sid) {
+    const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
+    const s = C.subjects.find(x => x.id === sid) || { name: T('বিষয়') };
+    WHERE = s.name.bn;
+    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [C.name.bn], [s.name.bn]])}
+      <h1 class="pt">${L(s.name)}</h1>
+      <div class="card"><p>${L(T('এই বিষয়ের পাঠ তৈরি হচ্ছে। পরীক্ষামূলকভাবে এখন ষষ্ঠ শ্রেণির গণিত সম্পূর্ণ চালু আছে।', 'Lessons for this subject are being prepared. As a pilot, Class Six Mathematics is fully available now.', 'دروس هذه المادة قيد الإعداد. كتجربة أولى، رياضيات الصف السادس متاحة بالكامل الآن.'))}</p>
+      <p style="margin-top:1rem"><a class="btn btn-solid" href="#/c/6/math">ষষ্ঠ শ্রেণির গণিত দেখো →</a></p></div></div>`;
+    NEXT = { href: '/c/6/math', label: 'ষষ্ঠ শ্রেণির গণিত' };
+  }
+
+  function pageChapters() {
+    WHERE = 'ষষ্ঠ শ্রেণি · গণিত';
+    const list = window.CHAPTERS['6-math'] || [];
+    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], ['ষষ্ঠ শ্রেণি'], ['গণিত']])}
+      <h1 class="pt">${L(T('ষষ্ঠ শ্রেণি: গণিত', 'Class Six: Mathematics', 'الصف السادس: الرياضيات'))}</h1>
+      <p class="muted">${L(T('NCTB-র ষষ্ঠ শ্রেণির গণিত বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন।', 'Following the chapters of the NCTB Class Six Mathematics book. Each chapter: Learn → Examples → Practice.', 'وفق فصول كتاب الرياضيات للصف السادس من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين.'))}</p>
+      <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#/c/6/math/${i + 1}"><span class="num">${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span><span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
+    </div>`;
+    const firstUndone = list.findIndex((c, i) => { const [s, m] = chStars(i + 1); return s < m; });
+    NEXT = { href: `/c/6/math/${(firstUndone < 0 ? 0 : firstUndone) + 1}`, label: 'অধ্যায় শুরু' };
+  }
+
+  function chapterCrumbs(n, extra) {
+    return crumbs([['হোম', '/home'], ['গণিত', '/c/6/math'], [`অধ্যায় ${bn(n)}`, extra ? `/c/6/math/${n}` : null], ...(extra ? [[extra]] : [])]);
+  }
+
+  function pageChapter(n) {
+    const c = ch(n); if (!c) return pageChapters();
+    WHERE = `অধ্যায় ${bn(n)}: ${c.title.bn}`;
+    const [s, m] = chStars(n);
+    app.innerHTML = `<div class="wrap">${chapterCrumbs(n)}
+      <p class="muted" style="font-weight:600">${BN_ORD[n - 1]} অধ্যায়</p>
+      <h1 class="pt">${L(c.title)}</h1>
+      <div class="card why" style="margin-top:.8rem"><b>${L(T('কেন শিখব?', 'Why learn this?', 'لماذا نتعلّم هذا؟'), true)}</b><div style="margin-top:.4rem">${L(c.why)}</div></div>
+      <div class="path">
+        <a href="#/c/6/math/${n}/learn/1"><div class="ic">🎬</div><div class="nm">${L(T('১. শিখি', '1. Learn', '١. نتعلّم'))}</div><p class="muted">${bn(c.concepts.length)}টি ধারণা: গল্প, অ্যানিমেশন, বাস্তব প্রয়োগ</p></a>
+        <a href="#/c/6/math/${n}/ex/1"><div class="ic">🧩</div><div class="nm">${L(T('২. উদাহরণ', '2. Examples', '٢. أمثلة'))}</div><p class="muted">${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে</p></a>
+        <a href="#/c/6/math/${n}/practice"><div class="ic">🏆</div><div class="nm">${L(T('৩. অনুশীলন', '3. Practice', '٣. تمارين'))}</div><p class="muted">${bn(c.problems.length)}টি অঙ্ক · <span class="stars">★ ${bn(s)}/${bn(m)}</span></p></a>
+      </div>
+      <h2 class="st">${L(T('এই অধ্যায় শেষে তুমি পারবে', 'By the end of this chapter you will be able to', 'في نهاية هذا الفصل ستستطيع'))}</h2>
+      <div class="card"><ul style="padding-left:1.2rem">${c.outcomes.map(o => `<li style="margin:.3rem 0">${L(o)}</li>`).join('')}</ul></div>
+      <h2 class="st">${L(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', 'بنك الكلمات بثلاث لغات'))}</h2>
+      <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>বাংলা</th><th>English</th><th style="text-align:right">العربية (উচ্চারণ)</th></tr></thead><tbody>
+        ${c.gloss.map(g => `<tr><td>${esc(g[0])}</td><td class="en">${esc(g[1])}</td><td class="ar" lang="ar">${esc(g[2])}<span class="tr">${esc(g[3] || '')}</span></td></tr>`).join('')}
+      </tbody></table></div>
+      ${c.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(c.teacher)}</div>` : ''}
+    </div>`;
+    NEXT = { href: `/c/6/math/${n}/learn/1`, label: 'শিখি' };
+  }
+
+  const WAYS = {
+    story: ['🧒', T('গল্পে বুঝি', 'Understand through a story', 'نفهم من خلال قصة')],
+    anim: ['🎬', T('দেখে বুঝি (অ্যানিমেশন)', 'See it (animation)', 'شاهد وافهم (رسوم متحركة)')],
+    apply: ['🛒', T('জীবনে কাজে লাগাই', 'Use it in real life', 'نستخدمه في الحياة')],
+    rule: ['📌', T('নিয়মটা মনে রাখি', 'Remember the rule', 'تذكّر القاعدة')],
+  };
+  function pageConcept(n, k) {
+    const c = ch(n); if (!c) return pageChapters();
+    const cp = c.concepts[k - 1]; if (!cp) return go(`/c/6/math/${n}/ex/1`, true);
+    WHERE = `অধ্যায় ${bn(n)} · শিখি ${bn(k)}/${bn(c.concepts.length)}`;
+    const way = (key, inner) => `<section class="way w-${key}"><div class="way-h"><span class="ic" aria-hidden="true">${WAYS[key][0]}</span>${L(WAYS[key][1], true)}</div>${inner}</section>`;
+    app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'শিখি')}
+      <div class="tabs" role="list">${c.concepts.map((x, i) => `<a class="tab" role="listitem" href="#/c/6/math/${n}/learn/${i + 1}" aria-current="${i + 1 === k}">${bn(i + 1)}. ${esc(x.title.bn)}</a>`).join('')}</div>
+      <h1 class="pt" style="margin-top:1rem">${L(cp.title)}</h1>
+      ${way('story', `<div class="card">${L(cp.story)}</div>`)}
+      ${way('anim', `<div class="anim-slot" data-anim="${cp.anim}"></div>`)}
+      ${way('apply', `<div class="card">${L(cp.apply)}</div>`)}
+      ${way('rule', `<div class="card">${L(cp.rule)}</div>`)}
+      ${cp.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(cp.teacher)}</div>` : ''}
+    </div>`;
+    NEXT = k < c.concepts.length ? { href: `/c/6/math/${n}/learn/${k + 1}`, label: 'পরের ধারণা' } : { href: `/c/6/math/${n}/ex/1`, label: 'উদাহরণ' };
+  }
+
+  function pageExample(n, k) {
+    const c = ch(n); if (!c) return pageChapters();
+    const ex = c.examples[k - 1]; if (!ex) return go(`/c/6/math/${n}/practice`, true);
+    WHERE = `অধ্যায় ${bn(n)} · উদাহরণ ${bn(k)}/${bn(c.examples.length)}`;
+    app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'উদাহরণ')}
+      <div class="tabs">${c.examples.map((x, i) => `<a class="tab" href="#/c/6/math/${n}/ex/${i + 1}" aria-current="${i + 1 === k}">উদাহরণ ${bn(i + 1)}</a>`).join('')}</div>
+      <div class="card question" style="margin-top:1rem"><b class="muted">${L(T(`উদাহরণ ${k}`, `Example ${k}`, `مثال ${k}`), true)}</b><div style="margin-top:.4rem">${L(ex.q)}</div>${ex.fig ? `<div class="fig">${ex.fig}</div>` : ''}</div>
+      <div class="think">🤔 ${L(T('আগে নিজে খাতায় একটু চেষ্টা করো। তারপর একটা একটা করে ধাপ খোলো।', 'First try it in your notebook. Then open the steps one by one.', 'جرّب أولًا في دفترك. ثم افتح الخطوات واحدة تلو الأخرى.'))}</div>
+      <div id="ex-steps">${ex.steps.map((s, i) => `<div class="ex-step"><b class="k">ধাপ ${bn(i + 1)}:</b> ${L(s)}</div>`).join('')}
+        <div class="ex-step"><b class="k">✅ উত্তর:</b> ${L(ex.ans)}</div></div>
+      <p style="margin-top:1rem"><button class="btn btn-solid" id="ex-more">প্রথম ধাপ দেখাও</button></p>
+    </div>`;
+    const steps = [...app.querySelectorAll('.ex-step')]; let shown = 0;
+    $('ex-more').addEventListener('click', e => {
+      if (shown < steps.length) { steps[shown].classList.add('show'); shown++; }
+      e.target.textContent = shown >= steps.length ? 'সব ধাপ দেখানো হয়েছে ✓' : (shown === steps.length - 1 ? 'উত্তর দেখাও' : 'পরের ধাপ দেখাও');
+      if (shown >= steps.length) e.target.disabled = true;
+    });
+    NEXT = k < c.examples.length ? { href: `/c/6/math/${n}/ex/${k + 1}`, label: 'পরের উদাহরণ' } : { href: `/c/6/math/${n}/practice`, label: 'অনুশীলন' };
+  }
+
+  function pagePractice(n) {
+    const c = ch(n); if (!c) return pageChapters();
+    WHERE = `অধ্যায় ${bn(n)} · অনুশীলন`;
+    const p = prog(); const [s, m] = chStars(n);
+    app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'অনুশীলন')}
+      <div class="card challenge" style="margin-top:1rem">
+        <div style="font-size:2rem">🏆</div>
+        <h1 class="pt" style="color:#fff">${L(T('চ্যালেঞ্জ নাও!', 'Take the challenge!', 'خُذ التحدّي!'))}</h1>
+        ${L(T(`এই অধ্যায়ে ${c.problems.length}টি অঙ্ক। নিজে নিজে করলে ৩টি তারা, ইঙ্গিত নিলে ২টি, ব্যাখ্যা দেখলে ১টি। সব তারা জিতে অধ্যায়ের ব্যাজ নাও!`, `There are ${c.problems.length} sums in this chapter. Solve alone for 3 stars, with hints for 2, after an explanation for 1. Win all the stars to earn the chapter badge!`, `في هذا الفصل ${c.problems.length} مسائل. حُلَّ وحدك لتربح 3 نجوم، ومع التلميحات نجمتين، وبعد الشرح نجمة واحدة. اربح كل النجوم لتحصل على شارة الفصل!`))}
+        <p style="margin-top:.6rem;font-size:1.3rem"><span class="stars">★ ${bn(s)} / ${bn(m)}</span> ${s === m && m ? ' 🎖️ ব্যাজ জিতেছ!' : ''}</p>
+      </div>
+      <div class="prob-list">${c.problems.map((q, i) => { const st = p[`6-math-${n}-p${i + 1}`] || 0; return `<a class="prob" href="#/c/6/math/${n}/p/${i + 1}"><span class="n">${bn(i + 1)}</span><span class="q">${L(q.q)}</span><span class="stars">${starStr(st)}</span></a>`; }).join('')}</div>
+    </div>`;
+    const nextP = c.problems.findIndex((_, i) => !p[`6-math-${n}-p${i + 1}`]);
+    NEXT = nextP >= 0 ? { href: `/c/6/math/${n}/p/${nextP + 1}`, label: `অঙ্ক ${bn(nextP + 1)}` } : (ch(n + 1) ? { href: `/c/6/math/${n + 1}`, label: 'পরের অধ্যায়' } : { href: '/c/6/math', label: 'সব অধ্যায়' });
+    if (s === m && m && !sessionStorage.getItem('aal.badge.' + n)) { try { sessionStorage.setItem('aal.badge.' + n, '1'); } catch (e) {} confetti(); }
+  }
+
+  // ---------- answer checking ----------
+  const toAscii = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const norm = s => toAscii(s).toLowerCase().replace(/[−–—]/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/٫/g, '.').replace(/[,،\s]/g, '').replace(/\.$/, '');
+  function parseNum(raw) {
+    let s = toAscii(raw).trim().replace(/[−–—]/g, '-').replace(/٫/g, '.');
+    if (s.includes('=')) s = s.split('=').pop();
+    const mixed = s.match(/^(-?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)/);
+    if (mixed) return (mixed[1] ? -1 : 1) * (+mixed[2] + (+mixed[3]) / (+mixed[4]));
+    s = s.replace(/[,،\s]/g, '').replace(/[^0-9.\-\/]/g, '');
+    if (!s) return NaN;
+    if (s.includes('/')) { const [a, b] = s.split('/'); return +a / +b; }
+    return +s;
+  }
+  function check(spec, val) {
+    if (spec.s && spec.s.some(x => norm(x) === norm(val))) return true;
+    if (spec.r) {
+      const parts = toAscii(val).split(/[:：∶]/).map(x => parseNum(x));
+      if (parts.length !== spec.r.length || parts.some(isNaN)) return false;
+      return parts.every((v, i) => Math.abs(v * spec.r[0] - spec.r[i] * parts[0]) < 1e-9) && parts[0] !== 0;
+    }
+    if (spec.n !== undefined) { const v = parseNum(val); return !isNaN(v) && Math.abs(v - spec.n) < (spec.tol || 1e-6); }
+    return false;
+  }
+
+  function pageProblem(n, k) {
+    const c = ch(n); if (!c) return pageChapters();
+    const pr = c.problems[k - 1]; if (!pr) return go(`/c/6/math/${n}/practice`, true);
+    const pid = `6-math-${n}-p${k}`;
+    WHERE = `অধ্যায় ${bn(n)} · অঙ্ক ${bn(k)}/${bn(c.problems.length)}`;
+    const prev = prog()[pid] || 0;
+    let helpMax = 0, cur = 0, solved = false;
+    const stepHelp = pr.steps.map(() => 0), stepWrong = pr.steps.map(() => 0);
+    const inputFor = (spec, id) => spec.c
+      ? `<div class="opts" role="group">${spec.c.map((o, i) => `<button class="opt" type="button" data-opt="${i}" data-for="${id}">${L(o, true)}</button>`).join('')}</div>`
+      : `<div class="row"><label class="sr" for="${id}">উত্তর</label><input class="in" id="${id}" autocomplete="off" placeholder="${spec.ph || 'উত্তর লেখো'}"><button class="btn btn-solid" type="button" data-check="${id}">যাচাই</button>`;
+    app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'অনুশীলন')}
+      <div class="tabs">${c.problems.map((x, i) => `<a class="tab" href="#/c/6/math/${n}/p/${i + 1}" aria-current="${i + 1 === k}">${bn(i + 1)} ${prog()[`6-math-${n}-p${i + 1}`] ? '✓' : ''}</a>`).join('')}</div>
+      <div class="card question" style="margin-top:1rem">
+        <b class="muted">${L(T(`অঙ্ক ${k}`, `Problem ${k}`, `مسألة ${k}`), true)}</b> ${prev ? `<span class="stars">${starStr(prev)}</span>` : ''}
+        <div style="margin-top:.4rem">${L(pr.q)}</div>${pr.fig ? `<div class="fig">${pr.fig}</div>` : ''}
+        ${pr.a ? `<div style="margin-top:.9rem"><b>${L(T('উত্তর জানো? সরাসরি লেখো:', 'Know the answer? Write it directly:', 'تعرف الإجابة؟ اكتبها مباشرة:'), true)}</b>
+          <div class="direct">${pr.a.c ? inputFor(pr.a, 'direct') : `<label class="sr" for="direct">উত্তর</label><input class="in" id="direct" autocomplete="off" placeholder="${pr.a.ph || 'উত্তর'}"><button class="btn btn-solid" type="button" id="direct-go">যাচাই</button>`}</div>
+          <div class="fb" id="direct-fb" aria-live="polite"></div></div>` : ''}
+      </div>
+      <h2 class="st">${L(T('ধাপে ধাপে নিজে করি', 'Let\'s do it ourselves, step by step', 'لنحلّها بأنفسنا خطوة بخطوة'))}</h2>
+      <p class="muted">${L(T('প্রতিটি ধাপের উত্তর তুমি লিখবে। আটকে গেলে পাশের "আটকে গেছি" বোতাম চাপো।', 'You write the answer to each step. If you get stuck, press "I\'m stuck" beside it.', 'أنت تكتب إجابة كل خطوة. إذا توقفت، اضغط زر "توقفت" بجانبها.'))}</p>
+      <div id="steps">${pr.steps.map((s, i) => `<div class="stepbox ${i === 0 ? 'active' : 'locked'}" id="sb${i}">
+          <div class="sh"><span class="k">${bn(i + 1)}</span><span>${L(s.p)}</span></div>
+          <div class="sbody" ${i === 0 ? '' : 'hidden'}>${inputFor(s.a, 'si' + i)}${s.a.c ? '<div class="row">' : ''}<button class="btn btn-help" type="button" data-help="${i}">🆘 আটকে গেছি</button></div>
+            <div class="fb" id="fb${i}" aria-live="polite"></div><div class="hints" id="hn${i}"></div></div>
+        </div>`).join('')}</div>
+      <div id="done"></div>
+    </div>`;
+
+    const finish = () => {
+      if (solved) return; solved = true;
+      const stars = helpMax >= 3 ? 1 : helpMax >= 1 ? 2 : 3;
+      setStars(pid, stars);
+      const nextK = k < c.problems.length ? k + 1 : 0;
+      $('done').innerHTML = `<div class="card win" style="margin-top:1rem"><div class="big">${'⭐'.repeat(stars)}</div><h2 class="st">${L(stars === 3 ? T('অসাধারণ! পুরোটা নিজে করেছ!', 'Amazing! You did it all by yourself!', 'مذهل! حللتها كلها بنفسك!') : T('শাবাশ! তুমি অঙ্কটা শেষ করেছ।', 'Well done! You finished the sum.', 'أحسنت! لقد أكملت المسألة.'))}</h2>
+        ${stars < 3 ? `<p class="muted">${L(T('আরেকবার সাহায্য ছাড়া করে ৩টি তারা জিততে পারো।', 'Try again without help to win 3 stars.', 'حاول مرة أخرى دون مساعدة لتربح 3 نجوم.'))}</p>` : ''}
+        <p style="margin-top:.8rem">${nextK ? `<a class="btn btn-solid" href="#/c/6/math/${n}/p/${nextK}">পরের অঙ্ক →</a>` : `<a class="btn btn-solid" href="#/c/6/math/${n}/practice">ফলাফল দেখো →</a>`}</p></div>`;
+      NEXT = nextK ? { href: `/c/6/math/${n}/p/${nextK}`, label: 'পরের অঙ্ক' } : { href: `/c/6/math/${n}/practice`, label: 'ফলাফল' };
+      chrome(); if (stars === 3) confetti();
+      $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    const openStep = i => {
+      const box = $('sb' + i); if (!box) return finish();
+      box.classList.remove('locked'); box.classList.add('active'); box.querySelector('.sbody').hidden = false;
+      const inp = box.querySelector('input'); if (inp) inp.focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    const stepDone = i => {
+      const box = $('sb' + i); box.classList.remove('active'); box.classList.add('done');
+      box.querySelectorAll('input,button').forEach(el => { el.disabled = true; });
+      cur = i + 1; if (cur >= pr.steps.length) finish(); else openStep(cur);
+    };
+    const answerStep = (i, val, btn) => {
+      if (i !== cur || solved) return;
+      const s = pr.steps[i]; const fb = $('fb' + i);
+      const ok = s.a.c ? +val === s.a.k : check(s.a, val);
+      if (ok) { if (btn) btn.classList.add('right'); fb.className = 'fb ok'; fb.innerHTML = '✓ ' + L(pick(MSG.right), true); setTimeout(() => stepDone(i), 450); }
+      else {
+        if (btn) btn.classList.add('wrong');
+        stepWrong[i]++; fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(pick(MSG.wrong), true);
+        if (stepWrong[i] >= 2 && stepHelp[i] === 0) fb.innerHTML += ` <span class="muted">(${L(T('পাশের "আটকে গেছি" বোতাম চাপতে পারো।', 'You can press "I\'m stuck".', 'يمكنك الضغط على "توقفت".'), true)})</span>`;
+      }
+    };
+    app.querySelectorAll('[data-check]').forEach(b => {
+      const id = b.dataset.check; const i = +id.slice(2); const inp = $(id);
+      b.addEventListener('click', () => answerStep(i, inp.value));
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') answerStep(i, inp.value); });
+    });
+    app.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
+      const f = b.dataset.for;
+      if (f === 'direct') return directAnswer(b.dataset.opt, b);
+      answerStep(+f.slice(2), b.dataset.opt, b);
+    }));
+    app.querySelectorAll('[data-help]').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.help; const s = pr.steps[i]; const box = $('hn' + i);
+      const lvl = ++stepHelp[i];
+      helpMax = Math.max(helpMax, lvl <= s.h.length ? 1 : 3);
+      if (lvl <= s.h.length) {
+        box.insertAdjacentHTML('beforeend', `<div class="hint">💡 <b>ইঙ্গিত ${bn(lvl)}:</b> ${L(s.h[lvl - 1])}</div>`);
+        b.textContent = lvl < s.h.length ? '🆘 আরেকটু সাহায্য' : '🆘 ধাপটা বুঝিয়ে দাও';
+      } else {
+        box.insertAdjacentHTML('beforeend', `<div class="hint explain">👩‍🏫 ${L(s.e)}<div class="muted" style="margin-top:.3rem">${L(T('এবার উত্তরটা নিজে লিখে ধাপটা শেষ করো।', 'Now write the answer yourself to finish this step.', 'الآن اكتب الإجابة بنفسك لإنهاء هذه الخطوة.'))}</div></div>`);
+        b.disabled = true; b.textContent = '✓ বোঝানো হয়েছে';
+      }
+    }));
+    function directAnswer(val, btn) {
+      if (solved) return;
+      const fb = $('direct-fb');
+      const ok = pr.a.c ? +val === pr.a.k : check(pr.a, val);
+      if (ok) {
+        if (btn) btn.classList.add('right');
+        fb.className = 'fb ok'; fb.innerHTML = '✓ ' + L(pick(MSG.right), true);
+        pr.steps.forEach((_, i) => { const box = $('sb' + i); box.classList.remove('active', 'locked'); box.classList.add('done'); box.querySelector('.sbody').hidden = true; });
+        finish();
+      } else {
+        if (btn) btn.classList.add('wrong');
+        fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(T('এখনো মেলেনি। চলো নিচে ধাপে ধাপে করি, প্রথম ধাপ থেকে।', 'Not yet. Let\'s do it step by step below, from the first step.', 'ليس بعد. لنحلّها خطوة بخطوة في الأسفل، من الخطوة الأولى.'), true);
+        $('sb0').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    if ($('direct-go')) { $('direct-go').addEventListener('click', () => directAnswer($('direct').value)); $('direct').addEventListener('keydown', e => { if (e.key === 'Enter') directAnswer($('direct').value); }); }
+    NEXT = k < c.problems.length ? { href: `/c/6/math/${n}/p/${k + 1}`, label: 'পরের অঙ্ক' } : { href: `/c/6/math/${n}/practice`, label: 'ফলাফল' };
+  }
+
+  // ---------- animations ----------
+  let players = [];
+  function stopAnims() { players.forEach(p => p.stop()); players = []; }
+  function mountAnims() { app.querySelectorAll('.anim-slot').forEach(el => { const p = window.mountAnim && window.mountAnim(el, el.dataset.anim, L); if (p) players.push(p); }); }
+
+  // ---------- confetti ----------
+  function confetti() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = $('confetti'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+    const cols = ['#006A4E', '#F42A41', '#E3A82B', '#1D5FA8', '#7A3E8E'];
+    const ps = Array.from({ length: 140 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: 4 + Math.random() * 5, c: cols[Math.floor(Math.random() * 5)], a: Math.random() * 6 }));
+    let t = 0; (function f() { cx.clearRect(0, 0, cv.width, cv.height); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; cx.fillStyle = p.c; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * .6); cx.restore(); }); if (++t < 200) requestAnimationFrame(f); else cx.clearRect(0, 0, cv.width, cv.height); })();
+  }
+
+  window.addEventListener('hashchange', () => { if (!history.state || typeof history.state.i !== 'number') { idx += 1; history.replaceState({ i: idx }, '', location.hash); setMax(idx); render(); } });
+  render();
+})();
