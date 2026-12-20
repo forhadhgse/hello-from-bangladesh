@@ -78,15 +78,31 @@
     const r = await api('progress', 'POST', { progress: pend });
     if (r.ok) { LS.set('aal.pending', {}); LS.set(progKey(), mergeProg(prog(), r.progress)); }
   }
+  // Quiz attempts: kept on the device, uploaded when online, merged by their client id.
+  const quizKey = () => 'aal.quiz.' + (me() ? me().id : 'x');
+  const quizzes = () => LS.get(quizKey(), []);
+  const mergeQuiz = (a, b) => { const m = {}; [...(a || []), ...(b || [])].forEach(x => { if (x && x.cid) m[x.cid] = x; }); return Object.values(m).sort((x, y) => (y.at > x.at ? 1 : -1)).slice(0, 200); };
+  const saveAttempt = att => {
+    LS.set(quizKey(), mergeQuiz(quizzes(), [att]));
+    LS.set('aal.qpending', [...LS.get('aal.qpending', []), att].slice(-50));
+    syncQuiz();
+  };
+  async function syncQuiz() {
+    const pend = LS.get('aal.qpending', []);
+    if (!token() || !pend.length) return;
+    const r = await api('quiz', 'POST', { attempts: pend });
+    if (r.ok) { LS.set('aal.qpending', []); LS.set(quizKey(), mergeQuiz(quizzes(), r.quizzes)); }
+  }
   function signedIn(r) {
     LS.set('aal.token', r.token); LS.set('aal.user', r.user);
     LS.set(progKey(), mergeProg(prog(), r.progress)); LS.set('aal.pending', {});
+    LS.set(quizKey(), mergeQuiz(quizzes(), r.quizzes));
     if (r.user.cls) LS.set('aal.cls', r.user.cls);
   }
   async function refreshMe() {
     if (!token()) return;
     const r = await api('me');
-    if (r.ok) { LS.set('aal.user', r.user); LS.set(progKey(), mergeProg(prog(), r.progress)); syncPending(); }
+    if (r.ok) { LS.set('aal.user', r.user); LS.set(progKey(), mergeProg(prog(), r.progress)); LS.set(quizKey(), mergeQuiz(quizzes(), r.quizzes)); syncPending(); syncQuiz(); }
   }
   const ERR = {
     offline: 'ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করো।',
@@ -156,12 +172,16 @@
       else if (parts[0] === 'soon' || parts[0] === 'subject') pageSubject(+parts[1], parts[2]);
       else if (parts[0] === 'c' && parts[2] === 'math' && +parts[1] === 6) {
         const n = +parts[3];
-        if (!n) pageChapters();
+        if (parts[3] === 'test') pageQuiz(0);
+        else if (parts[3] === 'results') pageResults();
+        else if (!n) pageChapters();
         else if (!parts[4]) pageChapter(n);
         else if (parts[4] === 'learn') pageConcept(n, +parts[5] || 1);
         else if (parts[4] === 'ex') pageExample(n, +parts[5] || 1);
         else if (parts[4] === 'practice') pagePractice(n);
         else if (parts[4] === 'p') pageProblem(n, +parts[5] || 1);
+        else if (parts[4] === 'bloom') pageBloom(n);
+        else if (parts[4] === 'quiz') pageQuiz(n);
         else pageChapters();
       } else pageWelcome();
     } catch (err) {
@@ -379,9 +399,9 @@
       <div class="card" style="max-width:600px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''} · ইউজারনেম: <b lang="en">${esc(u.username || '')}</b></p>
       <p class="muted" style="margin-top:.3rem">🏫 ${locText(u) || 'বিদ্যালয় ও ঠিকানা দেওয়া হয়নি'}</p>
       <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span> <span class="muted" style="font-size:.9rem">· অনলাইনে সংরক্ষিত</span></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#/c/6/math/results">📊 আমার মূল্যায়ন</a><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
       <details style="margin-top:1.2rem"><summary class="muted">অ্যাকাউন্ট মুছে ফেলো</summary>
-        <p class="muted" style="margin-top:.5rem">অ্যাকাউন্ট মুছলে তোমার নাম, ঠিকানা ও সব তারা সার্ভার থেকে চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</p>
+        <p class="muted" style="margin-top:.5rem">অ্যাকাউন্ট মুছলে তোমার নাম, ঠিকানা, সব তারা ও কুইজের ফলাফল সার্ভার থেকে চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</p>
         <p style="margin-top:.5rem"><label><input type="checkbox" id="del-ok"> আমি বুঝেছি, মুছে ফেলতে চাই</label></p>
         <p style="margin-top:.5rem"><button class="btn btn-quiet" id="del" style="border-color:var(--red);color:#B3122A">চিরতরে মুছে ফেলো</button></p><p class="err" id="del-err"></p></details>
       </div></div>`;
@@ -390,7 +410,7 @@
       if (!$('del-ok').checked) { $('del-err').textContent = 'আগে টিক দাও।'; return; }
       const r = await api('me', 'DELETE');
       if (!r.ok) { $('del-err').textContent = errText(r.error); return; }
-      LS.del(progKey()); LS.del('aal.token'); LS.del('aal.user'); go('/', true);
+      LS.del(progKey()); LS.del(quizKey()); LS.del('aal.qpending'); LS.del('aal.token'); LS.del('aal.user'); go('/', true);
     });
   }
 
@@ -426,7 +446,7 @@
     app.innerHTML = `<div class="wrap">${crumbs([['শুরু', '/'], [WHERE]])}
       <h1 class="pt">${L(T('গোপনীয়তা নীতি', 'Privacy policy', 'سياسة الخصوصية'))}</h1>
       <div class="card" style="max-width:760px;display:grid;gap:.8rem">
-        <p><b>কী সংরক্ষণ করি:</b> নাম, ইউজারনেম, শ্রেণি (শিক্ষকের ক্ষেত্রে বিষয়), বিদ্যালয়ের নাম ও ঠিকানা (দেশ, বিভাগ/অঞ্চল, জেলা/শহর, উপজেলা), আর কোন অঙ্কে কয়টি তারা পেয়েছ। পাসওয়ার্ড সরাসরি রাখা হয় না, শুধু তার নিরাপদ এনক্রিপ্ট করা রূপ (hash) রাখা হয়।</p>
+        <p><b>কী সংরক্ষণ করি:</b> নাম, ইউজারনেম, শ্রেণি (শিক্ষকের ক্ষেত্রে বিষয়), বিদ্যালয়ের নাম ও ঠিকানা (দেশ, বিভাগ/অঞ্চল, জেলা/শহর, উপজেলা), কোন অঙ্কে কয়টি তারা পেয়েছ, আর কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল (নম্বর, সময়, কোন শিখনফলে কত পেয়েছ)। পাসওয়ার্ড সরাসরি রাখা হয় না, শুধু তার নিরাপদ এনক্রিপ্ট করা রূপ (hash) রাখা হয়।</p>
         <p><b>কেন:</b> যেকোনো ডিভাইস থেকে তোমার অগ্রগতি দেখাতে, আর কোন এলাকায় কতজন শিখছে তা বুঝে প্ল্যাটফর্ম উন্নত করতে।</p>
         <p><b>কে দেখতে পারে:</b> তুমি নিজে, আর প্ল্যাটফর্ম পরিচালনাকারী। তোমার তথ্য বিক্রি করা হয় না, বিজ্ঞাপনে ব্যবহার করা হয় না। তথ্য রাখা হয় Neon (সিঙ্গাপুর সার্ভার) ডেটাবেসে, ওয়েবসাইট চলে Vercel-এ।</p>
         <p><b>অভিভাবকের সম্মতি:</b> ১৮ বছরের কম বয়সী শিক্ষার্থীরা মা-বাবা বা অভিভাবককে জানিয়ে তাদের সম্মতি নিয়ে অ্যাকাউন্ট খুলবে।</p>
@@ -482,8 +502,9 @@
     const list = window.CHAPTERS['6-math'] || [];
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], ['ষষ্ঠ শ্রেণি'], ['গণিত']])}
       <h1 class="pt">${L(T('ষষ্ঠ শ্রেণি: গণিত', 'Class Six: Mathematics', 'الصف السادس: الرياضيات'))}</h1>
-      <p class="muted">${L(T('NCTB-র ষষ্ঠ শ্রেণির গণিত বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন।', 'Following the chapters of the NCTB Class Six Mathematics book. Each chapter: Learn → Examples → Practice.', 'وفق فصول كتاب الرياضيات للصف السادس من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين.'))}</p>
+      <p class="muted">${L(T('NCTB-র ষষ্ঠ শ্রেণির গণিত বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ।', 'Following the chapters of the NCTB Class Six Mathematics book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz.', 'وفق فصول كتاب الرياضيات للصف السادس من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار.'))}</p>
       <div class="card" style="margin-top:1rem">${bookButtons(CLASSES[0].subjects.find(x => x.id === 'math'))}</div>
+      <div class="assess-cta"><a class="card" href="#/c/6/math/test"><span class="ic">🎯</span><span><b>${L(T('সম্পূর্ণ মূল্যায়ন পরীক্ষা', 'Full assessment test', 'اختبار التقييم الشامل'), true)}</b><br><span class="muted">৮টি অধ্যায় থেকে ২৪টি প্রশ্ন · শিখনফল ও চিন্তার স্তর অনুযায়ী ফলাফল</span></span></a><a class="card" href="#/c/6/math/results"><span class="ic">📊</span><span><b>${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'), true)}</b><br><span class="muted">${quizzes().length ? `${bn(quizzes().length)}টি কুইজ দেওয়া হয়েছে` : 'সব ফলাফল এক জায়গায়'}</span></span></a></div>
       <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#/c/6/math/${i + 1}"><span class="num">${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span><span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
     </div>`;
     const firstUndone = list.findIndex((c, i) => { const [s, m] = chStars(i + 1); return s < m; });
@@ -507,6 +528,8 @@
         <a href="#/c/6/math/${n}/learn/1"><div class="ic">🎬</div><div class="nm">${L(T('১. শিখি', '1. Learn', '١. نتعلّم'))}</div><p class="muted">${bn(c.concepts.length)}টি ধারণা: গল্প, অ্যানিমেশন, বাস্তব প্রয়োগ</p></a>
         <a href="#/c/6/math/${n}/ex/1"><div class="ic">🧩</div><div class="nm">${L(T('২. উদাহরণ', '2. Examples', '٢. أمثلة'))}</div><p class="muted">${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে</p></a>
         <a href="#/c/6/math/${n}/practice"><div class="ic">🏆</div><div class="nm">${L(T('৩. অনুশীলন', '3. Practice', '٣. تمارين'))}</div><p class="muted">${bn(c.problems.length)}টি অঙ্ক · <span class="stars">★ ${bn(s)}/${bn(m)}</span></p></a>
+        <a href="#/c/6/math/${n}/bloom"><div class="ic">🪜</div><div class="nm">${L(T('৪. ভাবো', '4. Think deeper', '٤. فكّر بعمق'))}</div><p class="muted">চিন্তার ৬ ধাপের প্রশ্ন (ব্লুম), বাস্তব জীবন থেকে</p></a>
+        <a href="#/c/6/math/${n}/quiz"><div class="ic">🎯</div><div class="nm">${L(T('৫. কুইজ', '5. Quiz', '٥. اختبار'))}</div><p class="muted">${asmt(n) ? bn(asmt(n).quiz.length) : ''}টি প্রশ্ন · ${(() => { const b = quizzes().filter(a => a.qid === `6-math-q${n}`); return b.length ? `সেরা ${bn(Math.max(...b.map(a => pct(a.score, a.total))))}%` : 'শিখনফল যাচাই'; })()}</p></a>
       </div>
       <h2 class="st">${L(T('এই অধ্যায় শেষে তুমি পারবে', 'By the end of this chapter you will be able to', 'في نهاية هذا الفصل ستستطيع'))}</h2>
       <div class="card"><ul style="padding-left:1.2rem">${c.outcomes.map(o => `<li style="margin:.3rem 0">${L(o)}</li>`).join('')}</ul></div>
@@ -578,8 +601,183 @@
       <div class="prob-list">${c.problems.map((q, i) => { const st = p[`6-math-${n}-p${i + 1}`] || 0; return `<a class="prob" href="#/c/6/math/${n}/p/${i + 1}"><span class="n">${bn(i + 1)}</span><span class="q">${L(q.q)}</span><span class="stars">${starStr(st)}</span></a>`; }).join('')}</div>
     </div>`;
     const nextP = c.problems.findIndex((_, i) => !p[`6-math-${n}-p${i + 1}`]);
-    NEXT = nextP >= 0 ? { href: `/c/6/math/${n}/p/${nextP + 1}`, label: `অঙ্ক ${bn(nextP + 1)}` } : (ch(n + 1) ? { href: `/c/6/math/${n + 1}`, label: 'পরের অধ্যায়' } : { href: '/c/6/math', label: 'সব অধ্যায়' });
+    NEXT = nextP >= 0 ? { href: `/c/6/math/${n}/p/${nextP + 1}`, label: `অঙ্ক ${bn(nextP + 1)}` } : { href: `/c/6/math/${n}/bloom`, label: 'ভাবো' };
     if (s === m && m && !sessionStorage.getItem('aal.badge.' + n)) { try { sessionStorage.setItem('aal.badge.' + n, '1'); } catch (e) {} confetti(); }
+  }
+
+  // ---------- Bloom's taxonomy questions and quizzes ----------
+  // Bloom levels, with the matching level of the NCTB creative question (সৃজনশীল প্রশ্ন).
+  const LV = {
+    remember: { ic: '🧠', c: '#1D5FA8', name: T('মনে রাখা', 'Remember', 'التذكّر'), nctb: 'জ্ঞান' },
+    understand: { ic: '💡', c: '#0B7A75', name: T('বোঝা', 'Understand', 'الفهم'), nctb: 'অনুধাবন' },
+    apply: { ic: '🛠️', c: '#006A4E', name: T('প্রয়োগ', 'Apply', 'التطبيق'), nctb: 'প্রয়োগ' },
+    analyze: { ic: '🔍', c: '#A86A00', name: T('বিশ্লেষণ', 'Analyse', 'التحليل'), nctb: 'উচ্চতর দক্ষতা' },
+    evaluate: { ic: '⚖️', c: '#B3122A', name: T('মূল্যায়ন', 'Evaluate', 'التقييم'), nctb: 'উচ্চতর দক্ষতা' },
+    create: { ic: '🎨', c: '#7A3E8E', name: T('সৃষ্টি', 'Create', 'الإبداع'), nctb: 'উচ্চতর দক্ষতা' },
+  };
+  const LV_KEYS = Object.keys(LV);
+  const asmt = n => ((window.ASSESS || {})['6-math'] || [])[n - 1];
+  const lvChip = k => `<span class="lv" style="--lv:${LV[k].c}">${LV[k].ic} ${L(LV[k].name, true)}</span>`;
+  const pct = (c, t) => (t ? Math.round(100 * c / t) : 0);
+  const band = p => p >= 80 ? ['ok', T('আয়ত্ত হয়েছে', 'Mastered', 'متقَن')] : p >= 50 ? ['mid', T('প্রায় হয়েছে', 'Almost there', 'اقتربت')] : ['low', T('আরও অনুশীলন দরকার', 'Needs more practice', 'يحتاج إلى مزيد من التمرين')];
+  const bnDate = iso => { try { return new Date(iso).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+  const newCid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const QNAME = qid => qid === '6-math-test' ? T('ষষ্ঠ শ্রেণির গণিত: সম্পূর্ণ মূল্যায়ন', 'Class 6 Maths: full assessment', 'رياضيات الصف السادس: التقييم الشامل') : T(`অধ্যায় ${bn(qid.split('-q')[1])}-এর কুইজ`, `Chapter ${qid.split('-q')[1]} quiz`, `اختبار الفصل ${digits(qid.split('-q')[1], 'ar')}`);
+
+  function pageBloom(n) {
+    const c = ch(n), a = asmt(n); if (!c || !a) return pageChapters();
+    WHERE = `অধ্যায় ${bn(n)} · ব্লুম প্রশ্ন`;
+    app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'ব্লুম প্রশ্ন')}
+      <h1 class="pt">${L(T('চিন্তার ছয় ধাপের প্রশ্ন', 'Questions on six levels of thinking', 'أسئلة على ستة مستويات من التفكير'))}</h1>
+      <p class="muted">${L(c.title, true)}</p>
+      <div class="card" style="margin-top:1rem">
+        ${L(T('ব্লুমের শ্রেণিবিন্যাস (Bloom\'s Taxonomy) চিন্তাকে ছয়টি সিঁড়িতে ভাগ করে: মনে রাখা থেকে নতুন কিছু সৃষ্টি করা পর্যন্ত। প্রতিটি প্রশ্ন বাস্তব জীবনের একটি ঘটনা থেকে নেওয়া। আগে খাতায় নিজে উত্তর লেখো, তারপর নমুনা উত্তর মিলিয়ে দেখো।', 'Bloom\'s Taxonomy divides thinking into six steps: from remembering up to creating something new. Each question comes from a real-life situation. Write your own answer in your notebook first, then compare it with the sample answer.', 'يقسّم تصنيف بلوم التفكير إلى ست درجات: من التذكّر حتى إبداع شيء جديد. كل سؤال مأخوذ من موقف في الحياة الواقعية. اكتب إجابتك في دفترك أولًا، ثم قارنها بالإجابة النموذجية.'))}
+        <div class="stair" aria-hidden="true">${LV_KEYS.map((k, i) => `<span style="--lv:${LV[k].c};height:${1.4 + i * .55}rem">${LV[k].ic}</span>`).join('')}</div>
+      </div>
+      <div class="bloom-list">${a.bloom.map((b, i) => `<div class="card bq" style="--lv:${LV[b.lvl].c}">
+        <div class="bq-top">${lvChip(b.lvl)}<span class="muted nctb">${L(T(`সৃজনশীল প্রশ্নের স্তর: ${LV[b.lvl].nctb}`, '', ''), true)}</span></div>
+        <div class="bq-q"><b>${bn(i + 1)}.</b> ${L(b.q)}</div>
+        <details class="bq-a"><summary>${L(T('নমুনা উত্তর দেখো', 'See a sample answer', 'اطّلع على إجابة نموذجية'), true)}</summary><div>${L(b.a)}</div></details>
+      </div>`).join('')}</div>
+      <div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> প্রথম তিনটি প্রশ্ন (মনে রাখা, বোঝা, প্রয়োগ) সৃজনশীল প্রশ্নের জ্ঞান, অনুধাবন ও প্রয়োগ অংশের সাথে মেলে; শেষ তিনটি (বিশ্লেষণ, মূল্যায়ন, সৃষ্টি) উচ্চতর দক্ষতার। "সৃষ্টি" প্রশ্নের একাধিক সঠিক উত্তর হতে পারে; যুক্তি ও হিসাবের শুদ্ধতা দেখে মূল্যায়ন করুন। দলগত কাজ বা বাড়ির কাজ হিসেবে দেওয়া যায়।</div>
+      <p style="margin-top:1rem"><a class="btn btn-solid" href="#/c/6/math/${n}/quiz">🎯 ${L(T('এবার কুইজ দাও', 'Now take the quiz', 'الآن خُذ الاختبار'), true)}</a></p>
+    </div>`;
+    NEXT = { href: `/c/6/math/${n}/quiz`, label: 'কুইজ' };
+  }
+
+  // Build the full Class 6 test: 3 questions from every chapter, spread over different Bloom levels.
+  function buildTest() {
+    const items = [];
+    for (let n = 1; n <= 8; n++) {
+      const a = asmt(n); if (!a) continue;
+      const pool = shuffle(a.quiz.map((q, i) => ({ q, i })));
+      const pickd = [], used = new Set();
+      pool.forEach(x => { if (pickd.length < 3 && !used.has(x.q.lvl)) { pickd.push(x); used.add(x.q.lvl); } });
+      pool.forEach(x => { if (pickd.length < 3 && !pickd.includes(x)) pickd.push(x); });
+      pickd.forEach(x => items.push([n, x.i]));
+    }
+    return shuffle(items);
+  }
+  function pageQuiz(n) {
+    if (n) {
+      const c = ch(n), a = asmt(n); if (!c || !a) return pageChapters();
+      WHERE = `অধ্যায় ${bn(n)} · কুইজ`;
+      return runQuiz({ qid: `6-math-q${n}`, crumbs: chapterCrumbs(n, 'কুইজ'), title: T(`অধ্যায় ${bn(n)}-এর কুইজ`, `Chapter ${n} quiz`, `اختبار الفصل ${digits(n, 'ar')}`), sub: c.title, items: a.quiz.map(q => ({ ...q, ch: n })), done: { href: `/c/6/math/${n}`, label: 'অধ্যায়' } });
+    }
+    WHERE = 'ষষ্ঠ শ্রেণি · সম্পূর্ণ মূল্যায়ন';
+    let set = null; try { set = JSON.parse(sessionStorage.getItem('aal.test') || 'null'); } catch (e) {}
+    if (!Array.isArray(set) || !set.length) { set = buildTest(); try { sessionStorage.setItem('aal.test', JSON.stringify(set)); } catch (e) {} }
+    runQuiz({ qid: '6-math-test', crumbs: crumbs([['হোম', '/home'], ['গণিত', '/c/6/math'], ['সম্পূর্ণ মূল্যায়ন']]), title: QNAME('6-math-test'), sub: T(`৮টি অধ্যায় থেকে ${bn(set.length)}টি প্রশ্ন, চিন্তার বিভিন্ন স্তরের। প্রতিবার নতুন করে বাছাই হয়।`, `${set.length} questions from all 8 chapters, at different levels of thinking. A new set is chosen each time.`, `${digits(set.length, 'ar')} سؤالًا من الفصول الثمانية، على مستويات تفكير مختلفة. تُختار مجموعة جديدة في كل مرة.`), items: set.map(([n, i]) => ({ ...asmt(n).quiz[i], ch: n })), done: { href: '/c/6/math/results', label: 'আমার ফলাফল' }, onRetry: () => { try { sessionStorage.removeItem('aal.test'); } catch (e) {} } });
+  }
+
+  function runQuiz(o) {
+    const ans = new Array(o.items.length).fill(null);
+    const t0 = Date.now(); let warned = false;
+    app.innerHTML = `<div class="wrap">${o.crumbs}
+      <h1 class="pt">🎯 ${L(o.title)}</h1>
+      <p class="muted">${L(o.sub, true)}</p>
+      <div class="card note" style="margin-top:1rem">${L(T('প্রতিটি প্রশ্নের একটি উত্তর বেছে নাও। খাতা-কলম ব্যবহার করো। সব শেষে "জমা দাও" চাপলে ফলাফল, ভুলের ব্যাখ্যা আর কোন শিখনফল আয়ত্ত হয়েছে তা দেখতে পাবে।', 'Choose one answer for each question. Use pen and paper. When you press "Submit" at the end, you will see your score, explanations and which learning outcomes you have mastered.', 'اختر إجابة واحدة لكل سؤال. استعمل الورقة والقلم. عند الضغط على "إرسال" في النهاية سترى نتيجتك والشرح ونواتج التعلّم التي أتقنتها.'))}</div>
+      <div class="qz-bar"><span id="qz-count"></span><span class="meter"><i id="qz-meter"></i></span></div>
+      <ol class="qz-list">${o.items.map((q, i) => `<li class="card qz" id="qz${i}">
+        <div class="qz-top"><span class="qz-n">${bn(i + 1)}</span>${lvChip(q.lvl)}${o.qid === '6-math-test' ? `<span class="muted" style="font-size:.85rem">অধ্যায় ${bn(q.ch)}</span>` : ''}</div>
+        <div class="qz-q">${L(q.q)}</div>
+        <div class="qz-opts" role="radiogroup">${q.o.map((x, j) => `<button type="button" class="opt" role="radio" aria-checked="false" data-q="${i}" data-o="${j}">${L(x, true)}</button>`).join('')}</div>
+      </li>`).join('')}</ol>
+      <p class="err" id="qz-err"></p>
+      <p><button class="btn btn-solid btn-lg" id="qz-go">✅ ${L(T('জমা দাও', 'Submit', 'إرسال'), true)}</button></p>
+    </div>`;
+    const upd = () => { const d = ans.filter(x => x !== null).length; $('qz-count').textContent = `${bn(d)}/${bn(ans.length)} উত্তর দেওয়া হয়েছে`; $('qz-meter').style.width = pct(d, ans.length) + '%'; };
+    upd();
+    app.querySelectorAll('.qz-opts .opt').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.q; ans[i] = +b.dataset.o;
+      b.parentNode.querySelectorAll('.opt').forEach(x => { const on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+      $('qz' + i).classList.remove('miss'); upd(); warned = false; $('qz-err').textContent = '';
+    }));
+    $('qz-go').addEventListener('click', () => {
+      const left = ans.map((x, i) => (x === null ? i : -1)).filter(i => i >= 0);
+      if (left.length && !warned) {
+        warned = true; left.forEach(i => $('qz' + i).classList.add('miss'));
+        $('qz-err').textContent = `${bn(left.length)}টি প্রশ্নের উত্তর বাকি (লাল দাগ দেওয়া)। তবু জমা দিতে চাইলে আবার "জমা দাও" চাপো; বাকিগুলো ভুল ধরা হবে।`;
+        $('qz' + left[0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+      }
+      const lvl = {}, out = {}; let score = 0;
+      o.items.forEach((q, i) => {
+        const ok = ans[i] === q.k; if (ok) score++;
+        const ok1 = ok ? 1 : 0, ok2 = `${q.ch}-${q.out}`;
+        lvl[q.lvl] = [(lvl[q.lvl] || [0, 0])[0] + ok1, (lvl[q.lvl] || [0, 0])[1] + 1];
+        out[ok2] = [(out[ok2] || [0, 0])[0] + ok1, (out[ok2] || [0, 0])[1] + 1];
+      });
+      const att = { cid: newCid(), qid: o.qid, score, total: o.items.length, lvl, out, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() };
+      saveAttempt(att);
+      showResult(o, att, ans);
+    });
+    NEXT = o.done;
+  }
+
+  // Shared report: score, Bloom-level profile, learning outcomes and a review of every question.
+  function reportHTML(att) {
+    const p = pct(att.score, att.total), [bc, bt] = band(p);
+    const lvRows = LV_KEYS.filter(k => att.lvl[k]).map(k => { const [c, t] = att.lvl[k]; return `<div class="lvrow">${lvChip(k)}<span class="meter"><i style="width:${pct(c, t)}%;background:${LV[k].c}"></i></span><b>${bn(c)}/${bn(t)}</b></div>`; }).join('');
+    const outRows = Object.entries(att.out).sort().map(([key, [c, t]]) => {
+      const [n, oi] = key.split('-').map(Number); const oc = ch(n) && ch(n).outcomes[oi]; if (!oc) return '';
+      const [cl, lab] = band(pct(c, t));
+      return `<li class="outrow ${cl}"><span class="tag">${L(lab, true)}</span> <span class="muted">অধ্যায় ${bn(n)} · ${bn(c)}/${bn(t)}</span><div>${L(oc)}</div>${cl !== 'ok' ? `<a href="#/c/6/math/${n}/learn/1">📖 ${L(T('আবার শিখি', 'Learn it again', 'لنتعلّمه مرة أخرى'), true)}</a>` : ''}</li>`;
+    }).join('');
+    return `<div class="card res-top ${bc}"><div class="big">${bn(att.score)}/${bn(att.total)}</div><div><b style="font-size:1.3rem">${bn(p)}%</b> · ${L(bt, true)}<p class="muted" style="margin-top:.2rem">⏱️ ${bn(Math.floor(att.secs / 60))} মিনিট ${bn(att.secs % 60)} সেকেন্ড · ${bnDate(att.at)}</p></div></div>
+      <h2 class="st">${L(T('চিন্তার স্তর অনুযায়ী (ব্লুম)', 'By level of thinking (Bloom)', 'حسب مستوى التفكير (بلوم)'))}</h2><div class="card">${lvRows}</div>
+      <h2 class="st">${L(T('শিখনফল অনুযায়ী', 'By learning outcome', 'حسب نواتج التعلّم'))}</h2><ul class="outs">${outRows}</ul>`;
+  }
+  function showResult(o, att, ans) {
+    const p = pct(att.score, att.total);
+    const msg = p >= 80 ? T('চমৎকার! তুমি এই অংশের শিখনফল অর্জন করেছ।', 'Excellent! You have achieved these learning outcomes.', 'ممتاز! لقد حقّقت نواتج التعلّم هذه.') : p >= 50 ? T('ভালো করেছ! নিচে দেখো কোন অংশে আরেকটু অনুশীলন দরকার।', 'Well done! See below which parts need a little more practice.', 'أحسنت! انظر أدناه أيّ الأجزاء تحتاج إلى مزيد من التمرين.') : T('চিন্তা নেই, শেখা মানেই চেষ্টা। নিচের "আবার শিখি" দেখে আবার চেষ্টা করো।', 'Don\'t worry, learning means trying. Use "Learn it again" below, then try once more.', 'لا تقلق، التعلّم يعني المحاولة. استعمل "لنتعلّمه مرة أخرى" أدناه، ثم حاول مجددًا.');
+    app.innerHTML = `<div class="wrap">${o.crumbs}
+      <h1 class="pt">${p >= 80 ? '🏅' : p >= 50 ? '👍' : '🌱'} ${L(T('তোমার ফলাফল', 'Your result', 'نتيجتك'))}</h1>
+      <p style="margin:.3rem 0 1rem">${L(msg)}</p>
+      ${reportHTML(att)}
+      <h2 class="st">${L(T('প্রশ্ন ও ব্যাখ্যা', 'Questions and explanations', 'الأسئلة والشرح'))}</h2>
+      <ol class="qz-list">${o.items.map((q, i) => { const ok = ans[i] === q.k; return `<li class="card qz ${ok ? 'good' : 'bad'}">
+        <div class="qz-top"><span class="qz-n">${ok ? '✓' : '✗'}</span>${lvChip(q.lvl)}</div>
+        <div class="qz-q">${L(q.q)}</div>
+        <p style="margin-top:.4rem">${ans[i] === null ? '<span class="muted">উত্তর দেওয়া হয়নি</span>' : `তোমার উত্তর: ${L(q.o[ans[i]], true)}`}${ok ? '' : `<br>সঠিক উত্তর: <b>${L(q.o[q.k], true)}</b>`}</p>
+        <div class="hint explain">👩‍🏫 ${L(q.e)}</div></li>`; }).join('')}</ol>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-solid" id="qz-again">🔁 ${L(T('আবার দাও', 'Try again', 'حاول مجددًا'), true)}</button><a class="btn btn-quiet" href="#/c/6/math/results">📊 ${L(T('আমার সব ফলাফল', 'All my results', 'كل نتائجي'), true)}</a></p>
+    </div>`;
+    window.scrollTo(0, 0);
+    $('qz-again').addEventListener('click', () => { if (o.onRetry) o.onRetry(); render(); });
+    if (p >= 80) confetti();
+  }
+
+  function pageResults() {
+    WHERE = 'আমার মূল্যায়ন';
+    const all = quizzes();
+    const latest = {}; all.forEach(a => { if (!latest[a.qid] || latest[a.qid].at < a.at) latest[a.qid] = a; });
+    const best = {}; all.forEach(a => { const p = pct(a.score, a.total); if (!best[a.qid] || best[a.qid] < p) best[a.qid] = p; });
+    // Profile across each quiz's latest attempt, so old mistakes that were later fixed don't count.
+    const lvl = {}, out = {};
+    Object.values(latest).forEach(a => {
+      Object.entries(a.lvl).forEach(([k, [c, t]]) => { lvl[k] = [(lvl[k] || [0, 0])[0] + c, (lvl[k] || [0, 0])[1] + t]; });
+      Object.entries(a.out).forEach(([k, [c, t]]) => { out[k] = [(out[k] || [0, 0])[0] + c, (out[k] || [0, 0])[1] + t]; });
+    });
+    const weak = Object.entries(out).filter(([, [c, t]]) => pct(c, t) < 80).sort();
+    const chRows = (window.CHAPTERS['6-math'] || []).map((c, i) => { const q = `6-math-q${i + 1}`, n = all.filter(a => a.qid === q).length; return `<tr><td><a href="#/c/6/math/${i + 1}/quiz">অধ্যায় ${bn(i + 1)}: ${esc(c.title.bn)}</a></td><td>${n ? `<b>${bn(best[q])}%</b>` : '<span class="muted">দেওয়া হয়নি</span>'}</td><td>${bn(n)}</td></tr>`; }).join('');
+    const tests = all.filter(a => a.qid === '6-math-test');
+    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], ['গণিত', '/c/6/math'], ['আমার মূল্যায়ন']])}
+      <h1 class="pt">📊 ${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'))}</h1>
+      <p class="muted">${L(T('তোমার কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল অনলাইনে সংরক্ষিত থাকে; যেকোনো ডিভাইসে লগ ইন করে দেখতে পাবে।', 'Your quiz and test results are saved online; sign in on any device to see them.', 'تُحفظ نتائج اختباراتك على الإنترنت، ويمكنك رؤيتها بتسجيل الدخول من أي جهاز.'))}</p>
+      ${!all.length ? `<div class="card" style="margin-top:1rem">${L(T('এখনো কোনো কুইজ দাওনি। একটি অধ্যায়ের কুইজ বা সম্পূর্ণ মূল্যায়ন দিয়ে শুরু করো।', 'You haven\'t taken a quiz yet. Start with a chapter quiz or the full assessment.', 'لم تأخذ أي اختبار بعد. ابدأ باختبار فصل أو بالتقييم الشامل.'))}<p style="margin-top:.8rem"><a class="btn btn-solid" href="#/c/6/math/test">🎯 সম্পূর্ণ মূল্যায়ন দাও</a></p></div>` : `
+      <h2 class="st">${L(T('চিন্তার স্তরের চিত্র', 'Thinking-level profile', 'ملف مستويات التفكير'))}</h2>
+      <div class="card">${LV_KEYS.filter(k => lvl[k]).map(k => { const [c, t] = lvl[k]; return `<div class="lvrow">${lvChip(k)}<span class="meter"><i style="width:${pct(c, t)}%;background:${LV[k].c}"></i></span><b>${bn(pct(c, t))}%</b></div>`; }).join('')}
+        <p class="muted" style="margin-top:.5rem;font-size:.9rem">প্রতিটি কুইজের সর্বশেষ চেষ্টা থেকে হিসাব।</p></div>
+      <h2 class="st">${L(T('যে শিখনফলে আরও অনুশীলন দরকার', 'Learning outcomes that need more practice', 'نواتج التعلّم التي تحتاج إلى مزيد من التمرين'))}</h2>
+      ${weak.length ? `<ul class="outs">${weak.map(([key, [c, t]]) => { const [n, oi] = key.split('-').map(Number); const oc = ch(n) && ch(n).outcomes[oi]; return oc ? `<li class="outrow ${band(pct(c, t))[0]}"><span class="muted">অধ্যায় ${bn(n)} · ${bn(c)}/${bn(t)}</span><div>${L(oc)}</div><a href="#/c/6/math/${n}/learn/1">📖 আবার শিখি</a> · <a href="#/c/6/math/${n}/quiz">🎯 কুইজ</a></li>` : ''; }).join('')}</ul>` : `<div class="card">🏅 ${L(T('যেসব শিখনফল যাচাই হয়েছে, সবগুলোতেই তুমি ৮০% বা তার বেশি পেয়েছ।', 'You scored 80% or more on every learning outcome tested so far.', 'حصلت على 80% أو أكثر في كل نواتج التعلّم التي اختُبرت حتى الآن.'))}</div>`}
+      <h2 class="st">${L(T('সম্পূর্ণ মূল্যায়ন', 'Full assessment', 'التقييم الشامل'))}</h2>
+      <div class="card">${tests.length ? `<table class="gloss"><thead><tr><th>তারিখ</th><th>নম্বর</th><th>সময়</th></tr></thead><tbody>${tests.slice(0, 10).map(a => `<tr><td>${bnDate(a.at)}</td><td><b>${bn(a.score)}/${bn(a.total)}</b> (${bn(pct(a.score, a.total))}%)</td><td>${bn(Math.round(a.secs / 60))} মিনিট</td></tr>`).join('')}</tbody></table>` : '<span class="muted">এখনো দেওয়া হয়নি।</span>'}
+        <p style="margin-top:.8rem"><a class="btn btn-solid" href="#/c/6/math/test">🎯 ${tests.length ? 'আবার দাও' : 'এখন দাও'}</a></p></div>
+      <h2 class="st">${L(T('অধ্যায়ভিত্তিক কুইজ', 'Chapter quizzes', 'اختبارات الفصول'))}</h2>
+      <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>অধ্যায়</th><th>সেরা নম্বর</th><th>কতবার</th></tr></thead><tbody>${chRows}</tbody></table></div>`}
+    </div>`;
+    NEXT = { href: '/c/6/math/test', label: 'সম্পূর্ণ মূল্যায়ন' };
   }
 
   // ---------- answer checking ----------
@@ -728,5 +926,5 @@
   window.addEventListener('hashchange', () => { if (!history.state || typeof history.state.i !== 'number') { idx += 1; history.replaceState({ i: idx }, '', location.hash); setMax(idx); render(); } });
   render();
   refreshMe().then(() => { if (me()) chrome(); });
-  window.addEventListener('online', syncPending);
+  window.addEventListener('online', () => { syncPending(); syncQuiz(); });
 })();

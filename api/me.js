@@ -4,7 +4,7 @@ module.exports = L.handler(async (req, res) => {
   const a = await L.authUser(req);
   if (!a) return L.send(res, 401, { error: 'auth' });
   const u = a.user;
-  if (req.method === 'GET') return L.send(res, 200, { ok: true, user: L.publicUser(u), progress: await L.loadProgress(u.id) });
+  if (req.method === 'GET') return L.send(res, 200, { ok: true, user: L.publicUser(u), progress: await L.loadProgress(u.id), quizzes: await L.loadQuizzes(u.id) });
   if (req.method === 'PUT') {
     const p = L.cleanProfile({ ...req.body, role: u.role });
     const bad = L.profileError(p); if (bad) return L.send(res, 400, { error: bad });

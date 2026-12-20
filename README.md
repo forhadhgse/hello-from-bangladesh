@@ -22,3 +22,11 @@ Accounts and progress are stored in the browser on each device (localStorage); t
 - Database: Neon Postgres (free plan, Singapore), connected through the Vercel integration (`DATABASE_URL` / `POSTGRES_URL`). Tables are created automatically on first use: `users`, `progress`, `sessions`, `login_fail`.
 - Passwords are hashed with bcrypt; sessions use random tokens stored as SHA-256 hashes (180 days). Ten wrong passwords in 15 minutes locks that username for a while.
 - Older device-only PIN accounts can be moved online once from the sign-in page; their stars come along.
+
+## Bloom questions and quizzes (Class 6 maths)
+
+- `data/c6-math-assess-a.js` (chapters 1–4) and `data/c6-math-assess-b.js` (chapters 5–8) hold, for each chapter:
+  - `bloom`: six real-life questions, one per Bloom level (remember, understand, apply, analyse, evaluate, create), each with a model answer. The app shows the matching NCTB creative-question level (জ্ঞান, অনুধাবন, প্রয়োগ, উচ্চতর দক্ষতা).
+  - `quiz`: multiple-choice items; `lvl` is the Bloom level and `out` the index of the chapter learning outcome it checks.
+- Routes: `#/c/6/math/:n/bloom`, `#/c/6/math/:n/quiz`, `#/c/6/math/test` (24 questions, 3 per chapter, spread across Bloom levels), `#/c/6/math/results`.
+- Results are reported by Bloom level and by learning outcome, saved on the device and synced through `POST /api/quiz` (table `quiz_attempts`).

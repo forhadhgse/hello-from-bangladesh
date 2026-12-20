@@ -21,5 +21,5 @@ module.exports = L.handler(async (req, res) => {
   const u = rows[0];
   await L.saveProgress(u.id, b.progress);
   const token = await L.newSession(u.id);
-  L.send(res, 200, { ok: true, token, user: L.publicUser(u), progress: await L.loadProgress(u.id) });
+  L.send(res, 200, { ok: true, token, user: L.publicUser(u), progress: await L.loadProgress(u.id), quizzes: await L.loadQuizzes(u.id) });
 });

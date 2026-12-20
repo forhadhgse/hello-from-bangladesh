@@ -254,6 +254,51 @@
     *, *::before, *::after { transition: none !important; animation: none !important; }
     html { scroll-behavior: auto; }
   }
+
+  /* Bloom questions and quizzes */
+  .path { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .lv { display: inline-flex; align-items: center; gap: .25rem; font-size: .85rem; font-weight: 700; color: var(--lv); background: color-mix(in srgb, var(--lv) 12%, white); border: 1.5px solid color-mix(in srgb, var(--lv) 35%, white); padding: .1rem .6rem; border-radius: 999px; }
+  .lv .tri { display: inline; }
+  .stair { display: flex; align-items: flex-end; gap: .35rem; margin-top: .9rem; }
+  .stair span { flex: 1; max-width: 3.4rem; background: var(--lv); border-radius: 8px 8px 2px 2px; display: flex; align-items: flex-start; justify-content: center; padding-top: .15rem; font-size: .95rem; }
+  .bloom-list { display: grid; gap: .9rem; margin-top: 1rem; }
+  .bq { border-left: 6px solid var(--lv); }
+  .bq-top { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+  .bq-top .nctb { font-size: .85rem; }
+  .bq-q { margin-top: .6rem; }
+  .bq-a { margin-top: .7rem; }
+  .bq-a summary { cursor: pointer; font-weight: 700; color: var(--green); }
+  .bq-a > div { margin-top: .5rem; background: var(--green-soft); border-radius: 12px; padding: .7rem .9rem; }
+  .qz-bar { display: flex; gap: .8rem; align-items: center; margin: 1rem 0 .4rem; font-weight: 600; position: sticky; top: 3.6rem; background: var(--paper); padding: .4rem 0; z-index: 5; }
+  .qz-bar .meter { flex: 1; margin-top: 0; } .lvrow .meter { margin-top: 0; }
+  .qz-list { list-style: none; display: grid; gap: .9rem; margin-top: .6rem; padding: 0; }
+  .qz-top { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+  .qz-n { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--green); min-width: 1.6rem; }
+  .qz-q { margin-top: .5rem; }
+  .qz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem; margin-top: .7rem; }
+  .qz-opts .opt.sel { border-color: var(--blue); background: #E7EFFA; box-shadow: 0 0 0 2px var(--blue) inset; }
+  .qz.miss { border-color: var(--red); }
+  .qz.good { border-left: 6px solid var(--green); }
+  .qz.bad { border-left: 6px solid var(--red); }
+  .qz.bad .qz-n { color: #B3122A; }
+  .res-top { display: flex; gap: 1.2rem; align-items: center; margin-top: .4rem; }
+  .res-top .big { font-family: var(--display); font-weight: 800; font-size: 2.6rem; color: var(--green); }
+  .res-top.mid .big { color: #A86A00; } .res-top.low .big { color: #B3122A; }
+  .lvrow { display: grid; grid-template-columns: minmax(9rem, auto) 1fr 3.2rem; gap: .7rem; align-items: center; margin: .45rem 0; }
+  .lvrow b { text-align: right; }
+  .outs { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .outrow { background: var(--white); border: 2px solid var(--line); border-left: 6px solid var(--green); border-radius: 14px; padding: .7rem .9rem; }
+  .outrow.mid { border-left-color: var(--turmeric); } .outrow.low { border-left-color: var(--red); }
+  .outrow .tag { font-weight: 700; font-size: .85rem; }
+  .outrow.ok .tag { color: var(--green); } .outrow.mid .tag { color: #A86A00; } .outrow.low .tag { color: #B3122A; }
+  .outrow a { display: inline-block; margin-top: .3rem; font-weight: 600; }
+  .btn-solid .tri .t-en, .btn-solid .tri .t-ar, .btn-solid .tri .t-pr { color: #fff !important; }
+  .btn-solid .tri .t-pr { opacity: .85; }
+  .assess-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1rem; }
+  .assess-cta a { display: flex; gap: .8rem; align-items: center; text-decoration: none; color: var(--ink); border: 2px solid var(--line); }
+  .assess-cta a:hover { border-color: var(--green); }
+  .assess-cta .ic { font-size: 2rem; }
+  @media (max-width: 640px) { .assess-cta { grid-template-columns: 1fr; } .lvrow { grid-template-columns: 1fr 3rem; } .lvrow .meter { grid-column: 1 / -1; grid-row: 2; } }
 </style>
 </head>
 <body class="gridbg">
@@ -292,6 +337,8 @@
 <script src="data/c6-math-6.js"></script>
 <script src="data/c6-math-7.js"></script>
 <script src="data/c6-math-8.js"></script>
+<script src="data/c6-math-assess-a.js"></script>
+<script src="data/c6-math-assess-b.js"></script>
 <script src="pron.js"></script>
 <script src="anims.js"></script>
 <script src="app.js"></script>

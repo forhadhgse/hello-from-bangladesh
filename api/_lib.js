@@ -34,6 +34,15 @@ function schema() {
       username TEXT PRIMARY KEY,
       n INT NOT NULL,
       first_at TIMESTAMPTZ NOT NULL)`;
+    await sql`CREATE TABLE IF NOT EXISTS quiz_attempts (
+      user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      cid TEXT NOT NULL,
+      qid TEXT NOT NULL,
+      score SMALLINT NOT NULL,
+      total SMALLINT NOT NULL,
+      detail JSONB,
+      taken_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      PRIMARY KEY (user_id, cid))`;
   })().catch(e => { ready = null; throw e; });
   return ready;
 }
@@ -70,6 +79,33 @@ async function loadProgress(userId) {
   const rows = await sql`SELECT pid, stars FROM progress WHERE user_id = ${userId}`;
   const p = {}; rows.forEach(r => { p[r.pid] = r.stars; }); return p;
 }
+// Quiz attempts: each has a client id (cid) so a retried upload is never saved twice.
+const QID = /^[a-z0-9-]{1,30}$/, CID = /^[a-z0-9]{8,40}$/, LVL = /^(remember|understand|apply|analyze|evaluate|create)$/, OUT = /^[1-8]-[0-9]$/;
+function cleanTally(o, re) {
+  const r = {}; if (!o || typeof o !== 'object') return r;
+  Object.entries(o).slice(0, 40).forEach(([k, v]) => {
+    if (re.test(k) && Array.isArray(v) && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[1] > 0 && v[1] <= 100 && v[0] >= 0 && v[0] <= v[1]) r[k] = [v[0], v[1]];
+  });
+  return r;
+}
+async function saveQuizzes(userId, list) {
+  if (!Array.isArray(list)) return;
+  for (const a of list.slice(0, 50)) {
+    if (!a || !QID.test(a.qid) || !CID.test(a.cid)) continue;
+    const total = parseInt(a.total, 10), score = parseInt(a.score, 10);
+    if (!(total > 0 && total <= 100 && score >= 0 && score <= total)) continue;
+    const t = Date.parse(a.at); const at = isNaN(t) || t > Date.now() + 864e5 ? new Date() : new Date(t);
+    const detail = { lvl: cleanTally(a.lvl, LVL), out: cleanTally(a.out, OUT), secs: Math.min(36000, Math.max(0, parseInt(a.secs, 10) || 0)) };
+    await sql`INSERT INTO quiz_attempts (user_id, cid, qid, score, total, detail, taken_at)
+      VALUES (${userId}, ${a.cid}, ${a.qid}, ${score}, ${total}, ${JSON.stringify(detail)}::jsonb, ${at.toISOString()})
+      ON CONFLICT (user_id, cid) DO NOTHING`;
+  }
+}
+async function loadQuizzes(userId) {
+  const rows = await sql`SELECT cid, qid, score, total, detail, taken_at FROM quiz_attempts WHERE user_id = ${userId} ORDER BY taken_at DESC LIMIT 200`;
+  return rows.map(r => ({ cid: r.cid, qid: r.qid, score: r.score, total: r.total, lvl: (r.detail || {}).lvl || {}, out: (r.detail || {}).out || {}, secs: (r.detail || {}).secs || 0, at: new Date(r.taken_at).toISOString() }));
+}
+
 async function newSession(userId) {
   const token = crypto.randomBytes(32).toString('hex');
   await sql`INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (${sha(token)}, ${userId}, now() + interval '180 days')`;
@@ -92,4 +128,4 @@ function handler(fn) {
   };
 }
 
-module.exports = { sql, send, sha, str, cleanProfile, profileError, saveProgress, loadProgress, newSession, authUser, publicUser, handler };
+module.exports = { sql, send, sha, str, cleanProfile, profileError, saveProgress, loadProgress, saveQuizzes, loadQuizzes, newSession, authUser, publicUser, handler };
