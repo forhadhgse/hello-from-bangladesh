@@ -538,7 +538,7 @@
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n)}
       <p class="muted" style="font-weight:600">${BN_ORD[n - 1]} অধ্যায়</p>
       <h1 class="pt">${L(c.title)}</h1>
-      <p style="margin-top:.4rem"><a href="${bookUrl(SUBJ().bv)}" target="_blank" rel="noopener">📘 পাঠ্যবইয়ে এই অধ্যায় পড়ো (NCTB)</a> ${pageNote(n)}</p>
+      <p style="margin-top:.4rem">${bookLinks(n)}</p>
       <div class="card why" style="margin-top:.8rem"><b>${L(T('কেন শিখব?', 'Why learn this?', 'لماذا نتعلّم هذا؟'), true)}</b><div style="margin-top:.4rem">${L(c.why)}</div></div>
       <div class="path">
         <a href="#${B}/${n}/learn/1"><div class="ic">🎬</div><div class="nm">${L(T('১. শিখি', '1. Learn', '١. نتعلّم'))}</div><p class="muted">${bn(c.concepts.length)}টি ধারণা: গল্প, অ্যানিমেশন, বাস্তব প্রয়োগ</p></a>
@@ -587,6 +587,14 @@
     return html.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(re, m => `<mark class="kw">${m}</mark>`)).join('');
   }
   const bookKey = n => `${K}-${n}-book`;
+  // Chapter-wise textbook PDFs kept on this site (split from the NCTB books); other subjects still open the whole book.
+  const SPLIT = { '6-science': 14 };
+  const chPdf = (n, lang) => SPLIT[K] && n <= SPLIT[K] ? `/books/${K}/${lang}/ch${String(n).padStart(2, '0')}.pdf` : null;
+  const bookLinks = n => {
+    const b = chPdf(n, 'bn');
+    if (!b) return `<a href="${bookUrl(SUBJ().bv)}" target="_blank" rel="noopener">📘 বই খোলো</a> ${pageNote(n)}`;
+    return `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি বইয়ে পড়ো (বাংলা ভার্সন)</a> <a href="${chPdf(n, 'en')}" target="_blank" rel="noopener" lang="en">📗 English version</a> ${pageNote(n)}`;
+  };
   function pageConcept(n, k) {
     const c = ch(n); if (!c) return pageChapters();
     const cp = c.concepts[k - 1]; if (!cp) return go(`${B}/${n}/ex/1`, true);
@@ -604,7 +612,7 @@
       <div class="kw-row"><span class="muted">🔑 ${L(T('মূল শব্দ', 'Key words', 'الكلمات المفتاحية'), true)}:</span> ${found.map(k2 => `<span class="kw-chip">${L(T(k2.g[0], k2.g[1], k2.g[2]), true)}</span>`).join('')}</div></div>`;
     const read = !!prog()[bookKey(n)];
     const check = `<div class="bookcheck${read ? ' done' : ''}"><label><input type="checkbox" id="bookread"${read ? ' checked disabled' : ''}> <span>📖 ${L(T('আমি মূল পাঠ্যবইয়ের এই অধ্যায়টি পড়েছি', 'I have read this chapter in the textbook', 'قرأتُ هذا الفصل في الكتاب المدرسي'), true)}</span></label>
-      <a href="${bookUrl(SUBJ().bv)}" target="_blank" rel="noopener">📘 বই খোলো</a> ${pageNote(n)}</div>`;
+      ${bookLinks(n)}</div>`;
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'শিখি')}
       <div class="tabs" role="list">${c.concepts.map((x, i) => `<a class="tab" role="listitem" href="#${B}/${n}/learn/${i + 1}" aria-current="${i + 1 === k}">${bn(i + 1)}. ${esc(x.title.bn)}</a>`).join('')}</div>
       <h1 class="pt" style="margin-top:1rem">${L(cp.title)}</h1>
