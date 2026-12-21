@@ -27,5 +27,13 @@ for ln in open('tools/ar_pron.tsv', encoding='utf-8'):
     ln = ln.rstrip('\n')
     if ln: k, v = ln.split('\t'); ar[k] = v
 out = tpl.replace('__EN__', json.dumps(en, ensure_ascii=False, separators=(',', ':'))).replace('__AR__', json.dumps(ar, ensure_ascii=False, separators=(',', ':')))
+# Bangla spelling rule for foreign words: use ি (hrasva i) instead of ী, and ই instead of ঈ.
+# Established Bangla words are kept as they are.
+import re as _re
+_B = '\u0980-\u09FF'
+def _fix(m):
+    t = m.group(0)
+    return t if t in ('ঈদ', 'ঈশ্বর', 'আল-ঈদ') else t.replace('ী', 'ি').replace('ঈ', 'ই')
+out = _re.sub(f'[{_B}-]+', _fix, out)
 open('pron.js', 'w', encoding='utf-8').write(out)
 print('en', len(en), 'ar', len(ar))
