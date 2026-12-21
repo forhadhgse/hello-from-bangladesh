@@ -145,7 +145,7 @@
   .ch-list { display: grid; gap: .8rem; margin-top: 1rem; }
   .ch { display: flex; align-items: center; gap: 1rem; background: var(--white); border: 2px solid var(--line); border-radius: 18px; padding: .9rem 1.1rem; text-decoration: none; color: var(--ink); transition: border-color .15s; }
   .ch:hover { border-color: var(--green); }
-  .ch .num { font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--green); width: 2.4rem; text-align: center; flex: none; }
+  .ch .num { font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--green); min-width: 3.4rem; text-align: center; flex: none; line-height: 1.1; }
   .ch .body { flex: 1; min-width: 0; }
   .ch .nm { font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
   .meter { height: 8px; border-radius: 99px; background: var(--grid); overflow: hidden; margin-top: .35rem; }
@@ -308,6 +308,14 @@
   .btn-solid .tri .t-en, .btn-solid .tri .t-ar, .btn-solid .tri .t-pr { color: #fff !important; }
   .btn-solid .tri .t-pr { opacity: .85; }
   .assess-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1rem; }
+  .subj-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 1.4rem; align-items: start; }
+  .subj-top .assess-cta { grid-template-columns: 1fr; margin-top: .4rem; }
+  @media (max-width: 860px) { .subj-top { grid-template-columns: 1fr; } .subj-top .assess-cta { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .subj-top .assess-cta { grid-template-columns: 1fr; } }
+  /* titles and headings are never justified */
+  h1 .tri > span, h2 .tri > span, h3 .tri > span, .ch .tri > span, .subj .tri > span, .assess-cta .tri > span, .opt .tri > span, .btn .tri > span { text-align: start; text-align-last: auto; }
+  h1 .tri > bdi, h2 .tri > bdi, h3 .tri > bdi, .ch .tri > bdi, .subj .tri > bdi, .assess-cta .tri > bdi, .opt .tri > bdi { text-align: right; text-align-last: right; }
+  .ch .num .chl { display: block; font-family: var(--body); font-size: .8rem; font-weight: 700; color: var(--muted); line-height: 1.15; letter-spacing: .02em; margin-bottom: .1rem; }
   .assess-cta a { display: flex; gap: .8rem; align-items: center; text-decoration: none; color: var(--ink); border: 2px solid var(--line); }
   .assess-cta a:hover { border-color: var(--green); }
   .assess-cta .ic { font-size: 2rem; }

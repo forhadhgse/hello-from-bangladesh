@@ -514,11 +514,13 @@
     WHERE = `${Cn.bn} · ${S.name.bn}`;
     const list = window.CHAPTERS[K] || [];
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [Cn.bn], [S.name.bn]])}
-      <h1 class="pt"><span aria-hidden="true">${S.ic || ''}</span> ${L(T(`${Cn.bn}: ${S.name.bn}`, `${Cn.en}: ${S.name.en}`, `${Cn.ar}: ${S.name.ar || ''}`))}</h1>
+      <div class="subj-top">
+        <h1 class="pt"><span aria-hidden="true">${S.ic || ''}</span> ${L(T(`${Cn.bn}: ${S.name.bn}`, `${Cn.en}: ${S.name.en}`, `${Cn.ar}: ${S.name.ar || ''}`))}</h1>
+        <div class="assess-cta"><a class="card" href="#${B}/test"><span class="ic">🎯</span><span><b>${L(T('সম্পূর্ণ মূল্যায়ন পরীক্ষা', 'Full assessment test', 'اختبار التقييم الشامل'), true)}</b><br><span class="muted">${bn(list.length)}টি অধ্যায় থেকে ${bn(testSize())}টি প্রশ্ন · শিখনফল ও চিন্তার স্তর অনুযায়ী ফলাফল</span></span></a><a class="card" href="#${B}/results"><span class="ic">📊</span><span><b>${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'), true)}</b><br><span class="muted">${myQ().length ? `${bn(myQ().length)}টি কুইজ দেওয়া হয়েছে` : 'সব ফলাফল এক জায়গায়'}</span></span></a></div>
+      </div>
       <p class="muted">${L(T(`NCTB-র ${Cn.bn}র "${S.name.bn}" বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ।`, `Following the chapters of the NCTB ${Cn.en} "${S.name.en}" book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz.`, `وفق فصول كتاب "${S.name.ar || S.name.en}" لـ${Cn.ar} من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار.`))}</p>
       <div class="card" style="margin-top:1rem">${bookButtons(SUBJ())}</div>
-      <div class="assess-cta"><a class="card" href="#${B}/test"><span class="ic">🎯</span><span><b>${L(T('সম্পূর্ণ মূল্যায়ন পরীক্ষা', 'Full assessment test', 'اختبار التقييم الشامل'), true)}</b><br><span class="muted">${bn(list.length)}টি অধ্যায় থেকে ${bn(testSize())}টি প্রশ্ন · শিখনফল ও চিন্তার স্তর অনুযায়ী ফলাফল</span></span></a><a class="card" href="#${B}/results"><span class="ic">📊</span><span><b>${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'), true)}</b><br><span class="muted">${myQ().length ? `${bn(myQ().length)}টি কুইজ দেওয়া হয়েছে` : 'সব ফলাফল এক জায়গায়'}</span></span></a></div>
-      <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num">${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span><span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
+      <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num"><small class="chl">অধ্যায়${LANG !== 'bn' ? '<br><span lang="en">Chapter</span>' : ''}</small>${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span><span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
     </div>`;
     const firstUndone = list.findIndex((c, i) => { const [s, m] = chStars(i + 1); return s < m; });
     NEXT = { href: `${B}/${(firstUndone < 0 ? 0 : firstUndone) + 1}`, label: 'অধ্যায় শুরু' };
