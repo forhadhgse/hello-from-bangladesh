@@ -547,7 +547,7 @@
         <a href="#${B}/${n}/bloom"><div class="ic">🪜</div><div class="nm">${L(T('৪. ভাবো', '4. Think deeper', '٤. فكّر بعمق'))}</div><p class="muted">চিন্তার ৬ ধাপের প্রশ্ন (ব্লুম), বাস্তব জীবন থেকে</p></a>
         <a href="#${B}/${n}/quiz"><div class="ic">🎯</div><div class="nm">${L(T('৫. কুইজ', '5. Quiz', '٥. اختبار'))}</div><p class="muted">${bn(chapterQuiz(n).length)}টি প্রশ্ন · ${(() => { const b = quizzes().filter(a => a.qid === `${K}-q${n}`); return b.length ? `সেরা ${bn(Math.max(...b.map(a => pct(a.score, a.total))))}%` : 'শিখনফল যাচাই'; })()}</p></a>
       </div>
-      <h2 class="st">${L(T('এই অধ্যায় শেষে তুমি পারবে', 'By the end of this chapter you will be able to', 'في نهاية هذا الفصل ستستطيع'))}</h2>
+      <h2 class="st">${L(T('এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে', 'What you will be able to do after studying this chapter properly', 'ما ستستطيع فعله بعد دراسة هذا الفصل دراسةً وافية'))}</h2>
       <div class="card"><ul style="padding-left:1.2rem">${c.outcomes.map(o => `<li style="margin:.3rem 0">${L(o)}</li>`).join('')}</ul></div>
       <h2 class="st">${L(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', 'بنك الكلمات بثلاث لغات'))}</h2>
       <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>বাংলা</th><th>English</th><th style="text-align:right">العربية (উচ্চারণ)</th></tr></thead><tbody>

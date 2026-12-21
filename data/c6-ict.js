@@ -15,7 +15,7 @@
     cp: [
       [T('তথ্য, যোগাযোগ ও প্রযুক্তি', 'Information, communication and technology', 'المَعْلُومَاتُ وَالاتِّصَالُ وَالتِّقْنِيَةُ'),
         T('দাদু বলেন, তাঁর ছোটবেলায় ঢাকায় পড়তে যাওয়া বড় ভাইয়ের চিঠি আসতে লাগত দুই সপ্তাহ। এখন রাফি দুবাইয়ে থাকা মামাকে এক সেকেন্ডে মেসেজ পাঠায়, ভিডিও কলে মুখও দেখে! খবর বা তথ্য এক জায়গা থেকে আরেক জায়গায় পাঠানো ও কাজে লাগানোর যন্ত্র ও পদ্ধতিই তথ্য ও যোগাযোগ প্রযুক্তি।', 'Grandpa says that when he was young, a letter from his elder brother studying in Dhaka took two weeks to arrive. Now Rafi messages his uncle in Dubai in one second and even sees his face on video calls! The devices and methods for sending and using information are information and communication technology.', 'قَالَ الجَدُّ إِنَّ الرِّسَالَةَ كَانَتْ تَسْتَغْرِقُ أُسْبُوعَيْنِ، وَالآنَ يُرْسِلُ رَافِي رِسَالَةً إِلَى خَالِهِ فِي دُبَيٍّ فِي ثَانِيَةٍ.'),
-        [['✉️ 🐢 2 weeks', T('আগে: চিঠি আসতে লাগত অনেক দিন।', 'Before: letters took many days.', 'قَدِيمًا: الرَّسَائِلُ تَسْتَغْرِقُ أَيَّامًا.')],
+        [['✉️ 🐢 ২ সপ্তাহ', T('আগে: চিঠি আসতে লাগত অনেক দিন।', 'Before: letters took many days.', 'قَدِيمًا: الرَّسَائِلُ تَسْتَغْرِقُ أَيَّامًا.')],
           ['☎️ 📠', T('তারপর: টেলিফোন, টেলিগ্রাম, ফ্যাক্স।', 'Then: telephone, telegram, fax.', 'ثُمَّ: الهَاتِفُ وَالبَرْقِيَّةُ وَالفَاكْسُ.')],
           ['📱 🌐 ⚡', T('এখন: মোবাইল ও ইন্টারনেটে মুহূর্তে যোগাযোগ।', 'Now: instant contact by mobile and internet.', 'الآنَ: اتِّصَالٌ فَوْرِيٌّ بِالهَاتِفِ وَالإِنْتَرْنِتِ.')],
           ['🧑‍🤝‍🧑 🌍', T('পৃথিবী যেন এক গ্রাম: "বিশ্বগ্রাম"।', 'The world is like one village: the "global village".', 'العَالَمُ كَقَرْيَةٍ وَاحِدَةٍ: "القَرْيَةُ العَالَمِيَّةُ".')]],

@@ -135,7 +135,7 @@
     cp: [
       [T('পরিচ্ছন্নতা: সুস্থতার চাবি', 'Hygiene: the key to health', 'النَّظَافَةُ: مِفْتَاحُ الصِّحَّةِ'),
         T('মিনার ছোট ভাই খেলার পর হাত না ধুয়েই খেতে বসল। দুদিন পর পেটে ব্যথা, পাতলা পায়খানা। ডাক্তার বললেন, "হাতে লেগে থাকা জীবাণু খাবারের সাথে পেটে গেছে।" এরপর থেকে বাড়ির সবাই খাওয়ার আগে ও টয়লেটের পরে সাবান দিয়ে অন্তত ২০ সেকেন্ড হাত ধোয়। অসুখ অনেক কমে গেল।', 'Mina\'s little brother sat down to eat after playing without washing his hands. Two days later he had a stomach ache and diarrhoea. The doctor said, "Germs on his hands went into his stomach with the food." Since then everyone at home washes hands with soap for at least 20 seconds before eating and after using the toilet. Illness dropped a lot.', 'أَكَلَ أَخُو مِينَا دُونَ غَسْلِ يَدَيْهِ فَأُصِيبَ بِالإِسْهَالِ؛ فَصَارَ الجَمِيعُ يَغْسِلُونَ أَيْدِيَهُمْ بِالصَّابُونِ عِشْرِينَ ثَانِيَةً.'),
-        [['🧼 🙌 ⏱️ 20s', T('সাবান দিয়ে অন্তত ২০ সেকেন্ড হাত ধোয়া।', 'Wash hands with soap for at least 20 seconds.', 'اغْسِلْ يَدَيْكَ بِالصَّابُونِ عِشْرِينَ ثَانِيَةً.')],
+        [['🧼 🙌 ⏱️ ২০ সেকেন্ড', T('সাবান দিয়ে অন্তত ২০ সেকেন্ড হাত ধোয়া।', 'Wash hands with soap for at least 20 seconds.', 'اغْسِلْ يَدَيْكَ بِالصَّابُونِ عِشْرِينَ ثَانِيَةً.')],
           ['🍽️ 🚽', T('খাওয়ার আগে ও টয়লেটের পরে অবশ্যই।', 'Always before eating and after the toilet.', 'قَبْلَ الأَكْلِ وَبَعْدَ دُخُولِ الحَمَّامِ.')],
           ['🦷 🛁 ✂️', T('দাঁত মাজা, গোসল, নখ কাটা।', 'Brush teeth, bathe, trim nails.', 'تَنْظِيفُ الأَسْنَانِ وَالاسْتِحْمَامُ وَقَصُّ الأَظَافِرِ.')],
           ['💧 🔥', T('বিশুদ্ধ বা ফুটানো পানি পান।', 'Drink safe or boiled water.', 'شُرْبُ مَاءٍ نَظِيفٍ أَوْ مَغْلِيٍّ.')]],
