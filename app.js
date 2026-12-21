@@ -745,7 +745,7 @@
     const gl = (c.gloss || []).filter(g => g && g[0] && g[1]);
     if (gl.length >= 4) gl.forEach((g, i) => {
       const others = gl.filter(x => x !== g);
-      const e = T(`${g[0]} = ${g[1]}${g[2] ? ' = ' + g[2] : ''}`, `${g[0]} = ${g[1]}${g[2] ? ' = ' + g[2] : ''}`, '');
+      const e = T(`${g[0]} = ${g[1]}${g[2] ? ' = ' + g[2] : ''}`, '', '');
       const kind = i % 3;
       if (kind === 0) mk(T(`"${g[0]}" শব্দটির ইংরেজি কোনটি?`, `Which is the English for "${g[0]}"?`, `ما الكلمة الإنجليزية لـ "${g[0]}"؟`), { bn: g[1] }, others.map(x => ({ bn: x[1] })), 'remember', 0, e);
       else if (kind === 1 || !g[2]) mk(T(`"${g[1]}" শব্দটির বাংলা কোনটি?`, `Which is the Bangla for "${g[1]}"?`, `ما الكلمة البنغالية لـ "${g[1]}"؟`), { bn: g[0] }, others.map(x => ({ bn: x[0] })), 'remember', 0, e);
@@ -840,7 +840,7 @@
     const t0 = Date.now(); let warned = false;
     app.innerHTML = `<div class="wrap">${o.crumbs}
       <h1 class="pt">🎯 ${L(o.title)}</h1>
-      <p class="muted">${L(o.sub, true)}</p>
+      <p class="muted">${L(o.sub, true)} ${window.AalSound ? AalSound.button() : ''}</p>
       <div class="card note" style="margin-top:1rem">${L(T('প্রতিটি প্রশ্নের একটি উত্তর বেছে নাও। খাতা-কলম ব্যবহার করো। সব শেষে "জমা দাও" চাপলে ফলাফল, ভুলের ব্যাখ্যা আর কোন শিখনফল আয়ত্ত হয়েছে তা দেখতে পাবে।', 'Choose one answer for each question. Use pen and paper. When you press "Submit" at the end, you will see your score, explanations and which learning outcomes you have mastered.', 'اختر إجابة واحدة لكل سؤال. استعمل الورقة والقلم. عند الضغط على "إرسال" في النهاية سترى نتيجتك والشرح ونواتج التعلّم التي أتقنتها.'))}</div>
       <div class="qz-bar"><span id="qz-count"></span><span class="meter"><i id="qz-meter"></i></span></div>
       <ol class="qz-list">${o.items.map((q, i) => `<li class="card qz" id="qz${i}">
@@ -853,9 +853,26 @@
     </div>`;
     const upd = () => { const d = ans.filter(x => x !== null).length; $('qz-count').textContent = `${bn(d)}/${bn(ans.length)} উত্তর দেওয়া হয়েছে`; $('qz-meter').style.width = pct(d, ans.length) + '%'; };
     upd();
+    // Chapter quizzes answer at once, with a sound: a bright ding for right, a soft low buzz for wrong.
+    // The full assessment test keeps its answers hidden until "Submit".
+    const instant = o.qid !== (K + '-test'), SND = window.AalSound;
+    if (SND) SND.wire(app);
     app.querySelectorAll('.qz-opts .opt').forEach(b => b.addEventListener('click', () => {
-      const i = +b.dataset.q; ans[i] = +b.dataset.o;
+      const i = +b.dataset.q;
+      if (instant && ans[i] !== null) return;
+      ans[i] = +b.dataset.o;
       b.parentNode.querySelectorAll('.opt').forEach(x => { const on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+      if (instant) {
+        const ok = ans[i] === o.items[i].k;
+        b.classList.add(ok ? 'right' : 'wrong');
+        if (!ok) { const r = b.parentNode.querySelector(`[data-o="${o.items[i].k}"]`); if (r) r.classList.add('right'); }
+        b.parentNode.querySelectorAll('.opt').forEach(x => { x.disabled = true; });
+        $('qz' + i).classList.add(ok ? 'good' : 'bad');
+        const fb = document.createElement('div'); fb.className = 'fb ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '✓ ' + L(T('সঠিক!', 'Correct!', 'صحيح!'), true) : '✗ ' + L(T('হয়নি। সঠিক উত্তরটি সবুজ রঙে দেখানো হলো।', 'Not quite. The right answer is shown in green.', 'ليس تمامًا. الإجابة الصحيحة باللون الأخضر.'), true)) + (o.items[i].e ? `<div class="muted" style="margin-top:.3rem">💡 ${L(o.items[i].e, true)}</div>` : '');
+        b.parentNode.after(fb);
+        if (SND) SND.chime(ok ? 'right' : 'wrong');
+      }
       $('qz' + i).classList.remove('miss'); upd(); warned = false; $('qz-err').textContent = '';
     }));
     $('qz-go').addEventListener('click', () => {
@@ -874,6 +891,7 @@
       });
       const att = { cid: newCid(), qid: o.qid, score, total: o.items.length, lvl, out, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() };
       saveAttempt(att);
+      if (window.AalSound) AalSound.chime(pct(score, o.items.length) >= 50 ? 'win' : 'try');
       showResult(o, att, ans);
     });
     NEXT = o.done;
@@ -1025,10 +1043,10 @@
       if (i !== cur || solved) return;
       const s = pr.steps[i]; const fb = $('fb' + i);
       const ok = s.a.c ? +val === s.a.k : check(s.a, val);
-      if (ok) { if (btn) btn.classList.add('right'); fb.className = 'fb ok'; fb.innerHTML = '✓ ' + L(pick(MSG.right), true); setTimeout(() => stepDone(i), 450); }
+      if (ok) { if (btn) btn.classList.add('right'); fb.className = 'fb ok'; fb.innerHTML = '✓ ' + L(pick(MSG.right), true); if (window.AalSound) AalSound.chime('right'); setTimeout(() => stepDone(i), 450); }
       else {
         if (btn) btn.classList.add('wrong');
-        stepWrong[i]++; fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(pick(MSG.wrong), true);
+        stepWrong[i]++; if (window.AalSound) AalSound.chime('wrong'); fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(pick(MSG.wrong), true);
         if (stepWrong[i] >= 2 && stepHelp[i] === 0) fb.innerHTML += ` <span class="muted">(${L(T('পাশের "আটকে গেছি" বোতাম চাপতে পারো।', 'You can press "I\'m stuck".', 'يمكنك الضغط على "توقفت".'), true)})</span>`;
       }
     };
@@ -1060,12 +1078,12 @@
       const ok = pr.a.c ? +val === pr.a.k : check(pr.a, val);
       if (ok) {
         if (btn) btn.classList.add('right');
-        fb.className = 'fb ok'; fb.innerHTML = '✓ ' + L(pick(MSG.right), true);
+        fb.className = 'fb ok'; fb.innerHTML = '✓ ' + L(pick(MSG.right), true); if (window.AalSound) AalSound.chime('right');
         pr.steps.forEach((_, i) => { const box = $('sb' + i); box.classList.remove('active', 'locked'); box.classList.add('done'); box.querySelector('.sbody').hidden = true; });
         finish();
       } else {
         if (btn) btn.classList.add('wrong');
-        fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(T('এখনো মেলেনি। চলো নিচে ধাপে ধাপে করি, প্রথম ধাপ থেকে।', 'Not yet. Let\'s do it step by step below, from the first step.', 'ليس بعد. لنحلّها خطوة بخطوة في الأسفل، من الخطوة الأولى.'), true);
+        if (window.AalSound) AalSound.chime('wrong'); fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(T('এখনো মেলেনি। চলো নিচে ধাপে ধাপে করি, প্রথম ধাপ থেকে।', 'Not yet. Let\'s do it step by step below, from the first step.', 'ليس بعد. لنحلّها خطوة بخطوة في الأسفل، من الخطوة الأولى.'), true);
         $('sb0').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }

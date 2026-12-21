@@ -19,12 +19,24 @@
       const s = a.currentTime + t; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s + d);
       o.start(s); o.stop(s + d + 0.05);
     },
+    slide(f1, f2, t, d, type = 'sine', vol = 0.08) {
+      const a = S.audio(); if (!a) return;
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = type; o.connect(g); g.connect(a.destination);
+      const s0 = a.currentTime + t; o.frequency.setValueAtTime(f1, s0); o.frequency.exponentialRampToValueAtTime(f2, s0 + d);
+      g.gain.setValueAtTime(0, s0); g.gain.linearRampToValueAtTime(vol, s0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s0 + d);
+      o.start(s0); o.stop(s0 + d + 0.05);
+    },
     chime(kind) {
       if (!S.on) return;
       if (kind === 'scene') { S.tone(660, 0, 0.35, 'triangle'); S.tone(990, 0.12, 0.45, 'sine', 0.08); }
       else if (kind === 'done') { [523, 659, 784, 1047].forEach((f, i) => S.tone(f, i * 0.12, 0.5, 'triangle', 0.1)); }
       else if (kind === 'pop') { S.tone(880, 0, 0.12, 'sine', 0.06); }
       else if (kind === 'tick') { S.tone(1200, 0, 0.08, 'square', 0.03); }
+      else if (kind === 'right') { S.tone(784, 0, 0.18, 'triangle', 0.14); S.tone(1175, 0.11, 0.35, 'triangle', 0.13); }   // bright rising ding-ding
+      else if (kind === 'wrong') { S.slide(260, 150, 0, 0.38, 'sawtooth', 0.05); S.slide(250, 140, 0.02, 0.38, 'square', 0.03); } // soft low buzz, not harsh
+      else if (kind === 'win') { [523, 659, 784, 1047, 1319].forEach((f, i) => S.tone(f, i * 0.1, 0.45, 'triangle', 0.1)); }
+      else if (kind === 'try') { S.tone(392, 0, 0.3, 'triangle', 0.1); S.tone(523, 0.18, 0.4, 'triangle', 0.1); }
     },
     voices() { return window.speechSynthesis ? speechSynthesis.getVoices() : []; },
     // A standard, warm female voice: Bangla (Bangladesh first), else British English. Male voices are avoided.
