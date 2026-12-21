@@ -302,7 +302,7 @@
     const svg = el.querySelector('svg'), cap = el.querySelector('.cap'), playBtn = el.querySelector('.ctl [data-a="play"]'), dots = [...el.querySelectorAll('.dots i')];
     const SND = window.AalSound;
     let i = 0, t0 = 0, playing = false, raf = 0, hold = 0, alive = true, pAt = 0, talking = false, started = false;
-    const speak = () => { if (!SND || !started) return; SND.chime('scene'); talking = true; SND.say(def.scenes[i].cap, () => { talking = false; }, window.aalLang && aalLang()); };
+    const speak = () => { if (!SND || !started) return; SND.chime('scene'); talking = true; SND.say(SND.teach(def.scenes[i].cap, i, def.scenes.length, null), () => { talking = false; }, window.aalLang && aalLang()); };
     const draw = p => { pAt = p; try { svg.innerHTML = def.scenes[i].f(p); } catch (e) { console.error(id, e); } };
     const setScene = k => { i = Math.max(0, Math.min(def.scenes.length - 1, k)); cap.innerHTML = L(def.scenes[i].cap); dots.forEach((d, j) => d.classList.toggle('on', j <= i)); t0 = performance.now(); hold = 0; if (playing) speak(); };
     const loop = now => {

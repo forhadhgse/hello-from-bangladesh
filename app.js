@@ -610,7 +610,7 @@
       <h1 class="pt" style="margin-top:1rem">${L(cp.title)}</h1>
       ${check}
       ${way('story', `<div class="card">${highlight(L(cp.story), keys)}</div>${summary}`)}
-      ${cp.scenes ? way('anim', scenePlayer(cp.scenes)) : cp.anim ? way('anim', `<div class="anim-slot" data-anim="${cp.anim}"></div>`) : ''}
+      ${cp.scenes ? way('anim', scenePlayer(cp.scenes, cp.title)) : cp.anim ? way('anim', `<div class="anim-slot" data-anim="${cp.anim}"></div>`) : ''}
       ${way('apply', `<div class="card">${L(cp.apply)}</div>`)}
       ${cp.scenes ? way('rule', `<div class="card">${L(cp.rule)}</div>`) : ''}
       ${cp.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(cp.teacher)}</div>` : ''}
@@ -1046,8 +1046,8 @@
   const EMO = /\p{Extended_Pictographic}(?:\uFE0F|\u20E3|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
   const SKY = ['#E6F4EC,#FFF7E0', '#E3EEFB,#F6E9FA', '#FFF1DD,#E4F5EF', '#F1E8FB,#E3F2FB', '#E8F7EA,#FDEDEE', '#FFF6D6,#E2EFF8'];
   const MOVES = ['rise', 'swing', 'zoom', 'slide'];
-  function scenePlayer(sc) {
-    return `<div class="scn" data-n="${sc.length}" data-caps="${esc(JSON.stringify(sc.map(x => x.t)))}">
+  function scenePlayer(sc, title) {
+    return `<div class="scn" data-n="${sc.length}" data-title="${esc(JSON.stringify(title || null))}" data-caps="${esc(JSON.stringify(sc.map(x => x.t)))}">
       <div class="scn-stage">
         <button class="bigplay" type="button" data-sc="big" aria-label="চালাও">▶<small>দেখো ও শোনো</small></button>
         <span class="scn-deco d1" aria-hidden="true">✦</span><span class="scn-deco d2" aria-hidden="true">●</span><span class="scn-deco d3" aria-hidden="true">✧</span><span class="scn-deco d4" aria-hidden="true">◆</span>
@@ -1081,12 +1081,12 @@
         const ms = 5200; fill(ms);
         minT = setTimeout(() => { waited = true; advance(); }, ms);
         const cap = sceneData[i];
-        if (SND && SND.on) SND.say(cap, () => { talked = true; setTimeout(advance, 700); }, LANG); else talked = true;
+        if (SND && SND.on) SND.say(SND.teach(cap, i, ss.length, sceneTitle), () => { talked = true; setTimeout(advance, 700); }, LANG); else talked = true;
       };
       const stop = () => { playing = false; clearTimeout(timer); clearTimeout(minT); if (SND) SND.hush(); fill(0); playBtn.textContent = '▶ চালাও'; };
       const finish = () => { stop(); if (SND) SND.chime('done'); box.classList.add('fin'); miniConfetti(box.querySelector('.scn-stage')); };
       const start = k => { box.classList.add('live'); box.classList.remove('fin'); playing = true; playBtn.textContent = '⏸ থামাও'; show(k); run(); };
-      const sceneData = JSON.parse(box.dataset.caps || '[]');
+      const sceneData = JSON.parse(box.dataset.caps || '[]'); const sceneTitle = JSON.parse(box.dataset.title || 'null');
       box.addEventListener('click', e => {
         const b = e.target.closest('[data-sc]'); if (!b) return;
         const a = b.dataset.sc;

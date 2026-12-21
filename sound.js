@@ -58,9 +58,20 @@
       for (const l of want) { const v = S.pick(l); if (v && t[l]) { lang = l; voice = v; break; } }
       if (!voice) return fin();
       const u = new SpeechSynthesisUtterance(S.clean(t[lang]));
-      u.voice = voice; u.lang = voice.lang; u.rate = lang === 'en' ? 0.92 : 0.88; u.pitch = 0.85;          // a little lower = a fuller, steadier voice
+      try { u.voice = voice; } catch (e) {} u.lang = voice.lang; u.rate = lang === 'en' ? 0.92 : 0.88; u.pitch = 0.85;          // a little lower = a fuller, steadier voice
       u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u);
+    },
+    // Wrap a caption in a teacher's words: an opening for the first step, a link for the middle ones, a recap at the end.
+    teach(t, i, n, title) {
+      if (!t) return t;
+      const mid = [['এবার দেখো, ', 'Now look: '], ['খেয়াল করো, ', 'Notice this: '], ['তারপর, ', 'Next, '], ['আরেকটি কথা, ', 'One more thing: ']];
+      let bnP = '', enP = '', bnE = '', enE = '';
+      if (i === 0) { bnP = title && title.bn ? `চলো, আজ আমরা শিখব: ${title.bn}। প্রথমে, ` : 'চলো, শুরু করি। প্রথমে, '; enP = title && title.en ? `Let's learn: ${title.en}. First, ` : "Let's begin. First, "; }
+      else if (i === n - 1) { bnP = 'আর শেষে, '; enP = 'And finally, '; }
+      else { const m = mid[(i - 1) % mid.length]; bnP = m[0]; enP = m[1]; }
+      if (i === n - 1) { bnE = ' খুব ভালো! এবার নিজের ভাষায় একবার বলো তো, কী শিখলে।'; enE = ' Well done! Now say in your own words what you have learned.'; }
+      return { bn: bnP + (t.bn || '') + bnE, en: t.en ? enP + t.en + enE : '' };
     },
     hush() { if (window.speechSynthesis) speechSynthesis.cancel(); },
     button() { return `<button class="navbtn snd" type="button" data-snd aria-pressed="${S.on}" title="শব্দ চালু/বন্ধ">${S.on ? '🔊 শব্দ' : '🔇 শব্দ বন্ধ'}</button>`; },
