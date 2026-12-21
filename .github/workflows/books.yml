@@ -1,0 +1,25 @@
+# Splits NCTB textbooks (from their public Google Drive links) into one small PDF per chapter.
+# Runs when a job file in books/jobs/ changes. A job without page ranges only writes a page index,
+# so the chapter start pages can be matched to the PDF pages.
+name: Chapter PDFs
+on:
+  push:
+    paths: ['books/jobs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install gdown pypdf
+      - run: python tools/books.py
+      - name: Commit results
+        run: |
+          git config user.name "aalonova-bot"
+          git config user.email "bot@aalonova.com"
+          git add books
+          git diff --cached --quiet || (git commit -m "Chapter PDFs: update" && git pull --rebase && git push)
