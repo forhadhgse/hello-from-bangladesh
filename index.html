@@ -7,8 +7,7 @@
 <meta name="description" content="জাতীয় শিক্ষাক্রম (NCTB) অনুযায়ী ষষ্ঠ থেকে দশম শ্রেণির শিক্ষা-প্ল্যাটফর্ম: অ্যানিমেশন, জীবনভিত্তিক উদাহরণ, ধাপে ধাপে অনুশীলন। বাংলার সাথে ইংরেজি ও আরবি।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;600&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <!-- Bangla digits only, from a font with a plain, clear ১ (Anek Bangla draws ১ in a decorative way) -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +65,7 @@
   .med-en .tri .t-bn:not(:first-child) { color: var(--blue); font-size: .9em; margin-top: .15rem; }
   .med-pick .btn { justify-content: center; }
   .tri .t-ar { color: var(--plum); font-family: var(--arabic); font-size: 1.02em; direction: rtl; text-align: right; margin-top: .2rem; line-height: 1.9; }
-  .tri .t-pr { font-family: "Kalpurush", "Nikosh", "SolaimanLipi", var(--body); font-weight: 400 !important; font-style: normal; font-size: .7em; line-height: 1.5; margin-top: .1rem; letter-spacing: 0; color: var(--muted); }
+  .tri .t-pr { font-family: var(--body); font-weight: 400 !important; font-style: normal; font-size: .7em; line-height: 1.5; margin-top: .1rem; letter-spacing: 0; color: var(--muted); }
   .tri .pr-en { color: var(--blue); }
   .tri .pr-ar { color: var(--plum); direction: ltr; text-align: right; }
   .challenge .tri .pr-en { color: #CFE7DC; }
@@ -402,6 +401,9 @@
   .ed-f textarea[dir=rtl] { font-size: 1.1rem; }
   .ed-btns { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
 
+  .load-card { display: grid; justify-items: center; gap: .5rem; text-align: center; }
+  .spin { width: 38px; height: 38px; border-radius: 50%; border: 4px solid #DCE6DE; border-top-color: var(--green); animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   /* ---- teacher groups, set work, homework ---- */
   .home-work { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; text-decoration: none; color: inherit; border: 2px solid var(--green); }
   .home-work .ic { font-size: 2rem; } .home-work .go { margin-left: auto; font-size: 1.4rem; color: var(--green); }
@@ -445,6 +447,52 @@
   .step { display: flex; align-items: center; gap: .9rem; text-align: left; } .step .ic { font-size: 1.6rem; } .step .body { flex: 1; }
   .step.ok { border-color: #9BD3B2; background: #F4FBF6; }
   .fb { border: 2px solid var(--green); background: #F4FBF6; }
+
+
+  /* ---- audiobook ---- */
+  .listen-cta { display: flex; align-items: center; gap: .9rem; margin-top: .8rem; text-decoration: none; color: inherit; border: 2px solid var(--green); background: #F4FBF6; }
+  .listen-cta .ic { font-size: 2.1rem; } .listen-cta .go { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 1.1rem; flex: none; }
+  .note-line { margin-top: .9rem; }
+  .lis-lang { margin: .6rem 0; }
+  .lis-warn { border: 2px solid #E3A82B; background: #FFF8E6; margin: .6rem 0; }
+  .lis-player { position: sticky; top: 4.6rem; z-index: 5; margin-top: .6rem; display: grid; gap: .6rem; box-shadow: 0 6px 18px rgba(0,0,0,.07); }
+  .lis-now { font-weight: 700; color: var(--green-deep); font-size: .98rem; text-align: center; min-height: 1.5em; }
+  .lis-bar { height: 6px; background: #E4ECE6; border-radius: 99px; overflow: hidden; } .lis-bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .lis-ctl { display: flex; justify-content: center; align-items: center; gap: .6rem; }
+  .lis-b { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-size: 1.15rem; cursor: pointer; }
+  .lis-play { width: 70px; height: 70px; border-radius: 50%; border: 0; background: var(--green); color: #fff; font-size: 1.7rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,106,78,.3); }
+  .lis-b:disabled, .lis-play:disabled { opacity: .4; cursor: not-allowed; }
+  .lis-sp { display: flex; justify-content: center; align-items: center; gap: .35rem; flex-wrap: wrap; font-size: .92rem; }
+  .chip-b { font: inherit; font-size: .9rem; min-width: 46px; min-height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
+  .chip-b.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .lis-text { margin-top: 1rem; }
+  .lis-sec { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.1rem; margin-top: .7rem; }
+  .lis-h { font-size: 1.08rem; display: flex; gap: .5rem; align-items: center; margin-bottom: .4rem; text-align: left; }
+  .lis-h button { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--green); background: #fff; color: var(--green); cursor: pointer; flex: none; }
+  .lis-sec p { line-height: 1.95; font-size: 1.1rem; text-align: left !important; word-spacing: .08em; }
+  .lis-s { cursor: pointer; border-radius: 6px; padding: .05rem .1rem; transition: background .2s; }
+  .lis-s.on { background: #FFE9A8; box-shadow: 0 0 0 2px #FFE9A8; }
+  /* ---- phones: bigger taps, compact three-language headings ---- */
+  @media (max-width: 600px) {
+    body { font-size: 1.04rem; }
+    .wrap { padding: 0 .9rem; }
+    .card { padding: 1rem; border-radius: 18px; }
+    h1.pt { font-size: 1.5rem; line-height: 1.3; }
+    h1.pt .t-en, h1.pt .t-ar, h1.pt .med-en .t-bn { font-size: .74em; }
+    h2.st { font-size: 1.2rem; }
+    .tri .t-ar { font-size: .95em; }
+    .tri .t-pr { font-size: .68em; }
+    .navbtn { min-height: 44px; min-width: 44px; justify-content: center; }
+    .lang-sel, .user-chip { min-height: 40px; }
+    .crumbs a { display: inline-block; padding: .4rem .1rem; }
+    input[type=checkbox], input[type=radio] { width: 24px; height: 24px; flex: none; }
+    .btn { min-height: 46px; }
+    .opt { min-height: 48px; }
+    .mx { font-size: .88rem; } .mx th, .mx td { padding: .5rem .5rem; }
+    .task { flex-wrap: wrap; } .step { flex-wrap: wrap; } .step .btn { width: 100%; justify-content: center; }
+    .grp-acts .btn { flex: 1; justify-content: center; }
+    .lis-player { top: 4.3rem; padding: .7rem; gap: .45rem; } .lis-play { width: 62px; height: 62px; } .lis-b { width: 44px; height: 44px; }
+  }
 </style>
 </head>
 <body class="gridbg">
@@ -474,71 +522,14 @@
     <a class="btn btn-solid" id="nav-next" href="#" hidden>এরপর →</a>
   </div>
 </nav>
-<script src="data/subjects.js"></script>
-<script src="data/build.js"></script>
-<script src="data/c6-math-1.js"></script>
-<script src="data/c6-math-2.js"></script>
-<script src="data/c6-math-3.js"></script>
-<script src="data/c6-math-4.js"></script>
-<script src="data/c6-math-5.js"></script>
-<script src="data/c6-math-6.js"></script>
-<script src="data/c6-math-7.js"></script>
-<script src="data/c6-math-8.js"></script>
-<script src="data/c6-math-assess-a.js"></script>
-<script src="data/c6-math-assess-b.js"></script>
-<script src="data/c6-science-1.js"></script>
-<script src="data/c6-science-2.js"></script>
-<script src="data/c6-science-3.js"></script>
-<script src="data/c6-science-4.js"></script>
-<script src="data/c6-bgs-1.js"></script>
-<script src="data/c6-bgs-2.js"></script>
-<script src="data/c6-ict.js"></script>
-<script src="data/c6-health.js"></script>
-<script src="data/c6-work.js"></script>
-<script src="data/c6-agri-1.js"></script>
-<script src="data/c6-agri-2.js"></script>
-<script src="data/c6-home-1.js"></script>
-<script src="data/c6-home-2.js"></script>
-<script src="data/c6-home-3.js"></script>
-<script src="data/c6-arts-1.js"></script>
-<script src="data/c6-arts-2.js"></script>
-<script src="data/c6-islam.js"></script>
-<script src="data/c6-hindu-1.js"></script>
-<script src="data/c6-hindu-2.js"></script>
-<script src="data/c6-christian-1.js"></script>
-<script src="data/c6-christian-2.js"></script>
-<script src="data/c6-buddhist-1.js"></script>
-<script src="data/c6-buddhist-2.js"></script>
-<script src="data/c6-buddhist-3.js"></script>
-<script src="data/c6-arabic-1.js"></script>
-<script src="data/c6-arabic-2.js"></script>
-<script src="data/c6-sanskrit-1.js"></script>
-<script src="data/c6-sanskrit-2.js"></script>
-<script src="data/c6-sanskrit-3.js"></script>
-<script src="data/c6-sanskrit-4.js"></script>
-<script src="data/c6-pali-1.js"></script>
-<script src="data/c6-pali-2.js"></script>
-<script src="data/c6-pali-3.js"></script>
-<script src="data/c6-music.js"></script>
-<script src="data/c6-charupath-1.js"></script>
-<script src="data/c6-charupath-2.js"></script>
-<script src="data/c6-charupath-3.js"></script>
-<script src="data/c6-anandapath-1.js"></script>
-<script src="data/c6-anandapath-2.js"></script>
-<script src="data/c6-bangla2-1.js"></script>
-<script src="data/c6-bangla2-2.js"></script>
-<script src="data/c6-bangla2-3.js"></script>
-<script src="data/c6-english-1.js"></script>
-<script src="data/c6-english-2.js"></script>
-<script src="data/c6-english-3.js"></script>
-<script src="data/c6-english-4.js"></script>
-<script src="data/c6-english-5.js"></script>
-<script src="data/c6-english-6.js"></script>
-<script src="data/c6-english2-1.js"></script>
-<script src="data/c6-english2-2.js"></script>
-<script src="pron.js"></script>
-<script src="sound.js"></script>
-<script src="anims.js"></script>
-<script src="app.js"></script>
+<!--SCRIPTS-->
+<script src="data/subjects.js?v=86ad9401"></script>
+<script src="data/build.js?v=b511184a"></script>
+<script src="data/manifest.js?v=c892d133"></script>
+<script src="pron.js?v=7d4f4645"></script>
+<script src="sound.js?v=7b3a913f"></script>
+<script src="app.js?v=8a5ebfa1"></script>
+<!--/SCRIPTS-->
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=d93677c8').catch(() => {}));</script>
 </body>
 </html>

@@ -4,6 +4,8 @@
 (() => {
   const EN = __EN__;
   const AR = __AR__;
+  // a subject's own words arrive with its lessons (pron/<subject>.js)
+  window.pronAdd = (e, a) => { Object.assign(EN, e || {}); Object.assign(AR, a || {}); };
   const LETTER = { a: 'এ', b: 'বি', c: 'সি', d: 'ডি', e: 'ই', f: 'এফ', g: 'জি', h: 'এইচ', i: 'আই', j: 'জে', k: 'কে', l: 'এল', m: 'এম', n: 'এন', o: 'ও', p: 'পি', q: 'কিউ', r: 'আর', s: 'এস', t: 'টি', u: 'ইউ', v: 'ভি', w: 'ডাবলিউ', x: 'এক্স', y: 'ওয়াই', z: 'জেড' };
 
   // ---------- English numbers ----------

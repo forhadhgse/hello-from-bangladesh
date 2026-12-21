@@ -188,8 +188,10 @@
   $('nav-back').addEventListener('click', () => { if (idx > 0) history.back(); else go('/', true); });
   $('nav-fwd').addEventListener('click', () => { if (idx < maxIdx) history.forward(); });
   const langLabels = () => { const o = $('lang-sel').options; const en = MEDIUM === 'en';
-    o[0].textContent = en ? 'English' : 'বাংলা'; o[1].textContent = en ? 'English + বাংলা' : 'বাংলা + English'; o[2].textContent = en ? 'English + বাংলা + العربية' : 'বাংলা + English + العربية';
+    const sm = window.innerWidth < 600;
+    o[0].textContent = en ? 'English' : 'বাংলা'; o[1].textContent = en ? (sm ? 'Eng + বাং' : 'English + বাংলা') : (sm ? 'বাং + Eng' : 'বাংলা + English'); o[2].textContent = en ? (sm ? 'Eng + বাং + عر' : 'English + বাংলা + العربية') : (sm ? 'বাং + Eng + عر' : 'বাংলা + English + العربية');
     document.body.classList.toggle('med-en', en); };
+  let lastSm = window.innerWidth < 600; window.addEventListener('resize', () => { const sm = window.innerWidth < 600; if (sm !== lastSm) { lastSm = sm; langLabels(); } });
   const setMedium = m => { MEDIUM = m === 'en' ? 'en' : 'bn'; LS.set('aal.medium', MEDIUM); langLabels(); render(true); };
   langLabels();
   $('lang-sel').value = LANG;
@@ -216,7 +218,7 @@
     const p = path();
     const parts = p.split('/').filter(Boolean);
     NEXT = null; WHERE = '';
-    stopAnims();
+    stopAnims(); stopListen();
     const open = ['', 'signup', 'signin', 'privacy'];
     if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/'); return render(); }
     try {
@@ -229,6 +231,16 @@
       else if (parts[0] === 'groups') (parts[1] ? pageGroup(parts[1], parts[2], parts[3]) : pageGroups());
       else if (parts[0] === 'task') pageTask(parts[1]);
       else if (parts[0] === 'soon' || parts[0] === 'subject') pageSubject(+parts[1], parts[2]);
+      else if (parts[0] === 'c' && (window.MANIFEST || {})[`${+parts[1]}-${parts[2]}`] && !LOADED[`${+parts[1]}-${parts[2]}`]) {
+        const key = `${+parts[1]}-${parts[2]}`, here = p;
+        WHERE = 'লোড হচ্ছে…';
+        app.innerHTML = `<div class="wrap"><div class="card load-card" style="margin-top:1.4rem"><div class="spin" aria-hidden="true"></div><p>${L(T('পাঠ লোড হচ্ছে…', 'Loading the lessons…', 'جارٍ تحميل الدروس…'), true)}</p><p class="muted" style="font-size:.9rem">একবার লোড হলে পরেরবার ইন্টারনেট ছাড়াও খুলবে।</p></div></div>`;
+        loadSubj(key).then(() => { if (path() === here) render(); }).catch(() => {
+          if (path() !== here) return;
+          app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:1.4rem"><p class="err">ইন্টারনেট সংযোগ নেই বা খুব দুর্বল, তাই পাঠটি লোড হয়নি।</p><p class="muted" style="margin-top:.4rem">যে বিষয় একবার খোলা হয়েছে, সেটি পরে ইন্টারনেট ছাড়াও খোলে। এই বিষয়টি প্রথমবার খুলতে ইন্টারনেট লাগবে।</p><p style="margin-top:.8rem"><button class="btn btn-solid" id="retry" type="button">আবার চেষ্টা করো</button></p></div></div>`;
+          $('retry').addEventListener('click', () => render());
+        });
+      }
       else if (parts[0] === 'c' && (window.CHAPTERS || {})[`${+parts[1]}-${parts[2]}`]) {
         CLS = +parts[1]; SID = parts[2]; B = `/c/${CLS}/${SID}`; K = `${CLS}-${SID}`;
         const n = +parts[3];
@@ -241,6 +253,7 @@
         else if (parts[4] === 'practice') pagePractice(n);
         else if (parts[4] === 'p') pageProblem(n, +parts[5] || 1);
         else if (parts[4] === 'bloom') pageBloom(n);
+        else if (parts[4] === 'listen') pageListen(n);
         else if (parts[4] === 'quiz') pageQuiz(n);
         else pageChapters();
       } else pageWelcome();
@@ -274,7 +287,10 @@
   };
   const clsOf = id => CLASSES.find(c => c.id === +id) || CLASSES[0];
   const subjOf = (cls, sid) => clsOf(cls).subjects.find(s => s.id === sid);
-  const liveSubjects = cls => clsOf(cls).subjects.filter(s => subjectStatus(clsOf(cls).id, s.id) === 'live' && (window.CHAPTERS || {})[`${clsOf(cls).id}-${s.id}`]);
+  const liveSubjects = cls => clsOf(cls).subjects.filter(s => (window.MANIFEST || {})[`${clsOf(cls).id}-${s.id}`]);
+  // the subjects a list of set work needs (to count practice questions and show chapter names)
+  const workKeys = (as, clsFor) => as.filter(a => a.sid).map(a => `${clsFor(a)}-${a.sid}`);
+  const pidKeys = obj => Object.keys(obj || {}).map(k => k.split('-').slice(0, 2).join('-'));
   const bnTime = d => { try { return new Date(d).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return d; } };
   const nl = s => esc(s).replace(/\n/g, '<br>');
   const loading = (title) => `<div class="wrap">${title}<div class="card" style="margin-top:1rem"><p class="muted">লোড হচ্ছে…</p></div></div>`;
@@ -294,7 +310,7 @@
     const best = qid => { const t = Q.filter(x => x.qid === qid); if (!t.length) return null; return t.reduce((m, x) => (x.score / x.total > m.score / m.total ? x : m)); };
     const items = a.acts.map(act => {
       if (act === 'book') return { act, done: !!P[`${Kx}-${n}-book`] };
-      if (act === 'learn') return { act, done: !!P[`${Kx}-${n}-learn`] };
+      if (act === 'learn') return { act, done: !!(P[`${Kx}-${n}-learn`] || P[`${Kx}-${n}-listen`]), part: P[`${Kx}-${n}-listen`] ? '🎧 শুনেছে' : '' };
       if (act === 'practice') {
         const tot = c ? c.problems.length : 0; let got = 0, st = 0;
         for (let i = 1; i <= tot; i++) { const v = P[`${Kx}-${n}-p${i}`] || 0; if (v) got++; st += v; }
@@ -365,9 +381,15 @@
       if (tab === 's') return groupStudent(r, sub);
       return groupMain(r);
     };
-    if (GCACHE && GCACHE.group.id === String(id) && tab) show(GCACHE);
+    const prep = r => {
+      if (!r.ok) return show(r);
+      const keys = workKeys(r.assignments, () => r.group.cls);
+      if (tab === 's') { keys.push(...pidKeys(r.progress[sub])); (r.quizzes[sub] || []).forEach(q => keys.push(q.qid.split('-').slice(0, 2).join('-'))); }
+      ensure(keys).catch(() => {}).then(() => show(r));
+    };
+    if (GCACHE && GCACHE.group.id === String(id) && tab) prep(GCACHE);
     else app.innerHTML = loading(crumbs([['হোম', '/home'], ['আমার শিক্ষার্থী গ্রুপ', '/groups']]));
-    api('groups?a=group&id=' + encodeURIComponent(id)).then(show);
+    api('groups?a=group&id=' + encodeURIComponent(id)).then(prep);
   }
   const gHead = (r, extra) => `${crumbs([['হোম', '/home'], ['আমার শিক্ষার্থী গ্রুপ', '/groups'], [r.group.name, extra ? '/groups/' + r.group.id : null], ...(extra ? [[extra]] : [])])}`;
 
@@ -432,7 +454,10 @@
     const sidSel = $('w-sid');
     const sync = () => {
       const sid = sidSel ? sidSel.value : '';
-      if ($('w-chwrap')) { $('w-chwrap').hidden = !sid; if (sid) $('w-ch').innerHTML = chOpts(sid); }
+      if ($('w-chwrap')) {
+        $('w-chwrap').hidden = !sid;
+        if (sid) { $('w-ch').innerHTML = '<option>লোড হচ্ছে…</option>'; loadSubj(`${g.cls}-${sid}`).then(() => { if (sidSel.value === sid) { $('w-ch').innerHTML = chOpts(sid); autoTitle(); } }).catch(() => { $('w-ch').innerHTML = '<option value="1">অধ্যায় ১</option>'; }); }
+      }
       app.querySelectorAll('.act-opt').forEach(l => { const k = l.dataset.act, off = k !== 'homework' && !sid; l.classList.toggle('off', off); const i = l.querySelector('input'); i.disabled = off; if (off) i.checked = false; });
       autoTitle();
     };
@@ -530,10 +555,10 @@
         const n = i + 1, tot = c.problems.length; let got = 0, st = 0;
         for (let k = 1; k <= tot; k++) { const v = P[`${Kx}-${n}-p${k}`] || 0; if (v) got++; st += v; }
         const qs = Q.filter(x => x.qid === `${Kx}-q${n}`), b = qs.length ? Math.max(...qs.map(x => Math.round(100 * x.score / x.total))) : null;
-        return { n, title: c.title.bn, book: !!P[`${Kx}-${n}-book`], learn: !!P[`${Kx}-${n}-learn`], got, tot, st, q: b, qn: qs.length };
+        return { n, title: c.title.bn, book: !!P[`${Kx}-${n}-book`], learn: !!P[`${Kx}-${n}-learn`], listen: !!P[`${Kx}-${n}-listen`], got, tot, st, q: b, qn: qs.length };
       });
       const tests = Q.filter(x => x.qid === `${Kx}-test`);
-      const any = rows.some(x => x.book || x.learn || x.got || x.qn) || tests.length;
+      const any = rows.some(x => x.book || x.learn || x.listen || x.got || x.qn) || tests.length;
       return { s, rows, tests, any };
     });
     const active = subjRows.filter(x => x.any);
@@ -544,8 +569,8 @@
       <div class="card">${r.assignments.length ? `<ul class="act-list">${r.assignments.map(a => { const st = workStatus(a, g.cls, P, Q, subOf(a.id)); return `<li><a href="#/groups/${g.id}/a/${a.id}">${esc(a.title)}</a> ${statusChip(st, a.due)} <span class="muted">${st.items.map(it => `${ACT_INFO[it.act][0]}${it.done ? '✓' : '✗'}`).join(' ')}</span></li>`; }).join('')}</ul>` : '<p class="muted">এই গ্রুপে এখনো কোনো কাজ দেওয়া হয়নি।</p>'}</div>
       <h2 class="sec-h">📈 বিষয়ভিত্তিক অগ্রগতি</h2>
       ${active.length ? active.map(x => `<div class="card" style="margin-top:.8rem"><h3 style="font-size:1.1rem">${x.s.ic || ''} ${esc(x.s.name.bn)}</h3>
-        <div class="mx-wrap"><table class="mx mx-s"><thead><tr><th>অধ্যায়</th><th>📖 বই</th><th>🎬 পাঠ</th><th>✏️ অনুশীলন</th><th>❓ কুইজ (সেরা)</th></tr></thead>
-        <tbody>${x.rows.map(c => `<tr><th>${bn(c.n)}. ${esc(c.title)}</th><td>${c.book ? '✅' : '—'}</td><td>${c.learn ? '✅' : '—'}</td><td>${c.got ? `${bn(c.got)}/${bn(c.tot)} · ★${bn(c.st)}` : '—'}</td><td>${c.q === null ? '—' : `${bn(c.q)}% <small class="muted">(${bn(c.qn)} বার)</small>`}</td></tr>`).join('')}</tbody></table></div>
+        <div class="mx-wrap"><table class="mx mx-s"><thead><tr><th>অধ্যায়</th><th>📖 বই</th><th>🎬 পাঠ / 🎧 শোনা</th><th>✏️ অনুশীলন</th><th>❓ কুইজ (সেরা)</th></tr></thead>
+        <tbody>${x.rows.map(c => `<tr><th>${bn(c.n)}. ${esc(c.title)}</th><td>${c.book ? '✅' : '—'}</td><td>${c.learn ? '✅' : ''}${c.listen ? '🎧' : ''}${c.learn || c.listen ? '' : '—'}</td><td>${c.got ? `${bn(c.got)}/${bn(c.tot)} · ★${bn(c.st)}` : '—'}</td><td>${c.q === null ? '—' : `${bn(c.q)}% <small class="muted">(${bn(c.qn)} বার)</small>`}</td></tr>`).join('')}</tbody></table></div>
         ${x.tests.length ? `<p style="margin-top:.6rem">🎯 সম্পূর্ণ মূল্যায়ন: ${x.tests.map(t => `${bn(t.score)}/${bn(t.total)} <small class="muted">(${bnDate(t.at)})</small>`).join(', ')}</p>` : ''}</div>`).join('')
         : '<p class="muted">এই শিক্ষার্থী এখনো কোনো পাঠ শুরু করেনি।</p>'}
     </div>`;
@@ -559,8 +584,13 @@
     api('groups?a=mine').then(r => {
       if (path() !== '/groups') return;
       if (!r.ok) { app.innerHTML = `<div class="wrap">${head}<p class="err">${gErr(r.error)}</p></div>`; return; }
-      const P = prog(), Q = quizzes();
       const gMap = {}; r.groups.forEach(g => { gMap[g.id] = g; });
+      ensure(workKeys(r.assignments, a => gMap[a.group].cls)).catch(() => {}).then(() => { if (path() === '/groups') studentList(r, gMap, head); });
+    });
+  }
+  function studentList(r, gMap, head) {
+    {
+      const P = prog(), Q = quizzes();
       const subOf = aid => r.submissions.find(s => s.assignment === aid);
       const rows = r.assignments.map(a => ({ a, g: gMap[a.group], st: workStatus(a, gMap[a.group].cls, P, Q, subOf(a.id)) }));
       const todo = rows.filter(x => x.st.done < x.st.total), done = rows.filter(x => x.st.done === x.st.total);
@@ -588,7 +618,7 @@
         if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'নিশ্চিত?'; return; }
         await api('groups?a=leave', 'POST', { group: b.dataset.leave }); render(true);
       }));
-    });
+    }
   }
 
   // Student: one piece of work: links to each activity, and the homework form.
@@ -601,6 +631,7 @@
       const a = r.ok && r.assignments.find(x => x.id === String(aid));
       if (!a) { app.innerHTML = `<div class="wrap">${head}<p class="err">${gErr(r.ok ? 'not_found' : r.error)}</p></div>`; return; }
       const g = r.groups.find(x => x.id === a.group), sub = r.submissions.find(s => s.assignment === a.id);
+      if (a.sid && !LOADED[`${g.cls}-${a.sid}`]) { loadSubj(`${g.cls}-${a.sid}`).catch(() => {}).then(() => { if (path() === here) render(true); }); return; }
       const st = workStatus(a, g.cls, prog(), quizzes(), sub);
       WHERE = a.title;
       app.innerHTML = `<div class="wrap">${head}
@@ -679,11 +710,161 @@
     api('groups?a=mine').then(r => {
       const t = $('hw-box-t'); if (!t || !r.ok || !r.groups.length) return;
       const P = prog(), Q = quizzes(), gm = {}; r.groups.forEach(g => { gm[g.id] = g; });
+      if (workKeys(r.assignments, a => gm[a.group].cls).some(k => !LOADED[k])) { ensure(workKeys(r.assignments, a => gm[a.group].cls)).then(fillHomeWorkBox).catch(() => {}); return; }
       const left = r.assignments.filter(a => { const s = workStatus(a, gm[a.group].cls, P, Q, r.submissions.find(x => x.assignment === a.id)); return s.done < s.total; }).length;
       t.innerHTML = left ? `<b style="color:#B3122A">${bn(left)}টি কাজ বাকি আছে</b>` : 'সব কাজ শেষ! 🎉';
     });
   }
 
+  // ---------- audiobook: listen to the whole chapter (phone's own voice, nothing downloaded) ----------
+  // Turns written maths into words a voice can read: 1/100, =, ×, units after numbers, short forms.
+  function speakable(s, lang) {
+    s = String(s || '').replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '');
+    if (lang === 'bn') {
+      s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, (_, a, b) => `${b} ভাগের ${a}`)
+        .replace(/ল\.সা\.গু\./g, 'লসাগু').replace(/গ\.সা\.গু\./g, 'গসাগু')
+        .replace(/(\d)\s*(km|cm|mm|kg|mg|ml|m|g|L|l|s)\b/g, (_, d, u) => d + ' ' + ({ km: 'কিলোমিটার', cm: 'সেন্টিমিটার', mm: 'মিলিমিটার', kg: 'কিলোগ্রাম', mg: 'মিলিগ্রাম', ml: 'মিলিলিটার', m: 'মিটার', g: 'গ্রাম', L: 'লিটার', l: 'লিটার', s: 'সেকেন্ড' }[u]))
+        .replace(/\s*=\s*/g, ' সমান ').replace(/\s*×\s*/g, ' গুণ ').replace(/\s*÷\s*/g, ' ভাগ ').replace(/\s+\+\s+/g, ' যোগ ').replace(/\s+[−-]\s+/g, ' বিয়োগ ')
+        .replace(/\s*→\s*/g, ', তারপর ').replace(/%/g, ' শতাংশ').replace(/°/g, ' ডিগ্রি').replace(/²/g, ' বর্গ').replace(/³/g, ' ঘন')
+        .replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    } else {
+      s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1 over $2')
+        .replace(/(\d)\s*(km|cm|mm|kg|mg|ml|m|g|L|l|s)\b/g, (_, d, u) => d + ' ' + ({ km: 'kilometres', cm: 'centimetres', mm: 'millimetres', kg: 'kilograms', mg: 'milligrams', ml: 'millilitres', m: 'metres', g: 'grams', L: 'litres', l: 'litres', s: 'seconds' }[u]))
+        .replace(/\s*=\s*/g, ' equals ').replace(/\s*×\s*/g, ' times ').replace(/\s*÷\s*/g, ' divided by ').replace(/\s+\+\s+/g, ' plus ').replace(/\s+[−-]\s+/g, ' minus ')
+        .replace(/\s*→\s*/g, ', then ').replace(/%/g, ' percent').replace(/°/g, ' degrees').replace(/²/g, ' squared').replace(/³/g, ' cubed');
+    }
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  const shown = s => esc(String(s || '').replace(/\*\*/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1/$2'));
+  // split into sentences so the voice never stops mid-way and the reader can follow line by line
+  const sentences = s => String(s || '').split(/\n+|(?<=[।?!])\s+|(?<=[a-z\u0980-\u09FF)"'”]\.)\s+(?=[A-Z"\u0980-\u09FF“])/).map(x => x.trim()).filter(Boolean);
+  function chapterScript(c, n, lang) {
+    const t = o => (o && (o[lang] || (lang === 'en' ? '' : o.bn))) || '';
+    const W = lang === 'en'
+      ? { ch: `Chapter ${n}`, why: 'Why learn this?', out: 'After studying this chapter properly, you will be able to:', idea: 'Idea', key: 'The key points.', rule: 'Remember the rule.', life: 'In daily life.', ex: 'Worked example', sol: 'Solution.', ans: 'Answer:', sum: 'Summary', sumIn: 'Let us remember what we learned in this chapter.', words: 'Key words of this chapter:', end: 'This is the end of the chapter. Now try the practice questions and the quiz.', intro: 'Introduction' }
+      : { ch: `অধ্যায় ${bn(n)}`, why: 'কেন শিখব?', out: 'এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:', idea: 'ধারণা', key: 'মূল কথাগুলো।', rule: 'নিয়মটি মনে রাখো।', life: 'দৈনন্দিন জীবনে।', ex: 'উদাহরণ', sol: 'সমাধান।', ans: 'উত্তর:', sum: 'সারসংক্ষেপ', sumIn: 'চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।', words: 'এই অধ্যায়ের মূল শব্দ:', end: 'অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।', intro: 'ভূমিকা' };
+    const nums = lang === 'en' ? ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'] : ['এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট'];
+    const secs = [];
+    secs.push({ h: W.intro, lines: [lang === 'en' ? `${W.ch}. ${t(c.title)}.`.replace('..', '.') : `${W.ch}। ${t(c.title)}।`, W.why, ...sentences(t(c.why))] });
+    if ((c.outcomes || []).length) secs.push({ h: lang === 'en' ? 'What you will learn' : 'যা শিখবে', lines: [W.out, ...c.outcomes.map((o, i) => `${nums[i] || i + 1}. ${t(o)}`)] });
+    (c.concepts || []).forEach((cp, i) => {
+      const L2 = [`${W.idea} ${lang === 'en' ? i + 1 : bn(i + 1)}: ${t(cp.title)}.`, ...sentences(t(cp.story))];
+      if (cp.scenes && cp.scenes.length) { L2.push(W.key); cp.scenes.forEach(x => L2.push(...sentences(t(x.t)))); }
+      if (t(cp.rule)) { L2.push(W.rule); L2.push(...sentences(t(cp.rule))); }
+      if (t(cp.apply)) { L2.push(W.life); L2.push(...sentences(t(cp.apply))); }
+      secs.push({ h: t(cp.title), lines: L2.filter(Boolean) });
+    });
+    (c.examples || []).forEach((ex, i) => {
+      const L2 = [`${W.ex} ${lang === 'en' ? i + 1 : bn(i + 1)}.`, ...sentences(t(ex.q)), W.sol];
+      (ex.steps || []).forEach(st => L2.push(...sentences(t(st))));
+      if (t(ex.ans)) L2.push(`${W.ans} ${t(ex.ans)}`);
+      secs.push({ h: `${W.ex} ${lang === 'en' ? i + 1 : bn(i + 1)}`, lines: L2 });
+    });
+    const S2 = [W.sumIn];
+    (c.concepts || []).forEach(cp => { if (t(cp.rule)) S2.push(...sentences(t(cp.rule))); });
+    const words = (c.gloss || []).map(g => (lang === 'en' ? g[1] : g[0])).filter(Boolean);
+    if (words.length) S2.push(`${W.words} ${words.join(', ')}.`);
+    S2.push(W.end);
+    secs.push({ h: W.sum, lines: S2 });
+    return secs;
+  }
+
+  let LISTEN = null;   // the player that is running, so leaving the page stops the voice
+  function stopListen() { if (LISTEN) { LISTEN.stop(); LISTEN = null; } }
+  function pageListen(n) {
+    const c = ch(n); if (!c) return pageChapters();
+    const SND = window.AalSound;
+    WHERE = `অধ্যায় ${bn(n)} · শুনি`;
+    const hasEn = !!(c.title && c.title.en);
+    let lang = MEDIUM === 'en' && hasEn ? 'en' : 'bn';
+    const posKey = `aal.listen.${K}-${n}`;
+    const speeds = [0.75, 1, 1.25, 1.5];
+    let speed = LS.get('aal.listen.speed', 1);
+    const draw = () => {
+      const secs = chapterScript(c, n, lang);
+      const voice = SND && SND.pick(lang);
+      const other = lang === 'bn' ? 'en' : 'bn';
+      const otherVoice = SND && hasEn && SND.pick(other);
+      let flat = []; secs.forEach((s, si) => s.lines.forEach((l, li) => flat.push({ si, li, text: l })));
+      const saved = LS.get(posKey, null);
+      let at = saved && saved.lang === lang && saved.i < flat.length ? saved.i : 0;
+      app.innerHTML = `<div class="wrap">${chapterCrumbs(n, lang === 'en' ? 'Listen' : 'শুনি')}
+        <h1 class="pt">🎧 ${L(T(`অধ্যায়টি শোনো`, `Listen to the chapter`, `استمع إلى الفصل`))}</h1>
+        <p class="muted">${esc(c.title[lang] || c.title.bn)}</p>
+        ${hasEn ? `<div class="books med-pick lis-lang" role="radiogroup" aria-label="ভাষা">
+          <button type="button" class="btn ${lang === 'bn' ? 'btn-solid' : 'btn-quiet'}" data-ll="bn" role="radio" aria-checked="${lang === 'bn'}">বাংলায় শোনো</button>
+          <button type="button" class="btn ${lang === 'en' ? 'btn-solid' : 'btn-quiet'}" data-ll="en" role="radio" aria-checked="${lang === 'en'}" lang="en">Listen in English</button></div>` : ''}
+        ${!window.speechSynthesis ? `<div class="card lis-warn"><p>এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome দিয়ে খোলো।</p></div>`
+          : !voice ? `<div class="card lis-warn"><p><b>${lang === 'bn' ? 'এই ফোনে বাংলা কণ্ঠ এখনো নামানো নেই।' : 'This phone has no English voice yet.'}</b></p>
+            <p style="margin-top:.4rem">একবার নামিয়ে নিলে ইন্টারনেট ছাড়াই শোনা যাবে। Android ফোনে: <b>Settings → System → Languages &amp; input → Text-to-speech output → Google (Speech Recognition &amp; Synthesis) → ⚙ → Install voice data → ${lang === 'bn' ? 'বাংলা (বাংলাদেশ)' : 'English (United Kingdom)'}</b>। তারপর এই পাতাটি আবার খোলো।</p>
+            ${otherVoice ? `<p style="margin-top:.6rem"><button class="btn btn-solid" type="button" data-ll="${other}">${other === 'en' ? 'ততক্ষণ English-এ শোনো' : 'বাংলায় শোনো'}</button></p>` : ''}</div>` : ''}
+        <div class="card lis-player" aria-label="অডিও প্লেয়ার">
+          <div class="lis-now" id="lis-now" aria-live="polite"></div>
+          <div class="lis-bar"><i id="lis-prog"></i></div>
+          <div class="lis-ctl">
+            <button class="lis-b" id="lis-prev" type="button" aria-label="আগের অংশ">⏮</button>
+            <button class="lis-b" id="lis-back" type="button" aria-label="আগের বাক্য">↺</button>
+            <button class="lis-play" id="lis-play" type="button" aria-label="চালাও">▶</button>
+            <button class="lis-b" id="lis-fwd" type="button" aria-label="পরের বাক্য">↻</button>
+            <button class="lis-b" id="lis-next" type="button" aria-label="পরের অংশ">⏭</button>
+          </div>
+          <div class="lis-sp">${lang === 'en' ? 'Speed' : 'গতি'}: ${speeds.map(v => `<button type="button" class="chip-b${v === speed ? ' on' : ''}" data-sp="${v}">${lang === 'en' ? v + '×' : bn(v) + '×'}</button>`).join('')}</div>
+        </div>
+        <div class="lis-text" id="lis-text">${secs.map((s, si) => `<section class="lis-sec" id="ls-${si}"><h2 class="lis-h"><button type="button" data-go="${si}">▶</button> ${shown(s.h)}</h2><p>${s.lines.map((l, li) => `<span class="lis-s" data-i="${flat.findIndex(f => f.si === si && f.li === li)}">${shown(l)}</span>`).join(' ')}</p></section>`).join('')}</div>
+        <p class="muted" style="margin-top:1rem;font-size:.92rem">${lang === 'en' ? 'This audio reads Aalonova\'s lesson for this chapter, written to follow the NCTB textbook. Read the textbook chapter too.' : 'এই অডিওতে পাঠ্যবইয়ের অধ্যায় অনুসরণ করে লেখা Aalonova-র পাঠটি পড়ে শোনানো হয়। পাঠ্যবইয়ের অধ্যায়টিও পড়ো বা কাউকে পড়ে শোনাতে বলো।'}</p>
+      </div>`;
+      app.querySelectorAll('[data-ll]').forEach(b => b.addEventListener('click', () => { stopListen(); lang = b.dataset.ll; draw(); }));
+      if (!window.speechSynthesis || !voice) { app.querySelectorAll('.lis-player button').forEach(b => { b.disabled = true; }); return; }
+      let playing = false, gen = 0, lock = null;
+      const spans = [...app.querySelectorAll('.lis-s')];
+      const mark = () => {
+        spans.forEach(s => s.classList.toggle('on', +s.dataset.i === at));
+        const f = flat[at] || flat[flat.length - 1];
+        $('lis-now').textContent = `${secs[f.si].h} · ${lang === 'en' ? `part ${f.si + 1} of ${secs.length}` : `অংশ ${bn(f.si + 1)}/${bn(secs.length)}`}`;
+        $('lis-prog').style.width = Math.round(100 * at / Math.max(1, flat.length - 1)) + '%';
+        const on = spans[at]; if (on && playing) { const r = on.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 110) window.scrollBy({ top: r.top - innerHeight / 3, behavior: 'smooth' }); }
+        LS.set(posKey, { lang, i: at });
+      };
+      const setBtn = () => { const b = $('lis-play'); b.textContent = playing ? '⏸' : '▶'; b.setAttribute('aria-label', playing ? 'থামাও' : 'চালাও'); };
+      const wake = async on => { try { if (on && navigator.wakeLock && !lock) lock = await navigator.wakeLock.request('screen'); if (!on && lock) { lock.release(); lock = null; } } catch (e) {} };
+      const speakAt = () => {
+        const my = ++gen;
+        speechSynthesis.cancel();
+        if (at >= flat.length) {
+          playing = false; setBtn(); wake(false); at = flat.length - 1; mark();
+          SND.chime('done'); if (me() && me().role !== 'teacher') setStars(`${K}-${n}-listen`, 1);
+          LS.set(posKey, { lang, i: 0 });
+          return;
+        }
+        mark();
+        const u = new SpeechSynthesisUtterance(speakable(flat[at].text, lang));
+        try { u.voice = voice; } catch (e) {} u.lang = voice.lang; u.rate = (lang === 'en' ? 0.92 : 0.9) * speed; u.pitch = 0.9;
+        const nextOne = () => { if (my !== gen || !playing) return; at++; setTimeout(() => { if (my === gen && playing) speakAt(); }, flat[at] && flat[at].li === 0 ? 650 : 120); };
+        u.onend = nextOne; u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; nextOne(); };
+        speechSynthesis.speak(u);
+      };
+      const play = () => { playing = true; setBtn(); wake(true); speakAt(); };
+      const pause = () => { playing = false; gen++; speechSynthesis.cancel(); setBtn(); wake(false); mark(); };
+      const jump = i => { at = Math.max(0, Math.min(flat.length - 1, i)); if (playing) speakAt(); else mark(); };
+      const secStart = si => flat.findIndex(f => f.si === si);
+      $('lis-play').addEventListener('click', () => (playing ? pause() : play()));
+      $('lis-back').addEventListener('click', () => jump(at - 1));
+      $('lis-fwd').addEventListener('click', () => jump(at + 1));
+      $('lis-prev').addEventListener('click', () => { const si = flat[at].si; const st = secStart(si); jump(at > st + 1 ? st : secStart(Math.max(0, si - 1))); });
+      $('lis-next').addEventListener('click', () => { const si = flat[at].si; if (si + 1 < secs.length) jump(secStart(si + 1)); });
+      app.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { at = secStart(+b.dataset.go); play(); }));
+      spans.forEach(s => s.addEventListener('click', () => { at = +s.dataset.i; play(); }));
+      app.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
+        speed = +b.dataset.sp; LS.set('aal.listen.speed', speed);
+        app.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b));
+        if (playing) speakAt();
+      }));
+      LISTEN = { stop: () => { playing = false; gen++; speechSynthesis.cancel(); wake(false); } };
+      mark();
+    };
+    draw();
+    NEXT = { href: `${B}/${n}/learn/1`, label: 'শিখি' };
+  }
   // ---------- pages ----------
   function pageWelcome() {
     WHERE = 'শুরু';
@@ -1001,6 +1182,7 @@
       </div>
       <p class="muted">${L(T(`NCTB-র ${Cn.bn}র "${S.name.bn}" বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ।`, `Following the chapters of the NCTB ${Cn.en} "${S.name.en}" book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz.`, `وفق فصول كتاب "${S.name.ar || S.name.en}" لـ${Cn.ar} من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار.`))}</p>
       <div class="card" style="margin-top:1rem">${bookButtons(SUBJ())}</div>
+      <p class="note-line">🎧 ${L(T('প্রতিটি অধ্যায় শুনতেও পারো: অধ্যায় খুলে "অধ্যায়টি শোনো" চাপো।', 'You can also listen to every chapter: open it and tap "Listen to the chapter".', 'يمكنك أيضًا الاستماع إلى كل فصل.'), true)}${navigator.serviceWorker && navigator.serviceWorker.controller ? `<br>📶 <span class="muted">এই বিষয়টি ফোনে সংরক্ষিত, পরেরবার ইন্টারনেট ছাড়াও খুলবে।</span>` : ''}</p>
       <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num"><small class="chl">অধ্যায়${LANG !== 'bn' ? '<br><span lang="en">Chapter</span>' : ''}</small>${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span>${prog()[bookKey(i + 1)] ? '<span class="bookok" title="পাঠ্যবই পড়া হয়েছে">📖✓</span>' : ''}<span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
     </div>`;
     const firstUndone = list.findIndex((c, i) => { const [s, m] = chStars(i + 1); return s < m; });
@@ -1018,6 +1200,7 @@
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n)}
       <p class="muted" style="font-weight:600">${BN_ORD[n - 1]} অধ্যায়</p>
       <h1 class="pt">${L(c.title)}</h1>
+      <a class="card listen-cta" href="#${B}/${n}/listen"><span class="ic" aria-hidden="true">🎧</span><span><b>${L(T('অধ্যায়টি শোনো', 'Listen to the chapter', 'استمع إلى الفصل'), true)}</b><br><span class="muted">${prog()[`${K}-${n}-listen`] ? '✓ পুরোটা শোনা হয়েছে · ' : ''}পড়তে কষ্ট হলে পুরো অধ্যায় অডিওবুকের মতো শুনে নাও</span></span><span class="go" aria-hidden="true">▶</span></a>
       <p style="margin-top:.4rem">${bookLinks(n)}</p>
       <div class="card why" style="margin-top:.8rem"><b>${L(T('কেন শিখব?', 'Why learn this?', 'لماذا نتعلّم هذا؟'), true)}</b><div style="margin-top:.4rem">${L(c.why)}</div></div>
       <div class="path">
@@ -1185,8 +1368,8 @@
       setO(it, others, target);
     });
   }
-  (function balanceAll() {
-    Object.entries(window.CHAPTERS || {}).forEach(([key, list]) => (list || []).forEach((c, n) => {
+  function balanceKey(key) {
+    [[key, (window.CHAPTERS || {})[key]]].forEach(([key, list]) => (list || []).forEach((c, n) => {
       if (!c) return;
       const specs = [];
       (c.problems || []).forEach(pr => { if (pr.a) specs.push(pr.a); (pr.steps || []).forEach(st => { if (st.a) specs.push(st.a); }); });
@@ -1194,7 +1377,25 @@
       const A = ((window.ASSESS || {})[key] || [])[n];
       if (A && A.quiz) spread(A.quiz, `${key}-${n}-qz`, q => ({ c: q.o, k: q.k }), (q, c2, k2) => { q.o = c2; q.k = k2; });
     }));
-  })();
+  }
+  // ---------- low bandwidth: a subject's lessons are downloaded only when a page needs them ----------
+  const LOADED = {}, LOADING = {};
+  function loadSubj(key) {
+    if (LOADED[key]) return Promise.resolve();
+    if (LOADING[key]) return LOADING[key];
+    const files = (window.MANIFEST || {})[key];
+    if (!files) { LOADED[key] = true; return Promise.resolve(); }
+    // all files download side by side, but run in order (async = false)
+    LOADING[key] = Promise.all(files.map(src => new Promise((ok, bad) => {
+      const el = document.createElement('script'); el.src = src; el.async = false;
+      el.onload = ok; el.onerror = () => { el.remove(); bad(new Error('load ' + src)); };
+      document.head.appendChild(el);
+    }))).then(() => { LOADED[key] = true; delete LOADING[key]; balanceKey(key); applyEdits(); })
+      .catch(e => { delete LOADING[key]; throw e; });
+    return LOADING[key];
+  }
+  const ensure = keys => Promise.all([...new Set(keys.filter(Boolean))].map(loadSubj));
+  Object.keys(window.CHAPTERS || {}).forEach(k => { LOADED[k] = true; balanceKey(k); });
   // Every chapter quiz covers the whole chapter: key words in three languages, the key points of every idea,
   // the written quiz questions, the practice questions and (in maths) the worked examples.
   const FULLQ = {};
