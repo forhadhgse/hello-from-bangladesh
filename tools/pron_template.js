@@ -67,6 +67,7 @@
     if (NAMES[lw]) return NAMES[lw];
     return nameTr(lw);
   }
+  window.pronEnKnown = w => !!EN[String(w).toLowerCase()];
   window.pronEn = text => {
     let s = String(text).replace(/\*\*/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, ' $1 over $2 ');
     const out = [];

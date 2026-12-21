@@ -56,6 +56,46 @@ function schema() {
       val JSONB,
       by_user TEXT NOT NULL,
       at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    // Teacher groups: a teacher makes a group, students join with its code.
+    await sql`CREATE TABLE IF NOT EXISTS groups (
+      id BIGSERIAL PRIMARY KEY,
+      teacher_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      cls INT NOT NULL,
+      code TEXT UNIQUE NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    await sql`CREATE TABLE IF NOT EXISTS group_members (
+      group_id BIGINT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+      user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      joined_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      PRIMARY KEY (group_id, user_id))`;
+    // Work a teacher sets for a group: textbook, lesson, practice, quiz, full test and/or homework.
+    await sql`CREATE TABLE IF NOT EXISTS assignments (
+      id BIGSERIAL PRIMARY KEY,
+      group_id BIGINT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+      title TEXT NOT NULL,
+      sid TEXT,
+      chapter INT,
+      acts JSONB NOT NULL,
+      instructions TEXT,
+      due_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    // Homework handed in: text, a link and/or one file (stored as base64), plus the teacher's marks and comment.
+    await sql`CREATE TABLE IF NOT EXISTS submissions (
+      id BIGSERIAL PRIMARY KEY,
+      assignment_id BIGINT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,
+      user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      body TEXT,
+      link TEXT,
+      file_name TEXT,
+      file_type TEXT,
+      file_data TEXT,
+      file_size INT,
+      submitted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      marks TEXT,
+      feedback TEXT,
+      reviewed_at TIMESTAMPTZ,
+      UNIQUE (assignment_id, user_id))`;
   })().catch(e => { ready = null; throw e; });
   return ready;
 }

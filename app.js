@@ -226,6 +226,8 @@
       else if (parts[0] === 'signin') pageSignin(parts[1]);
       else if (parts[0] === 'account') (parts[1] === 'edit' ? pageAccountEdit() : pageAccount());
       else if (parts[0] === 'home') pageHome();
+      else if (parts[0] === 'groups') (parts[1] ? pageGroup(parts[1], parts[2], parts[3]) : pageGroups());
+      else if (parts[0] === 'task') pageTask(parts[1]);
       else if (parts[0] === 'soon' || parts[0] === 'subject') pageSubject(+parts[1], parts[2]);
       else if (parts[0] === 'c' && (window.CHAPTERS || {})[`${+parts[1]}-${parts[2]}`]) {
         CLS = +parts[1]; SID = parts[2]; B = `/c/${CLS}/${SID}`; K = `${CLS}-${SID}`;
@@ -260,6 +262,427 @@
     student: '<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="10" y="96" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="75" cy="34" r="17" fill="#F4C9A0"/><path d="M58 30 q17 -22 34 0 q-6 -10 -17 -10 q-11 0 -17 10z" fill="#10251D"/><path d="M47 96 q0 -38 28 -38 q28 0 28 38z" fill="#006A4E"/><path d="M45 74 l30 8 l30 -8 v22 l-30 6 l-30 -6z" fill="#FFFFFF" stroke="#10251D" stroke-width="2"/><path d="M75 82 v20" stroke="#10251D" stroke-width="2"/><path d="M52 82 h14 M52 88 h14 M84 82 h14 M84 88 h14" stroke="#E3A82B" stroke-width="2" stroke-linecap="round"/></svg>',
     teacher: '<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="62" y="10" width="80" height="56" rx="6" fill="#004A37"/><path d="M72 46 q10 -26 20 0 t20 0" fill="none" stroke="#E3A82B" stroke-width="3" stroke-linecap="round"/><text x="116" y="34" font-size="15" fill="#FFFFFF">π</text><rect x="10" y="104" width="130" height="8" rx="4" fill="#DCE6DE"/><circle cx="40" cy="40" r="15" fill="#E0B088"/><path d="M25 38 q15 -20 30 0 q-4 -9 -15 -9 q-11 0 -15 9z" fill="#10251D"/><path d="M16 104 q0 -44 24 -44 q24 0 24 44z" fill="#F42A41"/><path d="M58 72 l14 -18" stroke="#10251D" stroke-width="4" stroke-linecap="round"/></svg>',
   };
+
+  // ---------- teacher groups, set work and homework ----------
+  const ACT_INFO = {
+    book: ['📖', 'পাঠ্যবইয়ে অধ্যায়টি পড়া', 'Read the chapter in the textbook', 'قراءة الفصل في الكتاب المدرسي'],
+    learn: ['🎬', 'পাঠ দেখা (গল্পে বুঝি)', 'Watch the lesson', 'مشاهدة الدرس'],
+    practice: ['✏️', 'অনুশীলনের সব প্রশ্ন', 'All practice questions', 'جميع أسئلة التمرين'],
+    quiz: ['❓', 'অধ্যায়ের কুইজ', 'Chapter quiz', 'اختبار الفصل'],
+    test: ['🎯', 'সম্পূর্ণ মূল্যায়ন পরীক্ষা', 'Full assessment test', 'اختبار التقييم الشامل'],
+    homework: ['📝', 'বাড়ির কাজ জমা দেওয়া', 'Hand in homework', 'تسليم الواجب المنزلي'],
+  };
+  const clsOf = id => CLASSES.find(c => c.id === +id) || CLASSES[0];
+  const subjOf = (cls, sid) => clsOf(cls).subjects.find(s => s.id === sid);
+  const liveSubjects = cls => clsOf(cls).subjects.filter(s => subjectStatus(clsOf(cls).id, s.id) === 'live' && (window.CHAPTERS || {})[`${clsOf(cls).id}-${s.id}`]);
+  const bnTime = d => { try { return new Date(d).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return d; } };
+  const nl = s => esc(s).replace(/\n/g, '<br>');
+  const loading = (title) => `<div class="wrap">${title}<div class="card" style="margin-top:1rem"><p class="muted">লোড হচ্ছে…</p></div></div>`;
+  const GERR = {
+    bad_code: 'এই কোডের কোনো গ্রুপ পাওয়া যায়নি। শিক্ষকের কাছ থেকে কোডটি আবার দেখে নাও।',
+    acts: 'অন্তত একটি কাজ বেছে নিন।', subject: 'বিষয় বেছে নিন।', chapter: 'অধ্যায় বেছে নিন।', title: 'কাজের একটি শিরোনাম লিখুন।',
+    file_type: 'শুধু ছবি (JPG, PNG) বা PDF ফাইল জমা দেওয়া যায়।', file_big: 'ফাইলটি অনেক বড়। ৩ মেগাবাইটের ছোট ফাইল দাও।',
+    empty: 'উত্তর লেখো, লিংক দাও বা একটি ফাইল যুক্ত করো।', reviewed: 'শিক্ষক এটি মূল্যায়ন করে ফেলেছেন, তাই আর বদলানো যাবে না।',
+    not_found: 'খুঁজে পাওয়া যায়নি।', too_many_groups: 'সর্বোচ্চ ৩০টি গ্রুপ খোলা যায়।', not_teacher: 'এটি শুধু শিক্ষকের জন্য।', not_student: 'এটি শুধু শিক্ষার্থীর জন্য।',
+  };
+  const gErr = e => GERR[e] || errText(e);
+
+  // How far a student has got with one piece of set work.
+  function workStatus(a, cls, P, Q, sub) {
+    P = P || {}; Q = Q || [];
+    const Kx = `${cls}-${a.sid}`, n = a.chapter, c = a.sid && n ? ((window.CHAPTERS || {})[Kx] || [])[n - 1] : null;
+    const best = qid => { const t = Q.filter(x => x.qid === qid); if (!t.length) return null; return t.reduce((m, x) => (x.score / x.total > m.score / m.total ? x : m)); };
+    const items = a.acts.map(act => {
+      if (act === 'book') return { act, done: !!P[`${Kx}-${n}-book`] };
+      if (act === 'learn') return { act, done: !!P[`${Kx}-${n}-learn`] };
+      if (act === 'practice') {
+        const tot = c ? c.problems.length : 0; let got = 0, st = 0;
+        for (let i = 1; i <= tot; i++) { const v = P[`${Kx}-${n}-p${i}`] || 0; if (v) got++; st += v; }
+        return { act, done: tot > 0 && got >= tot, part: tot ? `${bn(got)}/${bn(tot)} · ★${bn(st)}` : '', started: got > 0 };
+      }
+      if (act === 'quiz' || act === 'test') {
+        const b = best(act === 'quiz' ? `${Kx}-q${n}` : `${Kx}-test`);
+        return { act, done: !!b, part: b ? `${bn(b.score)}/${bn(b.total)} (${bn(Math.round(100 * b.score / b.total))}%)` : '' };
+      }
+      if (act === 'homework') return { act, done: !!sub, part: sub ? (sub.reviewed ? `নম্বর: ${esc(sub.marks || '—')}` : 'জমা হয়েছে') : '' };
+      return { act, done: false };
+    });
+    const done = items.filter(x => x.done).length;
+    return { items, done, total: items.length, started: items.some(x => x.done || x.started) };
+  }
+  const statusChip = (s, due) => {
+    if (s.done === s.total) return `<span class="wk wk-done">✅ সম্পন্ন</span>`;
+    const late = due && Date.now() > Date.parse(due);
+    if (s.done || s.started) return `<span class="wk wk-part${late ? ' wk-late' : ''}">🟡 ${bn(s.done)}/${bn(s.total)}</span>`;
+    return `<span class="wk ${late ? 'wk-late' : 'wk-none'}">${late ? '⏰ বাকি' : '⬜ শুরু হয়নি'}</span>`;
+  };
+  const actLink = (a, cls, act) => {
+    const base = `#/c/${cls}/${a.sid}`;
+    return { book: `${base}/${a.chapter}`, learn: `${base}/${a.chapter}/learn/1`, practice: `${base}/${a.chapter}/practice`, quiz: `${base}/${a.chapter}/quiz`, test: `${base}/test` }[act] || null;
+  };
+  const workWhere = (a, cls) => { const s = a.sid && subjOf(cls, a.sid); return [s ? s.name.bn : '', a.chapter ? `অধ্যায় ${bn(a.chapter)}` : ''].filter(Boolean).join(' · '); };
+
+  function pageGroups() { return me().role === 'teacher' ? pageGroupsTeacher() : pageGroupsStudent(); }
+
+  // Teacher: list of groups + make a new one.
+  function pageGroupsTeacher() {
+    WHERE = 'আমার শিক্ষার্থী গ্রুপ';
+    const head = `${crumbs([['হোম', '/home'], [WHERE]])}<h1 class="pt">${L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'))}</h1>`;
+    app.innerHTML = loading(head);
+    api('groups?a=mine').then(r => {
+      if (path() !== '/groups') return;
+      if (!r.ok) { app.innerHTML = `<div class="wrap">${head}<p class="err">${gErr(r.error)}</p></div>`; return; }
+      app.innerHTML = `<div class="wrap">${head}
+        <p class="muted">গ্রুপ খুলে কোডটি শিক্ষার্থীদের দিন। তারা নিজের অ্যাকাউন্ট থেকে কোড দিয়ে যুক্ত হলে আপনি তাদের অগ্রগতি দেখতে, কাজ দিতে ও বাড়ির কাজ মূল্যায়ন করতে পারবেন।</p>
+        <div class="grp-grid">${r.groups.map(g => `<a class="card grp" href="#/groups/${g.id}"><b>${esc(g.name)}</b><span class="muted">${clsOf(g.cls).name.bn} · ${bn(g.members)} জন শিক্ষার্থী · ${bn(g.assignments)}টি কাজ</span><span class="grp-code">কোড: <b lang="en">${esc(g.code)}</b></span></a>`).join('') || '<p class="muted">এখনো কোনো গ্রুপ নেই।</p>'}</div>
+        <form class="card form" id="gnew" style="margin-top:1.2rem;max-width:560px">
+          <h2 style="font-size:1.15rem">➕ নতুন গ্রুপ খুলুন</h2>
+          <div><label for="g-name">গ্রুপের নাম</label><input class="in" id="g-name" maxlength="60" placeholder="যেমন: ষষ্ঠ শ্রেণি, ক শাখা, ২০২৬"></div>
+          <div><label for="g-cls">শ্রেণি</label><select class="in" id="g-cls">${CLASSES.map(c => `<option value="${c.id}">${c.name.bn}</option>`).join('')}</select></div>
+          <p class="err" id="g-err" role="alert"></p>
+          <button class="btn btn-solid" type="submit">গ্রুপ খুলুন</button>
+        </form></div>`;
+      $('gnew').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = $('g-name').value.trim(); if (!name) { $('g-err').textContent = 'গ্রুপের নাম লিখুন।'; return; }
+        const x = await api('groups?a=create', 'POST', { name, cls: +$('g-cls').value });
+        if (!x.ok) { $('g-err').textContent = gErr(x.error); return; }
+        go('/groups/' + x.group.id);
+      });
+    });
+  }
+
+  // Teacher: one group. tab = '' (progress), 'new' (set work), 'a/<id>' (one piece of work), 's/<id>' (one student).
+  let GCACHE = null;
+  function pageGroup(id, tab, sub) {
+    const here = path();
+    const show = r => {
+      if (path() !== here) return;
+      if (!r.ok) { app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], ['আমার শিক্ষার্থী গ্রুপ', '/groups']])}<p class="err">${gErr(r.error)}</p></div>`; return; }
+      GCACHE = r;
+      if (tab === 'new') return groupNewWork(r);
+      if (tab === 'a') return groupWork(r, sub);
+      if (tab === 's') return groupStudent(r, sub);
+      return groupMain(r);
+    };
+    if (GCACHE && GCACHE.group.id === String(id) && tab) show(GCACHE);
+    else app.innerHTML = loading(crumbs([['হোম', '/home'], ['আমার শিক্ষার্থী গ্রুপ', '/groups']]));
+    api('groups?a=group&id=' + encodeURIComponent(id)).then(show);
+  }
+  const gHead = (r, extra) => `${crumbs([['হোম', '/home'], ['আমার শিক্ষার্থী গ্রুপ', '/groups'], [r.group.name, extra ? '/groups/' + r.group.id : null], ...(extra ? [[extra]] : [])])}`;
+
+  function groupMain(r) {
+    const g = r.group; WHERE = g.name;
+    const subOf = (aid, uid) => r.submissions.find(s => s.assignment === aid && s.user === uid);
+    const cols = r.assignments;
+    app.innerHTML = `<div class="wrap">${gHead(r)}
+      <h1 class="pt">${esc(g.name)}</h1>
+      <div class="card grp-top">
+        <div><p class="muted">${clsOf(g.cls).name.bn} · ${bn(r.members.length)} জন শিক্ষার্থী</p>
+          <p style="margin-top:.4rem">শিক্ষার্থীদের যুক্ত হওয়ার কোড: <span class="code-big" lang="en">${esc(g.code)}</span></p>
+          <p class="muted" style="font-size:.9rem">শিক্ষার্থী নিজের অ্যাকাউন্টে ঢুকে "শিক্ষকের দেওয়া কাজ" থেকে এই কোডটি দেবে।</p></div>
+        <div class="grp-acts"><a class="btn btn-solid" href="#/groups/${g.id}/new">➕ নতুন কাজ দিন</a><button class="btn btn-quiet" id="g-recode" type="button">🔄 নতুন কোড</button></div>
+      </div>
+      <h2 class="sec-h">📊 কাজের অগ্রগতি</h2>
+      ${!r.members.length ? '<p class="muted">এখনো কোনো শিক্ষার্থী যুক্ত হয়নি। কোডটি শিক্ষার্থীদের দিন।</p>'
+        : !cols.length ? '<p class="muted">এখনো কোনো কাজ দেওয়া হয়নি। "নতুন কাজ দিন" চাপুন।</p>'
+        : `<div class="mx-wrap"><table class="mx"><thead><tr><th>শিক্ষার্থী</th>${cols.map(a => `<th><a href="#/groups/${g.id}/a/${a.id}">${esc(a.title)}</a><br><small class="muted">${a.due ? 'শেষ: ' + bnDate(a.due) : ''}</small></th>`).join('')}</tr></thead>
+          <tbody>${r.members.map(m => `<tr><th><a href="#/groups/${g.id}/s/${m.id}">${esc(m.name)}</a></th>${cols.map(a => `<td><a href="#/groups/${g.id}/a/${a.id}">${statusChip(workStatus(a, g.cls, r.progress[m.id], r.quizzes[m.id], subOf(a.id, m.id)), a.due)}</a></td>`).join('')}</tr>`).join('')}
+          <tr class="mx-sum"><th>সম্পন্ন করেছে</th>${cols.map(a => { const k = r.members.filter(m => { const s = workStatus(a, g.cls, r.progress[m.id], r.quizzes[m.id], subOf(a.id, m.id)); return s.done === s.total; }).length; return `<td><b>${bn(k)}/${bn(r.members.length)}</b></td>`; }).join('')}</tr></tbody></table></div>`}
+      <h2 class="sec-h">👥 শিক্ষার্থী</h2>
+      <div class="card">${r.members.length ? `<ul class="mem">${r.members.map(m => `<li><a href="#/groups/${g.id}/s/${m.id}">${esc(m.name)}</a> <span class="muted" lang="en">@${esc(m.username)}</span> <span class="muted">· যুক্ত: ${bnDate(m.joined)}</span> <button class="btn-x" data-kick="${m.id}" type="button" title="গ্রুপ থেকে বাদ দিন">✕</button></li>`).join('')}</ul>` : '<p class="muted">কেউ যুক্ত হয়নি।</p>'}</div>
+      <details style="margin-top:1.4rem"><summary class="muted">গ্রুপ মুছে ফেলুন</summary>
+        <p class="muted" style="margin-top:.5rem">গ্রুপ মুছলে এর সব কাজ ও জমা দেওয়া বাড়ির কাজ মুছে যাবে। শিক্ষার্থীদের নিজেদের অ্যাকাউন্ট ও অগ্রগতি থাকবে।</p>
+        <p style="margin-top:.5rem"><label><input type="checkbox" id="gdel-ok"> আমি বুঝেছি</label> <button class="btn btn-quiet" id="gdel" type="button" style="border-color:var(--red);color:#B3122A">গ্রুপ মুছুন</button></p><p class="err" id="gdel-err"></p></details>
+    </div>`;
+    $('g-recode').addEventListener('click', async () => { const x = await api('groups?a=recode', 'POST', { group: g.id }); if (x.ok) { GCACHE = null; render(true); } });
+    app.querySelectorAll('[data-kick]').forEach(b => b.addEventListener('click', async () => {
+      const m = r.members.find(x => x.id === b.dataset.kick);
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'বাদ দিন?'; b.classList.add('sure'); return; }
+      await api('groups?a=kick', 'POST', { group: g.id, user: m.id }); GCACHE = null; render(true);
+    }));
+    $('gdel').addEventListener('click', async () => {
+      if (!$('gdel-ok').checked) { $('gdel-err').textContent = 'আগে টিক দিন।'; return; }
+      const x = await api('groups?a=delete', 'POST', { group: g.id });
+      if (!x.ok) { $('gdel-err').textContent = gErr(x.error); return; }
+      GCACHE = null; go('/groups', true);
+    });
+  }
+
+  function groupNewWork(r) {
+    const g = r.group; WHERE = 'নতুন কাজ';
+    const subs = liveSubjects(g.cls);
+    const chOpts = sid => ((window.CHAPTERS || {})[`${g.cls}-${sid}`] || []).map((c, i) => `<option value="${i + 1}">অধ্যায় ${bn(i + 1)}: ${esc(c.title.bn)}</option>`).join('');
+    const today = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+    app.innerHTML = `<div class="wrap">${gHead(r, WHERE)}
+      <h1 class="pt">${L(T('নতুন কাজ দিন', 'Set new work', 'كلّف بعمل جديد'))}</h1>
+      <form class="card form" id="wk" novalidate style="max-width:720px">
+        ${subs.length ? `<div><label for="w-sid">বিষয়</label><select class="in" id="w-sid"><option value="">শুধু বাড়ির কাজ (কোনো বিষয়ের পাঠ নয়)</option>${subs.map(s => `<option value="${s.id}">${esc(s.name.bn)}</option>`).join('')}</select></div>
+        <div id="w-chwrap" hidden><label for="w-ch">অধ্যায়</label><select class="in" id="w-ch"></select></div>`
+        : `<p class="muted">${clsOf(g.cls).name.bn}র পাঠ এখনো Aalonova-তে চালু হয়নি, তাই এখন শুধু বাড়ির কাজ দেওয়া যাবে।</p>`}
+        <fieldset class="acts"><legend>শিক্ষার্থীরা কী কী করবে</legend>
+          ${Object.entries(ACT_INFO).map(([k, v]) => `<label class="act-opt" data-act="${k}"><input type="checkbox" value="${k}"${k === 'homework' && !subs.length ? ' checked' : ''}> ${v[0]} ${v[1]}</label>`).join('')}
+        </fieldset>
+        <div><label for="w-title">কাজের শিরোনাম</label><input class="in" id="w-title" maxlength="120" placeholder="যেমন: অধ্যায় ২ শেষ করো ও প্রশ্নের উত্তর লিখে আনো"></div>
+        <div><label for="w-ins">নির্দেশনা (ঐচ্ছিক; বাড়ির কাজের প্রশ্ন এখানে লিখুন)</label><textarea class="in" id="w-ins" rows="5" maxlength="3000"></textarea></div>
+        <div><label for="w-due">জমার শেষ তারিখ (ঐচ্ছিক)</label><input class="in" type="date" id="w-due" value="${today}" style="max-width:240px"></div>
+        <p class="err" id="w-err" role="alert"></p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-solid" type="submit">কাজটি দিন</button><a class="btn btn-quiet" href="#/groups/${g.id}">বাতিল</a></div>
+      </form></div>`;
+    const sidSel = $('w-sid');
+    const sync = () => {
+      const sid = sidSel ? sidSel.value : '';
+      if ($('w-chwrap')) { $('w-chwrap').hidden = !sid; if (sid) $('w-ch').innerHTML = chOpts(sid); }
+      app.querySelectorAll('.act-opt').forEach(l => { const k = l.dataset.act, off = k !== 'homework' && !sid; l.classList.toggle('off', off); const i = l.querySelector('input'); i.disabled = off; if (off) i.checked = false; });
+      autoTitle();
+    };
+    let typed = false;
+    $('w-title').addEventListener('input', () => { typed = true; });
+    const autoTitle = () => {
+      if (typed) return;
+      const sid = sidSel ? sidSel.value : '', s = sid && subjOf(g.cls, sid);
+      const acts = [...app.querySelectorAll('.acts input:checked')].map(i => i.value);
+      const chosen = acts.includes('test') && acts.length === 1 ? `${s ? s.name.bn + ': ' : ''}সম্পূর্ণ মূল্যায়ন পরীক্ষা` : s ? `${s.name.bn}: অধ্যায় ${bn($('w-ch').value || 1)}` : acts.includes('homework') ? 'বাড়ির কাজ' : '';
+      $('w-title').value = chosen;
+    };
+    if (sidSel) sidSel.addEventListener('change', sync);
+    if ($('w-ch')) $('w-ch').addEventListener('change', autoTitle);
+    app.querySelectorAll('.acts input').forEach(i => i.addEventListener('change', autoTitle));
+    sync();
+    $('wk').addEventListener('submit', async e => {
+      e.preventDefault();
+      const acts = [...app.querySelectorAll('.acts input:checked')].map(i => i.value);
+      const sid = sidSel ? sidSel.value : '';
+      const d = $('w-due').value;
+      const body = { group: g.id, acts, sid: sid || null, chapter: sid && acts.some(a => a !== 'test') ? +$('w-ch').value : null,
+        title: $('w-title').value.trim(), instructions: $('w-ins').value.trim(), due: d ? new Date(d + 'T23:59:00').toISOString() : null };
+      const x = await api('groups?a=assign', 'POST', body);
+      if (!x.ok) { $('w-err').textContent = gErr(x.error); return; }
+      GCACHE = null; go('/groups/' + g.id, true);
+    });
+  }
+
+  // Teacher: one piece of work, every student's status and homework.
+  function groupWork(r, aid) {
+    const g = r.group, a = r.assignments.find(x => x.id === String(aid));
+    if (!a) return groupMain(r);
+    WHERE = a.title;
+    const subOf = uid => r.submissions.find(s => s.assignment === a.id && s.user === uid);
+    const hw = a.acts.includes('homework');
+    app.innerHTML = `<div class="wrap">${gHead(r, a.title)}
+      <h1 class="pt">${esc(a.title)}</h1>
+      <div class="card"><p class="muted">${workWhere(a, g.cls) || 'বাড়ির কাজ'}${a.due ? ' · জমার শেষ তারিখ: <b>' + bnDate(a.due) + '</b>' : ''} · দেওয়া হয়েছে: ${bnDate(a.at)}</p>
+        <p style="margin-top:.5rem">${a.acts.map(k => `<span class="act-tag">${ACT_INFO[k][0]} ${ACT_INFO[k][1]}</span>`).join(' ')}</p>
+        ${a.instructions ? `<div class="ins">${nl(a.instructions)}</div>` : ''}
+        <p style="margin-top:.8rem"><button class="btn btn-quiet" id="w-del" type="button" style="border-color:var(--red);color:#B3122A">এই কাজটি মুছুন</button> <span class="err" id="w-err"></span></p></div>
+      <h2 class="sec-h">শিক্ষার্থীদের অবস্থা</h2>
+      ${r.members.map(m => {
+        const s = subOf(m.id), st = workStatus(a, g.cls, r.progress[m.id], r.quizzes[m.id], s);
+        return `<div class="card stu-w"><div class="stu-h"><b><a href="#/groups/${g.id}/s/${m.id}">${esc(m.name)}</a></b> ${statusChip(st, a.due)}</div>
+          <ul class="act-list">${st.items.map(it => `<li class="${it.done ? 'ok' : ''}">${it.done ? '✅' : '⬜'} ${ACT_INFO[it.act][1]}${it.part ? ` <span class="muted">· ${it.part}</span>` : ''}</li>`).join('')}</ul>
+          ${hw ? (s ? `<div class="sub-box"><p class="muted">জমা: ${bnTime(s.at)}${a.due && Date.parse(s.at) > Date.parse(a.due) ? ' <span class="wk wk-late">দেরিতে</span>' : ''}</p>
+              ${s.body ? `<div class="ans">${nl(s.body)}</div>` : ''}
+              ${s.link ? `<p>🔗 <a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.link)}</a></p>` : ''}
+              ${s.file ? `<p><button class="btn btn-quiet" type="button" data-file="${s.id}">📎 ${esc(s.file.name)} দেখুন</button></p><div class="file-view" id="fv-${s.id}"></div>` : ''}
+              <form class="rev" data-rev="${s.id}"><label>নম্বর <input class="in" name="marks" maxlength="20" value="${esc(s.marks)}" style="max-width:110px"></label>
+                <label style="flex:1">মন্তব্য <textarea class="in" name="feedback" rows="2" maxlength="2000">${esc(s.feedback)}</textarea></label>
+                <button class="btn btn-solid" type="submit">${s.reviewed ? 'হালনাগাদ' : 'মূল্যায়ন সংরক্ষণ'}</button><span class="muted rev-ok"></span></form></div>`
+            : '<p class="muted">বাড়ির কাজ এখনো জমা দেয়নি।</p>') : ''}
+        </div>`;
+      }).join('') || '<p class="muted">এখনো কোনো শিক্ষার্থী নেই।</p>'}
+    </div>`;
+    $('w-del').addEventListener('click', async e => {
+      const b = e.currentTarget; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'নিশ্চিত? আবার চাপুন'; return; }
+      const x = await api('groups?a=unassign', 'POST', { id: a.id }); if (!x.ok) { $('w-err').textContent = gErr(x.error); return; }
+      GCACHE = null; go('/groups/' + g.id, true);
+    });
+    wireFiles();
+    app.querySelectorAll('[data-rev]').forEach(f => f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const x = await api('groups?a=review', 'POST', { id: f.dataset.rev, marks: f.marks.value.trim(), feedback: f.feedback.value.trim() });
+      f.querySelector('.rev-ok').textContent = x.ok ? '✓ সংরক্ষিত' : gErr(x.error);
+      if (x.ok) { const i = r.submissions.findIndex(s => s.id === x.submission.id); if (i >= 0) r.submissions[i] = x.submission; }
+    }));
+  }
+  // Open an attached file inside the page (pictures shown, PDFs opened in a new tab).
+  function wireFiles() {
+    app.querySelectorAll('[data-file]').forEach(b => b.addEventListener('click', async () => {
+      const box = $('fv-' + b.dataset.file); box.textContent = 'খুলছে…';
+      const x = await api('groups?a=file&id=' + b.dataset.file);
+      if (!x.ok) { box.textContent = gErr(x.error); return; }
+      const bin = atob(x.data), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([arr], { type: x.type }));
+      box.innerHTML = x.type.startsWith('image/') ? `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${esc(x.name)}"></a>`
+        : `<a class="btn btn-solid" href="${url}" target="_blank" rel="noopener">📄 ${esc(x.name)} খুলুন</a> <a class="btn btn-quiet" href="${url}" download="${esc(x.name)}">⬇ ডাউনলোড</a>`;
+    }));
+  }
+
+  // Teacher: one student's progress across the class's subjects, and their set work.
+  function groupStudent(r, uid) {
+    const g = r.group, m = r.members.find(x => x.id === uid);
+    if (!m) return groupMain(r);
+    WHERE = m.name;
+    const P = r.progress[m.id] || {}, Q = r.quizzes[m.id] || [];
+    const subOf = aid => r.submissions.find(s => s.assignment === aid && s.user === m.id);
+    const subjRows = liveSubjects(g.cls).map(s => {
+      const Kx = `${g.cls}-${s.id}`, chs = window.CHAPTERS[Kx] || [];
+      const rows = chs.map((c, i) => {
+        const n = i + 1, tot = c.problems.length; let got = 0, st = 0;
+        for (let k = 1; k <= tot; k++) { const v = P[`${Kx}-${n}-p${k}`] || 0; if (v) got++; st += v; }
+        const qs = Q.filter(x => x.qid === `${Kx}-q${n}`), b = qs.length ? Math.max(...qs.map(x => Math.round(100 * x.score / x.total))) : null;
+        return { n, title: c.title.bn, book: !!P[`${Kx}-${n}-book`], learn: !!P[`${Kx}-${n}-learn`], got, tot, st, q: b, qn: qs.length };
+      });
+      const tests = Q.filter(x => x.qid === `${Kx}-test`);
+      const any = rows.some(x => x.book || x.learn || x.got || x.qn) || tests.length;
+      return { s, rows, tests, any };
+    });
+    const active = subjRows.filter(x => x.any);
+    app.innerHTML = `<div class="wrap">${gHead(r, m.name)}
+      <h1 class="pt">${esc(m.name)}</h1>
+      <p class="muted"><span lang="en">@${esc(m.username)}</span> · যুক্ত: ${bnDate(m.joined)}</p>
+      <h2 class="sec-h">📝 দেওয়া কাজ</h2>
+      <div class="card">${r.assignments.length ? `<ul class="act-list">${r.assignments.map(a => { const st = workStatus(a, g.cls, P, Q, subOf(a.id)); return `<li><a href="#/groups/${g.id}/a/${a.id}">${esc(a.title)}</a> ${statusChip(st, a.due)} <span class="muted">${st.items.map(it => `${ACT_INFO[it.act][0]}${it.done ? '✓' : '✗'}`).join(' ')}</span></li>`; }).join('')}</ul>` : '<p class="muted">এই গ্রুপে এখনো কোনো কাজ দেওয়া হয়নি।</p>'}</div>
+      <h2 class="sec-h">📈 বিষয়ভিত্তিক অগ্রগতি</h2>
+      ${active.length ? active.map(x => `<div class="card" style="margin-top:.8rem"><h3 style="font-size:1.1rem">${x.s.ic || ''} ${esc(x.s.name.bn)}</h3>
+        <div class="mx-wrap"><table class="mx mx-s"><thead><tr><th>অধ্যায়</th><th>📖 বই</th><th>🎬 পাঠ</th><th>✏️ অনুশীলন</th><th>❓ কুইজ (সেরা)</th></tr></thead>
+        <tbody>${x.rows.map(c => `<tr><th>${bn(c.n)}. ${esc(c.title)}</th><td>${c.book ? '✅' : '—'}</td><td>${c.learn ? '✅' : '—'}</td><td>${c.got ? `${bn(c.got)}/${bn(c.tot)} · ★${bn(c.st)}` : '—'}</td><td>${c.q === null ? '—' : `${bn(c.q)}% <small class="muted">(${bn(c.qn)} বার)</small>`}</td></tr>`).join('')}</tbody></table></div>
+        ${x.tests.length ? `<p style="margin-top:.6rem">🎯 সম্পূর্ণ মূল্যায়ন: ${x.tests.map(t => `${bn(t.score)}/${bn(t.total)} <small class="muted">(${bnDate(t.at)})</small>`).join(', ')}</p>` : ''}</div>`).join('')
+        : '<p class="muted">এই শিক্ষার্থী এখনো কোনো পাঠ শুরু করেনি।</p>'}
+    </div>`;
+  }
+
+  // Student: join a group and see the work their teachers set.
+  function pageGroupsStudent() {
+    WHERE = 'শিক্ষকের দেওয়া কাজ';
+    const head = `${crumbs([['হোম', '/home'], [WHERE]])}<h1 class="pt">${L(T('শিক্ষকের দেওয়া কাজ', 'Work from my teacher', 'واجبات من معلّمي'))}</h1>`;
+    app.innerHTML = loading(head);
+    api('groups?a=mine').then(r => {
+      if (path() !== '/groups') return;
+      if (!r.ok) { app.innerHTML = `<div class="wrap">${head}<p class="err">${gErr(r.error)}</p></div>`; return; }
+      const P = prog(), Q = quizzes();
+      const gMap = {}; r.groups.forEach(g => { gMap[g.id] = g; });
+      const subOf = aid => r.submissions.find(s => s.assignment === aid);
+      const rows = r.assignments.map(a => ({ a, g: gMap[a.group], st: workStatus(a, gMap[a.group].cls, P, Q, subOf(a.id)) }));
+      const todo = rows.filter(x => x.st.done < x.st.total), done = rows.filter(x => x.st.done === x.st.total);
+      const item = x => `<a class="card task" href="#/task/${x.a.id}"><span><b>${esc(x.a.title)}</b><br><span class="muted">${esc(x.g.name)} · ${workWhere(x.a, x.g.cls) || 'বাড়ির কাজ'}${x.a.due ? ' · শেষ তারিখ: ' + bnDate(x.a.due) : ''}</span></span>${statusChip(x.st, x.a.due)}</a>`;
+      app.innerHTML = `<div class="wrap">${head}
+        ${r.groups.length ? `<h2 class="sec-h">⏳ করতে হবে (${bn(todo.length)})</h2>${todo.map(item).join('') || '<p class="muted">সব কাজ শেষ! 🎉</p>'}
+          ${done.length ? `<h2 class="sec-h">✅ শেষ হয়েছে (${bn(done.length)})</h2>${done.map(item).join('')}` : ''}` : ''}
+        <form class="card form" id="join" style="margin-top:1.4rem;max-width:520px">
+          <h2 style="font-size:1.1rem">🔑 শিক্ষকের গ্রুপে যুক্ত হও</h2>
+          <p class="muted">শিক্ষক তোমাকে ৬ অক্ষরের একটি কোড দেবেন। সেটি এখানে লেখো। যুক্ত হলে শিক্ষক তোমার পাঠের অগ্রগতি, কুইজের ফল আর জমা দেওয়া কাজ দেখতে পারবেন।</p>
+          <div><label for="j-code">গ্রুপ কোড</label><input class="in" id="j-code" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" lang="en" style="max-width:200px;text-transform:uppercase;letter-spacing:.15em"></div>
+          <p class="err" id="j-err" role="alert"></p>
+          <button class="btn btn-solid" type="submit">যুক্ত হও</button>
+        </form>
+        ${r.groups.length ? `<div class="card" style="margin-top:1rem"><h2 style="font-size:1.05rem">আমার গ্রুপ</h2><ul class="mem">${r.groups.map(g => `<li><b>${esc(g.name)}</b> <span class="muted">· শিক্ষক: ${esc(g.teacher)}</span> <button class="btn-x" type="button" data-leave="${g.id}">গ্রুপ ছাড়ো</button></li>`).join('')}</ul></div>` : ''}
+      </div>`;
+      $('join').addEventListener('submit', async e => {
+        e.preventDefault();
+        const code = $('j-code').value.trim(); if (!code) { $('j-err').textContent = 'কোড লেখো।'; return; }
+        const x = await api('groups?a=join', 'POST', { code });
+        if (!x.ok) { $('j-err').textContent = gErr(x.error); return; }
+        render(true);
+      });
+      app.querySelectorAll('[data-leave]').forEach(b => b.addEventListener('click', async () => {
+        if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'নিশ্চিত?'; return; }
+        await api('groups?a=leave', 'POST', { group: b.dataset.leave }); render(true);
+      }));
+    });
+  }
+
+  // Student: one piece of work: links to each activity, and the homework form.
+  function pageTask(aid) {
+    WHERE = 'শিক্ষকের দেওয়া কাজ';
+    const here = path(), head = crumbs([['হোম', '/home'], ['শিক্ষকের দেওয়া কাজ', '/groups'], ['কাজ']]);
+    app.innerHTML = loading(head);
+    api('groups?a=mine').then(r => {
+      if (path() !== here) return;
+      const a = r.ok && r.assignments.find(x => x.id === String(aid));
+      if (!a) { app.innerHTML = `<div class="wrap">${head}<p class="err">${gErr(r.ok ? 'not_found' : r.error)}</p></div>`; return; }
+      const g = r.groups.find(x => x.id === a.group), sub = r.submissions.find(s => s.assignment === a.id);
+      const st = workStatus(a, g.cls, prog(), quizzes(), sub);
+      WHERE = a.title;
+      app.innerHTML = `<div class="wrap">${head}
+        <h1 class="pt">${esc(a.title)}</h1>
+        <div class="card"><p class="muted">${esc(g.name)} · শিক্ষক: ${esc(g.teacher)}${workWhere(a, g.cls) ? ' · ' + workWhere(a, g.cls) : ''}</p>
+          ${a.due ? `<p style="margin-top:.3rem">জমার শেষ তারিখ: <b>${bnDate(a.due)}</b> ${Date.now() > Date.parse(a.due) && st.done < st.total ? '<span class="wk wk-late">সময় পেরিয়ে গেছে</span>' : ''}</p>` : ''}
+          ${a.instructions ? `<div class="ins"><b>শিক্ষকের নির্দেশনা:</b><br>${nl(a.instructions)}</div>` : ''}</div>
+        <h2 class="sec-h">যা যা করতে হবে ${statusChip(st, a.due)}</h2>
+        <div class="task-steps">${st.items.map(it => { const h = actLink(a, g.cls, it.act); const I = ACT_INFO[it.act];
+          return `<div class="card step ${it.done ? 'ok' : ''}"><span class="ic">${it.done ? '✅' : I[0]}</span><span class="body"><b>${L(T(I[1], I[2], I[3]), true)}</b>${it.part ? `<br><span class="muted">${it.part}</span>` : ''}</span>${h ? `<a class="btn ${it.done ? 'btn-quiet' : 'btn-solid'}" href="${h}">${it.done ? 'আবার দেখো' : 'শুরু করো'} →</a>` : ''}</div>`; }).join('')}</div>
+        ${a.acts.includes('homework') ? hwForm(sub) : ''}
+      </div>`;
+      if (a.acts.includes('homework')) wireHw(a, sub);
+    });
+  }
+  function hwForm(sub) {
+    const locked = sub && sub.reviewed;
+    return `<h2 class="sec-h">📝 বাড়ির কাজ</h2>
+      ${sub && sub.reviewed ? `<div class="card fb"><p><b>শিক্ষকের মূল্যায়ন</b> <span class="muted">(${bnTime(sub.reviewed)})</span></p>${sub.marks ? `<p style="font-size:1.3rem;margin-top:.3rem">নম্বর: <b>${esc(sub.marks)}</b></p>` : ''}${sub.feedback ? `<div class="ins">${nl(sub.feedback)}</div>` : ''}</div>` : ''}
+      ${sub ? `<div class="card sub-box" style="margin-top:.8rem"><p class="muted">✅ জমা দিয়েছ: ${bnTime(sub.at)}</p>${sub.body ? `<div class="ans">${nl(sub.body)}</div>` : ''}${sub.link ? `<p>🔗 <a href="${esc(sub.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(sub.link)}</a></p>` : ''}${sub.file ? `<p><button class="btn btn-quiet" type="button" data-file="${sub.id}">📎 ${esc(sub.file.name)}</button></p><div class="file-view" id="fv-${sub.id}"></div>` : ''}</div>` : ''}
+      ${locked ? '' : `<form class="card form" id="hw" style="margin-top:.8rem;max-width:720px">
+        <p class="muted">${sub ? 'শিক্ষক মূল্যায়ন করার আগ পর্যন্ত আবার জমা দিয়ে আগেরটি বদলাতে পারবে।' : 'উত্তর লিখতে পারো, খাতার ছবি তুলে দিতে পারো, বা একটি লিংক দিতে পারো।'}</p>
+        <div><label for="hw-body">তোমার উত্তর</label><textarea class="in" id="hw-body" rows="6" maxlength="5000">${sub ? esc(sub.body) : ''}</textarea></div>
+        <div><label for="hw-file">খাতার ছবি বা PDF (ঐচ্ছিক, সর্বোচ্চ ৩ মেগাবাইট)</label><input class="in" type="file" id="hw-file" accept="image/*,application/pdf">${sub && sub.file ? `<p class="muted" style="font-size:.9rem">নতুন ফাইল না দিলে আগের ফাইল (${esc(sub.file.name)}) থেকে যাবে।</p>` : ''}</div>
+        <div><label for="hw-link">লিংক (ঐচ্ছিক)</label><input class="in" type="url" id="hw-link" maxlength="500" lang="en" placeholder="https://" value="${sub ? esc(sub.link) : ''}"></div>
+        <p class="err" id="hw-err" role="alert"></p>
+        <button class="btn btn-solid btn-lg" type="submit" id="hw-go">${sub ? 'আবার জমা দাও' : 'জমা দাও'}</button>
+      </form>`}`;
+  }
+  // Phone photos are large: shrink pictures to a sharp, readable JPEG before sending.
+  function readFile(f) {
+    return new Promise((ok, bad) => {
+      if (f.type === 'application/pdf') {
+        if (f.size > 3 * 1024 * 1024) return bad('file_big');
+        const fr = new FileReader(); fr.onload = () => ok({ name: f.name, type: f.type, data: String(fr.result).split(',')[1] }); fr.onerror = () => bad('file_type'); fr.readAsDataURL(f); return;
+      }
+      if (!f.type.startsWith('image/')) return bad('file_type');
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.onload = () => {
+        let w = img.naturalWidth, h = img.naturalHeight; const s = Math.min(1, 1800 / Math.max(w, h)); w = Math.round(w * s); h = Math.round(h * s);
+        const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        let qy = 0.82, d = c.toDataURL('image/jpeg', qy);
+        while (d.length * 0.75 > 2.8 * 1024 * 1024 && qy > 0.4) { qy -= 0.12; d = c.toDataURL('image/jpeg', qy); }
+        ok({ name: f.name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data: d.split(',')[1] });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); bad('file_type'); };
+      img.src = url;
+    });
+  }
+  function wireHw(a, sub) {
+    wireFiles();
+    const f = $('hw'); if (!f) return;
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = $('hw-err'), btn = $('hw-go'); err.textContent = '';
+      const body = $('hw-body').value.trim(), link = $('hw-link').value.trim(), file = $('hw-file').files[0];
+      let fd = null;
+      if (file) { try { btn.disabled = true; btn.textContent = 'ফাইল প্রস্তুত হচ্ছে…'; fd = await readFile(file); } catch (x) { err.textContent = gErr(x); btn.disabled = false; btn.textContent = 'জমা দাও'; return; } }
+      if (!body && !link && !fd && !(sub && sub.file)) { err.textContent = GERR.empty; btn.disabled = false; btn.textContent = 'জমা দাও'; return; }
+      btn.disabled = true; btn.textContent = 'জমা হচ্ছে…';
+      const x = await api('groups?a=submit', 'POST', { assignment: a.id, body, link, file: fd, keepFile: !fd && !!(sub && sub.file) });
+      if (!x.ok) { err.textContent = gErr(x.error); btn.disabled = false; btn.textContent = 'জমা দাও'; return; }
+      window.AalSound && window.AalSound.chime && window.AalSound.chime('win');
+      render(true);
+    });
+  }
+  // A short "work from teacher" box on the home page.
+  function homeWorkBox() {
+    const u = me(); if (!u) return '';
+    if (u.role === 'teacher') return `<a class="card home-work" href="#/groups"><span class="ic">👩‍🏫</span><span><b>${L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'), true)}</b><br><span class="muted">শিক্ষার্থীদের অগ্রগতি দেখুন, কাজ দিন, বাড়ির কাজ মূল্যায়ন করুন</span></span><span class="go">→</span></a>`;
+    return `<a class="card home-work" href="#/groups" id="hw-box"><span class="ic">📝</span><span><b>${L(T('শিক্ষকের দেওয়া কাজ', 'Work from my teacher', 'واجبات من معلّمي'), true)}</b><br><span class="muted" id="hw-box-t">শিক্ষকের গ্রুপে যুক্ত হও, দেওয়া কাজ দেখো ও বাড়ির কাজ জমা দাও</span></span><span class="go">→</span></a>`;
+  }
+  function fillHomeWorkBox() {
+    if (!$('hw-box')) return;
+    api('groups?a=mine').then(r => {
+      const t = $('hw-box-t'); if (!t || !r.ok || !r.groups.length) return;
+      const P = prog(), Q = quizzes(), gm = {}; r.groups.forEach(g => { gm[g.id] = g; });
+      const left = r.assignments.filter(a => { const s = workStatus(a, gm[a.group].cls, P, Q, r.submissions.find(x => x.assignment === a.id)); return s.done < s.total; }).length;
+      t.innerHTML = left ? `<b style="color:#B3122A">${bn(left)}টি কাজ বাকি আছে</b>` : 'সব কাজ শেষ! 🎉';
+    });
+  }
 
   // ---------- pages ----------
   function pageWelcome() {
@@ -461,7 +884,7 @@
       <div class="card" style="max-width:600px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''} · ইউজারনেম: <b lang="en">${esc(u.username || '')}</b></p>
       <p class="muted" style="margin-top:.3rem">🏫 ${locText(u) || 'বিদ্যালয় ও ঠিকানা দেওয়া হয়নি'}</p>
       <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span> <span class="muted" style="font-size:.9rem">· অনলাইনে সংরক্ষিত</span></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#${B}/results">📊 আমার মূল্যায়ন</a><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#${B}/results">📊 আমার মূল্যায়ন</a><a class="btn btn-quiet" href="#/groups">${u.role === 'teacher' ? '👩‍🏫 শিক্ষার্থী গ্রুপ' : '📝 শিক্ষকের দেওয়া কাজ'}</a><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
       <details style="margin-top:1.2rem"><summary class="muted">অ্যাকাউন্ট মুছে ফেলো</summary>
         <p class="muted" style="margin-top:.5rem">অ্যাকাউন্ট মুছলে তোমার নাম, ঠিকানা, সব তারা ও কুইজের ফলাফল সার্ভার থেকে চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</p>
         <p style="margin-top:.5rem"><label><input type="checkbox" id="del-ok"> আমি বুঝেছি, মুছে ফেলতে চাই</label></p>
@@ -508,9 +931,9 @@
     app.innerHTML = `<div class="wrap">${crumbs([['শুরু', '/'], [WHERE]])}
       <h1 class="pt">${L(T('গোপনীয়তা নীতি', 'Privacy policy', 'سياسة الخصوصية'))}</h1>
       <div class="card" style="max-width:760px;display:grid;gap:.8rem">
-        <p><b>কী সংরক্ষণ করি:</b> নাম, ইউজারনেম, শ্রেণি (শিক্ষকের ক্ষেত্রে বিষয়), বিদ্যালয়ের নাম ও ঠিকানা (দেশ, বিভাগ/অঞ্চল, জেলা/শহর, উপজেলা), কোন অঙ্কে কয়টি তারা পেয়েছ, আর কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল (নম্বর, সময়, কোন শিখনফলে কত পেয়েছ)। পাসওয়ার্ড সরাসরি রাখা হয় না, শুধু তার নিরাপদ এনক্রিপ্ট করা রূপ (hash) রাখা হয়।</p>
+        <p><b>কী সংরক্ষণ করি:</b> নাম, ইউজারনেম, শ্রেণি (শিক্ষকের ক্ষেত্রে বিষয়), বিদ্যালয়ের নাম ও ঠিকানা (দেশ, বিভাগ/অঞ্চল, জেলা/শহর, উপজেলা), কোন অঙ্কে কয়টি তারা পেয়েছ, কোন পাঠ দেখেছ, শিক্ষকের দেওয়া কাজে যা জমা দাও, আর কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল (নম্বর, সময়, কোন শিখনফলে কত পেয়েছ)। পাসওয়ার্ড সরাসরি রাখা হয় না, শুধু তার নিরাপদ এনক্রিপ্ট করা রূপ (hash) রাখা হয়।</p>
         <p><b>কেন:</b> যেকোনো ডিভাইস থেকে তোমার অগ্রগতি দেখাতে, আর কোন এলাকায় কতজন শিখছে তা বুঝে প্ল্যাটফর্ম উন্নত করতে।</p>
-        <p><b>কে দেখতে পারে:</b> তুমি নিজে, আর প্ল্যাটফর্ম পরিচালনাকারী। তোমার তথ্য বিক্রি করা হয় না, বিজ্ঞাপনে ব্যবহার করা হয় না। তথ্য রাখা হয় Neon (সিঙ্গাপুর সার্ভার) ডেটাবেসে, ওয়েবসাইট চলে Vercel-এ।</p>
+        <p><b>কে দেখতে পারে:</b> তুমি নিজে, আর প্ল্যাটফর্ম পরিচালনাকারী। তুমি নিজে কোনো শিক্ষকের গ্রুপে কোড দিয়ে যুক্ত হলে সেই শিক্ষক তোমার ওই শ্রেণির পাঠের অগ্রগতি, কুইজের ফল আর তাঁর দেওয়া কাজে তুমি যা জমা দাও (লেখা, ছবি, লিংক) দেখতে পারবেন। গ্রুপ ছাড়লে তিনি আর দেখতে পারবেন না। তোমার তথ্য বিক্রি করা হয় না, বিজ্ঞাপনে ব্যবহার করা হয় না। তথ্য রাখা হয় Neon (সিঙ্গাপুর সার্ভার) ডেটাবেসে, ওয়েবসাইট চলে Vercel-এ।</p>
         <p><b>অভিভাবকের সম্মতি:</b> ১৮ বছরের কম বয়সী শিক্ষার্থীরা মা-বাবা বা অভিভাবককে জানিয়ে তাদের সম্মতি নিয়ে অ্যাকাউন্ট খুলবে।</p>
         <p><b>মুছে ফেলা:</b> "আমার অ্যাকাউন্ট" পাতা থেকে যেকোনো সময় অ্যাকাউন্ট ও সব তথ্য চিরতরে মুছে ফেলা যায়।</p>
         <p class="muted">Aalonova একটি স্বাধীন, অবাণিজ্যিক শিক্ষা-উদ্যোগ।</p>
@@ -528,6 +951,7 @@
       </section>
       <h1 class="pt" style="margin-top:1.4rem">${L(T(`স্বাগতম, ${u.name}!`, `Welcome, ${u.name}!`, `مرحبًا، \u2068${u.name}\u2069!`))}</h1>
       <p class="muted">${L(T(`${C.name.bn}: একটি বিষয় বেছে নাও`, `${C.name.en}: choose a subject`, `${C.name.ar}: اختر مادة`))}</p>
+      ${homeWorkBox()}
       ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে। অ্যানিমেশন প্রজেক্টরে দেখাতে পারেন। উত্তরপত্রসহ ছাপার উপযোগী ওয়ার্কশিট বানাতে <a href="lab.html#worksheets">গণিত ল্যাবের ওয়ার্কশিট মেকার</a> ব্যবহার করুন।</div>` : ''}
       <div class="subj-grid">${C.subjects.map(s => {
         const stt = subjectStatus(C.id, s.id);
@@ -538,6 +962,7 @@
     </div>`;
     app.querySelectorAll('[data-cls]').forEach(b => b.addEventListener('click', () => { LS.set('aal.cls', +b.dataset.cls); render(true); }));
     if (C.id === 6) NEXT = { href: '/c/6/math', label: 'গণিত' };
+    fillHomeWorkBox();
   }
 
   const bookButtons = s => { const hasEn = s.ev && s.ev !== s.bv, med = hasEn ? MEDIUM : 'bn';
@@ -655,6 +1080,7 @@
   function pageConcept(n, k) {
     const c = ch(n); if (!c) return pageChapters();
     const cp = c.concepts[k - 1]; if (!cp) return go(`${B}/${n}/ex/1`, true);
+    if (k === c.concepts.length && me() && me().role !== 'teacher') setStars(`${K}-${n}-learn`, 1);
     WHERE = `অধ্যায় ${bn(n)} · শিখি ${bn(k)}/${bn(c.concepts.length)}`;
     const way = (key, inner) => `<section class="way w-${key}"><div class="way-h"><span class="ic" aria-hidden="true">${WAYS[key][0]}</span>${L(WAYS[key][1], true)}</div>${inner}</section>`;
     const keys = chapterKeys(c);

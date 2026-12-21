@@ -401,6 +401,50 @@
   .ed-f textarea { width: 100%; font: inherit; font-size: 1rem; line-height: 1.5; padding: .5rem .6rem; border: 2px solid var(--line); border-radius: 10px; resize: vertical; }
   .ed-f textarea[dir=rtl] { font-size: 1.1rem; }
   .ed-btns { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+
+  /* ---- teacher groups, set work, homework ---- */
+  .home-work { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; text-decoration: none; color: inherit; border: 2px solid var(--green); }
+  .home-work .ic { font-size: 2rem; } .home-work .go { margin-left: auto; font-size: 1.4rem; color: var(--green); }
+  .grp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; margin-top: 1rem; }
+  .grp { display: grid; gap: .3rem; text-decoration: none; color: inherit; }
+  .grp:hover, .task:hover, .home-work:hover { border-color: var(--green-deep); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .grp-code { font-size: .95rem; } .grp-code b { letter-spacing: .12em; color: var(--green-deep); }
+  .grp-top { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+  .grp-acts { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .code-big { font-size: 1.6rem; font-weight: 800; letter-spacing: .2em; color: var(--green-deep); background: #EAF4EE; padding: .1rem .6rem; border-radius: 10px; text-align: left; }
+  .sec-h { font-size: 1.2rem; margin: 1.6rem 0 .6rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; text-align: left; }
+  .mx-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+  .mx { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  .mx th, .mx td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; white-space: nowrap; }
+  .mx thead th { background: #F3F7F4; font-weight: 700; white-space: normal; min-width: 120px; }
+  .mx tbody th { text-align: left; font-weight: 600; position: sticky; left: 0; background: var(--white); }
+  .mx.mx-s tbody th { white-space: normal; min-width: 200px; }
+  .mx a { text-decoration: none; } .mx-sum th, .mx-sum td { background: #F8FAF8; }
+  .wk { display: inline-block; font-size: .85rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; white-space: nowrap; }
+  .wk-done { background: #E3F4EA; color: #0B6B3A; } .wk-part { background: #FFF5D6; color: #7A5600; }
+  .wk-none { background: #EEF1EF; color: #55625B; } .wk-late { background: #FDE5E8; color: #B3122A; }
+  .mem { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .45rem; }
+  .mem li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; text-align: left; }
+  .btn-x { margin-left: auto; font: inherit; font-size: .85rem; background: none; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; cursor: pointer; color: #6B7770; }
+  .btn-x:hover, .btn-x.sure { border-color: var(--red); color: #B3122A; }
+  .acts { border: 1px solid var(--line); border-radius: 14px; padding: .7rem 1rem; display: grid; gap: .45rem; }
+  .acts legend { font-weight: 700; padding: 0 .3rem; }
+  .act-opt { display: flex; gap: .5rem; align-items: center; cursor: pointer; text-align: left; } .act-opt.off { opacity: .45; cursor: not-allowed; }
+  .act-tag { display: inline-block; background: #EEF5F0; border-radius: 999px; padding: .15rem .65rem; font-size: .9rem; margin: .15rem 0; }
+  .ins { margin-top: .7rem; background: #F7F9F7; border-left: 4px solid var(--green); padding: .7rem .9rem; border-radius: 8px; text-align: left; }
+  .act-list { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .35rem; text-align: left; }
+  .act-list li.ok { color: #0B6B3A; }
+  .stu-w { margin-top: .8rem; } .stu-h { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+  .sub-box { margin-top: .8rem; border-top: 1px dashed var(--line); padding-top: .7rem; text-align: left; }
+  .ans { background: #FBFCFB; border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem; margin: .4rem 0; white-space: normal; text-align: left; }
+  .file-view img { max-width: 100%; max-height: 520px; border-radius: 10px; border: 1px solid var(--line); margin-top: .4rem; }
+  .rev { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; margin-top: .7rem; }
+  .rev label { display: grid; gap: .2rem; font-weight: 600; font-size: .9rem; }
+  .task { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: .6rem; text-decoration: none; color: inherit; text-align: left; }
+  .task-steps { display: grid; gap: .6rem; }
+  .step { display: flex; align-items: center; gap: .9rem; text-align: left; } .step .ic { font-size: 1.6rem; } .step .body { flex: 1; }
+  .step.ok { border-color: #9BD3B2; background: #F4FBF6; }
+  .fb { border: 2px solid var(--green); background: #F4FBF6; }
 </style>
 </head>
 <body class="gridbg">
