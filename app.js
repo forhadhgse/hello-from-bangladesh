@@ -11,6 +11,7 @@
 
   // ---------- language ----------
   let LANG = LS.get('aal.lang', 'all');
+  window.aalLang = () => LANG;
   const DIG = { bn: '০১২৩৪৫৬৭৮৯', ar: '٠١٢٣٤٥٦٧٨٩' };
   const digits = (s, lang) => DIG[lang] ? String(s).replace(/[0-9]/g, d => DIG[lang][d]) : String(s);
   const fmt = (s, lang) => {
@@ -520,7 +521,7 @@
       </div>
       <p class="muted">${L(T(`NCTB-র ${Cn.bn}র "${S.name.bn}" বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ।`, `Following the chapters of the NCTB ${Cn.en} "${S.name.en}" book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz.`, `وفق فصول كتاب "${S.name.ar || S.name.en}" لـ${Cn.ar} من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار.`))}</p>
       <div class="card" style="margin-top:1rem">${bookButtons(SUBJ())}</div>
-      <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num"><small class="chl">অধ্যায়${LANG !== 'bn' ? '<br><span lang="en">Chapter</span>' : ''}</small>${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span><span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
+      <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num"><small class="chl">অধ্যায়${LANG !== 'bn' ? '<br><span lang="en">Chapter</span>' : ''}</small>${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span>${prog()[bookKey(i + 1)] ? '<span class="bookok" title="পাঠ্যবই পড়া হয়েছে">📖✓</span>' : ''}<span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
     </div>`;
     const firstUndone = list.findIndex((c, i) => { const [s, m] = chStars(i + 1); return s < m; });
     NEXT = { href: `${B}/${(firstUndone < 0 ? 0 : firstUndone) + 1}`, label: 'অধ্যায় শুরু' };
@@ -563,20 +564,59 @@
     apply: ['🛒', T('জীবনে কাজে লাগাই', 'Use it in real life', 'نستخدمه في الحياة')],
     rule: ['📌', T('নিয়মটা মনে রাখি', 'Remember the rule', 'تذكّر القاعدة')],
   };
+  // Keywords of a chapter (from its glossary), for highlighting and the keyword chips.
+  function chapterKeys(c) {
+    const out = [];
+    (c.gloss || []).forEach(g => {
+      const bnT = String(g[0] || '').split(/\s*\/\s*/).map(x => x.trim()).filter(x => x.length >= 2);
+      const enT = String(g[1] || '').replace(/\([^)]*\)/g, '').split(/\s*[\/,]\s*/).map(x => x.trim()).filter(x => x.length >= 3);
+      out.push({ g, bn: bnT, en: enT });
+    });
+    return out;
+  }
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Wrap keywords in <mark>, only in text (never inside tags). Bangla matches at a word start; English as whole words.
+  function highlight(html, keys) {
+    const bnW = [...new Set(keys.flatMap(k => k.bn))].sort((a, b) => b.length - a.length).map(reEsc);
+    const enW = [...new Set(keys.flatMap(k => k.en))].sort((a, b) => b.length - a.length).map(reEsc);
+    if (!bnW.length && !enW.length) return html;
+    const parts = [];
+    if (bnW.length) parts.push(`(?<![\\u0980-\\u09FF])(?:${bnW.join('|')})`);
+    if (enW.length) parts.push(`\\b(?:${enW.join('|')})(?:s|es)?\\b`);
+    const re = new RegExp(parts.join('|'), 'giu');
+    return html.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(re, m => `<mark class="kw">${m}</mark>`)).join('');
+  }
+  const bookKey = n => `${K}-${n}-book`;
   function pageConcept(n, k) {
     const c = ch(n); if (!c) return pageChapters();
     const cp = c.concepts[k - 1]; if (!cp) return go(`${B}/${n}/ex/1`, true);
     WHERE = `অধ্যায় ${bn(n)} · শিখি ${bn(k)}/${bn(c.concepts.length)}`;
     const way = (key, inner) => `<section class="way w-${key}"><div class="way-h"><span class="ic" aria-hidden="true">${WAYS[key][0]}</span>${L(WAYS[key][1], true)}</div>${inner}</section>`;
+    const keys = chapterKeys(c);
+    // Summary: the key points of this idea (scene captions for subject lessons, the rule lines for maths).
+    const pts = cp.scenes ? cp.scenes.map(x => ({ h: x.e.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim(), t: x.t }))
+      : String(cp.rule && cp.rule.bn || '').split('\n').filter(Boolean).map((x, i) => ({ h: '', t: T(x, (cp.rule.en || '').split('\n')[i] || '', (cp.rule.ar || '').split('\n')[i] || '') }));
+    const text = [cp.story, ...pts.map(x => x.t)].map(t => `${t.bn} ${t.en || ''}`).join(' ').toLowerCase();
+    let found = keys.filter(k2 => k2.bn.some(w => text.includes(w.toLowerCase())) || k2.en.some(w => text.includes(w.toLowerCase())));
+    if (found.length < 3) found = keys.slice(0, 6);
+    const summary = `<div class="card sum"><div class="sum-h">📝 ${L(T('এক নজরে: সারসংক্ষেপ', 'At a glance: summary', 'باختصار: الملخّص'), true)}</div>
+      <ol class="sum-list">${pts.map(x => `<li>${x.h && !/^[\d\s+×=:−\-]+$/.test(x.h) ? `<b class="sum-k">${esc(x.h)}</b> ` : ''}${highlight(L(x.t), keys)}</li>`).join('')}</ol>
+      <div class="kw-row"><span class="muted">🔑 ${L(T('মূল শব্দ', 'Key words', 'الكلمات المفتاحية'), true)}:</span> ${found.map(k2 => `<span class="kw-chip">${L(T(k2.g[0], k2.g[1], k2.g[2]), true)}</span>`).join('')}</div></div>`;
+    const read = !!prog()[bookKey(n)];
+    const check = `<div class="bookcheck${read ? ' done' : ''}"><label><input type="checkbox" id="bookread"${read ? ' checked disabled' : ''}> <span>📖 ${L(T('আমি মূল পাঠ্যবইয়ের এই অধ্যায়টি পড়েছি', 'I have read this chapter in the textbook', 'قرأتُ هذا الفصل في الكتاب المدرسي'), true)}</span></label>
+      <a href="${bookUrl(SUBJ().bv)}" target="_blank" rel="noopener">📘 বই খোলো</a> ${pageNote(n)}</div>`;
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'শিখি')}
       <div class="tabs" role="list">${c.concepts.map((x, i) => `<a class="tab" role="listitem" href="#${B}/${n}/learn/${i + 1}" aria-current="${i + 1 === k}">${bn(i + 1)}. ${esc(x.title.bn)}</a>`).join('')}</div>
       <h1 class="pt" style="margin-top:1rem">${L(cp.title)}</h1>
-      ${way('story', `<div class="card">${L(cp.story)}</div>`)}
+      ${check}
+      ${way('story', `<div class="card">${highlight(L(cp.story), keys)}</div>${summary}`)}
       ${cp.scenes ? way('anim', scenePlayer(cp.scenes)) : cp.anim ? way('anim', `<div class="anim-slot" data-anim="${cp.anim}"></div>`) : ''}
       ${way('apply', `<div class="card">${L(cp.apply)}</div>`)}
-      ${way('rule', `<div class="card">${L(cp.rule)}</div>`)}
+      ${cp.scenes ? way('rule', `<div class="card">${L(cp.rule)}</div>`) : ''}
       ${cp.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(cp.teacher)}</div>` : ''}
     </div>`;
+    const cb = $('bookread');
+    if (cb && !read) cb.addEventListener('change', () => { if (!cb.checked) return; setStars(bookKey(n), 1); cb.disabled = true; cb.closest('.bookcheck').classList.add('done'); if (window.AalSound) AalSound.chime('done'); });
     NEXT = k < c.concepts.length ? { href: `${B}/${n}/learn/${k + 1}`, label: 'পরের ধারণা' } : { href: `${B}/${n}/ex/1`, label: 'উদাহরণ' };
   }
 
@@ -940,25 +980,69 @@
   // ---------- animations ----------
   let players = [];
   function stopAnims() { players.forEach(p => p.stop()); players = []; }
-  // Picture-scene animation for non-maths lessons: each scene is a row of pictures that pop in, with a caption.
+  // Picture-scene animation for subject lessons: a lively stage where pictures pop in, float and move,
+  // with a progress bar, chimes and a spoken caption (the device's own voice).
+  const EMO = /\p{Extended_Pictographic}(?:\uFE0F|\u20E3|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
+  const SKY = ['#E6F4EC,#FFF7E0', '#E3EEFB,#F6E9FA', '#FFF1DD,#E4F5EF', '#F1E8FB,#E3F2FB', '#E8F7EA,#FDEDEE', '#FFF6D6,#E2EFF8'];
+  const MOVES = ['rise', 'swing', 'zoom', 'slide'];
   function scenePlayer(sc) {
-    return `<div class="scn" data-n="${sc.length}"><div class="scn-stage">${sc.map((x, i) => `<div class="scn-s" data-i="${i}"${i ? ' hidden' : ''}><div class="scn-pics" aria-hidden="true">${[...x.e.split(' ')].filter(Boolean).map((e, j) => `<span style="animation-delay:${j * 0.35}s">${esc(e)}</span>`).join('')}</div><div class="scn-cap">${L(x.t)}</div></div>`).join('')}</div>
-      <div class="scn-ctl"><button class="btn btn-quiet" type="button" data-sc="prev" aria-label="আগের দৃশ্য">◀</button><button class="btn btn-solid" type="button" data-sc="play">▶ চালাও</button><button class="btn btn-quiet" type="button" data-sc="next" aria-label="পরের দৃশ্য">▶</button><span class="muted scn-no"></span></div></div>`;
+    return `<div class="scn" data-n="${sc.length}" data-caps="${esc(JSON.stringify(sc.map(x => x.t)))}">
+      <div class="scn-stage">
+        <button class="bigplay" type="button" data-sc="big" aria-label="চালাও">▶<small>দেখো ও শোনো</small></button>
+        <span class="scn-deco d1" aria-hidden="true">✦</span><span class="scn-deco d2" aria-hidden="true">●</span><span class="scn-deco d3" aria-hidden="true">✧</span><span class="scn-deco d4" aria-hidden="true">◆</span>
+        ${sc.map((x, i) => { const em = x.e.match(EMO) || []; const tx = x.e.replace(EMO, '').trim();
+          return `<div class="scn-s m-${MOVES[i % MOVES.length]}" data-i="${i}" style="--sky:linear-gradient(135deg,${SKY[i % SKY.length]})"${i ? ' hidden' : ''}>
+          <div class="scn-pics" aria-hidden="true">${em.length ? em.map((e, j) => `<span class="act${j === 0 ? ' hero' : ''}" style="--d:${(j * 0.45).toFixed(2)}s;--f:${(2.6 + (j % 3) * 0.5).toFixed(1)}s">${e}</span>`).join('') : ''}${tx ? `<span class="scn-tag" style="--d:${(em.length * 0.45).toFixed(2)}s">${esc(tx)}</span>` : ''}</div>
+          <div class="scn-cap">${L(x.t)}</div></div>`; }).join('')}
+      </div>
+      <div class="scn-bar" aria-hidden="true"><i></i></div>
+      <div class="scn-ctl"><button class="navbtn" type="button" data-sc="prev" aria-label="আগের দৃশ্য">⏮</button><button class="navbtn" type="button" data-sc="play">▶ চালাও</button><button class="navbtn" type="button" data-sc="next" aria-label="পরের দৃশ্য">⏭</button><button class="navbtn" type="button" data-sc="again">⟲ আবার দেখি</button>${window.AalSound ? AalSound.button() : ''}<span class="dots">${sc.map(() => '<i></i>').join('')}</span><span class="muted scn-no"></span></div></div>`;
   }
   function mountScenes() {
+    const SND = window.AalSound;
     app.querySelectorAll('.scn').forEach(box => {
-      const ss = [...box.querySelectorAll('.scn-s')]; let i = 0, timer = null;
-      const show = k => { i = (k + ss.length) % ss.length; ss.forEach((el, j) => { el.hidden = j !== i; }); const el = ss[i]; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); box.querySelector('.scn-no').textContent = `দৃশ্য ${bn(i + 1)}/${bn(ss.length)}`; };
-      const stop = () => { clearInterval(timer); timer = null; box.querySelector('[data-sc=play]').textContent = '▶ চালাও'; };
-      box.querySelector('[data-sc=prev]').addEventListener('click', () => { stop(); show(i - 1); });
-      box.querySelector('[data-sc=next]').addEventListener('click', () => { stop(); show(i + 1); });
-      box.querySelector('[data-sc=play]').addEventListener('click', e => {
-        if (timer) return stop();
-        e.target.textContent = '⏸ থামাও'; show(i);
-        timer = setInterval(() => { if (i === ss.length - 1) return stop(); show(i + 1); }, 5000);
+      const ss = [...box.querySelectorAll('.scn-s')], dots = [...box.querySelectorAll('.dots i')], bar = box.querySelector('.scn-bar i');
+      const playBtn = box.querySelector('[data-sc=play]');
+      let i = 0, playing = false, timer = null, minT = null, talked = true, waited = true, alive = true;
+      const fill = (ms) => { bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; if (ms) { bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%'; } };
+      const show = k => {
+        i = Math.max(0, Math.min(ss.length - 1, k));
+        ss.forEach((el, j) => { el.hidden = j !== i; });
+        const el = ss[i]; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+        box.querySelector('.scn-stage').style.background = el.style.getPropertyValue('--sky');
+        dots.forEach((d, j) => d.classList.toggle('on', j <= i));
+        box.querySelector('.scn-no').textContent = `দৃশ্য ${bn(i + 1)}/${bn(ss.length)}`;
+      };
+      const advance = () => { if (!alive || !playing || !talked || !waited) return; if (i < ss.length - 1) { show(i + 1); run(); } else finish(); };
+      const run = () => {
+        clearTimeout(timer); clearTimeout(minT); talked = false; waited = false;
+        if (SND) SND.chime('scene');
+        const ms = 5200; fill(ms);
+        minT = setTimeout(() => { waited = true; advance(); }, ms);
+        const cap = sceneData[i];
+        if (SND && SND.on) SND.say(cap, () => { talked = true; setTimeout(advance, 700); }, LANG); else talked = true;
+      };
+      const stop = () => { playing = false; clearTimeout(timer); clearTimeout(minT); if (SND) SND.hush(); fill(0); playBtn.textContent = '▶ চালাও'; };
+      const finish = () => { stop(); if (SND) SND.chime('done'); box.classList.add('fin'); miniConfetti(box.querySelector('.scn-stage')); };
+      const start = k => { box.classList.add('live'); box.classList.remove('fin'); playing = true; playBtn.textContent = '⏸ থামাও'; show(k); run(); };
+      const sceneData = JSON.parse(box.dataset.caps || '[]');
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-sc]'); if (!b) return;
+        const a = b.dataset.sc;
+        if (a === 'big') start(i);
+        if (a === 'play') { if (playing) stop(); else start(i === ss.length - 1 && box.classList.contains('fin') ? 0 : i); }
+        if (a === 'again') start(0);
+        if (a === 'next') { if (playing) { show(i + 1); run(); } else show(i + 1); }
+        if (a === 'prev') { if (playing) { show(i - 1); run(); } else show(i - 1); }
       });
-      players.push({ stop }); show(0);
+      if (SND) SND.wire(box);
+      players.push({ stop() { alive = false; stop(); } }); show(0);
     });
+  }
+  function miniConfetti(host) {
+    if (!host || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    const cols = ['#006A4E', '#F42A41', '#E3A82B', '#1D5FA8', '#7A3E8E'];
+    for (let j = 0; j < 26; j++) { const d = document.createElement('i'); d.className = 'mc'; d.style.left = (Math.random() * 100) + '%'; d.style.background = cols[j % cols.length]; d.style.animationDelay = (Math.random() * 0.4) + 's'; d.style.setProperty('--x', ((Math.random() - 0.5) * 120) + 'px'); host.appendChild(d); setTimeout(() => d.remove(), 2200); }
   }
   function mountAnims() { mountScenes(); app.querySelectorAll('.anim-slot').forEach(el => { const p = window.mountAnim && window.mountAnim(el, el.dataset.anim, L); if (p) players.push(p); }); }
 

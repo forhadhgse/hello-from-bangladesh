@@ -297,31 +297,35 @@
   window.mountAnim = (el, id, L) => {
     const def = A[id]; if (!def) { el.innerHTML = ''; return null; }
     const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.innerHTML = `<div class="anim"><svg viewBox="0 0 600 ${def.h}" role="img" aria-label="অ্যানিমেশন"></svg><div class="cap" aria-live="polite"></div>
-      <div class="ctl"><button class="navbtn" data-a="prev" type="button" aria-label="আগের দৃশ্য">⏮</button><button class="navbtn" data-a="play" type="button">⏸ থামাও</button><button class="navbtn" data-a="next" type="button" aria-label="পরের দৃশ্য">⏭</button><button class="navbtn" data-a="again" type="button">⟲ আবার দেখি</button><span class="dots">${def.scenes.map(() => '<i></i>').join('')}</span></div></div>`;
-    const svg = el.querySelector('svg'), cap = el.querySelector('.cap'), playBtn = el.querySelector('[data-a="play"]'), dots = [...el.querySelectorAll('.dots i')];
-    let i = 0, t0 = 0, playing = !RM, raf = 0, hold = 0, alive = true, pAt = 0;
+    el.innerHTML = `<div class="anim"><button class="bigplay" type="button" data-a="play" aria-label="চালাও">▶<small>দেখো ও শোনো</small></button><svg viewBox="0 0 600 ${def.h}" role="img" aria-label="অ্যানিমেশন"></svg><div class="cap" aria-live="polite"></div>
+      <div class="ctl"><button class="navbtn" data-a="prev" type="button" aria-label="আগের দৃশ্য">⏮</button><button class="navbtn" data-a="play" type="button">⏸ থামাও</button><button class="navbtn" data-a="next" type="button" aria-label="পরের দৃশ্য">⏭</button><button class="navbtn" data-a="again" type="button">⟲ আবার দেখি</button>${window.AalSound ? AalSound.button() : ''}<span class="dots">${def.scenes.map(() => '<i></i>').join('')}</span></div></div>`;
+    const svg = el.querySelector('svg'), cap = el.querySelector('.cap'), playBtn = el.querySelector('.ctl [data-a="play"]'), dots = [...el.querySelectorAll('.dots i')];
+    const SND = window.AalSound;
+    let i = 0, t0 = 0, playing = false, raf = 0, hold = 0, alive = true, pAt = 0, talking = false, started = false;
+    const speak = () => { if (!SND || !started) return; SND.chime('scene'); talking = true; SND.say(def.scenes[i].cap, () => { talking = false; }, window.aalLang && aalLang()); };
     const draw = p => { pAt = p; try { svg.innerHTML = def.scenes[i].f(p); } catch (e) { console.error(id, e); } };
-    const setScene = k => { i = Math.max(0, Math.min(def.scenes.length - 1, k)); cap.innerHTML = L(def.scenes[i].cap); dots.forEach((d, j) => d.classList.toggle('on', j <= i)); t0 = performance.now(); hold = 0; };
+    const setScene = k => { i = Math.max(0, Math.min(def.scenes.length - 1, k)); cap.innerHTML = L(def.scenes[i].cap); dots.forEach((d, j) => d.classList.toggle('on', j <= i)); t0 = performance.now(); hold = 0; if (playing) speak(); };
     const loop = now => {
       if (!alive) return;
       if (playing) {
         const d = def.scenes[i].d; const p = Math.min(1, (now - t0) / d); draw(p);
-        if (p >= 1) { if (!hold) hold = now; if (now - hold > 1400) { if (i < def.scenes.length - 1) setScene(i + 1); else { playing = false; playBtn.textContent = '▶ চালাও'; } } }
+        if (p >= 1 && !talking) { if (!hold) hold = now; if (now - hold > 1200) { if (i < def.scenes.length - 1) setScene(i + 1); else { playing = false; playBtn.textContent = '▶ চালাও'; if (SND) SND.chime('done'); } } }
       }
       raf = requestAnimationFrame(loop);
     };
     el.querySelector('.ctl').addEventListener('click', e => {
       const a = e.target.closest('[data-a]'); if (!a) return;
       const act = a.dataset.a;
-      if (act === 'play') { if (playing) { playing = false; a.textContent = '▶ চালাও'; } else { if (i === def.scenes.length - 1 && pAt >= 1) setScene(0); else t0 = performance.now() - pAt * def.scenes[i].d; playing = true; a.textContent = '⏸ থামাও'; } }
-      if (act === 'again') { setScene(0); playing = true; playBtn.textContent = '⏸ থামাও'; }
+      if (act === 'play') { if (playing) { playing = false; talking = false; if (SND) SND.hush(); a.textContent = '▶ চালাও'; } else { const first = !started; started = true; playing = true; a.textContent = '⏸ থামাও'; el.querySelector('.anim').classList.add('live'); if (first || (i === def.scenes.length - 1 && pAt >= 1)) setScene(first ? i : 0); else { t0 = performance.now() - pAt * def.scenes[i].d; speak(); } } }
+      if (act === 'again') { started = true; el.querySelector('.anim').classList.add('live'); playing = true; playBtn.textContent = '⏸ থামাও'; setScene(0); }
       if (act === 'next') { setScene(i + 1); if (!playing) draw(1); }
       if (act === 'prev') { setScene(i - 1); if (!playing) draw(1); }
     });
-    setScene(0); draw(RM ? 1 : 0);
-    if (RM) playBtn.textContent = '▶ চালাও';
+    el.querySelector('.bigplay').addEventListener('click', () => playBtn.click());
+    if (SND) SND.wire(el);
+    setScene(0); draw(1);
+    playBtn.textContent = '▶ চালাও';
     raf = requestAnimationFrame(loop);
-    return { stop() { alive = false; cancelAnimationFrame(raf); } };
+    return { stop() { alive = false; cancelAnimationFrame(raf); if (SND) SND.hush(); } };
   };
 })();
