@@ -308,6 +308,16 @@
   .assess-cta a:hover { border-color: var(--green); }
   .assess-cta .ic { font-size: 2rem; }
   @media (max-width: 640px) { .assess-cta { grid-template-columns: 1fr; } .lvrow { grid-template-columns: 1fr 3rem; } .lvrow .meter { grid-column: 1 / -1; grid-row: 2; } }
+  /* Justified paragraphs (site-wide). Centred blocks keep their centring. */
+  p, li, .tri > span, .tri > bdi { text-align: justify; text-justify: inter-word; }
+  .tri .t-ar { text-align: justify; text-align-last: right; }
+  .tri .pr-ar { text-align: justify; text-align-last: right; }
+  .tri.inl > span, .tri.inl > bdi { text-align: start; }
+  .hero p, .hero .tri > span, .hero .tri > bdi, .win p, .win .tri > span, .win .tri > bdi,
+  .scn-stage p, .scn-stage .tri > span, .scn-stage .tri > bdi, .role-card .tri > span, .role-card .tri > bdi,
+  .gobar .tri > span, .fr, [style*="text-align:center"], [style*="text-align: center"],
+  [style*="text-align:center"] .tri > span, [style*="text-align:center"] .tri > bdi { text-align: center; text-align-last: center; }
+  @media (max-width: 640px) { .role-card .tri > span, .role-card .tri > bdi { text-align: left; text-align-last: left; } }
 </style>
 </head>
 <body class="gridbg">
