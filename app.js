@@ -545,7 +545,7 @@
         <a href="#${B}/${n}/ex/1"><div class="ic">🧩</div><div class="nm">${L(T('২. উদাহরণ', '2. Examples', '٢. أمثلة'))}</div><p class="muted">${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে</p></a>
         <a href="#${B}/${n}/practice"><div class="ic">🏆</div><div class="nm">${L(T('৩. অনুশীলন', '3. Practice', '٣. تمارين'))}</div><p class="muted">${bn(c.problems.length)}টি ${QW().bn} · <span class="stars">★ ${bn(s)}/${bn(m)}</span></p></a>
         <a href="#${B}/${n}/bloom"><div class="ic">🪜</div><div class="nm">${L(T('৪. ভাবো', '4. Think deeper', '٤. فكّر بعمق'))}</div><p class="muted">চিন্তার ৬ ধাপের প্রশ্ন (ব্লুম), বাস্তব জীবন থেকে</p></a>
-        <a href="#${B}/${n}/quiz"><div class="ic">🎯</div><div class="nm">${L(T('৫. কুইজ', '5. Quiz', '٥. اختبار'))}</div><p class="muted">${asmt(n) ? bn(asmt(n).quiz.length) : ''}টি প্রশ্ন · ${(() => { const b = quizzes().filter(a => a.qid === `${K}-q${n}`); return b.length ? `সেরা ${bn(Math.max(...b.map(a => pct(a.score, a.total))))}%` : 'শিখনফল যাচাই'; })()}</p></a>
+        <a href="#${B}/${n}/quiz"><div class="ic">🎯</div><div class="nm">${L(T('৫. কুইজ', '5. Quiz', '٥. اختبار'))}</div><p class="muted">${bn(chapterQuiz(n).length)}টি প্রশ্ন · ${(() => { const b = quizzes().filter(a => a.qid === `${K}-q${n}`); return b.length ? `সেরা ${bn(Math.max(...b.map(a => pct(a.score, a.total))))}%` : 'শিখনফল যাচাই'; })()}</p></a>
       </div>
       <h2 class="st">${L(T('এই অধ্যায় শেষে তুমি পারবে', 'By the end of this chapter you will be able to', 'في نهاية هذا الفصل ستستطيع'))}</h2>
       <div class="card"><ul style="padding-left:1.2rem">${c.outcomes.map(o => `<li style="margin:.3rem 0">${L(o)}</li>`).join('')}</ul></div>
@@ -671,6 +671,67 @@
     create: { ic: '🎨', c: '#7A3E8E', name: T('সৃষ্টি', 'Create', 'الإبداع'), nctb: 'উচ্চতর দক্ষতা' },
   };
   const LV_KEYS = Object.keys(LV);
+  // ---------- answer positions and the full chapter quiz ----------
+  // A seeded random generator, so a question always shows its options in the same order.
+  const rng = seed => { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; };
+  const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Spread the correct answers evenly over the positions: within every run of 4 questions each position is used once, in random order.
+  function spread(list, seed, getO, setO) {
+    const r = rng(seed); let block = [];
+    list.forEach(it => {
+      const o = getO(it); if (!o || !Array.isArray(o.c) || o.c.length < 2 || o.k == null) return;
+      if (!block.length) block = shuf([0, 1, 2, 3], r);
+      const target = block.shift() % o.c.length;
+      const right = o.c[o.k], others = shuf(o.c.filter((_, i) => i !== o.k), r);
+      others.splice(target, 0, right);
+      setO(it, others, target);
+    });
+  }
+  (function balanceAll() {
+    Object.entries(window.CHAPTERS || {}).forEach(([key, list]) => (list || []).forEach((c, n) => {
+      if (!c) return;
+      const specs = [];
+      (c.problems || []).forEach(pr => { if (pr.a) specs.push(pr.a); (pr.steps || []).forEach(st => { if (st.a) specs.push(st.a); }); });
+      spread(specs, `${key}-${n}-pr`, a => a, (a, c2, k2) => { a.c = c2; a.k = k2; });
+      const A = ((window.ASSESS || {})[key] || [])[n];
+      if (A && A.quiz) spread(A.quiz, `${key}-${n}-qz`, q => ({ c: q.o, k: q.k }), (q, c2, k2) => { q.o = c2; q.k = k2; });
+    }));
+  })();
+  // Every chapter quiz covers the whole chapter: key words in three languages, the key points of every idea,
+  // the written quiz questions, the practice questions and (in maths) the worked examples.
+  const FULLQ = {};
+  function chapterQuiz(n) {
+    const id = `${K}-${n}`; if (FULLQ[id]) return FULLQ[id];
+    const c = ch(n), a = asmt(n); if (!c) return [];
+    const r = rng(id + '-full'), maxOut = Math.max(0, (c.outcomes || []).length - 1);
+    const items = [];
+    const mk = (q, right, wrong, lvl, out, e, keep) => { if (wrong.length < 1) return; const o = shuf([right, ...(keep ? wrong : shuf(wrong, r)).slice(0, 3)], r); items.push({ q, o, k: o.indexOf(right), lvl, out: Math.min(out, maxOut), e, ch: n }); };
+    // 1. key words
+    const gl = (c.gloss || []).filter(g => g && g[0] && g[1]);
+    if (gl.length >= 4) gl.forEach((g, i) => {
+      const others = gl.filter(x => x !== g);
+      const e = T(`${g[0]} = ${g[1]}${g[2] ? ' = ' + g[2] : ''}`, `${g[0]} = ${g[1]}${g[2] ? ' = ' + g[2] : ''}`, '');
+      const kind = i % 3;
+      if (kind === 0) mk(T(`"${g[0]}" শব্দটির ইংরেজি কোনটি?`, `Which is the English for "${g[0]}"?`, `ما الكلمة الإنجليزية لـ "${g[0]}"؟`), { bn: g[1] }, others.map(x => ({ bn: x[1] })), 'remember', 0, e);
+      else if (kind === 1 || !g[2]) mk(T(`"${g[1]}" শব্দটির বাংলা কোনটি?`, `Which is the Bangla for "${g[1]}"?`, `ما الكلمة البنغالية لـ "${g[1]}"؟`), { bn: g[0] }, others.map(x => ({ bn: x[0] })), 'remember', 0, e);
+      else { const oa = others.filter(x => x[2]); if (oa.length >= 3) mk(T(`"${g[0]}" শব্দটির আরবি কোনটি?`, `Which is the Arabic for "${g[0]}" (${g[1]})?`, `ما الكلمة العربية لـ "${g[1]}"؟`), { bn: g[2] }, oa.map(x => ({ bn: x[2] })), 'remember', 0, e); }
+    });
+    // 2. key points of every idea (subject lessons): match a scene's heading to its description
+    const caps = [];
+    c.concepts.forEach((cp, ci) => (cp.scenes || []).forEach(sc => { const h = sc.e.replace(EMO, '').replace(/\s+/g, ' ').trim(); caps.push({ h, t: sc.t, ci, title: cp.title }); }));
+    const heads = caps.filter(x => x.h.length >= 2 && !/^[\d\s+×=:−\-.,/০-৯]+$/.test(x.h) && caps.filter(y => y.h === x.h).length === 1);
+    heads.forEach(x => mk(T(`"${x.title.bn}" অংশে "${x.h}" বলতে কী বোঝায়?`, `In "${x.title.en}", what does "${x.h}" refer to?`, `في "${x.title.ar || ''}"، ماذا يعني "${x.h}"؟`), x.t, [...shuf(caps.filter(y => y !== x && y.ci === x.ci && y.t.bn !== x.t.bn), r), ...shuf(caps.filter(y => y.ci !== x.ci && y.t.bn !== x.t.bn), r)].map(y => y.t), 'understand', x.ci, x.t, true));
+    // 3. the written quiz questions
+    ((a && a.quiz) || []).forEach(q => items.push({ ...q, ch: n }));
+    // 4. practice questions with choices
+    (c.problems || []).forEach(pr => { if (pr.a && pr.a.c && pr.a.k != null) { const st = pr.steps || []; const e = (st[st.length - 1] || {}).e || T('ধাপে ধাপে সমাধান অনুশীলন পাতায় দেখো।', 'See the step-by-step solution on the practice page.', 'انظر الحل خطوة بخطوة في صفحة التمرين.'); items.push({ q: pr.q, o: pr.a.c, k: pr.a.k, lvl: 'apply', out: Math.min(1, maxOut), e, ch: n }); } });
+    // 5. worked examples (when a chapter has at least four)
+    const exs = (c.examples || []).filter(x => x.ans && x.ans.bn);
+    if (exs.length >= 4) exs.forEach(x => mk(x.q, x.ans, exs.filter(y => y !== x && y.ans.bn !== x.ans.bn).map(y => y.ans), 'apply', Math.min(2, maxOut), x.ans));
+    // spread the right answers over the positions once more, across the whole quiz
+    spread(items, id + '-pos', q => ({ c: q.o, k: q.k }), (q, c2, k2) => { q.o = c2; q.k = k2; });
+    return (FULLQ[id] = items);
+  }
   const asmt = n => ((window.ASSESS || {})[K] || [])[n - 1];
   const nCh = () => (window.CHAPTERS[K] || []).length;
   const testSize = () => { let t = 0; const per = nCh() > 10 ? 2 : 3; for (let n = 1; n <= nCh(); n++) t += Math.min(per, (asmt(n) || { quiz: [] }).quiz.length); return t; };
@@ -731,7 +792,7 @@
     if (n) {
       const c = ch(n), a = asmt(n); if (!c || !a) return pageChapters();
       WHERE = `অধ্যায় ${bn(n)} · কুইজ`;
-      return runQuiz({ qid: `${K}-q${n}`, crumbs: chapterCrumbs(n, 'কুইজ'), title: T(`অধ্যায় ${bn(n)}-এর কুইজ`, `Chapter ${n} quiz`, `اختبار الفصل ${digits(n, 'ar')}`), sub: c.title, items: a.quiz.map(q => ({ ...q, ch: n })), done: { href: `${B}/${n}`, label: 'অধ্যায়' } });
+      return runQuiz({ qid: `${K}-q${n}`, crumbs: chapterCrumbs(n, 'কুইজ'), title: T(`অধ্যায় ${bn(n)}-এর কুইজ`, `Chapter ${n} quiz`, `اختبار الفصل ${digits(n, 'ar')}`), sub: c.title, items: chapterQuiz(n), done: { href: `${B}/${n}`, label: 'অধ্যায়' } });
     }
     WHERE = `${SUBJ().name.bn} · সম্পূর্ণ মূল্যায়ন`;
     let set = null; try { set = JSON.parse(sessionStorage.getItem('aal.test.' + K) || 'null'); } catch (e) {}

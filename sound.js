@@ -27,10 +27,23 @@
       else if (kind === 'tick') { S.tone(1200, 0, 0.08, 'square', 0.03); }
     },
     voices() { return window.speechSynthesis ? speechSynthesis.getVoices() : []; },
+    // A standard, warm female voice: Bangla (Bangladesh first), else British English. Male voices are avoided.
     pick(lang) {
       const v = S.voices();
-      if (lang === 'en') return v.find(x => /en[-_]GB/i.test(x.lang)) || v.find(x => /en[-_](IN|AU|IE|NZ)/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
-      return v.find(x => /^bn/i.test(x.lang)) || null;
+      const male = /male(?!.*female)|\b(ryan|george|daniel|thomas|arthur|oliver|alfie|elliot|noah|ethan|guy|bashkar|pradeep|ravi|hemant|prabhat|aditya|madhur)\b/i;
+      const fem = /female|woman|\b(nabanita|tanishaa|sonia|libby|hazel|susan|kate|serena|martha|stephanie|fiona|moira|tessa|karen|catherine|neerja|heera|veena|swara|zira|aria|jenny|samantha|victoria|google)\b/i;
+      const score = (x, want) => {
+        let sc = 0;
+        if (want.test(x.lang)) sc += 100; else return -1;
+        if (fem.test(x.name)) sc += 30;
+        if (male.test(x.name) && !/female/i.test(x.name)) sc -= 60;
+        if (/natural|neural|online|premium|enhanced/i.test(x.name)) sc += 15;
+        if (x.localService === false) sc += 3;
+        return sc;
+      };
+      const best = wants => { let b = null, bs = -1; for (const w of wants) for (const x of v) { const s2 = score(x, w.re) + w.bonus; if (s2 > bs) { bs = s2; b = x; } } return bs >= 0 ? b : null; };
+      if (lang === 'en') return best([{ re: /^en[-_]GB/i, bonus: 20 }, { re: /^en[-_](IN|IE|AU|NZ)/i, bonus: 10 }, { re: /^en/i, bonus: 0 }]);
+      return best([{ re: /^bn[-_]BD/i, bonus: 20 }, { re: /^bn/i, bonus: 0 }]);
     },
     clean(s) {
       return String(s || '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1/$2').replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
@@ -45,7 +58,7 @@
       for (const l of want) { const v = S.pick(l); if (v && t[l]) { lang = l; voice = v; break; } }
       if (!voice) return fin();
       const u = new SpeechSynthesisUtterance(S.clean(t[lang]));
-      u.voice = voice; u.lang = voice.lang; u.rate = lang === 'en' ? 0.95 : 0.9; u.pitch = 1.05;
+      u.voice = voice; u.lang = voice.lang; u.rate = lang === 'en' ? 0.92 : 0.88; u.pitch = 0.85;          // a little lower = a fuller, steadier voice
       u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u);
     },
