@@ -3,7 +3,7 @@
   const add = course('6-science', window.BOOKMETA['6-science']);
 
   add(12, {
-    t: T('পৃথিবীর উৎপত্তি ও গঠন', 'Origin and Structure of the Earth', 'نَشْأَةُ الأَرْضِ وَتَرْكِيبُهَا'),
+    t: T('পৃথিবীর উৎপত্তি ও গঠন', 'Origin and Formation of the Earth', 'نَشْأَةُ الأَرْضِ وَتَرْكِيبُهَا'),
     why: T('আমরা যে মাটিতে দাঁড়িয়ে আছি, তার নিচে কী আছে? ভূমিকম্প কেন হয়, পাহাড় কীভাবে হলো? পৃথিবীর গঠন জানলে নিজের গ্রহকে বোঝা ও দুর্যোগে নিরাপদ থাকা সহজ হয়।', 'What lies beneath the ground we stand on? Why do earthquakes happen, how did mountains form? Knowing the Earth\'s structure helps us understand our planet and stay safe in disasters.', 'مَاذَا يُوجَدُ تَحْتَ الأَرْضِ الَّتِي نَقِفُ عَلَيْهَا؟ وَلِمَاذَا تَحْدُثُ الزَّلَازِلُ؟'),
     out: [
       T('সৌরজগৎ ও পৃথিবীর উৎপত্তি সম্পর্কে বিজ্ঞানীদের প্রধান ধারণা বলতে পারবে।', 'Describe scientists\' main idea of how the solar system and Earth formed.', 'وَصْفُ فِكْرَةِ العُلَمَاءِ عَنْ نَشْأَةِ المَجْمُوعَةِ الشَّمْسِيَّةِ وَالأَرْضِ.'),
@@ -122,7 +122,7 @@
   });
 
   add(14, {
-    t: T('পরিবেশের ভারসাম্য এবং আমাদের জীবন', 'Environmental Balance and Our Lives', 'تَوَازُنُ البِيئَةِ وَحَيَاتُنَا'),
+    t: T('পরিবেশের ভারসাম্য এবং আমাদের জীবন', 'Environmental Balance and Our Life', 'تَوَازُنُ البِيئَةِ وَحَيَاتُنَا'),
     why: T('পুকুরে মাছ, মাছ খায় বক, গাছে পাখির বাসা: সব জীব একে অপরের ওপর নির্ভর করে। প্লাস্টিক, ধোঁয়া, বন উজাড় এই ভারসাম্য নষ্ট করে, আর তার ফল ভোগ করি আমরাই।', 'Fish in the pond, herons that eat fish, birds nesting in trees: all living things depend on each other. Plastic, smoke and deforestation upset this balance, and we suffer the results.', 'السَّمَكُ فِي البِرْكَةِ وَالبَلَشُونُ يَأْكُلُهُ وَالطُّيُورُ تُعَشِّشُ فِي الأَشْجَارِ: كُلُّ الأَحْيَاءِ مُتَرَابِطَةٌ.'),
     out: [
       T('পরিবেশের জীব ও জড় উপাদান এবং খাদ্যশৃঙ্খল ব্যাখ্যা করতে পারবে।', 'Explain the living and non-living parts of the environment and food chains.', 'شَرْحُ مُكَوِّنَاتِ البِيئَةِ الحَيَّةِ وَغَيْرِ الحَيَّةِ وَالسِّلْسِلَةِ الغِذَائِيَّةِ.'),

@@ -63,7 +63,7 @@
   });
 
   add(6, {
-    t: T('সংবেদী অঙ্গ', 'Sense Organs', 'أَعْضَاءُ الحِسِّ'),
+    t: T('সংবেদী অঙ্গ', 'Sensory Organs', 'أَعْضَاءُ الحِسِّ'),
     why: T('রাস্তা পার হতে চোখ গাড়ি দেখে, কান হর্ন শোনে; গরম চায়ের কাপ ছুঁয়ে হাত সরিয়ে নিই; নষ্ট খাবারের গন্ধে সাবধান হই। পাঁচটি সংবেদী অঙ্গ আমাদের রক্ষা করে ও পৃথিবীকে জানায়।', 'Crossing the road our eyes see cars and ears hear horns; we pull back from a hot cup; a bad smell warns us about spoiled food. Our five sense organs protect us and tell us about the world.', 'عِنْدَ عُبُورِ الطَّرِيقِ تَرَى العَيْنُ السَّيَّارَاتِ وَتَسْمَعُ الأُذُنُ البُوقَ؛ أَعْضَاءُ الحِسِّ الخَمْسَةُ تَحْمِينَا.'),
     out: [
       T('পাঁচটি সংবেদী অঙ্গ ও তাদের কাজ বলতে পারবে।', 'Name the five sense organs and their jobs.', 'تَسْمِيَةُ أَعْضَاءِ الحِسِّ الخَمْسَةِ وَوَظَائِفِهَا.'),
@@ -122,7 +122,7 @@
   });
 
   add(7, {
-    t: T('পদার্থের বৈশিষ্ট্য এবং বাহ্যিক প্রভাব', 'Properties of Matter and External Effects', 'خَصَائِصُ المَادَّةِ وَالمُؤَثِّرَاتُ الخَارِجِيَّةُ'),
+    t: T('পদার্থের বৈশিষ্ট্য এবং বাহ্যিক প্রভাব', 'Properties of Matter and External Effect', 'خَصَائِصُ المَادَّةِ وَالمُؤَثِّرَاتُ الخَارِجِيَّةُ'),
     why: T('বরফ গলে পানি, পানি ফুটে বাষ্প; মোম গলে আবার জমে, কাগজ পুড়ে ছাই হয়। পদার্থের অবস্থা ও পরিবর্তন বুঝলে রান্না, কাপড় শুকানো, বৃষ্টি: সবকিছুর বিজ্ঞান বোঝা যায়।', 'Ice melts to water, water boils to steam; wax melts and sets again, paper burns to ash. Understanding states and changes of matter explains cooking, drying clothes and rain.', 'يَذُوبُ الجَلِيدُ مَاءً وَيَغْلِي المَاءُ بُخَارًا، وَيَحْتَرِقُ الوَرَقُ رَمَادًا؛ فَهْمُ حَالَاتِ المَادَّةِ يُفَسِّرُ الطَّبْخَ وَالمَطَرَ.'),
     out: [
       T('পদার্থের তিন অবস্থা (কঠিন, তরল, বায়বীয়) ও তাদের বৈশিষ্ট্য বলতে পারবে।', 'Describe the three states of matter (solid, liquid, gas) and their properties.', 'وَصْفُ حَالَاتِ المَادَّةِ الثَّلَاثِ وَخَصَائِصِهَا.'),
@@ -181,7 +181,7 @@
   });
 
   add(8, {
-    t: T('মিশ্রণ', 'Mixtures', 'المَخَالِيطُ'),
+    t: T('মিশ্রণ', 'Mixture', 'المَخَالِيطُ'),
     why: T('চালে কাঁকর, পানিতে ময়লা, লবণ-পানি থেকে লবণ: প্রতিদিন আমরা মিশ্রণ আলাদা করি। কোন পদ্ধতিতে কোনটা আলাদা হয় জানলে কাজ সহজ ও নিরাপদ হয়।', 'Stones in rice, dirt in water, salt from salty water: every day we separate mixtures. Knowing which method separates what makes the job easier and safer.', 'الحَصَى فِي الأَرُزِّ وَالوَسَخُ فِي المَاءِ وَالمِلْحُ مِنْ مَاءِ البَحْرِ: نَفْصِلُ المَخَالِيطَ يَوْمِيًّا.'),
     out: [
       T('মিশ্রণ কী এবং এর উপাদানের বৈশিষ্ট্য বলতে পারবে।', 'Explain what a mixture is and the properties of its parts.', 'شَرْحُ المَخْلُوطِ وَخَصَائِصِ مُكَوِّنَاتِهِ.'),

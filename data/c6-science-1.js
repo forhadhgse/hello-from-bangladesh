@@ -63,7 +63,7 @@
   });
 
   add(2, {
-    t: T('জীবজগৎ', 'The Living World', 'عَالَمُ الأَحْيَاءِ'),
+    t: T('জীবজগৎ', 'Living World', 'عَالَمُ الأَحْيَاءِ'),
     why: T('পুকুরে শাপলা, আকাশে পাখি, মাটিতে কেঁচো, আর আমাদের শরীরেও কোটি কোটি জীবাণু। এত জীবকে চিনতে ও বুঝতে বিজ্ঞানীরা তাদের দলে ভাগ করেন, যেমন লাইব্রেরিতে বই সাজানো হয়।', 'Water lilies in the pond, birds in the sky, earthworms in the soil, and billions of microbes in our bodies. To know so many living things, scientists sort them into groups, like books in a library.', 'زَنَابِقُ المَاءِ فِي البِرْكَةِ وَالطُّيُورُ فِي السَّمَاءِ وَدِيدَانُ الأَرْضِ فِي التُّرْبَةِ: يُصَنِّفُ العُلَمَاءُ الأَحْيَاءَ فِي مَجْمُوعَاتٍ كَمَا تُرَتَّبُ الكُتُبُ فِي المَكْتَبَةِ.'),
     out: [
       T('জীব ও জড়ের বৈশিষ্ট্যের পার্থক্য বলতে পারবে।', 'Tell the difference between living and non-living things.', 'التَّمْيِيزُ بَيْنَ الحَيِّ وَغَيْرِ الحَيِّ.'),
@@ -123,7 +123,7 @@
   });
 
   add(3, {
-    t: T('উদ্ভিদ ও প্রাণীর কোষীয় সংগঠন', 'Cellular Organisation of Plants and Animals', 'التَّنْظِيمُ الخَلَوِيُّ لِلنَّبَاتِ وَالحَيَوَانِ'),
+    t: T('উদ্ভিদ ও প্রাণীর কোষীয় সংগঠন', 'Cellular Organization of Plants and Animals', 'التَّنْظِيمُ الخَلَوِيُّ لِلنَّبَاتِ وَالحَيَوَانِ'),
     why: T('একটি দালান যেমন ইট দিয়ে তৈরি, তেমনি প্রতিটি জীব তৈরি অসংখ্য কোষ দিয়ে। কোষ বুঝলে বোঝা যায় আমরা কীভাবে বড় হই, কেটে গেলে কীভাবে সেরে উঠি।', 'Just as a building is made of bricks, every living thing is made of countless cells. Understanding cells explains how we grow and how cuts heal.', 'كَمَا يُبْنَى البَيْتُ مِنَ الطُّوبِ، يَتَكَوَّنُ كُلُّ كَائِنٍ حَيٍّ مِنْ خَلَايَا كَثِيرَةٍ.'),
     out: [
       T('কোষকে জীবদেহের গঠন ও কাজের একক হিসেবে ব্যাখ্যা করতে পারবে।', 'Explain the cell as the unit of structure and function of living bodies.', 'شَرْحُ الخَلِيَّةِ كَوَحْدَةِ البِنَاءِ وَالوَظِيفَةِ.'),
@@ -182,7 +182,7 @@
   });
 
   add(4, {
-    t: T('উদ্ভিদের বাহ্যিক বৈশিষ্ট্য', 'External Features of Plants', 'الصِّفَاتُ الخَارِجِيَّةُ لِلنَّبَاتِ'),
+    t: T('উদ্ভিদের বাহ্যিক বৈশিষ্ট্য', 'Morphology of Plants', 'الصِّفَاتُ الخَارِجِيَّةُ لِلنَّبَاتِ'),
     why: T('আমরা খাই ধান (বীজ), আলু (কাণ্ড), মুলা (মূল), পালংশাক (পাতা), ফুলকপি (ফুল)। উদ্ভিদের অংশ চিনলে বোঝা যায় কোনটা কী কাজ করে আর কোনটা কীভাবে চাষ করতে হয়।', 'We eat rice (seed), potato (stem), radish (root), spinach (leaf), cauliflower (flower). Knowing plant parts tells us what each does and how to grow it.', 'نَأْكُلُ الأَرُزَّ (بِذْرَةً) وَالبَطَاطِسَ (سَاقًا) وَالفُجْلَ (جَذْرًا) وَالسَّبَانِخَ (وَرَقًا).'),
     out: [
       T('সপুষ্পক উদ্ভিদের প্রধান অংশ (মূল, কাণ্ড, পাতা, ফুল, ফল) চিনতে পারবে।', 'Identify the main parts of a flowering plant (root, stem, leaf, flower, fruit).', 'تَمْيِيزُ أَجْزَاءِ النَّبَاتِ الزَّهْرِيِّ.'),

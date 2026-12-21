@@ -3,7 +3,7 @@
   const add = course('6-science', window.BOOKMETA['6-science']);
 
   add(9, {
-    t: T('আলোর ঘটনা', 'Phenomena of Light', 'ظَوَاهِرُ الضَّوْءِ'),
+    t: T('আলোর ঘটনা', 'Phenomenon of Light', 'ظَوَاهِرُ الضَّوْءِ'),
     why: T('আলো ছাড়া আমরা কিছুই দেখতে পাই না। ছায়া কেন হয়, আয়নায় মুখ দেখা যায় কেন, পানিতে রাখা কাঠি বাঁকা লাগে কেন: আলোর নিয়ম জানলে এসব রহস্য পরিষ্কার হয়।', 'Without light we see nothing. Why shadows form, why we see our face in a mirror, why a stick in water looks bent: knowing how light behaves solves these puzzles.', 'بِلَا ضَوْءٍ لَا نَرَى شَيْئًا. لِمَاذَا يَتَكَوَّنُ الظِّلُّ، وَلِمَاذَا نَرَى وُجُوهَنَا فِي المِرْآةِ؟'),
     out: [
       T('আলোর উৎস (প্রাকৃতিক ও কৃত্রিম) এবং আলো সরলরেখায় চলে তা ব্যাখ্যা করতে পারবে।', 'Explain light sources (natural and artificial) and that light travels in straight lines.', 'شَرْحُ مَصَادِرِ الضَّوْءِ وَانْتِقَالِهِ فِي خُطُوطٍ مُسْتَقِيمَةٍ.'),

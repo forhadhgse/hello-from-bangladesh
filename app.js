@@ -11,6 +11,10 @@
 
   // ---------- language ----------
   let LANG = LS.get('aal.lang', 'all');
+  // The student's textbook version (medium): 'bn' = Bangla version, 'en' = English version.
+  // It decides the main language: Bangla version shows Bangla → English → Arabic; English version shows English → Bangla → Arabic.
+  let MEDIUM = LS.get('aal.medium', 'bn');
+  window.aalMedium = () => MEDIUM;
   window.aalLang = () => LANG;
   const DIG = { bn: '০১২৩৪৫৬৭৮৯', ar: '٠١٢٣٤٥٦٧٨٩' };
   const digits = (s, lang) => DIG[lang] ? String(s).replace(/[0-9]/g, d => DIG[lang][d]) : String(s);
@@ -25,10 +29,14 @@
     if (t == null) return '';
     if (typeof t === 'string') t = { bn: t };
     const sep = inline ? '<span class="sep" aria-hidden="true"> · </span>' : '';
-    let h = `<span class="t-bn">${fmt(t.bn, 'bn')}</span>`;
     const pr = (fn, s, cls) => { const v = window[fn] ? window[fn](s) : ''; return v ? `<span class="t-pr ${cls}" lang="bn">(${esc(v)})</span>` : ''; };
-    if ((LANG === 'en' || LANG === 'all') && t.en) h += `${sep}<span class="t-en" lang="en">${fmt(t.en, 'en')}</span>${pr('pronEn', t.en, 'pr-en')}`;
-    if (LANG === 'all' && t.ar) h += `${sep}<bdi class="t-ar" lang="ar" dir="rtl">${fmt(t.ar, 'ar')}</bdi>${pr('pronAr', t.ar, 'pr-ar')}`;
+    const bnS = `<span class="t-bn">${fmt(t.bn, 'bn')}</span>`;
+    const enS = t.en ? `<span class="t-en" lang="en">${fmt(t.en, 'en')}</span>${MEDIUM === 'en' ? '' : pr('pronEn', t.en, 'pr-en')}` : '';
+    const arS = t.ar ? `<bdi class="t-ar" lang="ar" dir="rtl">${fmt(t.ar, 'ar')}</bdi>${pr('pronAr', t.ar, 'pr-ar')}` : '';
+    // LANG: 'bn' = main language only, 'en' = main + second language, 'all' = all three
+    const order = MEDIUM === 'en' && enS ? [enS, bnS, arS] : [bnS, enS, arS];
+    const keep = LANG === 'bn' ? 1 : LANG === 'en' ? 2 : 3;
+    let h = order.slice(0, keep).filter(Boolean).join(sep);
     return `<span class="tri${inline ? ' inl' : ''}">${h}</span>`;
   };
   const bn = n => digits(n, 'bn');
@@ -136,12 +144,18 @@
   }
   window.addEventListener('popstate', e => { idx = e.state && typeof e.state.i === 'number' ? e.state.i : 0; render(); });
   document.addEventListener('click', e => {
+    const m = e.target.closest('[data-med]'); if (m) { setMedium(m.dataset.med); return; }
     const a = e.target.closest('a[href^="#/"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); go(a.getAttribute('href').slice(1));
   });
   $('nav-back').addEventListener('click', () => { if (idx > 0) history.back(); else go('/', true); });
   $('nav-fwd').addEventListener('click', () => { if (idx < maxIdx) history.forward(); });
+  const langLabels = () => { const o = $('lang-sel').options; const en = MEDIUM === 'en';
+    o[0].textContent = en ? 'English' : 'বাংলা'; o[1].textContent = en ? 'English + বাংলা' : 'বাংলা + English'; o[2].textContent = en ? 'English + বাংলা + العربية' : 'বাংলা + English + العربية';
+    document.body.classList.toggle('med-en', en); };
+  const setMedium = m => { MEDIUM = m === 'en' ? 'en' : 'bn'; LS.set('aal.medium', MEDIUM); langLabels(); render(true); };
+  langLabels();
   $('lang-sel').value = LANG;
   $('lang-sel').addEventListener('change', e => { LANG = e.target.value; LS.set('aal.lang', LANG); render(true); });
   $('user-chip').addEventListener('click', () => go('/account'));
@@ -489,12 +503,16 @@
     if (C.id === 6) NEXT = { href: '/c/6/math', label: 'গণিত' };
   }
 
-  const bookButtons = s => `<div class="books-wrap">
-      <h3 class="books-h">📚 এসো পাঠ্যবই পড়ি</h3>
-      <div class="books">
-      <a class="btn btn-solid" href="${bookUrl(s.bv)}" target="_blank" rel="noopener">📘 বাংলা ভার্সন</a>
-      ${s.ev !== s.bv ? `<a class="btn btn-solid" href="${bookUrl(s.ev)}" target="_blank" rel="noopener">📗 ইংরেজি ভার্সন <span lang="en">(English version)</span></a>` : ''}
-    </div></div><p class="muted" style="font-size:.9rem;margin-top:.5rem">${L(T('বইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল কপি, NCTB-র ওয়েবসাইট থেকে খুলবে। ২০২৬ শিক্ষাবর্ষ।', 'The book is the official copy from the National Curriculum and Textbook Board (NCTB) and opens from NCTB\'s link. 2026 academic year.', 'الكتاب هو النسخة الرسمية من المجلس الوطني للمناهج والكتب المدرسية (NCTB) ويُفتح من رابطه. العام الدراسي 2026.'))}</p>`;
+  const bookButtons = s => { const hasEn = s.ev && s.ev !== s.bv, med = hasEn ? MEDIUM : 'bn';
+    return `<div class="books-wrap">
+      <h3 class="books-h">📚 এসো পাঠ্যবই পড়ি <span lang="en" class="muted" style="font-size:.85rem">· Let's read the textbook</span></h3>
+      ${hasEn ? `<p class="muted" style="margin:.1rem 0 .5rem">তোমার পাঠ্যবই কোন ভার্সনের? <span lang="en">· Which version is your textbook?</span></p>
+      <div class="books med-pick" role="radiogroup">
+        <button type="button" class="btn ${med === 'bn' ? 'btn-solid' : 'btn-quiet'}" role="radio" aria-checked="${med === 'bn'}" data-med="bn">📘 বাংলা ভার্সন${med === 'bn' ? ' ✓' : ''}</button>
+        <button type="button" class="btn ${med === 'en' ? 'btn-solid' : 'btn-quiet'}" role="radio" aria-checked="${med === 'en'}" data-med="en" lang="en">📗 English version${med === 'en' ? ' ✓' : ''}</button>
+      </div>` : ''}
+      <p style="margin-top:.7rem"><a class="btn btn-solid btn-lg" href="${bookUrl(med === 'en' ? s.ev : s.bv)}" target="_blank" rel="noopener">${med === 'en' ? '📖 <span lang="en">Open the textbook (English version)</span>' : '📖 পাঠ্যবই খোলো (বাংলা ভার্সন)'}</a></p>
+    </div><p class="muted" style="font-size:.9rem;margin-top:.5rem">${L(T('বইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল কপি, NCTB-র ওয়েবসাইট থেকে খুলবে। ২০২৬ শিক্ষাবর্ষ। ভার্সন বদলালে পুরো সাইটের ভাষার ক্রমও বদলাবে।', 'The book is the official copy from the National Curriculum and Textbook Board (NCTB) and opens from NCTB\'s link. 2026 academic year. Changing the version also changes the order of languages across the site.', 'الكتاب هو النسخة الرسمية من المجلس الوطني للمناهج والكتب المدرسية (NCTB) ويُفتح من رابطه. العام الدراسي 2026.'))}</p>`; };
   function pageSubject(cls, sid) {
     const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
     const s = C.subjects.find(x => x.id === sid);
@@ -591,9 +609,11 @@
   const SPLIT = { '6-science': 14 };
   const chPdf = (n, lang) => SPLIT[K] && n <= SPLIT[K] ? `/books/${K}/${lang}/ch${String(n).padStart(2, '0')}.pdf` : null;
   const bookLinks = n => {
-    const b = chPdf(n, 'bn');
-    if (!b) return `<a href="${bookUrl(SUBJ().bv)}" target="_blank" rel="noopener">📘 বই খোলো</a> ${pageNote(n)}`;
-    return `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি বইয়ে পড়ো (বাংলা ভার্সন)</a> <a href="${chPdf(n, 'en')}" target="_blank" rel="noopener" lang="en">📗 English version</a> ${pageNote(n)}`;
+    const en = MEDIUM === 'en' && SUBJ().ev && SUBJ().ev !== SUBJ().bv;
+    const b = chPdf(n, en ? 'en' : 'bn');
+    if (!b) return `<a href="${bookUrl(en ? SUBJ().ev : SUBJ().bv)}" target="_blank" rel="noopener">${en ? '📗 <span lang="en">Open the textbook (English version)</span>' : '📘 বই খোলো (বাংলা ভার্সন)'}</a> ${en ? '' : pageNote(n)}`;
+    return en ? `<a href="${b}" target="_blank" rel="noopener" lang="en">📗 Read this chapter in the textbook (English version)</a>`
+      : `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি বইয়ে পড়ো (বাংলা ভার্সন)</a> ${pageNote(n)}`;
   };
   function pageConcept(n, k) {
     const c = ch(n); if (!c) return pageChapters();
@@ -614,7 +634,7 @@
     const check = `<div class="bookcheck${read ? ' done' : ''}"><label><input type="checkbox" id="bookread"${read ? ' checked disabled' : ''}> <span>📖 ${L(T('আমি মূল পাঠ্যবইয়ের এই অধ্যায়টি পড়েছি', 'I have read this chapter in the textbook', 'قرأتُ هذا الفصل في الكتاب المدرسي'), true)}</span></label>
       ${bookLinks(n)}</div>`;
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'শিখি')}
-      <div class="tabs" role="list">${c.concepts.map((x, i) => `<a class="tab" role="listitem" href="#${B}/${n}/learn/${i + 1}" aria-current="${i + 1 === k}">${bn(i + 1)}. ${esc(x.title.bn)}</a>`).join('')}</div>
+      <div class="tabs" role="list">${c.concepts.map((x, i) => `<a class="tab" role="listitem" href="#${B}/${n}/learn/${i + 1}" aria-current="${i + 1 === k}">${MEDIUM === 'en' ? i + 1 : bn(i + 1)}. ${esc((MEDIUM === 'en' && x.title.en) || x.title.bn)}</a>`).join('')}</div>
       <h1 class="pt" style="margin-top:1rem">${L(cp.title)}</h1>
       ${check}
       ${way('story', `<div class="card">${highlight(L(cp.story), keys)}</div>${summary}`)}
@@ -1089,7 +1109,7 @@
         const ms = 5200; fill(ms);
         minT = setTimeout(() => { waited = true; advance(); }, ms);
         const cap = sceneData[i];
-        if (SND && SND.on) SND.say(SND.teach(cap, i, ss.length, sceneTitle), () => { talked = true; setTimeout(advance, 700); }, LANG); else talked = true;
+        if (SND && SND.on) SND.say(SND.teach(cap, i, ss.length, sceneTitle), () => { talked = true; setTimeout(advance, 700); }, MEDIUM); else talked = true;
       };
       const stop = () => { playing = false; clearTimeout(timer); clearTimeout(minT); if (SND) SND.hush(); fill(0); playBtn.textContent = '▶ চালাও'; };
       const finish = () => { stop(); if (SND) SND.chime('done'); box.classList.add('fin'); miniConfetti(box.querySelector('.scn-stage')); };
