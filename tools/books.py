@@ -17,7 +17,17 @@ for job_path in sorted(glob.glob('books/jobs/*.json')):
     for lang, fid in job['files'].items():
         src = f'/tmp/{key}-{lang}.pdf'
         if not os.path.exists(src):
-            gdown.download(id=fid, output=src, quiet=False)
+            # Drive's direct download host first; gdown as a fallback
+            os.system(f'curl -sL -o "{src}" "https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"')
+            ok = os.path.exists(src) and open(src, 'rb').read(5) == b'%PDF-'
+            if not ok:
+                try:
+                    gdown.download(id=fid, output=src, quiet=False)
+                except Exception as e:
+                    print('DOWNLOAD FAILED', key, lang, e)
+                    continue
+            if open(src, 'rb').read(5) != b'%PDF-':
+                print('NOT A PDF', key, lang); continue
         rd = PdfReader(src)
         ranges = (job.get('ranges') or {}).get(lang)
         if not ranges:
