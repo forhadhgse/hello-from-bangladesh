@@ -21,14 +21,51 @@
   const ORD = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth' };
   const EN_SYM = { '=': 'equals', '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divided by', '%': 'percent', '°': 'degrees', '²': 'squared', '³': 'cubed', '<': 'is less than', '>': 'is greater than', '⟂': 'is perpendicular to', '∠': 'angle', '→': '', '←': '' };
 
+
+  // ---------- people's names and titles (welcome line etc.) ----------
+  const TITLES = { prof: 'প্রফেসর', dr: 'ড.', md: 'মোঃ', mohd: 'মোঃ', mst: 'মোসাম্মৎ', mr: 'মিস্টার', mrs: 'মিসেস', ms: 'মিস', engr: 'প্রকৌশলী' };
+  const NAMES = { mohammad: 'মোহাম্মদ', mohammed: 'মোহাম্মদ', muhammad: 'মুহাম্মদ', mohamed: 'মোহাম্মদ', md: 'মোঃ', mohd: 'মোঃ',
+    forhad: 'ফরহাদ', farhad: 'ফরহাদ', hossain: 'হোসেন', hussain: 'হোসেন', hosen: 'হোসেন', hossen: 'হোসেন', ahmed: 'আহমেদ', ahmad: 'আহমদ',
+    rahman: 'রহমান', islam: 'ইসলাম', uddin: 'উদ্দিন', abdul: 'আব্দুল', abdullah: 'আব্দুল্লাহ', begum: 'বেগম', akter: 'আক্তার', akhter: 'আখতার', akther: 'আক্তার',
+    khatun: 'খাতুন', chowdhury: 'চৌধুরী', choudhury: 'চৌধুরী', alam: 'আলম', haque: 'হক', hoque: 'হক', huq: 'হক', mia: 'মিয়া', miah: 'মিয়া',
+    sarker: 'সরকার', sarkar: 'সরকার', khan: 'খান', ali: 'আলী', karim: 'করিম', rahim: 'রহিম', hasan: 'হাসান', hassan: 'হাসান', kabir: 'কবির',
+    mahmud: 'মাহমুদ', mahmood: 'মাহমুদ', sultana: 'সুলতানা', nasrin: 'নাসরিন', fatema: 'ফাতেমা', fatima: 'ফাতিমা', ayesha: 'আয়েশা', aysha: 'আয়েশা',
+    das: 'দাস', roy: 'রায়', saha: 'সাহা', ghosh: 'ঘোষ', chakraborty: 'চক্রবর্তী', sheikh: 'শেখ', talukder: 'তালুকদার', bhuiyan: 'ভূঁইয়া',
+    molla: 'মোল্লা', mollah: 'মোল্লা', kumar: 'কুমার', chandra: 'চন্দ্র', sharmin: 'শারমিন', jahan: 'জাহান', nahar: 'নাহার', parvin: 'পারভীন',
+    parveen: 'পারভীন', rashid: 'রশিদ', aziz: 'আজিজ', hamid: 'হামিদ', habib: 'হাবিব', jamal: 'জামাল', kamal: 'কামাল', nurul: 'নুরুল', aminul: 'আমিনুল',
+    shahidul: 'শহিদুল', rafiqul: 'রফিকুল', mizanur: 'মিজানুর', mostafa: 'মোস্তফা', mustafa: 'মোস্তফা', anwar: 'আনোয়ার', mamun: 'মামুন', sumon: 'সুমন',
+    rana: 'রানা', biswas: 'বিশ্বাস', mondal: 'মণ্ডল', pramanik: 'প্রামানিক', siddique: 'সিদ্দিক', siddiqui: 'সিদ্দিকী', rubel: 'রুবেল', tania: 'তানিয়া' };
+  // a rough reading of a romanised Bangla name, used when a word is in no table
+  function nameTr(w) {
+    const DI = { sh: 'শ', ch: 'চ', kh: 'খ', gh: 'ঘ', th: 'থ', dh: 'ধ', ph: 'ফ', bh: 'ভ', jh: 'ঝ' };
+    const C = { b: 'ব', c: 'ক', d: 'দ', f: 'ফ', g: 'গ', h: 'হ', j: 'জ', k: 'ক', l: 'ল', m: 'ম', n: 'ন', p: 'প', q: 'ক', r: 'র', s: 'স', t: 'ত', v: 'ভ', x: 'ক্স', z: 'জ' };
+    const IV = { a: 'আ', e: 'এ', i: 'ই', o: 'ও', u: 'উ' }, MV = { a: 'া', e: 'ে', i: 'ি', o: '', u: 'ু' };
+    let out = '', i = 0, afterC = false;
+    while (i < w.length) {
+      const two = w.slice(i, i + 2), c = w[i], end = i === w.length - 1;
+      if (two === 'ee' || two === 'ii') { out += afterC ? 'ি' : 'ই'; i += 2; afterC = false; continue; }
+      if (two === 'oo' || two === 'ou') { out += afterC ? 'ু' : 'উ'; i += 2; afterC = false; continue; }
+      if (two === 'ai' || two === 'ay') { out += afterC ? 'াই' : 'আই'; i += 2; afterC = false; continue; }
+      if (DI[two]) { out += DI[two]; i += 2; afterC = true; continue; }
+      if ('aeiou'.includes(c)) { out += afterC ? (c === 'o' && end ? 'ো' : MV[c]) : IV[c]; i++; afterC = false; continue; }
+      if (c === 'y') { if (end) { out += afterC ? 'ি' : 'ই'; afterC = false; } else { out += out ? 'য়' : 'ইয়'; afterC = true; } i++; continue; }
+      if (c === 'w') { out += 'ও'; i++; afterC = false; continue; }
+      if (C[c]) { if (c === w[i + 1]) { out += C[c] + '্' + C[c]; i += 2; afterC = true; continue; } out += C[c]; i++; afterC = true; continue; }
+      i++;
+    }
+    return out || w;
+  }
+
   function enWord(w) {
     const lw = w.toLowerCase();
     if (w.length >= 2 && w.length <= 3 && /^[A-Z]+$/.test(w)) return lw.split('').map(c => LETTER[c]).join('-');
+    if (NAMES[lw] && /^[A-Z]/.test(w)) return NAMES[lw];
     if (EN[lw]) return EN[lw];
     if (lw.endsWith("'s") && EN[lw.slice(0, -2)]) return EN[lw.slice(0, -2)] + 'স';
     if (w.length <= 3 && /^[A-Z]+$/.test(w) && w !== 'I') return w.toLowerCase().split('').map(c => LETTER[c]).join('-');
     if (lw.length === 1) return LETTER[lw] || lw;
-    return lw.split('').map(c => LETTER[c] || '').join('-');
+    if (NAMES[lw]) return NAMES[lw];
+    return nameTr(lw);
   }
   window.pronEn = text => {
     let s = String(text).replace(/\*\*/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, ' $1 over $2 ');
@@ -40,6 +77,7 @@
       if (m[3]) { out.push(enNum(m[3]).split(' ').map(enWord).join(' ')); prevNum = true; continue; }
       if (m[4]) {
         const w = m[4];
+        if (TITLES[w.toLowerCase()] && /^[A-Z]/.test(w) && s[re.lastIndex] === '.') { out.push(TITLES[w.toLowerCase()]); re.lastIndex++; prevNum = false; continue; }
         // algebra: a single letter right after a number (5x) or a lone variable reads as its letter name
         if (w.length === 1 && (prevNum || /[xyzmnkb]/.test(w))) out.push(LETTER[w.toLowerCase()]);
         else if (/^[a-z]$/.test(w) && w !== 'a') out.push(LETTER[w]);
