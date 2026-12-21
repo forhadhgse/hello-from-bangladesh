@@ -613,7 +613,7 @@
     const b = chPdf(n, en ? 'en' : 'bn');
     if (!b) return `<a href="${bookUrl(en ? SUBJ().ev : SUBJ().bv)}" target="_blank" rel="noopener">${en ? '📗 <span lang="en">Open the textbook (English version)</span>' : '📘 বই খোলো (বাংলা ভার্সন)'}</a> ${en ? '' : pageNote(n)}`;
     return en ? `<a href="${b}" target="_blank" rel="noopener" lang="en">📗 Read this chapter in the textbook (English version)</a>`
-      : `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি বইয়ে পড়ো (বাংলা ভার্সন)</a> ${pageNote(n)}`;
+      : `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি পাঠ্যবইয়ে পড়ো (বাংলা ভার্সন)</a> ${pageNote(n)}`;
   };
   function pageConcept(n, k) {
     const c = ch(n); if (!c) return pageChapters();
@@ -631,8 +631,12 @@
       <ol class="sum-list">${pts.map(x => `<li>${x.h && !/^[\d\s+×=:−\-]+$/.test(x.h) ? `<b class="sum-k">${esc(x.h)}</b> ` : ''}${highlight(L(x.t), keys)}</li>`).join('')}</ol>
       <div class="kw-row"><span class="muted">🔑 ${L(T('মূল শব্দ', 'Key words', 'الكلمات المفتاحية'), true)}:</span> ${found.map(k2 => `<span class="kw-chip">${L(T(k2.g[0], k2.g[1], k2.g[2]), true)}</span>`).join('')}</div></div>`;
     const read = !!prog()[bookKey(n)];
-    const check = `<div class="bookcheck${read ? ' done' : ''}"><label><input type="checkbox" id="bookread"${read ? ' checked disabled' : ''}> <span>📖 ${L(T('আমি মূল পাঠ্যবইয়ের এই অধ্যায়টি পড়েছি', 'I have read this chapter in the textbook', 'قرأتُ هذا الفصل في الكتاب المدرسي'), true)}</span></label>
-      ${bookLinks(n)}</div>`;
+    // The tick can be given only after the student has opened this chapter in the textbook.
+    const openKey = `aal.opened.${K}-${n}`, opened = read || !!LS.get(openKey, false);
+    const check = `<div class="bookcheck${read ? ' done' : ''}">
+      <div class="bc-link">${bookLinks(n)}</div>
+      <label class="${opened ? '' : 'locked'}"><input type="checkbox" id="bookread"${read ? ' checked disabled' : opened ? '' : ' disabled'}> <span>📖 ${L(T('আমি মূল পাঠ্যবইয়ের এই অধ্যায়টি পড়েছি', 'I have read this chapter in the textbook', 'قرأتُ هذا الفصل في الكتاب المدرسي'), true)}</span></label>
+      ${opened ? '' : `<small class="muted bc-hint">${L(T('আগে ওপরের লিংক থেকে পাঠ্যবইয়ের অধ্যায়টি খুলে পড়ো, তারপর টিক দিতে পারবে।', 'First open and read the chapter from the link above; then you can tick.', 'افتح الفصل من الرابط أعلاه واقرأه أولًا، ثم ضع العلامة.'), true)}</small>`}</div>`;
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'শিখি')}
       <div class="tabs" role="list">${c.concepts.map((x, i) => `<a class="tab" role="listitem" href="#${B}/${n}/learn/${i + 1}" aria-current="${i + 1 === k}">${MEDIUM === 'en' ? i + 1 : bn(i + 1)}. ${esc((MEDIUM === 'en' && x.title.en) || x.title.bn)}</a>`).join('')}</div>
       <h1 class="pt" style="margin-top:1rem">${L(cp.title)}</h1>
@@ -644,6 +648,9 @@
       ${cp.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(cp.teacher)}</div>` : ''}
     </div>`;
     const cb = $('bookread');
+    app.querySelectorAll('.bc-link a').forEach(a => a.addEventListener('click', () => {
+      LS.set(openKey, true); if (cb && !read) { cb.disabled = false; cb.closest('label').classList.remove('locked'); const h = app.querySelector('.bc-hint'); if (h) h.remove(); }
+    }));
     if (cb && !read) cb.addEventListener('change', () => { if (!cb.checked) return; setStars(bookKey(n), 1); cb.disabled = true; cb.closest('.bookcheck').classList.add('done'); if (window.AalSound) AalSound.chime('done'); });
     NEXT = k < c.concepts.length ? { href: `${B}/${n}/learn/${k + 1}`, label: 'পরের ধারণা' } : { href: `${B}/${n}/ex/1`, label: 'উদাহরণ' };
   }
