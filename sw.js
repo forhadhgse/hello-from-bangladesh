@@ -63,6 +63,17 @@ async function staleWhileRevalidate(req) {
   return hit || net;
 }
 
+// Recorded chapters: players ask for pieces ("Range"). Cut them from the saved copy if there is one, else stream.
+async function audioRange(req) {
+  const c = await caches.open(CACHE);
+  const hit = await c.match(req.url);
+  const m = /bytes=(\d+)-(\d*)/.exec(req.headers.get('range') || '');
+  if (!hit || !m) return fetch(req);
+  const buf = await hit.arrayBuffer(), from = +m[1], to = m[2] ? Math.min(+m[2], buf.byteLength - 1) : buf.byteLength - 1;
+  if (from > to) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${buf.byteLength}` } });
+  return new Response(buf.slice(from, to + 1), { status: 206, headers: { 'Content-Type': 'audio/mp4', 'Accept-Ranges': 'bytes', 'Content-Length': String(to - from + 1), 'Content-Range': `bytes ${from}-${to}/${buf.byteLength}` } });
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -74,6 +85,7 @@ self.addEventListener('fetch', e => {
       if (u.pathname === '/' || u.pathname === '/index.html') return e.respondWith(networkFirst(req, 3500));
       return; // other pages (lab.html) load normally
     }
+    if (u.pathname.startsWith('/audio/') && req.headers.has('range')) return e.respondWith(audioRange(req));
     if (u.searchParams.has('v')) return e.respondWith(cacheFirst(req, true));
     if (u.pathname.startsWith('/books/')) return e.respondWith(cacheFirst(req, false));
     return e.respondWith(staleWhileRevalidate(req));

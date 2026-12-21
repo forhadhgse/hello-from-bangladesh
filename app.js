@@ -788,13 +788,19 @@
       let flat = []; secs.forEach((s, si) => s.lines.forEach((l, li) => flat.push({ si, li, text: l })));
       const saved = LS.get(posKey, null);
       let at = saved && saved.lang === lang && saved.i < flat.length ? saved.i : 0;
+      // a teacher's recording, when this chapter has one that still matches the text line by line
+      const recAll = (window.VOICES || {})[`${K}-${n}-${lang}`], recOk = recAll && recAll.t.length === flat.length ? recAll : null;
+      const rec = recOk && LS.get('aal.listen.src', 'rec') !== 'phone' ? recOk : null;
       app.innerHTML = `<div class="wrap">${chapterCrumbs(n, lang === 'en' ? 'Listen' : 'শুনি')}
         <h1 class="pt">🎧 ${L(T(`অধ্যায়টি শোনো`, `Listen to the chapter`, `استمع إلى الفصل`))}</h1>
         <p class="muted">${esc(c.title[lang] || c.title.bn)}</p>
         ${hasEn ? `<div class="books med-pick lis-lang" role="radiogroup" aria-label="ভাষা">
           <button type="button" class="btn ${lang === 'bn' ? 'btn-solid' : 'btn-quiet'}" data-ll="bn" role="radio" aria-checked="${lang === 'bn'}">বাংলায় শোনো</button>
           <button type="button" class="btn ${lang === 'en' ? 'btn-solid' : 'btn-quiet'}" data-ll="en" role="radio" aria-checked="${lang === 'en'}" lang="en">Listen in English</button></div>` : ''}
-        ${!window.speechSynthesis ? `<div class="card lis-warn"><p>এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome দিয়ে খোলো।</p></div>`
+        ${recOk ? `<div class="books med-pick lis-lang" role="radiogroup" aria-label="কার কণ্ঠে শুনবে">
+          <button type="button" class="btn ${rec ? 'btn-solid' : 'btn-quiet'}" data-src="rec" role="radio" aria-checked="${!!rec}">👨‍🏫 শিক্ষকের কণ্ঠ (${bn(recOk.mb)} MB)</button>
+          <button type="button" class="btn ${rec ? 'btn-quiet' : 'btn-solid'}" data-src="phone" role="radio" aria-checked="${!rec}">📱 ফোনের কণ্ঠ (ডেটা লাগে না)</button></div>` : ''}
+        ${rec ? '' : !window.speechSynthesis ? `<div class="card lis-warn"><p>এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome দিয়ে খোলো।</p></div>`
           : !voice ? `<div class="card lis-warn"><p><b>${lang === 'bn' ? 'এই ফোনে বাংলা কণ্ঠ এখনো নামানো নেই।' : 'This phone has no English voice yet.'}</b></p>
             <p style="margin-top:.4rem">একবার নামিয়ে নিলে ইন্টারনেট ছাড়াই শোনা যাবে। Android ফোনে: <b>Settings → System → Languages &amp; input → Text-to-speech output → Google (Speech Recognition &amp; Synthesis) → ⚙ → Install voice data → ${lang === 'bn' ? 'বাংলা (বাংলাদেশ)' : 'English (United Kingdom)'}</b>। তারপর এই পাতাটি আবার খোলো।</p>
             ${otherVoice ? `<p style="margin-top:.6rem"><button class="btn btn-solid" type="button" data-ll="${other}">${other === 'en' ? 'ততক্ষণ English-এ শোনো' : 'বাংলায় শোনো'}</button></p>` : ''}</div>` : ''}
@@ -811,10 +817,11 @@
           <div class="lis-sp">${lang === 'en' ? 'Speed' : 'গতি'}: ${speeds.map(v => `<button type="button" class="chip-b${v === speed ? ' on' : ''}" data-sp="${v}">${lang === 'en' ? v + '×' : bn(v) + '×'}</button>`).join('')}</div>
         </div>
         <div class="lis-text" id="lis-text">${secs.map((s, si) => `<section class="lis-sec" id="ls-${si}"><h2 class="lis-h"><button type="button" data-go="${si}">▶</button> ${shown(s.h)}</h2><p>${s.lines.map((l, li) => `<span class="lis-s" data-i="${flat.findIndex(f => f.si === si && f.li === li)}">${shown(l)}</span>`).join(' ')}</p></section>`).join('')}</div>
-        <p class="muted" style="margin-top:1rem;font-size:.92rem">${lang === 'en' ? 'This audio reads Aalonova\'s lesson for this chapter, written to follow the NCTB textbook. Read the textbook chapter too.' : 'এই অডিওতে পাঠ্যবইয়ের অধ্যায় অনুসরণ করে লেখা Aalonova-র পাঠটি পড়ে শোনানো হয়। পাঠ্যবইয়ের অধ্যায়টিও পড়ো বা কাউকে পড়ে শোনাতে বলো।'}</p>
+        <p class="muted" style="margin-top:1rem;font-size:.92rem">${lang === 'en' ? 'This audio reads Aalonova\'s lesson for this chapter, written to follow the NCTB textbook. Read the textbook chapter too.' : (rec ? 'এই অধ্যায়টি পড়ে শুনিয়েছেন একজন শিক্ষক। ' : '') + 'এই অডিওতে পাঠ্যবইয়ের অধ্যায় অনুসরণ করে লেখা Aalonova-র পাঠটি পড়ে শোনানো হয়। পাঠ্যবইয়ের অধ্যায়টিও পড়ো বা কাউকে পড়ে শোনাতে বলো।'}</p>
       </div>`;
       app.querySelectorAll('[data-ll]').forEach(b => b.addEventListener('click', () => { stopListen(); lang = b.dataset.ll; draw(); }));
-      if (!window.speechSynthesis || !voice) { app.querySelectorAll('.lis-player button').forEach(b => { b.disabled = true; }); return; }
+      app.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => { stopListen(); LS.set('aal.listen.src', b.dataset.src); draw(); }));
+      if (!rec && (!window.speechSynthesis || !voice)) { app.querySelectorAll('.lis-player button').forEach(b => { b.disabled = true; }); return; }
       let playing = false, gen = 0, lock = null;
       const spans = [...app.querySelectorAll('.lis-s')];
       const mark = () => {
@@ -827,15 +834,37 @@
       };
       const setBtn = () => { const b = $('lis-play'); b.textContent = playing ? '⏸' : '▶'; b.setAttribute('aria-label', playing ? 'থামাও' : 'চালাও'); };
       const wake = async on => { try { if (on && navigator.wakeLock && !lock) lock = await navigator.wakeLock.request('screen'); if (!on && lock) { lock.release(); lock = null; } } catch (e) {} };
+      const finish = () => {
+        playing = false; setBtn(); wake(false); at = flat.length - 1; mark();
+        SND.chime('done'); if (me() && me().role !== 'teacher') setStars(`${K}-${n}-listen`, 1);
+        LS.set(posKey, { lang, i: 0 });
+      };
+      // recorded voice: one audio file, streamed; the line being read is found from its start time
+      let au = null;
+      const audio = () => {
+        if (au) return au;
+        au = new Audio(); au.preload = 'none'; au.src = rec.src;
+        au.addEventListener('timeupdate', () => {
+          if (!playing || au.seeking) return;
+          let i = 0; while (i + 1 < rec.t.length && rec.t[i + 1] <= au.currentTime + 0.05) i++;
+          if (i !== at) { at = i; mark(); }
+        });
+        au.addEventListener('waiting', () => { if (playing) $('lis-now').textContent = 'অডিও লোড হচ্ছে…'; });
+        au.addEventListener('playing', () => mark());
+        au.addEventListener('pause', () => { if (playing && !au.ended) { playing = false; setBtn(); wake(false); mark(); } });
+        au.addEventListener('ended', () => { finish(); at = 0; fetch(rec.src).catch(() => {}); });   // the fetch keeps a copy for listening offline
+        au.addEventListener('error', () => { if (!playing) return; playing = false; setBtn(); wake(false); au = null; $('lis-now').textContent = 'অডিও আসছে না। ইন্টারনেট দেখে আবার ▶ চাপো, অথবা "ফোনের কণ্ঠ" বেছে নাও।'; });
+        return au;
+      };
+      const recAt = () => {
+        const x = audio(); mark(); x.currentTime = rec.t[at]; x.defaultPlaybackRate = x.playbackRate = speed;
+        const p = x.play(); if (p && p.catch) p.catch(() => {});
+      };
       const speakAt = () => {
+        if (rec) return recAt();
         const my = ++gen;
         speechSynthesis.cancel();
-        if (at >= flat.length) {
-          playing = false; setBtn(); wake(false); at = flat.length - 1; mark();
-          SND.chime('done'); if (me() && me().role !== 'teacher') setStars(`${K}-${n}-listen`, 1);
-          LS.set(posKey, { lang, i: 0 });
-          return;
-        }
+        if (at >= flat.length) return finish();
         mark();
         const u = new SpeechSynthesisUtterance(speakable(flat[at].text, lang));
         try { u.voice = voice; } catch (e) {} u.lang = voice.lang; u.rate = (lang === 'en' ? 0.92 : 0.9) * speed; u.pitch = 0.9;
@@ -844,7 +873,8 @@
         speechSynthesis.speak(u);
       };
       const play = () => { playing = true; setBtn(); wake(true); speakAt(); };
-      const pause = () => { playing = false; gen++; speechSynthesis.cancel(); setBtn(); wake(false); mark(); };
+      const hush = () => { gen++; if (au) au.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); };
+      const pause = () => { playing = false; hush(); setBtn(); wake(false); mark(); };
       const jump = i => { at = Math.max(0, Math.min(flat.length - 1, i)); if (playing) speakAt(); else mark(); };
       const secStart = si => flat.findIndex(f => f.si === si);
       $('lis-play').addEventListener('click', () => (playing ? pause() : play()));
@@ -857,9 +887,9 @@
       app.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
         speed = +b.dataset.sp; LS.set('aal.listen.speed', speed);
         app.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b));
-        if (playing) speakAt();
+        if (playing) { if (rec) audio().playbackRate = speed; else speakAt(); }
       }));
-      LISTEN = { stop: () => { playing = false; gen++; speechSynthesis.cancel(); wake(false); } };
+      LISTEN = { stop: () => { playing = false; hush(); if (au) { au.removeAttribute('src'); au = null; } wake(false); } };
       mark();
     };
     draw();

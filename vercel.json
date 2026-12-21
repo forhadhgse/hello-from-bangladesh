@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "/(data|pron)/(.*)",
+      "source": "/(data|pron|audio)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

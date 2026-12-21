@@ -30,3 +30,8 @@ Accounts and progress are stored in the browser on each device (localStorage); t
   - `quiz`: multiple-choice items; `lvl` is the Bloom level and `out` the index of the chapter learning outcome it checks.
 - Routes: `#/c/6/math/:n/bloom`, `#/c/6/math/:n/quiz`, `#/c/6/math/test` (24 questions, 3 per chapter, spread across Bloom levels), `#/c/6/math/results`.
 - Results are reported by Bloom level and by learning outcome, saved on the device and synced through `POST /api/quiz` (table `quiz_attempts`).
+
+## Recorded narration
+
+- `audio/<class-subject>/<lang>/chNN.m4a` – chapters read by a teacher (AAC, 32 kbps mono, about 0.25 MB a minute). `data/voices.js` lists them with the start time of each line. Chapters without a recording use the phone's own voice.
+- After changing a lesson's lines, re-time or re-record its audio.
