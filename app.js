@@ -599,7 +599,7 @@
     const enW = [...new Set(keys.flatMap(k => k.en))].sort((a, b) => b.length - a.length).map(reEsc);
     if (!bnW.length && !enW.length) return html;
     const parts = [];
-    if (bnW.length) parts.push(`(?<![\\u0980-\\u09FF])(?:${bnW.join('|')})`);
+    if (bnW.length) parts.push(`(?<![\\u0980-\\u09FF])(?:${bnW.join('|')})[\\u0980-\\u09FF\\u200C\\u200D]*`);   // the whole word, so suffixes like -এর stay joined
     if (enW.length) parts.push(`\\b(?:${enW.join('|')})(?:s|es)?\\b`);
     const re = new RegExp(parts.join('|'), 'giu');
     return html.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(re, m => `<mark class="kw">${m}</mark>`)).join('');
