@@ -135,7 +135,11 @@
   .b-live { background: var(--green); color: var(--white); }
   .b-lab { background: var(--blue-soft); color: var(--blue); }
   .b-soon { background: var(--grid); color: var(--muted); }
-  .books { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .books-wrap { border: 2px solid var(--line); border-radius: 16px; padding: .8rem 1rem; background: var(--white); }
+  .books-h { font-family: var(--display); font-size: 1.1rem; margin: 0 0 .6rem; }
+  .books { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .6rem; }
+  @media (max-width: 480px) { .books .btn span[lang="en"] { display: none; } .books .btn { padding-left: .5rem; padding-right: .5rem; } }
+  .books .btn { justify-content: center; text-align: center; }
 
   /* Chapters */
   .ch-list { display: grid; gap: .8rem; margin-top: 1rem; }

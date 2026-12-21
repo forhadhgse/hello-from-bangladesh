@@ -488,10 +488,12 @@
     if (C.id === 6) NEXT = { href: '/c/6/math', label: 'গণিত' };
   }
 
-  const bookButtons = s => `<div class="books">
-      <a class="btn btn-solid" href="${bookUrl(s.bv)}" target="_blank" rel="noopener">📘 পাঠ্যবই পড়ো (বাংলা ভার্সন)</a>
-      ${s.ev !== s.bv ? `<a class="btn" href="${bookUrl(s.ev)}" target="_blank" rel="noopener" lang="en">📘 English version</a>` : ''}
-    </div><p class="muted" style="font-size:.9rem;margin-top:.5rem">${L(T('বইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল কপি, NCTB-র ওয়েবসাইট থেকে খুলবে। ২০২৬ শিক্ষাবর্ষ।', 'The book is the official copy from the National Curriculum and Textbook Board (NCTB) and opens from NCTB\'s link. 2026 academic year.', 'الكتاب هو النسخة الرسمية من المجلس الوطني للمناهج والكتب المدرسية (NCTB) ويُفتح من رابطه. العام الدراسي 2026.'))}</p>`;
+  const bookButtons = s => `<div class="books-wrap">
+      <h3 class="books-h">📚 এসো পাঠ্যবই পড়ি</h3>
+      <div class="books">
+      <a class="btn btn-solid" href="${bookUrl(s.bv)}" target="_blank" rel="noopener">📘 বাংলা ভার্সন</a>
+      ${s.ev !== s.bv ? `<a class="btn btn-solid" href="${bookUrl(s.ev)}" target="_blank" rel="noopener">📗 ইংরেজি ভার্সন <span lang="en">(English version)</span></a>` : ''}
+    </div></div><p class="muted" style="font-size:.9rem;margin-top:.5rem">${L(T('বইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল কপি, NCTB-র ওয়েবসাইট থেকে খুলবে। ২০২৬ শিক্ষাবর্ষ।', 'The book is the official copy from the National Curriculum and Textbook Board (NCTB) and opens from NCTB\'s link. 2026 academic year.', 'الكتاب هو النسخة الرسمية من المجلس الوطني للمناهج والكتب المدرسية (NCTB) ويُفتح من رابطه. العام الدراسي 2026.'))}</p>`;
   function pageSubject(cls, sid) {
     const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
     const s = C.subjects.find(x => x.id === sid);
