@@ -15,6 +15,42 @@
   // It decides the main language: Bangla version shows Bangla → English → Arabic; English version shows English → Bangla → Arabic.
   let MEDIUM = LS.get('aal.medium', 'bn');
   window.aalMedium = () => MEDIUM;
+
+  // ---------- on-site text editing (admins) ----------
+  // Every text is a {bn, en, ar} object. Its key is a hash of its ORIGINAL words, so an edit saved on the server
+  // finds the same text again on every device. Edits are applied to the course data when the site loads.
+  let EDITING = false, EDITS = {};
+  const KEYMAP = {};                         // key -> list of text objects shown with that key
+  const hashTxt = t => {
+    const s = `${t.bn || ''}\u0001${t.en || ''}\u0001${t.ar || ''}`;
+    let a = 2166136261, b = 5381;
+    for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = (Math.imul(b, 33) ^ c) | 0; }
+    return 'e' + (a >>> 0).toString(36) + (b >>> 0).toString(36);
+  };
+  const isTxt = o => o && typeof o === 'object' && typeof o.bn === 'string' && ('en' in o) && !Array.isArray(o);
+  function markTxt(o) {
+    if (!o.__k) {
+      Object.defineProperty(o, '__o', { value: { bn: o.bn, en: o.en, ar: o.ar }, enumerable: false });
+      Object.defineProperty(o, '__k', { value: hashTxt(o), enumerable: false });
+    }
+    const e = EDITS[o.__k];
+    const src = e || o.__o;
+    o.bn = src.bn || ''; o.en = src.en || ''; if (src.ar != null || o.__o.ar != null) o.ar = src.ar || '';
+    return o;
+  }
+  const regKey = t => { if (!isTxt(t)) return ''; if (!t.__k) markTxt(t); (KEYMAP[t.__k] = KEYMAP[t.__k] || new Set()).add(t); return t.__k; };
+  function applyEdits() {
+    const seen = new Set();
+    const walk = o => {
+      if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o);
+      if (isTxt(o)) { markTxt(o); (KEYMAP[o.__k] = KEYMAP[o.__k] || new Set()).add(o); return; }
+      (Array.isArray(o) ? o : Object.values(o)).forEach(walk);
+    };
+    [window.CHAPTERS, window.ASSESS, window.SUBJECTS, window.CLASSES].forEach(walk);
+  }
+  { const T0 = window.T; window.T = (bn, en, ar) => markTxt(T0(bn, en, ar)); }
+  EDITS = LS.get('aal.edits', {}) || {};
+  applyEdits();
   window.aalLang = () => LANG;
   const DIG = { bn: '০১২৩৪৫৬৭৮৯', ar: '٠١٢٣٤٥٦٧٨٩' };
   const digits = (s, lang) => DIG[lang] ? String(s).replace(/[0-9]/g, d => DIG[lang][d]) : String(s);
@@ -37,7 +73,7 @@
     const order = MEDIUM === 'en' && enS ? [enS, bnS, arS] : [bnS, enS, arS];
     const keep = LANG === 'bn' ? 1 : LANG === 'en' ? 2 : 3;
     let h = order.slice(0, keep).filter(Boolean).join(sep);
-    return `<span class="tri${inline ? ' inl' : ''}">${h}</span>`;
+    return `<span class="tri${inline ? ' inl' : ''}"${EDITING ? ` data-ek="${regKey(t)}"` : ''}>${h}</span>`;
   };
   const bn = n => digits(n, 'bn');
   // Starting page of each chapter in the NCTB 2026 Class 6 Mathematics book (Bangla version); PDF page = book page + 5
@@ -172,6 +208,7 @@
     if (u) { chip.hidden = false; chip.textContent = (u.role === 'teacher' ? '👩‍🏫 ' : '🧒 ') + u.name; } else chip.hidden = true;
     document.body.classList.toggle('role-teacher', !!u && u.role === 'teacher');
     $('nav-home').setAttribute('href', u ? '#/home' : '#/');
+    edBtn();
   }
   const path = () => (location.hash || '#/').slice(1) || '/';
 
@@ -1169,8 +1206,75 @@
     let t = 0; (function f() { cx.clearRect(0, 0, cv.width, cv.height); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; cx.fillStyle = p.c; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * .6); cx.restore(); }); if (++t < 200) requestAnimationFrame(f); else cx.clearRect(0, 0, cv.width, cv.height); })();
   }
 
+  // ---------- the editor (admins only) ----------
+  async function loadEdits() {
+    const r = await api('edits');
+    if (!r.ok || !r.edits) return;
+    const before = JSON.stringify(EDITS);
+    EDITS = r.edits; LS.set('aal.edits', EDITS);
+    if (JSON.stringify(EDITS) !== before) { applyEdits(); Object.values(KEYMAP).forEach(set => set.forEach(markTxt)); render(true); }
+  }
+  function setEditing(on) {
+    EDITING = !!on && !!(me() && me().admin);
+    document.body.classList.toggle('editing', EDITING);
+    LS.set('aal.editmode', EDITING);
+    edBtn(); render(true);
+  }
+  function edBtn() {
+    let b = $('ed-toggle');
+    const ok = !!(me() && me().admin);
+    if (!ok) { if (b) b.remove(); EDITING = false; document.body.classList.remove('editing'); return; }
+    if (!b) { b = document.createElement('button'); b.id = 'ed-toggle'; b.type = 'button'; b.className = 'ed-toggle'; $('user-chip').before(b); b.addEventListener('click', () => setEditing(!EDITING)); }
+    b.textContent = EDITING ? '✏️ সম্পাদনা চালু · বন্ধ করো' : '✏️ সম্পাদনা';
+    b.setAttribute('aria-pressed', EDITING);
+  }
+  function openEditor(key) {
+    const set = KEYMAP[key]; if (!set || !set.size) return;
+    const t = [...set][0], o = t.__o || t, cur = EDITS[key] || o;
+    let d = $('ed-dlg'); if (d) d.remove();
+    d = document.createElement('dialog'); d.id = 'ed-dlg'; d.className = 'ed-dlg';
+    const box = (lang, label, dir) => `<label class="ed-f"><span>${label}</span><textarea data-l="${lang}" rows="${Math.min(10, Math.max(2, Math.ceil((cur[lang] || '').length / 70)))}" dir="${dir}" lang="${lang}">${esc(cur[lang] || '')}</textarea>
+      ${(o[lang] || '') !== (cur[lang] || '') ? `<small class="muted">মূল লেখা: ${esc(o[lang] || '—')}</small>` : ''}</label>`;
+    d.innerHTML = `<form method="dialog">
+      <h2 class="st" style="margin-top:0">✏️ লেখা সম্পাদনা</h2>
+      <p class="muted" style="font-size:.9rem">এই লেখাটি সাইটের যেখানে যেখানে আছে (${bn(set.size)}টি জায়গায় দেখা গেছে), সবখানে বদলাবে। **গাঢ়** লিখতে দুই পাশে ** দাও।</p>
+      ${box('bn', 'বাংলা', 'ltr')}${box('en', 'English', 'ltr')}${o.ar != null || cur.ar ? box('ar', 'العربية', 'rtl') : ''}
+      <p class="err" id="ed-err"></p>
+      <div class="ed-btns"><button class="btn btn-solid" value="save" id="ed-save">💾 সংরক্ষণ</button>
+      ${EDITS[key] ? '<button class="btn btn-quiet" value="reset" id="ed-reset">↩ মূল লেখায় ফেরাও</button>' : ''}
+      <button class="btn btn-quiet" value="cancel" formnovalidate>বাতিল</button></div></form>`;
+    document.body.appendChild(d);
+    const val = () => { const v = {}; d.querySelectorAll('textarea').forEach(x => { v[x.dataset.l] = x.value.trim(); }); if (!('ar' in v)) v.ar = o.ar || ''; return v; };
+    const done = async (method, body) => {
+      const r = await api('edits', method, body);
+      if (!r.ok) { $('ed-err').textContent = r.status === 403 ? 'এই অ্যাকাউন্টের সম্পাদনার অনুমতি নেই।' : r.error === 'offline' ? 'ইন্টারনেট সংযোগ নেই। আবার চেষ্টা করো।' : 'সংরক্ষণ করা যায়নি, আবার চেষ্টা করো।'; return false; }
+      return true;
+    };
+    d.querySelector('#ed-save').addEventListener('click', async e => {
+      e.preventDefault(); const v = val();
+      if (!v.bn && !v.en) { $('ed-err').textContent = 'লেখা খালি রাখা যাবে না।'; return; }
+      if (!(await done('POST', { key, val: v, orig: o }))) return;
+      EDITS[key] = v; LS.set('aal.edits', EDITS); set.forEach(markTxt); d.close(); d.remove(); render(true);
+    });
+    const rs = d.querySelector('#ed-reset');
+    if (rs) rs.addEventListener('click', async e => {
+      e.preventDefault(); if (!(await done('DELETE', { key }))) return;
+      delete EDITS[key]; LS.set('aal.edits', EDITS); set.forEach(markTxt); d.close(); d.remove(); render(true);
+    });
+    d.addEventListener('close', () => d.remove());
+    d.showModal(); d.querySelector('textarea').focus();
+  }
+  // In edit mode a click on any text opens the editor instead of following links or buttons.
+  document.addEventListener('click', e => {
+    if (!EDITING) return;
+    const el = e.target.closest('[data-ek]'); if (!el || e.target.closest('#ed-dlg, #ed-toggle')) return;
+    e.preventDefault(); e.stopPropagation(); openEditor(el.dataset.ek);
+  }, true);
+
   window.addEventListener('hashchange', () => { if (!history.state || typeof history.state.i !== 'number') { idx += 1; history.replaceState({ i: idx }, '', location.hash); setMax(idx); render(); } });
-  render();
-  refreshMe().then(() => { if (me()) chrome(); });
+  EDITING = !!LS.get('aal.editmode', false) && !!(me() && me().admin); document.body.classList.toggle('editing', EDITING);
+  render(); edBtn();
+  refreshMe().then(() => { if (me()) chrome(); edBtn(); });
+  loadEdits();
   window.addEventListener('online', () => { syncPending(); syncQuiz(); });
 })();

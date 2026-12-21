@@ -43,6 +43,19 @@ function schema() {
       detail JSONB,
       taken_at TIMESTAMPTZ NOT NULL DEFAULT now(),
       PRIMARY KEY (user_id, cid))`;
+    // Text edits made on the site by admins: key = id of the original text, val = the new {bn, en, ar}.
+    await sql`CREATE TABLE IF NOT EXISTS edits (
+      key TEXT PRIMARY KEY,
+      val JSONB NOT NULL,
+      orig JSONB,
+      updated_by TEXT NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    await sql`CREATE TABLE IF NOT EXISTS edit_log (
+      id BIGSERIAL PRIMARY KEY,
+      key TEXT NOT NULL,
+      val JSONB,
+      by_user TEXT NOT NULL,
+      at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   })().catch(e => { ready = null; throw e; });
   return ready;
 }
@@ -118,7 +131,10 @@ async function authUser(req) {
   const rows = await sql`SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ${sha(token)} AND s.expires_at > now()`;
   return rows[0] ? { user: rows[0], tokenHash: sha(token) } : null;
 }
-const publicUser = u => ({ id: 's' + u.id, username: u.username, role: u.role, name: u.name, cls: u.cls, subject: u.subject, school: u.school, loc: u.loc });
+// Who may edit site text: usernames listed here or in the ADMIN_USERS environment variable (comma-separated).
+const ADMINS = [];
+const isAdmin = u => !!u && [...ADMINS, ...String(process.env.ADMIN_USERS || '').split(',')].map(x => x.trim().toLowerCase()).filter(Boolean).includes(String(u.username).toLowerCase());
+const publicUser = u => ({ id: 's' + u.id, username: u.username, role: u.role, admin: isAdmin(u), name: u.name, cls: u.cls, subject: u.subject, school: u.school, loc: u.loc });
 
 function handler(fn) {
   return async (req, res) => {
@@ -128,4 +144,4 @@ function handler(fn) {
   };
 }
 
-module.exports = { sql, send, sha, str, cleanProfile, profileError, saveProgress, loadProgress, saveQuizzes, loadQuizzes, newSession, authUser, publicUser, handler };
+module.exports = { isAdmin, sql, send, sha, str, cleanProfile, profileError, saveProgress, loadProgress, saveQuizzes, loadQuizzes, newSession, authUser, publicUser, handler };

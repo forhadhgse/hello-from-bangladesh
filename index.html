@@ -389,6 +389,18 @@
   .gobar .tri > span, .fr, [style*="text-align:center"], [style*="text-align: center"],
   [style*="text-align:center"] .tri > span, [style*="text-align:center"] .tri > bdi { text-align: center; text-align-last: center; }
   @media (max-width: 640px) { .role-card .tri > span, .role-card .tri > bdi { text-align: left; text-align-last: left; } }
+  /* on-site editing (admins) */
+  .ed-toggle { border: 2px solid #E3A82B; background: #FFF6D6; color: #6B4A00; border-radius: 999px; padding: .35rem .8rem; font-weight: 800; cursor: pointer; margin-right: .4rem; font-family: var(--body); }
+  .ed-toggle[aria-pressed="true"] { background: #E3A82B; color: #fff; }
+  body.editing [data-ek] { outline: 2px dashed rgba(227,168,43,.7); outline-offset: 2px; border-radius: 4px; cursor: text; }
+  body.editing [data-ek]:hover { background: rgba(255,224,138,.35); outline-color: #C88A00; }
+  .ed-dlg { margin: auto; max-height: 90vh; overflow: auto; width: min(760px, 94vw); border: none; border-radius: 18px; padding: 1.2rem 1.3rem; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .ed-dlg::backdrop { background: rgba(0,0,0,.35); }
+  .ed-f { display: block; margin: .6rem 0; }
+  .ed-f > span { display: block; font-weight: 800; margin-bottom: .2rem; }
+  .ed-f textarea { width: 100%; font: inherit; font-size: 1rem; line-height: 1.5; padding: .5rem .6rem; border: 2px solid var(--line); border-radius: 10px; resize: vertical; }
+  .ed-f textarea[dir=rtl] { font-size: 1.1rem; }
+  .ed-btns { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
 </style>
 </head>
 <body class="gridbg">
