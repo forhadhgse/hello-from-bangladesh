@@ -200,6 +200,7 @@
     while ((m = re.exec(s))) {
       if (m[1]) { out.push(arNum(m[1])); prevNum = true; continue; }
       if (m[2]) { const r = arWord(m[2]); if (r) out.push(r); prevNum = false; continue; }
+      if (m[3] && TITLES[m[3].toLowerCase()] && /^[A-Z]/.test(m[3])) { out.push(TITLES[m[3].toLowerCase()]); if (s[re.lastIndex] === '.') re.lastIndex++; prevNum = false; continue; }
       if (m[3]) { const w = m[3]; out.push(w.length <= 3 ? w.toLowerCase().split('').map(c => LETTER[c]).join('-') : (window.pronEn ? window.pronEn(w) : w)); prevNum = /^[a-z]$/.test(w) ? false : prevNum; continue; }
       if (m[4]) { const v = AR_SYM[m[4]]; if (v) out.push(v); prevNum = false; continue; }
       if (m[5]) { out.push('নাকিস'); continue; }
