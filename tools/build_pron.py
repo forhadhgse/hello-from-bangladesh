@@ -20,20 +20,25 @@ en = {}
 for w in words + extra:
     r = en2bn.word(w)
     if r: en[w] = r
+# Bangla Academy rule (প্রমিত বাংলা বানানের নিয়ম): in non-tatsama (foreign) words write ি/উ-কার, never ী/ূ (ই/উ, never ঈ/ঊ).
+# Applied to machine-made English and to Arabic readings. Hand-made entries are Bangla, Sanskrit or Pali
+# names and words written in English letters, so they keep their native Bangla spelling.
+import re as _re
+KEEP_FOREIGN = {'ঈদ', 'আল-ঈদ'}
+def foreign(v):
+    return _re.sub(r'[\u0980-\u09FF-]+', lambda m: m.group(0) if m.group(0) in KEEP_FOREIGN else m.group(0).replace('ী', 'ি').replace('ঈ', 'ই').replace('ূ', 'ু').replace('ঊ', 'উ'), v)
+en = {k: foreign(v) for k, v in en.items()}
 manual = json.load(open('tools/en_manual.json', encoding='utf-8'))
-en.update(manual)
+ARABIC_IN_MANUAL = {'ismi', 'jazilan', 'masrur', 'masrura', 'hazin', 'marid', 'urid', 'tabiban', 'surah', 'surahs', "surah's"}
+en.update({k: (foreign(v) if k in ARABIC_IN_MANUAL else v) for k, v in manual.items()})
 ar = {}
 for ln in open('tools/ar_pron.tsv', encoding='utf-8'):
     ln = ln.rstrip('\n')
     if ln: k, v = ln.split('\t'); ar[k] = v
+ar = {k: foreign(v) for k, v in ar.items()}
+tpl = foreign(tpl)
 out = tpl.replace('__EN__', json.dumps(en, ensure_ascii=False, separators=(',', ':'))).replace('__AR__', json.dumps(ar, ensure_ascii=False, separators=(',', ':')))
 # Bangla spelling rule for foreign words: use ি (hrasva i) instead of ী, and ই instead of ঈ.
 # Established Bangla words are kept as they are.
-import re as _re
-_B = '\u0980-\u09FF'
-def _fix(m):
-    t = m.group(0)
-    return t if t in ('ঈদ', 'ঈশ্বর', 'আল-ঈদ') else t.replace('ী', 'ি').replace('ঈ', 'ই')
-out = _re.sub(f'[{_B}-]+', _fix, out)
 open('pron.js', 'w', encoding='utf-8').write(out)
 print('en', len(en), 'ar', len(ar))
