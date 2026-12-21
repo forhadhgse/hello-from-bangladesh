@@ -506,7 +506,7 @@
   const bookButtons = s => { const hasEn = s.ev && s.ev !== s.bv, med = hasEn ? MEDIUM : 'bn';
     return `<div class="books-wrap">
       <h3 class="books-h">📚 এসো পাঠ্যবই পড়ি <span lang="en" class="muted" style="font-size:.85rem">· Let's read the textbook</span></h3>
-      ${hasEn ? `<p class="muted" style="margin:.1rem 0 .5rem">তোমার পাঠ্যবই কোন ভার্সনের? <span lang="en">· Which version is your textbook?</span></p>
+      ${hasEn ? `<p class="muted" style="margin:.1rem 0 .5rem">ভার্সন নির্বাচন করো <span lang="en">· Choose your version</span></p>
       <div class="books med-pick" role="radiogroup">
         <button type="button" class="btn ${med === 'bn' ? 'btn-solid' : 'btn-quiet'}" role="radio" aria-checked="${med === 'bn'}" data-med="bn">📘 বাংলা ভার্সন${med === 'bn' ? ' ✓' : ''}</button>
         <button type="button" class="btn ${med === 'en' ? 'btn-solid' : 'btn-quiet'}" role="radio" aria-checked="${med === 'en'}" data-med="en" lang="en">📗 English version${med === 'en' ? ' ✓' : ''}</button>
