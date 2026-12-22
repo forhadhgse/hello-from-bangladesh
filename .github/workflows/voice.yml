@@ -1,0 +1,32 @@
+# Sample narrations in a voice modelled on a teacher's recording. Runs when a job in voice/jobs/ changes.
+name: Voice samples
+on:
+  push:
+    paths: ['voice/jobs/**', 'tools/voice.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install models' code
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<4.47" soundfile numpy scipy librosa huggingface_hub sentencepiece
+          pip install -q git+https://github.com/huggingface/parler-tts.git || echo "parler install failed"
+          git clone -q --depth 1 https://github.com/myshell-ai/OpenVoice && pip install -q --no-deps -e OpenVoice
+          pip install -q inflect unidecode eng_to_ipa pypinyin jieba cn2an || true
+          python -c "from huggingface_hub import snapshot_download as d; d('myshell-ai/OpenVoiceV2', allow_patterns=['converter/*'], local_dir='ckpt')"
+      - run: python tools/voice.py
+      - name: Save results
+        run: |
+          git config user.name "aalonova-bot"
+          git config user.email "bot@aalonova.com"
+          git add voice
+          git diff --cached --quiet || (git commit -m "Voice samples: results" && git pull --rebase && git push)
