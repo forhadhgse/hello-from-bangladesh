@@ -1358,19 +1358,30 @@
     const c = ch(n); if (!c) return pageChapters();
     const ex = c.examples[k - 1]; if (!ex) return go(`${B}/${n}/practice`, true);
     WHERE = `অধ্যায় ${bn(n)} · উদাহরণ ${bn(k)}/${bn(c.examples.length)}`;
+    const selfKey = `${K}-${n}-e${k}`, selfDone = !!prog()[selfKey];   // the student solved it alone
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'উদাহরণ')}
       <div class="tabs">${c.examples.map((x, i) => `<a class="tab" href="#${B}/${n}/ex/${i + 1}" aria-current="${i + 1 === k}">উদাহরণ ${bn(i + 1)}</a>`).join('')}</div>
       <div class="card question" style="margin-top:1rem"><b class="muted">${L(T(`উদাহরণ ${k}`, `Example ${k}`, `مثال ${k}`), true)}</b><div style="margin-top:.4rem">${L(ex.q)}</div>${ex.fig ? `<div class="fig">${ex.fig}</div>` : ''}</div>
-      <div class="think">🤔 ${L(T('আগে নিজে খাতায় একটু চেষ্টা করো। তারপর একটা একটা করে ধাপ খোলো।', 'First try it in your notebook. Then open the steps one by one.', 'جرّب أولًا في دفترك. ثم افتح الخطوات واحدة تلو الأخرى.'))}</div>
+      <div class="think">
+        <p><b>🤔 ${L(T('আগে নিজে করো।', 'Try it yourself first.', 'حاوِل بنفسك أولًا.'), true)}</b></p>
+        <label class="self-ok" style="margin-top:.6rem"><input type="checkbox" id="ex-self"${selfDone ? ' checked disabled' : ''}> <span>${L(T('পারলে এখানে চেক দাও।', 'If you could do it, tick here.', 'إن استطعت، ضع علامة هنا.'), true)}</span></label>
+        <p style="margin-top:.5rem">${L(T('আর না পারলে নিচের সমাধান দেখো।', 'If you could not, see the solution below.', 'وإن لم تستطع، فانظر الحل أدناه.'), true)}</p>
+        <p class="self-msg" id="ex-msg"${selfDone ? '' : ' hidden'}>🎉 ${L(T('দারুণ! চাইলে সমাধানের সঙ্গে মিলিয়ে নাও।', 'Well done! You can check your work against the solution.', 'أحسنت! يمكنك مقارنة حلّك بالحل.'), true)}</p>
+      </div>
+      <p style="margin-top:1rem"><button class="btn btn-solid" id="ex-more" type="button">${L(T('সমাধান', 'Solution', 'الحل'), true)}</button></p>
       <div id="ex-steps">${ex.steps.map((s, i) => `<div class="ex-step"><b class="k">ধাপ ${bn(i + 1)}:</b> ${L(s)}</div>`).join('')}
         <div class="ex-step"><b class="k">✅ উত্তর:</b> ${L(ex.ans)}</div></div>
-      <p style="margin-top:1rem"><button class="btn btn-solid" id="ex-more">প্রথম ধাপ দেখাও</button></p>
     </div>`;
-    const steps = [...app.querySelectorAll('.ex-step')]; let shown = 0;
+    const steps = [...app.querySelectorAll('.ex-step')];
     $('ex-more').addEventListener('click', e => {
-      if (shown < steps.length) { steps[shown].classList.add('show'); shown++; }
-      e.target.textContent = shown >= steps.length ? 'সব ধাপ দেখানো হয়েছে ✓' : (shown === steps.length - 1 ? 'উত্তর দেখাও' : 'পরের ধাপ দেখাও');
-      if (shown >= steps.length) e.target.disabled = true;
+      steps.forEach((st, i) => setTimeout(() => st.classList.add('show'), i * 120));
+      e.currentTarget.disabled = true; e.currentTarget.textContent = '✓ ' + e.currentTarget.textContent;
+    });
+    const self = $('ex-self');
+    if (!selfDone) self.addEventListener('change', () => {
+      if (!self.checked) return;
+      if (me() && me().role !== 'teacher') setStars(selfKey, 1);
+      self.disabled = true; $('ex-msg').hidden = false; if (window.AalSound) AalSound.chime('right');
     });
     NEXT = k < c.examples.length ? { href: `${B}/${n}/ex/${k + 1}`, label: 'পরের উদাহরণ' } : { href: `${B}/${n}/practice`, label: 'অনুশীলন' };
   }
