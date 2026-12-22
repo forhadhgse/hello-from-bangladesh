@@ -101,6 +101,9 @@ vtxt = open('data/voices.js', encoding='utf-8').read()
 for meta in sorted(glob.glob('audio/**/*-ai.m4a.json', recursive=True)):
     m = json.load(open(meta)); f = meta[:-5]
     if not os.path.exists(f): continue
+    job = f"voice/azure/{m['key']}.json"   # goes live only once the job file says "approved": true
+    if not (os.path.exists(job) and json.load(open(job, encoding='utf-8')).get('approved')):
+        vtxt = _re.sub(r"^'" + _re.escape(m['key']) + r"-ai':.*\n", '', vtxt, flags=_re.M); continue
     line = f"'{m['key']}-ai': {{ src: '{f}?v={ver(f)}', mb: {m['mb']}, dur: {m['dur']}, t: {json.dumps(m['t'])} }},"
     pat = _re.compile(r"^'" + _re.escape(m['key']) + r"-ai':.*$", _re.M)
     vtxt = pat.sub(lambda _: line, vtxt) if pat.search(vtxt) else vtxt.replace('window.VOICES = {\n', 'window.VOICES = {\n' + line + '\n', 1)
