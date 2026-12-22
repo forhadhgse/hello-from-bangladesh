@@ -1734,7 +1734,7 @@
           <div class="direct">${pr.a.c ? inputFor(pr.a, 'direct') : `<label class="sr" for="direct">উত্তর</label><input class="in" id="direct" autocomplete="off" placeholder="${pr.a.ph || 'উত্তর'}"><button class="btn btn-solid" type="button" id="direct-go">যাচাই</button>`}</div>
           <div class="fb" id="direct-fb" aria-live="polite"></div></div>` : ''}
       </div>
-      <h2 class="st">${L(T('ধাপে ধাপে নিজে করি', 'Let\'s do it ourselves, step by step', 'لنحلّها بأنفسنا خطوة بخطوة'))}</h2>
+      <h2 class="st">${L(T('এসো বুঝতে চেষ্টা করি', 'Let\'s try to understand it', 'تعالَ نحاول أن نفهم'))}</h2>
       <p class="muted">${L(T('প্রতিটি ধাপের উত্তর তুমি লিখবে। আটকে গেলে পাশের "আটকে গেছি" বোতাম চাপো।', 'You write the answer to each step. If you get stuck, press "I\'m stuck" beside it.', 'أنت تكتب إجابة كل خطوة. إذا توقفت، اضغط زر "توقفت" بجانبها.'))}</p>
       <div id="steps">${pr.steps.map((s, i) => `<div class="stepbox ${i === 0 ? 'active' : 'locked'}" id="sb${i}">
           <div class="sh"><span class="k">${bn(i + 1)}</span><span>${L(s.p)}</span></div>
