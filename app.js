@@ -769,6 +769,11 @@
     return secs;
   }
 
+  // for tools/narrate: the exact lines the audiobook shows, with the words a voice should say
+  window.aalScript = (key, n, lang) => {
+    const c = ((window.CHAPTERS || {})[key] || [])[n - 1]; if (!c) return null;
+    return chapterScript(c, n, lang).map(sec => ({ h: sec.h, lines: sec.lines.map(l => ({ text: l, say: speakable(l, lang) })) }));
+  };
   let LISTEN = null;   // the player that is running, so leaving the page stops the voice
   function stopListen() { if (LISTEN) { LISTEN.stop(); LISTEN = null; } }
   function pageListen(n) {
@@ -789,17 +794,24 @@
       const saved = LS.get(posKey, null);
       let at = saved && saved.lang === lang && saved.i < flat.length ? saved.i : 0;
       // a teacher's recording, when this chapter has one that still matches the text line by line
-      const recAll = (window.VOICES || {})[`${K}-${n}-${lang}`], recOk = recAll && recAll.t.length === flat.length ? recAll : null;
-      const rec = recOk && LS.get('aal.listen.src', 'rec') !== 'phone' ? recOk : null;
+      // recorded voices for this chapter: the AI narrators and/or a teacher; each must still match the text line by line
+      const V = window.VOICES || {}, fits = v => v && v.t.length === flat.length ? v : null;
+      const srcs = [
+        { id: 'ai', v: fits(V[`${K}-${n}-${lang}-ai`]), label: '🎙️ AI কণ্ঠ (তানিশা ও ভাস্কর)' },
+        { id: 'rec', v: fits(V[`${K}-${n}-${lang}`]), label: '👨‍🏫 শিক্ষকের কণ্ঠ' },
+      ].filter(x => x.v);
+      const want = LS.get('aal.listen.src', srcs[0] ? srcs[0].id : 'phone');
+      const pick = want === 'phone' ? null : (srcs.find(x => x.id === want) || srcs[0] || null);
+      const recOk = srcs.length ? srcs[0].v : null, rec = pick ? pick.v : null;
       app.innerHTML = `<div class="wrap">${chapterCrumbs(n, lang === 'en' ? 'Listen' : 'শুনি')}
         <h1 class="pt">🎧 ${L(T(`অধ্যায়টি শোনো`, `Listen to the chapter`, `استمع إلى الفصل`))}</h1>
         <p class="muted">${esc(c.title[lang] || c.title.bn)}</p>
         ${hasEn ? `<div class="books med-pick lis-lang" role="radiogroup" aria-label="ভাষা">
           <button type="button" class="btn ${lang === 'bn' ? 'btn-solid' : 'btn-quiet'}" data-ll="bn" role="radio" aria-checked="${lang === 'bn'}">বাংলায় শোনো</button>
           <button type="button" class="btn ${lang === 'en' ? 'btn-solid' : 'btn-quiet'}" data-ll="en" role="radio" aria-checked="${lang === 'en'}" lang="en">Listen in English</button></div>` : ''}
-        ${recOk ? `<div class="books med-pick lis-lang" role="radiogroup" aria-label="কার কণ্ঠে শুনবে">
-          <button type="button" class="btn ${rec ? 'btn-solid' : 'btn-quiet'}" data-src="rec" role="radio" aria-checked="${!!rec}">👨‍🏫 শিক্ষকের কণ্ঠ (${bn(recOk.mb)} MB)</button>
-          <button type="button" class="btn ${rec ? 'btn-quiet' : 'btn-solid'}" data-src="phone" role="radio" aria-checked="${!rec}">📱 ফোনের কণ্ঠ (ডেটা লাগে না)</button></div>` : ''}
+        ${srcs.length ? `<div class="books med-pick lis-lang" role="radiogroup" aria-label="কার কণ্ঠে শুনবে">
+          ${srcs.map(x => `<button type="button" class="btn ${pick && pick.id === x.id ? 'btn-solid' : 'btn-quiet'}" data-src="${x.id}" role="radio" aria-checked="${!!(pick && pick.id === x.id)}">${x.label} (${bn(x.v.mb)} MB)</button>`).join('')}
+          <button type="button" class="btn ${pick ? 'btn-quiet' : 'btn-solid'}" data-src="phone" role="radio" aria-checked="${!pick}">📱 ফোনের কণ্ঠ (ডেটা লাগে না)</button></div>` : ''}
         ${rec ? '' : !window.speechSynthesis ? `<div class="card lis-warn"><p>এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome দিয়ে খোলো।</p></div>`
           : !voice ? `<div class="card lis-warn"><p><b>${lang === 'bn' ? 'এই ফোনে বাংলা কণ্ঠ এখনো নামানো নেই।' : 'This phone has no English voice yet.'}</b></p>
             <p style="margin-top:.4rem">একবার নামিয়ে নিলে ইন্টারনেট ছাড়াই শোনা যাবে। Android ফোনে: <b>Settings → System → Languages &amp; input → Text-to-speech output → Google (Speech Recognition &amp; Synthesis) → ⚙ → Install voice data → ${lang === 'bn' ? 'বাংলা (বাংলাদেশ)' : 'English (United Kingdom)'}</b>। তারপর এই পাতাটি আবার খোলো।</p>
@@ -817,7 +829,7 @@
           <div class="lis-sp">${lang === 'en' ? 'Speed' : 'গতি'}: ${speeds.map(v => `<button type="button" class="chip-b${v === speed ? ' on' : ''}" data-sp="${v}">${lang === 'en' ? v + '×' : bn(v) + '×'}</button>`).join('')}</div>
         </div>
         <div class="lis-text" id="lis-text">${secs.map((s, si) => `<section class="lis-sec" id="ls-${si}"><h2 class="lis-h"><button type="button" data-go="${si}">▶</button> ${shown(s.h)}</h2><p>${s.lines.map((l, li) => `<span class="lis-s" data-i="${flat.findIndex(f => f.si === si && f.li === li)}">${shown(l)}</span>`).join(' ')}</p></section>`).join('')}</div>
-        <p class="muted" style="margin-top:1rem;font-size:.92rem">${lang === 'en' ? 'This audio reads Aalonova\'s lesson for this chapter, written to follow the NCTB textbook. Read the textbook chapter too.' : (rec ? 'এই অধ্যায়টি পড়ে শুনিয়েছেন একজন শিক্ষক। ' : '') + 'এই অডিওতে পাঠ্যবইয়ের অধ্যায় অনুসরণ করে লেখা Aalonova-র পাঠটি পড়ে শোনানো হয়। পাঠ্যবইয়ের অধ্যায়টিও পড়ো বা কাউকে পড়ে শোনাতে বলো।'}</p>
+        <p class="muted" style="margin-top:1rem;font-size:.92rem">${lang === 'en' ? 'This audio reads Aalonova\'s lesson for this chapter, written to follow the NCTB textbook. Read the textbook chapter too.' : (pick && pick.id === 'rec' ? 'এই অধ্যায়টি পড়ে শুনিয়েছেন একজন শিক্ষক। ' : pick && pick.id === 'ai' ? 'এই অধ্যায়টি পড়েছে Microsoft Azure-এর AI কণ্ঠ (তানিশা ও ভাস্কর)। ' : '') + 'এই অডিওতে পাঠ্যবইয়ের অধ্যায় অনুসরণ করে লেখা Aalonova-র পাঠটি পড়ে শোনানো হয়। পাঠ্যবইয়ের অধ্যায়টিও পড়ো বা কাউকে পড়ে শোনাতে বলো।'}</p>
       </div>`;
       app.querySelectorAll('[data-ll]').forEach(b => b.addEventListener('click', () => { stopListen(); lang = b.dataset.ll; draw(); }));
       app.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => { stopListen(); LS.set('aal.listen.src', b.dataset.src); draw(); }));

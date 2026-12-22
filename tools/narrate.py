@@ -1,0 +1,60 @@
+"""Narrate chapters with Azure neural voices (runs in GitHub Actions with the repository's own Azure key).
+
+Each job in voice/azure/*.json lists the audiobook's lines in order, who reads each one and how.
+For a job whose audio file does not exist yet:
+  - every line is read with Azure Speech (SSML: voice, slightly slower and deeper),
+  - the lines are joined with short breaths between sentences and longer pauses between parts,
+  - one small mono AAC file is written (about 32 kbit/s), plus the start time of every line,
+    so the app can highlight the line being read.
+Secrets needed: AZURE_SPEECH_KEY and AZURE_SPEECH_REGION (e.g. eastus).
+"""
+import glob, json, os, subprocess, sys, time, urllib.request, urllib.error, html
+import numpy as np, soundfile as sf
+
+KEY, REGION = os.environ.get('AZURE_SPEECH_KEY', ''), os.environ.get('AZURE_SPEECH_REGION', '')
+if not KEY or not REGION:
+    print('No Azure key yet (secrets AZURE_SPEECH_KEY / AZURE_SPEECH_REGION). Nothing to do.'); sys.exit(0)
+URL = f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1'
+SR = 24000
+
+def say(text, voice, pros, out_mp3):
+    lang = voice[:5]
+    ssml = (f"<speak version='1.0' xml:lang='{lang}'><voice name='{voice}'>"
+            f"<prosody rate='{pros.get('rate', '0%')}' pitch='{pros.get('pitch', '0%')}'>{html.escape(text)}</prosody></voice></speak>")
+    for attempt in range(8):
+        req = urllib.request.Request(URL, data=ssml.encode('utf-8'), method='POST', headers={
+            'Ocp-Apim-Subscription-Key': KEY, 'Content-Type': 'application/ssml+xml',
+            'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3', 'User-Agent': 'aalonova-narrate'})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: open(out_mp3, 'wb').write(r.read()); return
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504): time.sleep(4 * (attempt + 1)); continue
+            raise RuntimeError(f'Azure said {e.code}: {e.read()[:300]!r}')
+        except urllib.error.URLError: time.sleep(4 * (attempt + 1))
+    raise RuntimeError('Azure did not answer after several tries')
+
+def wav(mp3):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32)
+    # trim the silence Azure leaves at both ends, so our own pauses decide the rhythm
+    loud = np.where(np.abs(a) > 0.01)[0]
+    return a[max(0, loud[0] - int(0.03 * SR)): loud[-1] + int(0.08 * SR)] if len(loud) else a
+
+done = []
+for path in sorted(glob.glob('voice/azure/*.json')):
+    J = json.load(open(path, encoding='utf-8'))
+    if os.path.exists(J['out']): continue
+    os.makedirs(os.path.dirname(J['out']), exist_ok=True); tmp = 'tmp_narrate'; os.makedirs(tmp, exist_ok=True)
+    parts, starts, t = [], [], 0.0
+    for i, L in enumerate(J['lines']):
+        if i: gap = J['part_gap'] if L.get('new_part') else J['gap']; parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
+        m = f'{tmp}/{i:03d}.mp3'; say(L['say'], L['voice'], J['prosody'].get(L['voice'], {}), m); time.sleep(0.4)
+        a = wav(m); starts.append(round(t, 2)); parts.append(a); t += len(a) / SR
+    parts.append(np.zeros(int(0.6 * SR), np.float32))
+    sf.write(f'{tmp}/all.wav', np.concatenate(parts), SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{tmp}/all.wav', '-af', 'highpass=f=60,loudnorm=I=-17:TP=-1.5', '-c:a', 'aac', '-b:a', '32k', '-ar', str(SR), '-ac', '1', '-movflags', '+faststart', J['out']], check=True)
+    res = {'key': J['key'], 'src': J['out'], 't': starts, 'dur': round(t + 0.6, 1), 'mb': round(os.path.getsize(J['out']) / 1048576, 1),
+           'voices': sorted({L['voice'] for L in J['lines']})}
+    json.dump(res, open(J['out'] + '.json', 'w'), indent=0)
+    done.append(J['key']); print('made', J['key'], res['dur'], 's', res['mb'], 'MB')
+print('done', done)
