@@ -36,9 +36,13 @@ def say(text, voice, pros, out_mp3):
 def wav(mp3):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32)
-    # trim the silence Azure leaves at both ends, so our own pauses decide the rhythm
-    loud = np.where(np.abs(a) > 0.01)[0]
-    return a[max(0, loud[0] - int(0.03 * SR)): loud[-1] + int(0.08 * SR)] if len(loud) else a
+    # shorten only long silences at the ends; never cut into speech. Soft final sounds (হ, য়, breathy endings)
+    # are far quieter than the peak, so the threshold is tiny and the margins are generous.
+    if not len(a): return a
+    thr = max(1e-4, 0.002 * float(np.max(np.abs(a))))
+    loud = np.where(np.abs(a) > thr)[0]
+    if not len(loud): return a
+    return a[max(0, loud[0] - int(0.12 * SR)): min(len(a), loud[-1] + int(0.30 * SR))]
 
 done = []
 for path in sorted(glob.glob('voice/azure/*.json')):
