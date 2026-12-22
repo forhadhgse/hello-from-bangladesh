@@ -1714,6 +1714,29 @@
     return false;
   }
 
+  // "তাহলে ভরের SI একক হলো কিলোগ্রাম।": after the steps, the main question's answer said as a whole sentence
+  function conclusion(pr) {
+    const BD = s => String(s).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    const frac = x => { for (let d = 1; d <= 100; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-6) return d === 1 ? String(n) : `${n}/${d}`; } return String(+x.toFixed(2)); };
+    let a;
+    if (pr.a.c) a = pr.a.c[pr.a.k]; else if (pr.a.r) a = pr.a.r.join(' : '); else if (pr.a.n !== undefined) a = frac(pr.a.n); else if (pr.a.s) a = pr.a.s[0]; else return null;
+    const aBn = (typeof a === 'object' ? a.bn : BD(a)).replace(/[।.?!]+$/, '').trim();
+    const aEn = typeof a === 'object' ? (a.en || '') : String(a), aAr = typeof a === 'object' ? (a.ar || '') : String(a);
+    const qs = String(pr.q.bn || '').split(/[।\n]/).map(x => x.trim()).filter(Boolean);
+    const q = (qs[qs.length - 1] || '').replace(/\s+/g, ' ');
+    const num = /^[০-৯0-9.,:/ ]+$/.test(aBn), hon = /(সা\.|রা\.|আ\.|হযরত|হজরত|শ্রী|মহাত্মা|যিশু|গৌতম)/.test(aBn);
+    let m, s = null;
+    const plain = !/[:：]|\sনা\s/.test(q) && !/^যে\s/.test(aBn);
+    if (!plain) s = null;
+    else if ((m = q.match(/^(.+?)\s+কী বলে\?$/))) s = `${m[1]} ${aBn} বলে`;
+    else if ((m = q.match(/^(.+?)\s+(?:কোনটি|কোনটা)\?$/))) s = `${m[1]} হলো ${aBn}`;
+    else if ((m = q.match(/^(?:কোনটি|কোনটা)\s+(.+?)\?$/))) s = `${aBn} ${m[1]}`;
+    else if ((m = q.match(/^(.+?)\s+কে\?$/))) s = `${m[1]} ${hon ? 'হলেন' : 'হলো'} ${aBn}`;
+    else if (num && (m = q.match(/^(.*?)(^|\s)(কত|কয়টি|কয়জন|কয়টা)(\s.*)?\?$/))) s = `${m[1]}${m[2]}${aBn}${m[3] === 'কয়টি' || m[3] === 'কয়টা' ? 'টি' : m[3] === 'কয়জন' ? ' জন' : ''}${m[4] || ''}`;
+    else if ((m = q.match(/^(.+?)\s+কী\?$/))) s = `${m[1]} হলো ${aBn}`;
+    const bnS = s ? `তাহলে ${s.trim()}।` : `তাহলে মূল প্রশ্নের সঠিক উত্তর: ${aBn}।`;
+    return T(bnS, aEn ? `So, the answer to the main question is: ${aEn.replace(/[.?!]+$/, '')}.` : '', aAr ? `إذن، الإجابة عن السؤال الأصلي: ${aAr.replace(/[.؟!]+$/, '')}.` : '');
+  }
   function pageProblem(n, k) {
     const c = ch(n); if (!c) return pageChapters();
     const pr = c.problems[k - 1]; if (!pr) return go(`${B}/${n}/practice`, true);
@@ -1744,12 +1767,13 @@
       <div id="done"></div>
     </div>`;
 
-    const finish = () => {
+    const finish = viaSteps => {
       if (solved) return; solved = true;
+      const con = viaSteps === true ? conclusion(pr) : null;
       const stars = helpMax >= 3 ? 1 : helpMax >= 1 ? 2 : 3;
       setStars(pid, stars);
       const nextK = k < c.problems.length ? k + 1 : 0;
-      $('done').innerHTML = `<div class="card win" style="margin-top:1rem"><div class="big">${'⭐'.repeat(stars)}</div><h2 class="st">${L(stars === 3 ? T('অসাধারণ! পুরোটা নিজে করেছ!', 'Amazing! You did it all by yourself!', 'مذهل! حللتها كلها بنفسك!') : T('শাবাশ! তুমি অঙ্কটা শেষ করেছ।', 'Well done! You finished the sum.', 'أحسنت! لقد أكملت المسألة.'))}</h2>
+      $('done').innerHTML = `${con ? `<div class="card concl" style="margin-top:1rem">✅ ${L(con)}</div>` : ''}<div class="card win" style="margin-top:1rem"><div class="big">${'⭐'.repeat(stars)}</div><h2 class="st">${L(stars === 3 ? T('অসাধারণ! পুরোটা নিজে করেছ!', 'Amazing! You did it all by yourself!', 'مذهل! حللتها كلها بنفسك!') : T('শাবাশ! তুমি অঙ্কটা শেষ করেছ।', 'Well done! You finished the sum.', 'أحسنت! لقد أكملت المسألة.'))}</h2>
         ${stars < 3 ? `<p class="muted">${L(T('আরেকবার সাহায্য ছাড়া করে ৩টি তারা জিততে পারো।', 'Try again without help to win 3 stars.', 'حاول مرة أخرى دون مساعدة لتربح 3 نجوم.'))}</p>` : ''}
         <p style="margin-top:.8rem">${nextK ? `<a class="btn btn-solid" href="#${B}/${n}/p/${nextK}">পরের ${QW().bn} →</a>` : `<a class="btn btn-solid" href="#${B}/${n}/practice">ফলাফল দেখো →</a>`}</p></div>`;
       NEXT = nextK ? { href: `${B}/${n}/p/${nextK}`, label: `পরের ${QW().bn}` } : { href: `${B}/${n}/practice`, label: 'ফলাফল' };
@@ -1757,7 +1781,7 @@
       $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
     const openStep = i => {
-      const box = $('sb' + i); if (!box) return finish();
+      const box = $('sb' + i); if (!box) return finish(true);
       box.classList.remove('locked'); box.classList.add('active'); box.querySelector('.sbody').hidden = false;
       const inp = box.querySelector('input'); if (inp) inp.focus({ preventScroll: true });
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1765,7 +1789,7 @@
     const stepDone = i => {
       const box = $('sb' + i); box.classList.remove('active'); box.classList.add('done');
       box.querySelectorAll('input,button').forEach(el => { el.disabled = true; });
-      cur = i + 1; if (cur >= pr.steps.length) finish(); else openStep(cur);
+      cur = i + 1; if (cur >= pr.steps.length) finish(true); else openStep(cur);
     };
     const answerStep = (i, val, btn) => {
       if (i !== cur || solved) return;
@@ -1811,7 +1835,7 @@
         finish();
       } else {
         if (btn) btn.classList.add('wrong');
-        if (window.AalSound) AalSound.chime('wrong'); fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(T('এখনো মেলেনি। চলো নিচে ধাপে ধাপে করি, প্রথম ধাপ থেকে।', 'Not yet. Let\'s do it step by step below, from the first step.', 'ليس بعد. لنحلّها خطوة بخطوة في الأسفل، من الخطوة الأولى.'), true);
+        if (window.AalSound) AalSound.chime('wrong'); fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(T('এখনো মেলেনি। চলো নিচে ধাপে ধাপে বুঝতে চেষ্টা করি।', 'Not yet. Let\'s try to understand it step by step below.', 'ليس بعد. تعالَ نحاول أن نفهمها خطوة بخطوة في الأسفل.'), true);
         $('sb0').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
