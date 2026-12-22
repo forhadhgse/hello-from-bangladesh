@@ -14,7 +14,7 @@ import numpy as np, soundfile as sf
 
 def sh(cmd): subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 def mp3(wav, out, extra=''):
-    flt = 'highpass=f=60,lowpass=f=9500' + (',' + extra if extra else '') + ',acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200,loudnorm=I=-17:TP=-1.5'
+    flt = 'aresample=24000,highpass=f=60,lowpass=f=9500' + (',' + extra if extra else '') + ',acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200,loudnorm=I=-17:TP=-1.5'
     sh(['ffmpeg', '-y', '-i', wav, '-af', flt, '-ar', '24000', '-ac', '1', '-b:a', '64k', out])
 DEEP = 'asetrate=24000*0.944,aresample=24000,atempo=1.0593,equalizer=f=160:t=q:w=1:g=2.5,equalizer=f=4500:t=q:w=1.5:g=1'   # about one semitone lower, warmer
 SOFT = 'asetrate=24000*0.972,aresample=24000,atempo=1.0288,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2'      # half a semitone lower, softer top
