@@ -1,0 +1,29 @@
+{
+ "job": "voice/jobs/s1.json",
+ "made": [
+  "reference",
+  "reference.mp3",
+  "mms",
+  "mms24",
+  "1-open-ai-voice",
+  "like-teacher",
+  "2-like-teacher",
+  "3-like-teacher-soft",
+  "4-like-teacher-deep"
+ ],
+ "errors": {
+  "parler": "Traceback (most recent call last):\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/tools/voice.py\", line 77, in step\n    try: fn(); rep['made'].append(name)\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/tools/voice.py\", line 85, in <lambda>\n    step('parler', lambda: parler(lines, f'{work}/parler_raw.wav', J['desc']))\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/tools/voice.py\", line 32, in parler\n    from parler_tts import ParlerTTSForConditionalGeneration\nModuleNotFoundError: No module named 'parler_tts'\n"
+ },
+ "seconds": {
+  "reference": 0,
+  "reference.mp3": 0,
+  "parler": 1,
+  "mms": 8,
+  "mms24": 0,
+  "1-open-ai-voice": 0,
+  "like-teacher": 26,
+  "2-like-teacher": 0,
+  "3-like-teacher-soft": 0,
+  "4-like-teacher-deep": 0
+ }
+}
