@@ -70,7 +70,7 @@
       for (const l of want) { const v = S.pick(l); if (v && t[l]) { lang = l; voice = v; break; } }
       if (!voice) return fin();
       const u = new SpeechSynthesisUtterance(S.clean(t[lang]));
-      try { u.voice = voice; } catch (e) {} u.lang = voice.lang; u.rate = lang === 'en' ? 0.92 : 0.88; u.pitch = 0.85;          // a little lower = a fuller, steadier voice
+      try { u.voice = voice; } catch (e) {} u.lang = voice.lang; u.rate = lang === 'en' ? 0.88 : 0.85; u.pitch = 0.84;          // a little lower = a fuller, steadier voice
       u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u);
     },

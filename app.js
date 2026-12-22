@@ -867,8 +867,8 @@
         if (at >= flat.length) return finish();
         mark();
         const u = new SpeechSynthesisUtterance(speakable(flat[at].text, lang));
-        try { u.voice = voice; } catch (e) {} u.lang = voice.lang; u.rate = (lang === 'en' ? 0.92 : 0.9) * speed; u.pitch = 0.9;
-        const nextOne = () => { if (my !== gen || !playing) return; at++; setTimeout(() => { if (my === gen && playing) speakAt(); }, flat[at] && flat[at].li === 0 ? 650 : 120); };
+        try { u.voice = voice; } catch (e) {} u.lang = voice.lang; u.rate = (lang === 'en' ? 0.88 : 0.85) * speed; u.pitch = 0.84;   // a little deeper and slower: calm, clear reading
+        const nextOne = () => { if (my !== gen || !playing) return; at++; setTimeout(() => { if (my === gen && playing) speakAt(); }, flat[at] && flat[at].li === 0 ? 1100 : 380); };   // natural breath between sentences, a longer pause between parts
         u.onend = nextOne; u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; nextOne(); };
         speechSynthesis.speak(u);
       };
