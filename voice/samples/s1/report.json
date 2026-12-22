@@ -1,0 +1,21 @@
+{
+ "job": "voice/jobs/s1.json",
+ "made": [
+  "reference",
+  "reference.mp3",
+  "mms",
+  "mms24"
+ ],
+ "errors": {
+  "parler": "rgs)\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/modeling_utils.py\", line 3613, in from_pretrained\n    config, model_kwargs = cls.config_class.from_pretrained(\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 545, in from_pretrained\n    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 574, in get_config_dict\n    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/configuration_utils.py\", line 633, in _get_config_dict\n    resolved_config_file = cached_file(\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/utils/hub.py\", line 421, in cached_file\n    raise EnvironmentError(\nOSError: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/ai4bharat/indic-parler-tts.\n401 Client Error. (Request ID: Root=1-6b29d161-4456009e419038f052fb09cc;4f4edd5b-461a-483f-818c-6d092c145e58)\n\nCannot access gated repo for url https://huggingface.co/ai4bharat/indic-parler-tts/resolve/main/config.json.\nAccess to model ai4bharat/indic-parler-tts is restricted. You must have access to it and be authenticated to access it. Please log in.\n",
+  "5-mms-like-teacher": "Traceback (most recent call last):\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/tools/voice.py\", line 77, in step\n    try: fn(); rep['made'].append(name)\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/tools/voice.py\", line 97, in <lambda>\n    step('5-mms-like-teacher', lambda: clone(f'{work}/mms.wav', ref, f'{work}/m_clone.wav'))\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/tools/voice.py\", line 65, in clone\n    t = converter()\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/tools/voice.py\", line 60, in converter\n    _tcc = ToneColorConverter('ckpt/converter/config.json', device='cpu', enable_watermark=False)\n  File \"/home/runner/work/hello-from-bangladesh/hello-from-bangladesh/OpenVoice/openvoice/api.py\", line 103, in __init__\n    super().__init__(*args, **kwargs)\nTypeError: OpenVoiceBaseClass.__init__() got an unexpected keyword argument 'enable_watermark'\n"
+ },
+ "seconds": {
+  "reference": 0,
+  "reference.mp3": 1,
+  "parler": 1,
+  "mms": 9,
+  "mms24": 0,
+  "5-mms-like-teacher": 2
+ }
+}
