@@ -57,7 +57,7 @@ def converter():
     global _tcc
     if _tcc is None:
         from openvoice.api import ToneColorConverter
-        _tcc = ToneColorConverter('ckpt/converter/config.json', device='cpu', enable_watermark=False)
+        _tcc = ToneColorConverter('ckpt/converter/config.json', device='cpu')
         _tcc.load_ckpt('ckpt/converter/checkpoint.pth')
     return _tcc
 
@@ -94,8 +94,11 @@ for job in sorted(glob.glob('voice/jobs/*.json')):
     step('mms', lambda: mms(lines, f'{work}/mms_raw.wav'))
     if os.path.exists(f'{work}/mms_raw.wav'):
         step('mms24', lambda: to24(f'{work}/mms_raw.wav', f'{work}/mms.wav'))
-        step('5-mms-like-teacher', lambda: clone(f'{work}/mms.wav', ref, f'{work}/m_clone.wav'))
+        step('1-open-ai-voice', lambda: mp3(f'{work}/mms.wav', f'{out}/1-open-ai-voice.mp3'))
+        step('like-teacher', lambda: clone(f'{work}/mms.wav', ref, f'{work}/m_clone.wav'))
         if os.path.exists(f'{work}/m_clone.wav'):
-            step('5-mms-like-teacher.mp3', lambda: mp3(f'{work}/m_clone.wav', f'{out}/5-mms-like-teacher-soft.mp3', SOFT))
+            step('2-like-teacher', lambda: mp3(f'{work}/m_clone.wav', f'{out}/2-like-teacher.mp3'))
+            step('3-like-teacher-soft', lambda: mp3(f'{work}/m_clone.wav', f'{out}/3-like-teacher-soft.mp3', SOFT))
+            step('4-like-teacher-deep', lambda: mp3(f'{work}/m_clone.wav', f'{out}/4-like-teacher-deep.mp3', DEEP))
     json.dump(rep, open(os.path.join(out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps({k: v for k, v in rep.items() if k != 'errors'}, ensure_ascii=False), list(rep['errors']))
