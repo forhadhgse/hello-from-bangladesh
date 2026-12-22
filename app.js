@@ -1835,7 +1835,7 @@
         finish();
       } else {
         if (btn) btn.classList.add('wrong');
-        if (window.AalSound) AalSound.chime('wrong'); fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(T('এখনো মেলেনি। চলো নিচে ধাপে ধাপে বুঝতে চেষ্টা করি।', 'Not yet. Let\'s try to understand it step by step below.', 'ليس بعد. تعالَ نحاول أن نفهمها خطوة بخطوة في الأسفل.'), true);
+        if (window.AalSound) AalSound.chime('wrong'); fb.className = 'fb no'; fb.innerHTML = '✗ ' + L(T('এখনো মেলেনি। নিচে ধাপে ধাপে বুঝতে চেষ্টা করো।', 'Not yet. Try to understand it step by step below.', 'ليس بعد. حاوِل أن تفهمها خطوة بخطوة في الأسفل.'), true);
         $('sb0').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
