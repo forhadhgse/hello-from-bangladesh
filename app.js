@@ -1844,23 +1844,19 @@
     });
     const weak = Object.entries(out).filter(([, [c, t]]) => pct(c, t) < 80).sort();
     const chRows = (window.CHAPTERS[K] || []).map((c, i) => { const q = `${K}-q${i + 1}`, n = all.filter(a => a.qid === q).length; return `<tr><td><a href="#${B}/${i + 1}/quiz">অধ্যায় ${bn(i + 1)}: ${esc(c.title.bn)}</a></td><td>${n ? `<b>${bn(best[q])}%</b>` : '<span class="muted">দেওয়া হয়নি</span>'}</td><td>${bn(n)}</td></tr>`; }).join('');
-    const tests = all.filter(a => a.qid === (K + '-test'));
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [SUBJ().name.bn, B], ['আমার মূল্যায়ন']])}
       <h1 class="pt">📊 ${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'))}</h1>
       <p class="muted">${L(T('তোমার কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল অনলাইনে সংরক্ষিত থাকে; যেকোনো ডিভাইসে লগ ইন করে দেখতে পাবে।', 'Your quiz and test results are saved online; sign in on any device to see them.', 'تُحفظ نتائج اختباراتك على الإنترنت، ويمكنك رؤيتها بتسجيل الدخول من أي جهاز.'))}</p>
-      ${!all.length ? `<div class="card" style="margin-top:1rem">${L(T('এখনো কোনো কুইজ দাওনি। একটি অধ্যায়ের কুইজ বা সম্পূর্ণ মূল্যায়ন দিয়ে শুরু করো।', 'You haven\'t taken a quiz yet. Start with a chapter quiz or the full assessment.', 'لم تأخذ أي اختبار بعد. ابدأ باختبار فصل أو بالتقييم الشامل.'))}<p style="margin-top:.8rem"><a class="btn btn-solid" href="#${B}/test">🎯 সম্পূর্ণ মূল্যায়ন দাও</a></p></div>` : `
+      ${!all.length ? `<div class="card" style="margin-top:1rem">${L(T('এখনো কোনো কুইজ দাওনি। একটি অধ্যায়ের কুইজ দিয়ে শুরু করো।', 'You haven\'t taken a quiz yet. Start with a chapter quiz.', 'لم تأخذ أي اختبار بعد. ابدأ باختبار فصل.'))}<p style="margin-top:.8rem"><a class="btn btn-solid" href="#${B}/1/quiz">🎯 অধ্যায় ১-এর কুইজ দাও</a></p></div>` : `
       <h2 class="st">${L(T('চিন্তার স্তরের চিত্র', 'Thinking-level profile', 'ملف مستويات التفكير'))}</h2>
       <div class="card">${LV_KEYS.filter(k => lvl[k]).map(k => { const [c, t] = lvl[k]; return `<div class="lvrow">${lvChip(k)}<span class="meter"><i style="width:${pct(c, t)}%;background:${LV[k].c}"></i></span><b>${bn(pct(c, t))}%</b></div>`; }).join('')}
         <p class="muted" style="margin-top:.5rem;font-size:.9rem">প্রতিটি কুইজের সর্বশেষ চেষ্টা থেকে হিসাব।</p></div>
       <h2 class="st">${L(T('যে শিখনফলে আরও অনুশীলন দরকার', 'Learning outcomes that need more practice', 'نواتج التعلّم التي تحتاج إلى مزيد من التمرين'))}</h2>
       ${weak.length ? `<ul class="outs">${weak.map(([key, [c, t]]) => { const [n, oi] = key.split('-').map(Number); const oc = ch(n) && ch(n).outcomes[oi]; return oc ? `<li class="outrow ${band(pct(c, t))[0]}"><span class="muted">অধ্যায় ${bn(n)} · ${bn(c)}/${bn(t)}</span><div>${L(oc)}</div><a href="#${B}/${n}/learn/1">📖 আবার শিখি</a> · <a href="#${B}/${n}/quiz">🎯 কুইজ</a></li>` : ''; }).join('')}</ul>` : `<div class="card">🏅 ${L(T('যেসব শিখনফল যাচাই হয়েছে, সবগুলোতেই তুমি ৮০% বা তার বেশি পেয়েছ।', 'You scored 80% or more on every learning outcome tested so far.', 'حصلت على 80% أو أكثر في كل نواتج التعلّم التي اختُبرت حتى الآن.'))}</div>`}
-      <h2 class="st">${L(T('সম্পূর্ণ মূল্যায়ন', 'Full assessment', 'التقييم الشامل'))}</h2>
-      <div class="card">${tests.length ? `<table class="gloss"><thead><tr><th>তারিখ</th><th>নম্বর</th><th>সময়</th></tr></thead><tbody>${tests.slice(0, 10).map(a => `<tr><td>${bnDate(a.at)}</td><td><b>${bn(a.score)}/${bn(a.total)}</b> (${bn(pct(a.score, a.total))}%)</td><td>${bn(Math.round(a.secs / 60))} মিনিট</td></tr>`).join('')}</tbody></table>` : '<span class="muted">এখনো দেওয়া হয়নি।</span>'}
-        <p style="margin-top:.8rem"><a class="btn btn-solid" href="#${B}/test">🎯 ${tests.length ? 'আবার দাও' : 'এখন দাও'}</a></p></div>
       <h2 class="st">${L(T('অধ্যায়ভিত্তিক কুইজ', 'Chapter quizzes', 'اختبارات الفصول'))}</h2>
       <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>অধ্যায়</th><th>সেরা নম্বর</th><th>কতবার</th></tr></thead><tbody>${chRows}</tbody></table></div>`}
     </div>`;
-    NEXT = { href: B + '/test', label: 'সম্পূর্ণ মূল্যায়ন' };
+    NEXT = { href: B, label: SUBJ().name.bn };
   }
 
   // ---------- answer checking ----------

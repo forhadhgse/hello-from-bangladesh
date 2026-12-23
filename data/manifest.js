@@ -69,7 +69,7 @@ window.MANIFEST = {
 "6-hindu": [
 "data/c6-hindu-1.js?v=f6573dcc",
 "data/c6-hindu-2.js?v=aa39757e",
-"pron/6-hindu.js?v=21a1feb5"
+"pron/6-hindu.js?v=8ac1cecf"
 ],
 "6-home": [
 "data/c6-home-1.js?v=ccf5179e",
