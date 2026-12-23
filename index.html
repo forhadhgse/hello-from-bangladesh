@@ -453,6 +453,11 @@
   .self-ok { display: flex; align-items: center; gap: .6rem; cursor: pointer; font-weight: 600; }
   .self-ok input { width: 24px; height: 24px; accent-color: var(--green); flex: none; }
   .self-msg { margin-top: .5rem; color: #0B6B3A; font-weight: 700; }
+  .now-ch { display: flex; align-items: center; gap: .9rem; margin-top: .9rem; text-decoration: none; color: inherit; border: 2px solid var(--green); background: #F4FBF6; max-width: 640px; }
+  .now-ch .now-n { flex: none; display: grid; justify-items: center; background: var(--green); color: #fff; border-radius: 14px; padding: .45rem .8rem; font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+  .now-ch .now-n small { font-size: .72rem; font-weight: 600; opacity: .9; }
+  .now-ch .now-t { flex: 1; display: grid; gap: .15rem; text-align: left; } .now-ch .now-p { font-size: .85rem; }
+  .now-ch .go { width: 42px; height: 42px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; flex: none; }
   /* ---- formative label and the course-end exam ---- */
   .fa-chip { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 700; padding: .15rem .7rem; border-radius: 999px; background: #E8F1FB; color: #1F5FA8; }
   .challenge .fa-chip { background: rgba(255,255,255,.2); color: #fff; }
@@ -549,7 +554,7 @@
 <script src="pron.js?v=a1a18a8f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=e5005567"></script>
-<script src="app.js?v=f7d576c7"></script>
+<script src="app.js?v=62e29e4a"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

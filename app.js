@@ -1228,18 +1228,24 @@
     const S = SUBJ(), Cn = (CLASSES.find(c => c.id === CLS) || CLASSES[0]).name;
     WHERE = `${Cn.bn} · ${S.name.bn}`;
     const list = window.CHAPTERS[K] || [];
+    // the chapter to study now: the first one whose quiz has not been taken (a chapter ends with its quiz)
+    const quizDone = n => quizzes().some(a => a.qid === `${K}-q${n}`);
+    let nowN = 0; for (let n = 1; n <= list.length; n++) if (!quizDone(n)) { nowN = n; break; }
+    const doneN = list.filter((c, i) => quizDone(i + 1)).length;
+    const nowC = nowN ? list[nowN - 1] : null;
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [Cn.bn], [S.name.bn]])}
       <div class="subj-top">
-        <h1 class="pt"><span aria-hidden="true">${S.ic || ''}</span> ${L(T(`${Cn.bn}: ${S.name.bn}`, `${Cn.en}: ${S.name.en}`, `${Cn.ar}: ${S.name.ar || ''}`))}</h1>
-        <div class="assess-cta"><a class="card" href="#${B}/test"><span class="ic">🏁</span><span><b>${L(T('সমাপনী মূল্যায়ন', 'Final assessment', 'التقييم الختامي'), true)}</b><br><span class="muted">${(() => { const d = list.filter((c, i) => quizzes().some(a => a.qid === `${K}-q${i + 1}`)).length; return d < list.length ? `🔒 সব অধ্যায়ের কুইজ শেষে খুলবে (${bn(d)}/${bn(list.length)})` : 'MCQ, সত্য/মিথ্যা, সংক্ষিপ্ত ও রচনামূলক · শিখনফল অনুযায়ী ফলাফল'; })()}</span></span></a><a class="card" href="#${B}/results"><span class="ic">📊</span><span><b>${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'), true)}</b><br><span class="muted">${myQ().length ? `${bn(myQ().length)}টি কুইজ দেওয়া হয়েছে` : 'সব ফলাফল এক জায়গায়'}</span></span></a></div>
+        <div><h1 class="pt"><span aria-hidden="true">${S.ic || ''}</span> ${L(T(`${Cn.bn}: ${S.name.bn}`, `${Cn.en}: ${S.name.en}`, `${Cn.ar}: ${S.name.ar || ''}`))}</h1>
+        ${nowC ? `<a class="card now-ch" href="#${B}/${nowN}"><span class="now-n"><small>${doneN ? 'এখন পড়ো' : 'শুরু করো'}</small>অধ্যায় ${bn(nowN)}</span><span class="now-t">${L(nowC.title)}<span class="muted now-p">${bn(doneN)}/${bn(list.length)}টি অধ্যায় শেষ</span></span><span class="go" aria-hidden="true">▶</span></a>`
+          : `<a class="card now-ch done" href="#${B}/test"><span class="now-n"><small>সব অধ্যায় শেষ</small>🏁</span><span class="now-t">${L(T('এবার সমাপনী মূল্যায়ন দাও', 'Now take the final assessment', 'الآن أدِّ التقييم الختامي'))}</span><span class="go" aria-hidden="true">▶</span></a>`}</div>
+        <div class="assess-cta"><a class="card" href="#${B}/test"><span class="ic">🏁</span><span><b>${L(T('সমাপনী মূল্যায়ন', 'Final assessment', 'التقييم الختامي'), true)}</b><br><span class="muted">${(() => { const d = list.filter((c, i) => quizzes().some(a => a.qid === `${K}-q${i + 1}`)).length; return d < list.length ? `🔒 সব অধ্যায়ের কুইজ শেষে খুলবে (${bn(d)}/${bn(list.length)})` : 'MCQ, সত্য/মিথ্যা, সংক্ষিপ্ত ও রচনামূলক · শিখনফল অনুযায়ী ফলাফল'; })()}</span></span></a><a class="card" href="#${B}/results"><span class="ic">📊</span><span><b>${L(T('আমার ফলাফল', 'My results', 'نتائجي'), true)}</b><br><span class="muted">${myQ().length ? `${bn(myQ().length)}টি কুইজের ফলাফল · দুর্বল শিখনফল` : 'সব কুইজ ও পরীক্ষার ফলাফল এক জায়গায়'}</span></span></a></div>
       </div>
       <p class="muted">${L(T(`NCTB-র ${Cn.bn}র "${S.name.bn}" বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ (ধারাবাহিক মূল্যায়ন)। সব অধ্যায় শেষে সমাপনী মূল্যায়ন।`, `Following the chapters of the NCTB ${Cn.en} "${S.name.en}" book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz (formative assessment). After all chapters: the final (summative) assessment.`, `وفق فصول كتاب "${S.name.ar || S.name.en}" لـ${Cn.ar} من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار (تقييم تكويني). وبعد كل الفصول: التقييم الختامي.`))}</p>
       <div class="card" style="margin-top:1rem">${bookButtons(SUBJ())}</div>
       <p class="note-line">🎧 ${L(T('প্রতিটি অধ্যায় শুনতেও পারো: অধ্যায় খুলে "অধ্যায়টি শোনো" চাপো।', 'You can also listen to every chapter: open it and tap "Listen to the chapter".', 'يمكنك أيضًا الاستماع إلى كل فصل.'), true)}${navigator.serviceWorker && navigator.serviceWorker.controller ? `<br>📶 <span class="muted">এই বিষয়টি ফোনে সংরক্ষিত, পরেরবার ইন্টারনেট ছাড়াও খুলবে।</span>` : ''}</p>
       <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num"><small class="chl">অধ্যায়${LANG !== 'bn' ? '<br><span lang="en">Chapter</span>' : ''}</small>${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span>${prog()[bookKey(i + 1)] ? '<span class="bookok" title="পাঠ্যবই পড়া হয়েছে">📖✓</span>' : ''}<span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
     </div>`;
-    const firstUndone = list.findIndex((c, i) => { const [s, m] = chStars(i + 1); return s < m; });
-    NEXT = { href: `${B}/${(firstUndone < 0 ? 0 : firstUndone) + 1}`, label: 'অধ্যায় শুরু' };
+    NEXT = nowN ? { href: `${B}/${nowN}`, label: `অধ্যায় ${bn(nowN)} ${doneN ? 'পড়ো' : 'শুরু'}` } : { href: `${B}/test`, label: 'সমাপনী মূল্যায়ন' };
   }
 
   function chapterCrumbs(n, extra) {
@@ -1832,7 +1838,7 @@
   }
 
   function pageResults() {
-    WHERE = `${SUBJ().name.bn} · আমার মূল্যায়ন`;
+    WHERE = `${SUBJ().name.bn} · আমার ফলাফল`;
     const all = myQ();
     const latest = {}; all.forEach(a => { if (!latest[a.qid] || latest[a.qid].at < a.at) latest[a.qid] = a; });
     const best = {}; all.forEach(a => { const p = pct(a.score, a.total); if (!best[a.qid] || best[a.qid] < p) best[a.qid] = p; });
@@ -1844,8 +1850,8 @@
     });
     const weak = Object.entries(out).filter(([, [c, t]]) => pct(c, t) < 80).sort();
     const chRows = (window.CHAPTERS[K] || []).map((c, i) => { const q = `${K}-q${i + 1}`, n = all.filter(a => a.qid === q).length; return `<tr><td><a href="#${B}/${i + 1}/quiz">অধ্যায় ${bn(i + 1)}: ${esc(c.title.bn)}</a></td><td>${n ? `<b>${bn(best[q])}%</b>` : '<span class="muted">দেওয়া হয়নি</span>'}</td><td>${bn(n)}</td></tr>`; }).join('');
-    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [SUBJ().name.bn, B], ['আমার মূল্যায়ন']])}
-      <h1 class="pt">📊 ${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'))}</h1>
+    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [SUBJ().name.bn, B], ['আমার ফলাফল']])}
+      <h1 class="pt">📊 ${L(T('আমার ফলাফল', 'My results', 'نتائجي'))}</h1>
       <p class="muted">${L(T('তোমার কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল অনলাইনে সংরক্ষিত থাকে; যেকোনো ডিভাইসে লগ ইন করে দেখতে পাবে।', 'Your quiz and test results are saved online; sign in on any device to see them.', 'تُحفظ نتائج اختباراتك على الإنترنت، ويمكنك رؤيتها بتسجيل الدخول من أي جهاز.'))}</p>
       ${!all.length ? `<div class="card" style="margin-top:1rem">${L(T('এখনো কোনো কুইজ দাওনি। একটি অধ্যায়ের কুইজ দিয়ে শুরু করো।', 'You haven\'t taken a quiz yet. Start with a chapter quiz.', 'لم تأخذ أي اختبار بعد. ابدأ باختبار فصل.'))}<p style="margin-top:.8rem"><a class="btn btn-solid" href="#${B}/1/quiz">🎯 অধ্যায় ১-এর কুইজ দাও</a></p></div>` : `
       <h2 class="st">${L(T('চিন্তার স্তরের চিত্র', 'Thinking-level profile', 'ملف مستويات التفكير'))}</h2>
