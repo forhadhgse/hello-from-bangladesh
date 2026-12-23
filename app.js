@@ -244,7 +244,7 @@
       else if (parts[0] === 'c' && (window.CHAPTERS || {})[`${+parts[1]}-${parts[2]}`]) {
         CLS = +parts[1]; SID = parts[2]; B = `/c/${CLS}/${SID}`; K = `${CLS}-${SID}`;
         const n = +parts[3];
-        if (parts[3] === 'test') pageQuiz(0);
+        if (parts[3] === 'test') pageFinal();
         else if (parts[3] === 'results') pageResults();
         else if (!n) pageChapters();
         else if (!parts[4]) pageChapter(n);
@@ -281,8 +281,8 @@
     book: ['📖', 'পাঠ্যবইয়ে অধ্যায়টি পড়া', 'Read the chapter in the textbook', 'قراءة الفصل في الكتاب المدرسي'],
     learn: ['🎬', 'পাঠ দেখা (গল্পে বুঝি)', 'Watch the lesson', 'مشاهدة الدرس'],
     practice: ['✏️', 'অনুশীলনের সব প্রশ্ন', 'All practice questions', 'جميع أسئلة التمرين'],
-    quiz: ['❓', 'অধ্যায়ের কুইজ', 'Chapter quiz', 'اختبار الفصل'],
-    test: ['🎯', 'সম্পূর্ণ মূল্যায়ন পরীক্ষা', 'Full assessment test', 'اختبار التقييم الشامل'],
+    quiz: ['❓', 'অধ্যায়ের কুইজ (ধারাবাহিক মূল্যায়ন)', 'Chapter quiz (formative)', 'اختبار الفصل (تكويني)'],
+    test: ['🏁', 'সমাপনী মূল্যায়ন (কোর্স শেষে)', 'Final assessment (end of course)', 'التقييم الختامي (نهاية المقرّر)'],
     homework: ['📝', 'বাড়ির কাজ জমা দেওয়া', 'Hand in homework', 'تسليم الواجب المنزلي'],
   };
   const clsOf = id => CLASSES.find(c => c.id === +id) || CLASSES[0];
@@ -467,7 +467,7 @@
       if (typed) return;
       const sid = sidSel ? sidSel.value : '', s = sid && subjOf(g.cls, sid);
       const acts = [...app.querySelectorAll('.acts input:checked')].map(i => i.value);
-      const chosen = acts.includes('test') && acts.length === 1 ? `${s ? s.name.bn + ': ' : ''}সম্পূর্ণ মূল্যায়ন পরীক্ষা` : s ? `${s.name.bn}: অধ্যায় ${bn($('w-ch').value || 1)}` : acts.includes('homework') ? 'বাড়ির কাজ' : '';
+      const chosen = acts.includes('test') && acts.length === 1 ? `${s ? s.name.bn + ': ' : ''}সমাপনী মূল্যায়ন` : s ? `${s.name.bn}: অধ্যায় ${bn($('w-ch').value || 1)}` : acts.includes('homework') ? 'বাড়ির কাজ' : '';
       $('w-title').value = chosen;
     };
     if (sidSel) sidSel.addEventListener('change', sync);
@@ -1231,9 +1231,9 @@
     app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [Cn.bn], [S.name.bn]])}
       <div class="subj-top">
         <h1 class="pt"><span aria-hidden="true">${S.ic || ''}</span> ${L(T(`${Cn.bn}: ${S.name.bn}`, `${Cn.en}: ${S.name.en}`, `${Cn.ar}: ${S.name.ar || ''}`))}</h1>
-        <div class="assess-cta"><a class="card" href="#${B}/test"><span class="ic">🎯</span><span><b>${L(T('সম্পূর্ণ মূল্যায়ন পরীক্ষা', 'Full assessment test', 'اختبار التقييم الشامل'), true)}</b><br><span class="muted">${bn(list.length)}টি অধ্যায় থেকে ${bn(testSize())}টি প্রশ্ন · শিখনফল ও চিন্তার স্তর অনুযায়ী ফলাফল</span></span></a><a class="card" href="#${B}/results"><span class="ic">📊</span><span><b>${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'), true)}</b><br><span class="muted">${myQ().length ? `${bn(myQ().length)}টি কুইজ দেওয়া হয়েছে` : 'সব ফলাফল এক জায়গায়'}</span></span></a></div>
+        <div class="assess-cta"><a class="card" href="#${B}/test"><span class="ic">🏁</span><span><b>${L(T('সমাপনী মূল্যায়ন', 'Final assessment', 'التقييم الختامي'), true)}</b><br><span class="muted">${(() => { const d = list.filter((c, i) => quizzes().some(a => a.qid === `${K}-q${i + 1}`)).length; return d < list.length ? `🔒 সব অধ্যায়ের কুইজ শেষে খুলবে (${bn(d)}/${bn(list.length)})` : 'MCQ, সত্য/মিথ্যা, সংক্ষিপ্ত ও রচনামূলক · শিখনফল অনুযায়ী ফলাফল'; })()}</span></span></a><a class="card" href="#${B}/results"><span class="ic">📊</span><span><b>${L(T('আমার মূল্যায়ন', 'My assessment', 'تقييمي'), true)}</b><br><span class="muted">${myQ().length ? `${bn(myQ().length)}টি কুইজ দেওয়া হয়েছে` : 'সব ফলাফল এক জায়গায়'}</span></span></a></div>
       </div>
-      <p class="muted">${L(T(`NCTB-র ${Cn.bn}র "${S.name.bn}" বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ।`, `Following the chapters of the NCTB ${Cn.en} "${S.name.en}" book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz.`, `وفق فصول كتاب "${S.name.ar || S.name.en}" لـ${Cn.ar} من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار.`))}</p>
+      <p class="muted">${L(T(`NCTB-র ${Cn.bn}র "${S.name.bn}" বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ (ধারাবাহিক মূল্যায়ন)। সব অধ্যায় শেষে সমাপনী মূল্যায়ন।`, `Following the chapters of the NCTB ${Cn.en} "${S.name.en}" book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz (formative assessment). After all chapters: the final (summative) assessment.`, `وفق فصول كتاب "${S.name.ar || S.name.en}" لـ${Cn.ar} من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار (تقييم تكويني). وبعد كل الفصول: التقييم الختامي.`))}</p>
       <div class="card" style="margin-top:1rem">${bookButtons(SUBJ())}</div>
       <p class="note-line">🎧 ${L(T('প্রতিটি অধ্যায় শুনতেও পারো: অধ্যায় খুলে "অধ্যায়টি শোনো" চাপো।', 'You can also listen to every chapter: open it and tap "Listen to the chapter".', 'يمكنك أيضًا الاستماع إلى كل فصل.'), true)}${navigator.serviceWorker && navigator.serviceWorker.controller ? `<br>📶 <span class="muted">এই বিষয়টি ফোনে সংরক্ষিত, পরেরবার ইন্টারনেট ছাড়াও খুলবে।</span>` : ''}</p>
       <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num"><small class="chl">অধ্যায়${LANG !== 'bn' ? '<br><span lang="en">Chapter</span>' : ''}</small>${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span>${prog()[bookKey(i + 1)] ? '<span class="bookok" title="পাঠ্যবই পড়া হয়েছে">📖✓</span>' : ''}<span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
@@ -1393,7 +1393,7 @@
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'অনুশীলন')}
       <div class="card challenge" style="margin-top:1rem">
         <div style="font-size:2rem">🏆</div>
-        <h1 class="pt" style="color:#fff">${L(T('চ্যালেঞ্জ নাও!', 'Take the challenge!', 'خُذ التحدّي!'))}</h1>
+        <h1 class="pt" style="color:#fff">${L(T('চ্যালেঞ্জ নাও!', 'Take the challenge!', 'خُذ التحدّي!'))}</h1><p>${formChip()}</p>
         ${L(T(`এই অধ্যায়ে ${c.problems.length}টি ${QW().bn}। নিজে নিজে করলে ৩টি তারা, ইঙ্গিত নিলে ২টি, ব্যাখ্যা দেখলে ১টি। সব তারা জিতে অধ্যায়ের ব্যাজ নাও!`, `There are ${c.problems.length} ${QW().en}s in this chapter. Solve alone for 3 stars, with hints for 2, after an explanation for 1. Win all the stars to earn the chapter badge!`, `في هذا الفصل ${c.problems.length} ${SID === 'math' ? 'مسائل' : 'أسئلة'}. حُلَّ وحدك لتربح 3 نجوم، ومع التلميحات نجمتين، وبعد الشرح نجمة واحدة. اربح كل النجوم لتحصل على شارة الفصل!`))}
         <p style="margin-top:.6rem;font-size:1.3rem"><span class="stars">★ ${bn(s)} / ${bn(m)}</span> ${s === m && m ? ' 🎖️ ব্যাজ জিতেছ!' : ''}</p>
       </div>
@@ -1514,13 +1514,13 @@
   const bnDate = iso => { try { return new Date(iso).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
   const newCid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const QNAME = qid => qid === (K + '-test') ? T(`${SUBJ().name.bn}: সম্পূর্ণ মূল্যায়ন`, `${SUBJ().name.en}: full assessment`, `${SUBJ().name.ar || SUBJ().name.en}: التقييم الشامل`) : T(`অধ্যায় ${bn(qid.split('-q')[1])}-এর কুইজ`, `Chapter ${qid.split('-q')[1]} quiz`, `اختبار الفصل ${digits(qid.split('-q')[1], 'ar')}`);
+  const QNAME = qid => qid === (K + '-test') ? T(`${SUBJ().name.bn}: সমাপনী মূল্যায়ন`, `${SUBJ().name.en}: final assessment`, `${SUBJ().name.ar || SUBJ().name.en}: التقييم الختامي`) : T(`অধ্যায় ${bn(qid.split('-q')[1])}-এর কুইজ`, `Chapter ${qid.split('-q')[1]} quiz`, `اختبار الفصل ${digits(qid.split('-q')[1], 'ar')}`);
 
   function pageBloom(n) {
     const c = ch(n), a = asmt(n); if (!c || !a) return pageChapters();
     WHERE = `অধ্যায় ${bn(n)} · ব্লুম প্রশ্ন`;
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'ব্লুম প্রশ্ন')}
-      <h1 class="pt">${L(T('চিন্তার ছয় ধাপের প্রশ্ন', 'Questions on six levels of thinking', 'أسئلة على ستة مستويات من التفكير'))}</h1>
+      <h1 class="pt">${L(T('চিন্তার ছয় ধাপের প্রশ্ন', 'Questions on six levels of thinking', 'أسئلة على ستة مستويات من التفكير'))}</h1><p>${formChip()}</p>
       <p class="muted">${L(c.title, true)}</p>
       <div class="card" style="margin-top:1rem">
         ${L(T('ব্লুমের শ্রেণিবিন্যাস (Bloom\'s Taxonomy) চিন্তাকে ছয়টি সিঁড়িতে ভাগ করে: মনে রাখা থেকে নতুন কিছু সৃষ্টি করা পর্যন্ত। প্রতিটি প্রশ্ন বাস্তব জীবনের একটি ঘটনা থেকে নেওয়া। **আগে খাতায় নিজে উত্তর লেখো, তারপর নমুনা উত্তর মিলিয়ে দেখো।**', 'Bloom\'s Taxonomy divides thinking into six steps: from remembering up to creating something new. Each question comes from a real-life situation. **Write your own answer in your notebook first, then compare it with the sample answer.**', 'يقسّم تصنيف بلوم التفكير إلى ست درجات: من التذكّر حتى إبداع شيء جديد. كل سؤال مأخوذ من موقف في الحياة الواقعية. **اكتب إجابتك في دفترك أولًا، ثم قارنها بالإجابة النموذجية.**'))}
@@ -1563,11 +1563,184 @@
     runQuiz({ qid: (K + '-test'), crumbs: crumbs([['হোম', '/home'], [SUBJ().name.bn, B], ['সম্পূর্ণ মূল্যায়ন']]), title: QNAME((K + '-test')), sub: T(`${bn(nCh())}টি অধ্যায় থেকে ${bn(set.length)}টি প্রশ্ন, চিন্তার বিভিন্ন স্তরের। প্রতিবার নতুন করে বাছাই হয়।`, `${set.length} questions from all ${nCh()} chapters, at different levels of thinking. A new set is chosen each time.`, `${digits(set.length, 'ar')} سؤالًا من فصول الكتاب كلها، على مستويات تفكير مختلفة. تُختار مجموعة جديدة في كل مرة.`), items: set.map(([n, i]) => ({ ...asmt(n).quiz[i], ch: n })), done: { href: B + '/results', label: 'আমার ফলাফল' }, onRetry: () => { try { sessionStorage.removeItem('aal.test.' + K); } catch (e) {} } });
   }
 
+  // ---------- course-end summative exam (সমাপনী মূল্যায়ন) ----------
+  // Chapter quizzes, practice and "think deeper" questions are formative (ধারাবাহিক মূল্যায়ন).
+  // After all chapters, one complete exam checks every chapter's learning outcomes:
+  //   ক MCQ · খ True/False · গ short answers · ঘ broad (creative) answers, on Bloom's levels.
+  const FM = { mcq: 1, tf: 1, sh: 2, br: 5 };
+  const formChip = () => `<span class="fa-chip">🔄 ${L(T('ধারাবাহিক মূল্যায়ন', 'Formative assessment', 'التقييم التكويني'), true)}</span>`;
+  const finalKey = () => `aal.final.${K}`;
+  const optT = o => (typeof o === 'object' ? o : { bn: digits(String(o), 'bn'), en: String(o), ar: digits(String(o), 'ar') });
+  function tfText(q, o) {
+    q = optT(q);
+    const ob = optT(o), s = answerSentence(q.bn || '', (ob.bn || '').replace(/[।.?!]+$/, ''));
+    const parts = String(q.bn || '').split('।').map(x => x.trim()).filter(Boolean), ctx = parts.length > 1 ? parts.slice(0, -1).join('। ') + '। ' : '';
+    return T(s ? `${ctx}${s}।` : `${q.bn} → ${ob.bn}`, q.en && ob.en ? `${q.en} → ${ob.en}` : '', q.ar && ob.ar ? `${q.ar} ← ${ob.ar}` : '');
+  }
+  function buildFinal() {
+    const N = nCh(), clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+    const nM = clamp(2 * N, 10, 30), nTF = clamp(N, 6, 10), nS = clamp(Math.ceil(N / 2), 3, 6), nB = clamp(Math.ceil(N / 4), 2, 3);
+    const chs = []; for (let n = 1; n <= N; n++) if (asmt(n)) chs.push(n);
+    // ক: MCQs taken chapter by chapter in turn, preferring outcomes not yet asked
+    const pools = chs.map(n => ({ n, left: shuffle(asmt(n).quiz.map((_, i) => i)) })), used = new Set(), mcq = [];
+    while (mcq.length < nM && pools.some(p => p.left.length)) {
+      for (const p of shuffle(pools)) {
+        if (mcq.length >= nM || !p.left.length) continue;
+        let j = p.left.findIndex(i => !used.has(`${p.n}-${asmt(p.n).quiz[i].out}`)); if (j < 0) j = 0;
+        const i = p.left.splice(j, 1)[0]; used.add(`${p.n}-${asmt(p.n).quiz[i].out}`); mcq.push([p.n, i]);
+      }
+    }
+    // খ: true/false statements from the MCQs not used above (half true, half false), a different chapter each time first
+    // a true/false statement must make sense without seeing the four options
+    const NEEDS_OPTS = /সবচেয়ে|সর্বোচ্চ|সর্বনিম্ন|বেশি|কম |বড়|ছোট|সঠিক|ভুল|নয়\?|নিচের|উপরের|কোনটি বেমানান|কোনটা/;
+    const NONE = o => /কোনোটিই|কোনটিই|সবগুলো|সবগুলি|উপরের সব|none of|all of/i.test(typeof o === 'object' ? `${o.bn} ${o.en || ''}` : String(o));
+    const tfOk = (n, i) => { const it = asmt(n).quiz[i]; return !NEEDS_OPTS.test(it.q.bn || '') && !NONE(it.o[it.k]) && it.o.filter((x, j) => j !== it.k && !NONE(x)).length > 0; };
+    const cand = shuffle(pools.flatMap(p => p.left.filter(i => tfOk(p.n, i)).map(i => [p.n, i])));
+    const byCh = {}; cand.forEach(x => { (byCh[x[0]] = byCh[x[0]] || []).push(x); });
+    const tf = []; let round = 0;
+    while (tf.length < nTF && Object.values(byCh).some(a => a.length > round)) { shuffle(Object.keys(byCh)).forEach(n => { if (tf.length < nTF && byCh[n][round]) tf.push(byCh[n][round]); }); round++; }
+    const tfItems = tf.map(([n, i], j) => { const q = asmt(n).quiz[i], truth = j % 2 === 0; const wrong = q.o.map((_, x) => x).filter(x => x !== q.k && !NONE(q.o[x])); return [n, i, truth ? q.k : wrong[Math.floor(Math.random() * wrong.length)]]; });
+    // গ, ঘ: Bloom questions, lower levels for short answers and higher levels for broad answers, spread over chapters
+    const bloomPick = (lv, count) => { const pool = shuffle(chs.flatMap(n => asmt(n).bloom.map((b, i) => [n, i]).filter(([n, i]) => lv.includes(asmt(n).bloom[i].lvl)))); const out = [], seen = new Set(); pool.forEach(x => { if (out.length < count && !seen.has(x[0])) { out.push(x); seen.add(x[0]); } }); pool.forEach(x => { if (out.length < count && !out.includes(x)) out.push(x); }); return out.sort((a, b) => a[0] - b[0]); };
+    return { mcq, tf: shuffle(tfItems), sh: bloomPick(['remember', 'understand', 'apply'], nS), br: bloomPick(['analyze', 'evaluate', 'create'], nB) };
+  }
+  function pageFinal() {
+    const S = SUBJ(), N = nCh();
+    WHERE = `${S.name.bn} · সমাপনী মূল্যায়ন`;
+    const head = `${crumbs([['হোম', '/home'], [S.name.bn, B], ['সমাপনী মূল্যায়ন']])}
+      <h1 class="pt">🏁 ${L(T(`${S.name.bn}: সমাপনী মূল্যায়ন`, `${S.name.en}: final (summative) assessment`, `${S.name.ar || S.name.en}: التقييم الختامي`))}</h1>`;
+    // open only after every chapter's quiz (the formative part) is done; teachers may always look
+    const doneQ = n => quizzes().some(a => a.qid === `${K}-q${n}`);
+    const left = []; for (let n = 1; n <= N; n++) if (!doneQ(n)) left.push(n);
+    const teacher = me() && me().role === 'teacher';
+    let st = LS.get(finalKey(), null);
+    if (left.length && !teacher && !st) {
+      app.innerHTML = `<div class="wrap">${head}
+        <div class="card lock-card"><p style="font-size:1.6rem">🔒</p>
+          <p><b>${L(T('সব অধ্যায় শেষ হলে সমাপনী মূল্যায়ন খুলবে।', 'The final assessment opens once all chapters are done.', 'يُفتح التقييم الختامي بعد إنهاء جميع الفصول.'), true)}</b></p>
+          <p class="muted" style="margin-top:.4rem">${L(T(`প্রতিটি অধ্যায়ের কুইজ (ধারাবাহিক মূল্যায়ন) দিলে এটি খুলবে। শেষ হয়েছে: ${bn(N - left.length)}/${bn(N)}টি অধ্যায়।`, `It opens when you have taken every chapter's quiz (formative assessment). Done: ${N - left.length}/${N} chapters.`, `يُفتح بعد أداء اختبار كل فصل. المنجز: ${digits(N - left.length, 'ar')}/${digits(N, 'ar')}.`), true)}</p>
+          <div class="lock-list">${left.map(n => `<a class="btn btn-quiet" href="#${B}/${n}/quiz">অধ্যায় ${bn(n)}-এর কুইজ →</a>`).join('')}</div></div></div>`;
+      NEXT = { href: `${B}/${left[0]}/quiz`, label: `অধ্যায় ${bn(left[0])}-এর কুইজ` };
+      return;
+    }
+    if (!st || !st.set || st.v !== 1) st = { v: 1, set: buildFinal(), a: { mcq: [], tf: [], sh: [], br: [] }, self: { sh: [], br: [] }, phase: 'answer', t0: Date.now() };
+    const save = () => LS.set(finalKey(), st);
+    save();
+    const X = st.set, A = st.a;
+    const total = X.mcq.length * FM.mcq + X.tf.length * FM.tf + X.sh.length * FM.sh + X.br.length * FM.br;
+    const mins = Math.round(X.mcq.length * 1 + X.tf.length * 0.5 + X.sh.length * 3 + X.br.length * 10);
+    const secHead = (letter, t, each, count) => `<h2 class="st exam-sec">${letter}. ${L(t, true)} <span class="muted">(${bn(count)}টি × ${bn(each)} = ${bn(count * each)} নম্বর)</span></h2>`;
+    const reviewing = st.phase !== 'answer';
+    const q = (n, i) => asmt(n).quiz[i], b = (n, i) => asmt(n).bloom[i];
+    app.innerHTML = `<div class="wrap">${head}
+      ${teacher && left.length ? `<p class="note">👩‍🏫 শিক্ষক হিসেবে দেখছেন: শিক্ষার্থীদের জন্য এটি সব অধ্যায়ের কুইজ শেষ হলে খুলবে।</p>` : ''}
+      <div class="card exam-intro">
+        <p>${L(T('এই পরীক্ষা পুরো কোর্সের শিখনফল অর্জিত হয়েছে কিনা যাচাই করে। অধ্যায়ের কুইজ, অনুশীলন আর "ভাবো" প্রশ্নগুলো ছিল ধারাবাহিক মূল্যায়ন; এটি সামষ্টিক মূল্যায়ন।', 'This test checks whether the learning outcomes of the whole course have been achieved. The chapter quizzes, practice and "think deeper" questions were formative; this one is summative.', 'يتحقّق هذا الاختبار من تحقّق نواتج التعلّم للمقرّر كله. كانت اختبارات الفصول تكوينية؛ وهذا تقييم ختامي.'), true)}</p>
+        <table class="exam-tab"><tr><th>বিভাগ</th><th>প্রশ্ন</th><th>নম্বর</th></tr>
+          <tr><td>ক. বহুনির্বাচনি (MCQ)</td><td>${bn(X.mcq.length)}</td><td>${bn(X.mcq.length * FM.mcq)}</td></tr>
+          <tr><td>খ. সত্য/মিথ্যা</td><td>${bn(X.tf.length)}</td><td>${bn(X.tf.length * FM.tf)}</td></tr>
+          <tr><td>গ. সংক্ষিপ্ত উত্তর</td><td>${bn(X.sh.length)}</td><td>${bn(X.sh.length * FM.sh)}</td></tr>
+          <tr><td>ঘ. রচনামূলক (সৃজনশীল)</td><td>${bn(X.br.length)}</td><td>${bn(X.br.length * FM.br)}</td></tr>
+          <tr class="tot"><td>মোট</td><td>${bn(X.mcq.length + X.tf.length + X.sh.length + X.br.length)}</td><td>${bn(total)}</td></tr></table>
+        <p class="muted">⏱️ সম্ভাব্য সময়: প্রায় ${bn(mins)} মিনিট। ${bn(N)}টি অধ্যায়ের সব শিখনফল থেকে প্রশ্ন বাছাই করা হয়েছে। উত্তর লিখতে লিখতে উঠে গেলেও এই ফোনে সংরক্ষিত থাকবে।</p>
+      </div>
+      ${secHead('ক', T('বহুনির্বাচনি প্রশ্ন', 'Multiple-choice questions', 'أسئلة الاختيار من متعدد'), FM.mcq, X.mcq.length)}
+      <ol class="qz-list">${X.mcq.map(([n, i], j) => { const it = q(n, i); return `<li class="card qz${reviewing ? (A.mcq[j] === it.k ? ' good' : ' bad') : ''}" id="em${j}">
+        <div class="qz-top"><span class="qz-n">${bn(j + 1)}</span>${lvChip(it.lvl)}<span class="muted" style="font-size:.85rem">অধ্যায় ${bn(n)}</span></div>
+        <div class="qz-q">${L(it.q)}</div>
+        <div class="qz-opts" role="radiogroup">${it.o.map((x, k) => `<button type="button" class="opt${A.mcq[j] === k ? ' sel' : ''}${reviewing && k === it.k ? ' right' : ''}${reviewing && A.mcq[j] === k && k !== it.k ? ' wrong' : ''}" role="radio" aria-checked="${A.mcq[j] === k}" data-mcq="${j}" data-o="${k}"${reviewing ? ' disabled' : ''}>${L(x, true)}</button>`).join('')}</div>
+        ${reviewing && it.e ? `<div class="fb ${A.mcq[j] === it.k ? 'ok' : 'no'}">${L(it.e, true)}</div>` : ''}</li>`; }).join('')}</ol>
+      ${secHead('খ', T('সত্য না মিথ্যা?', 'True or false?', 'صواب أم خطأ؟'), FM.tf, X.tf.length)}
+      <p class="muted">${L(T('প্রতিটি বাক্য (বা প্রশ্ন → উত্তর) পড়ো। ঠিক হলে "সত্য", ভুল হলে "মিথ্যা" বেছে নাও।', 'Read each statement (or question → answer). Choose "True" if it is right, "False" if it is wrong.', 'اقرأ كل عبارة. اختر "صواب" إن كانت صحيحة و"خطأ" إن كانت خاطئة.'), true)}</p>
+      <ol class="qz-list">${X.tf.map(([n, i, o], j) => { const it = q(n, i), truth = o === it.k, ok = A.tf[j] === truth; return `<li class="card qz${reviewing ? (ok ? ' good' : ' bad') : ''}" id="et${j}">
+        <div class="qz-top"><span class="qz-n">${bn(j + 1)}</span><span class="muted" style="font-size:.85rem">অধ্যায় ${bn(n)}</span></div>
+        <div class="qz-q">${L(tfText(it.q, it.o[o]))}</div>
+        <div class="qz-opts tf-opts">${[true, false].map(v => `<button type="button" class="opt${A.tf[j] === v ? ' sel' : ''}${reviewing && v === truth ? ' right' : ''}${reviewing && A.tf[j] === v && v !== truth ? ' wrong' : ''}" data-tf="${j}" data-v="${v}"${reviewing ? ' disabled' : ''}>${v ? '✓ ' + L(T('সত্য', 'True', 'صواب'), true) : '✗ ' + L(T('মিথ্যা', 'False', 'خطأ'), true)}</button>`).join('')}</div>
+        ${reviewing && !truth ? `<div class="fb no">${L(T('সঠিক উত্তর:', 'Correct answer:', 'الإجابة الصحيحة:'), true)} ${L(optT(it.o[it.k]), true)}</div>` : ''}</li>`; }).join('')}</ol>
+      ${secHead('গ', T('সংক্ষিপ্ত উত্তর প্রশ্ন', 'Short-answer questions', 'أسئلة ذات إجابة قصيرة'), FM.sh, X.sh.length)}
+      ${X.sh.map(([n, i], j) => writeBox('sh', j, n, b(n, i), 3)).join('')}
+      ${secHead('ঘ', T('রচনামূলক (সৃজনশীল) প্রশ্ন', 'Broad (creative) questions', 'أسئلة مقالية (إبداعية)'), FM.br, X.br.length)}
+      ${X.br.map(([n, i], j) => writeBox('br', j, n, b(n, i), 7)).join('')}
+      <p class="err" id="ex-err" role="alert"></p>
+      <p id="ex-actions">${st.phase === 'answer' ? `<button class="btn btn-solid btn-lg" id="ex-submit" type="button">✅ ${L(T('জমা দাও', 'Submit', 'إرسال'), true)}</button>`
+        : `<button class="btn btn-solid btn-lg" id="ex-finish" type="button">📊 ${L(T('ফলাফল দেখো', 'See my result', 'اعرض نتيجتي'), true)}</button>`}</p>
+      <div id="ex-result"></div>
+    </div>`;
+    function writeBox(kind, j, n, it, rows) {
+      const mark = st.self[kind][j], max = FM[kind];
+      const scale = kind === 'sh' ? [[2, 'পূর্ণ উত্তর'], [1, 'আংশিক'], [0, 'হয়নি']] : [[5, 'পূর্ণ ও যুক্তিসহ'], [3, 'বেশিরভাগ ঠিক'], [1, 'কিছুটা'], [0, 'হয়নি']];
+      return `<div class="card qz write" id="ew-${kind}${j}">
+        <div class="qz-top"><span class="qz-n">${bn(j + 1)}</span>${lvChip(it.lvl)}<span class="muted" style="font-size:.85rem">অধ্যায় ${bn(n)} · ${bn(max)} নম্বর</span></div>
+        <div class="qz-q">${L(it.q)}</div>
+        ${reviewing ? `<div class="ans"><b>তোমার উত্তর:</b><br>${A[kind][j] ? esc(A[kind][j]).replace(/\n/g, '<br>') : '<span class="muted">(কিছু লেখা হয়নি)</span>'}</div>
+            <div class="sample"><b>📗 ${L(T('নমুনা উত্তর', 'Sample answer', 'إجابة نموذجية'), true)}:</b> ${L(it.a)}</div>
+            <div class="self" role="radiogroup" aria-label="নিজের নম্বর"><span>নমুনার সঙ্গে মিলিয়ে নিজের নম্বর দাও:</span> ${scale.map(([v, lab]) => `<button type="button" class="chip-b${mark === v ? ' on' : ''}" data-self="${kind}" data-j="${j}" data-v="${v}"${st.phase === 'done' ? ' disabled' : ''}>${lab} (${bn(v)})</button>`).join('')}</div>`
+          : `<label class="sr" for="w-${kind}${j}">উত্তর</label><textarea class="in" id="w-${kind}${j}" rows="${rows}" data-w="${kind}" data-j="${j}" placeholder="এখানে উত্তর লেখো (বা খাতায় লিখে মূল কথাগুলো এখানে লেখো)">${esc(A[kind][j] || '')}</textarea>`}
+      </div>`;
+    }
+    if (st.phase === 'answer') {
+      app.querySelectorAll('[data-mcq]').forEach(btn => btn.addEventListener('click', () => {
+        const j = +btn.dataset.mcq; A.mcq[j] = +btn.dataset.o; save();
+        btn.parentNode.querySelectorAll('.opt').forEach(x => { const on = x === btn; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+        $('em' + j).classList.remove('miss');
+      }));
+      app.querySelectorAll('[data-tf]').forEach(btn => btn.addEventListener('click', () => {
+        const j = +btn.dataset.tf; A.tf[j] = btn.dataset.v === 'true'; save();
+        btn.parentNode.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === btn));
+        $('et' + j).classList.remove('miss');
+      }));
+      app.querySelectorAll('[data-w]').forEach(t => t.addEventListener('input', () => { A[t.dataset.w][+t.dataset.j] = t.value; save(); }));
+      let warned = false;
+      $('ex-submit').addEventListener('click', () => {
+        const miss = [...X.mcq.map((_, j) => A.mcq[j] == null ? 'em' + j : null), ...X.tf.map((_, j) => A.tf[j] == null ? 'et' + j : null)].filter(Boolean);
+        const blank = [...X.sh.map((_, j) => (A.sh[j] || '').trim() ? null : 'ew-sh' + j), ...X.br.map((_, j) => (A.br[j] || '').trim() ? null : 'ew-br' + j)].filter(Boolean);
+        if ((miss.length || blank.length) && !warned) {
+          warned = true; [...miss, ...blank].forEach(id => $(id).classList.add('miss'));
+          $('ex-err').textContent = `${bn(miss.length + blank.length)}টি প্রশ্নের উত্তর বাকি (লাল দাগ দেওয়া)। তবু জমা দিতে চাইলে আবার "জমা দাও" চাপো।`;
+          $([...miss, ...blank][0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+        }
+        st.phase = 'mark'; save(); if (window.AalSound) AalSound.chime('done');
+        render(); setTimeout(() => { const f = app.querySelector('.write'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
+      });
+      return;
+    }
+    app.querySelectorAll('[data-self]').forEach(btn => btn.addEventListener('click', () => {
+      st.self[btn.dataset.self][+btn.dataset.j] = +btn.dataset.v; save();
+      btn.parentNode.querySelectorAll('.chip-b').forEach(x => x.classList.toggle('on', x === btn));
+      $('ew-' + btn.dataset.self + btn.dataset.j).classList.remove('miss');
+    }));
+    const finish = () => {
+      const lvl = {}, out = {}, add = (o, k, got, max) => { o[k] = [(o[k] || [0, 0])[0] + got, (o[k] || [0, 0])[1] + max]; };
+      const part = { mcq: 0, tf: 0, sh: 0, br: 0 };
+      X.mcq.forEach(([n, i], j) => { const it = q(n, i), got = A.mcq[j] === it.k ? FM.mcq : 0; part.mcq += got; add(lvl, it.lvl, got, FM.mcq); add(out, `${n}-${it.out}`, got, FM.mcq); });
+      X.tf.forEach(([n, i, o], j) => { const it = q(n, i), got = A.tf[j] === (o === it.k) ? FM.tf : 0; part.tf += got; add(lvl, it.lvl, got, FM.tf); add(out, `${n}-${it.out}`, got, FM.tf); });
+      ['sh', 'br'].forEach(kd => X[kd].forEach(([n, i], j) => { const it = b(n, i), got = st.self[kd][j] || 0; part[kd] += got; add(lvl, it.lvl, got, FM[kd]); }));
+      const score = part.mcq + part.tf + part.sh + part.br;
+      const att = st.att || { cid: newCid(), qid: K + '-test', score, total, lvl, out, secs: Math.min(36000, Math.round((Date.now() - st.t0) / 1000)), at: new Date().toISOString() };
+      if (!st.att) { st.att = att; st.part = part; st.phase = 'done'; save(); saveAttempt(att); if (window.AalSound) AalSound.chime(pct(score, total) >= 50 ? 'win' : 'try'); }
+      const P = st.part, row = (lab, got, max) => `<tr><td>${lab}</td><td>${bn(got)}/${bn(max)}</td></tr>`;
+      $('ex-actions').innerHTML = '';
+      $('ex-result').innerHTML = `<h2 class="st">📊 ${L(T('সমাপনী মূল্যায়নের ফলাফল', 'Final assessment result', 'نتيجة التقييم الختامي'))}</h2>
+        ${reportHTML(st.att)}
+        <div class="card"><table class="exam-tab">${row('ক. বহুনির্বাচনি', P.mcq, X.mcq.length * FM.mcq)}${row('খ. সত্য/মিথ্যা', P.tf, X.tf.length * FM.tf)}${row('গ. সংক্ষিপ্ত উত্তর (নিজে মূল্যায়িত)', P.sh, X.sh.length * FM.sh)}${row('ঘ. রচনামূলক (নিজে মূল্যায়িত)', P.br, X.br.length * FM.br)}<tr class="tot"><td>মোট</td><td>${bn(st.att.score)}/${bn(total)}</td></tr></table>
+          <p class="muted" style="margin-top:.5rem">শিখনফলের হিসাব ক ও খ বিভাগ থেকে; গ ও ঘ বিভাগের নম্বর তুমি নিজে নমুনা উত্তরের সঙ্গে মিলিয়ে দিয়েছ। শিক্ষককে উত্তরগুলো দেখাতে পারো।</p></div>
+        <p style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-solid" href="#${B}/results">${L(T('আমার সব ফলাফল', 'All my results', 'كل نتائجي'), true)} →</a><button class="btn btn-quiet" id="ex-again" type="button">🔁 ${L(T('নতুন প্রশ্নে আবার দাও', 'Take it again with new questions', 'أعِد الاختبار بأسئلة جديدة'), true)}</button></p>`;
+      $('ex-again').addEventListener('click', () => { LS.set(finalKey(), null); render(); window.scrollTo(0, 0); });
+    };
+    $('ex-finish') && $('ex-finish').addEventListener('click', () => {
+      const miss = [...X.sh.map((_, j) => st.self.sh[j] == null ? 'ew-sh' + j : null), ...X.br.map((_, j) => st.self.br[j] == null ? 'ew-br' + j : null)].filter(Boolean);
+      if (miss.length) { miss.forEach(id => $(id).classList.add('miss')); $('ex-err').textContent = 'গ ও ঘ বিভাগের প্রতিটি উত্তরে নমুনার সঙ্গে মিলিয়ে নিজের নম্বর দাও (লাল দাগ দেওয়া)।'; $(miss[0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      finish(); $('ex-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (st.phase === 'done') finish();
+    NEXT = { href: `${B}/results`, label: 'আমার ফলাফল' };
+  }
+
   function runQuiz(o) {
     const ans = new Array(o.items.length).fill(null);
     const t0 = Date.now(); let warned = false;
     app.innerHTML = `<div class="wrap">${o.crumbs}
-      <h1 class="pt">🎯 ${L(o.title)}</h1>
+      <h1 class="pt">🎯 ${L(o.title)}</h1>${o.qid !== (K + '-test') ? `<p>${formChip()}</p>` : ''}
       <p class="muted">${L(o.sub, true)} ${window.AalSound ? AalSound.button() : ''}</p>
       <div class="card note" style="margin-top:1rem">${L(T('প্রতিটি প্রশ্নের একটি উত্তর বেছে নাও। খাতা-কলম ব্যবহার করো। সব শেষে "জমা দাও" চাপলে ফলাফল, ভুলের ব্যাখ্যা আর কোন শিখনফল আয়ত্ত হয়েছে তা দেখতে পাবে।', 'Choose one answer for each question. Use pen and paper. When you press "Submit" at the end, you will see your score, explanations and which learning outcomes you have mastered.', 'اختر إجابة واحدة لكل سؤال. استعمل الورقة والقلم. عند الضغط على "إرسال" في النهاية سترى نتيجتك والشرح ونواتج التعلّم التي أتقنتها.'))}</div>
       <div class="qz-bar"><span id="qz-count"></span><span class="meter"><i id="qz-meter"></i></span></div>
@@ -1714,6 +1887,23 @@
     return false;
   }
 
+  // one natural Bangla sentence that states the answer to a question, or null when the question's shape is unsafe
+  function answerSentence(qFull, aBn) {
+    const qs = String(qFull || '').split(/[।\n]/).map(x => x.trim()).filter(Boolean);
+    const q = (qs[qs.length - 1] || '').replace(/\s+/g, ' ');
+    const num = /^[০-৯0-9.,:/ ]+$/.test(aBn), hon = /(সা\.|রা\.|র\.|আ\.|হযরত|হজরত|ইমাম|শ্রী|মহাত্মা|যিশু|গৌতম)/.test(aBn);
+    let m, s = null;
+    const plain = !/[:：]|\sনা\s/.test(q) && !/^যে\s/.test(aBn);
+    if (!plain) s = null;
+    else if ((m = q.match(/^(.+?)\s*[—–-]+\s*$/)) || (m = q.match(/^(.+?)\s*(?:…|\.\.\.)\s*$/))) s = `${m[1]} ${aBn}`;   // "…কারণ—" + answer
+    else if ((m = q.match(/^(.+?)\s+কী বলে\?$/))) s = `${m[1]} ${aBn} বলে`;
+    else if ((m = q.match(/^(.+?)\s+(?:কোনটি|কোনটা)\?$/))) s = `${m[1]} হলো ${aBn}`;
+    else if ((m = q.match(/^(?:কোনটি|কোনটা)\s+(.+?)\?$/))) s = `${aBn} ${m[1]}`;
+    else if ((m = q.match(/^(.+?)\s+কে\?$/))) s = `${m[1]} ${hon ? 'হলেন' : 'হলো'} ${aBn}`;
+    else if (num && (m = q.match(/^(.*?)(^|\s)(কত|কয়টি|কয়জন|কয়টা)(\s.*)?\?$/))) s = `${m[1]}${m[2]}${aBn}${m[3] === 'কয়টি' || m[3] === 'কয়টা' ? 'টি' : m[3] === 'কয়জন' ? ' জন' : ''}${m[4] || ''}`;
+    else if ((m = q.match(/^(.+?)\s+কী\?$/))) s = `${m[1]} হলো ${aBn}`;
+    return s ? s.trim() : null;
+  }
   // "তাহলে ভরের SI একক হলো কিলোগ্রাম।": after the steps, the main question's answer said as a whole sentence
   function conclusion(pr) {
     const BD = s => String(s).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -1722,18 +1912,7 @@
     if (pr.a.c) a = pr.a.c[pr.a.k]; else if (pr.a.r) a = pr.a.r.join(' : '); else if (pr.a.n !== undefined) a = frac(pr.a.n); else if (pr.a.s) a = pr.a.s[0]; else return null;
     const aBn = (typeof a === 'object' ? a.bn : BD(a)).replace(/[।.?!]+$/, '').trim();
     const aEn = typeof a === 'object' ? (a.en || '') : String(a), aAr = typeof a === 'object' ? (a.ar || '') : String(a);
-    const qs = String(pr.q.bn || '').split(/[।\n]/).map(x => x.trim()).filter(Boolean);
-    const q = (qs[qs.length - 1] || '').replace(/\s+/g, ' ');
-    const num = /^[০-৯0-9.,:/ ]+$/.test(aBn), hon = /(সা\.|রা\.|আ\.|হযরত|হজরত|শ্রী|মহাত্মা|যিশু|গৌতম)/.test(aBn);
-    let m, s = null;
-    const plain = !/[:：]|\sনা\s/.test(q) && !/^যে\s/.test(aBn);
-    if (!plain) s = null;
-    else if ((m = q.match(/^(.+?)\s+কী বলে\?$/))) s = `${m[1]} ${aBn} বলে`;
-    else if ((m = q.match(/^(.+?)\s+(?:কোনটি|কোনটা)\?$/))) s = `${m[1]} হলো ${aBn}`;
-    else if ((m = q.match(/^(?:কোনটি|কোনটা)\s+(.+?)\?$/))) s = `${aBn} ${m[1]}`;
-    else if ((m = q.match(/^(.+?)\s+কে\?$/))) s = `${m[1]} ${hon ? 'হলেন' : 'হলো'} ${aBn}`;
-    else if (num && (m = q.match(/^(.*?)(^|\s)(কত|কয়টি|কয়জন|কয়টা)(\s.*)?\?$/))) s = `${m[1]}${m[2]}${aBn}${m[3] === 'কয়টি' || m[3] === 'কয়টা' ? 'টি' : m[3] === 'কয়জন' ? ' জন' : ''}${m[4] || ''}`;
-    else if ((m = q.match(/^(.+?)\s+কী\?$/))) s = `${m[1]} হলো ${aBn}`;
+    const s = answerSentence(pr.q.bn || '', aBn);
     const bnS = s ? `তাহলে ${s.trim()}।` : `তাহলে মূল প্রশ্নের সঠিক উত্তর: ${aBn}।`;
     return T(bnS, aEn ? `So, the answer to the main question is: ${aEn.replace(/[.?!]+$/, '')}.` : '', aAr ? `إذن، الإجابة عن السؤال الأصلي: ${aAr.replace(/[.؟!]+$/, '')}.` : '');
   }

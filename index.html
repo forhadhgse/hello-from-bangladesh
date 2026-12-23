@@ -453,6 +453,22 @@
   .self-ok { display: flex; align-items: center; gap: .6rem; cursor: pointer; font-weight: 600; }
   .self-ok input { width: 24px; height: 24px; accent-color: var(--green); flex: none; }
   .self-msg { margin-top: .5rem; color: #0B6B3A; font-weight: 700; }
+  /* ---- formative label and the course-end exam ---- */
+  .fa-chip { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 700; padding: .15rem .7rem; border-radius: 999px; background: #E8F1FB; color: #1F5FA8; }
+  .challenge .fa-chip { background: rgba(255,255,255,.2); color: #fff; }
+  .exam-intro p { margin-top: .4rem; }
+  .exam-tab { border-collapse: collapse; width: 100%; max-width: 520px; margin: .7rem 0; }
+  .exam-tab th, .exam-tab td { border-bottom: 1px solid var(--line); padding: .45rem .6rem; text-align: left; }
+  .exam-tab th { background: #F3F7F4; } .exam-tab td:not(:first-child), .exam-tab th:not(:first-child) { text-align: center; }
+  .exam-tab .tot td { font-weight: 800; border-top: 2px solid var(--green); }
+  .exam-sec { margin-top: 2rem; border-left: 6px solid var(--green); padding-left: .7rem; }
+  .write textarea { width: 100%; margin-top: .6rem; font-size: 1.05rem; line-height: 1.7; }
+  .write .sample { margin-top: .7rem; background: #F4FBF6; border: 1px solid #9BD3B2; border-radius: 12px; padding: .7rem .9rem; }
+  .write .self { margin-top: .7rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .write .self .chip-b { padding: 0 .7rem; }
+  .tf-opts { display: flex; gap: .6rem; flex-wrap: wrap; } .tf-opts .opt { min-width: 130px; }
+  .lock-card { text-align: center; display: grid; gap: .3rem; justify-items: center; }
+  .lock-list { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .8rem; }
   /* ---- audiobook ---- */
   .listen-cta { display: flex; align-items: center; gap: .9rem; margin-top: .8rem; text-decoration: none; color: inherit; border: 2px solid var(--green); background: #F4FBF6; }
   .listen-cta .ic { font-size: 2.1rem; } .listen-cta .go { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 1.1rem; flex: none; }
@@ -529,11 +545,11 @@
 <!--SCRIPTS-->
 <script src="data/subjects.js?v=86ad9401"></script>
 <script src="data/build.js?v=b511184a"></script>
-<script src="data/manifest.js?v=c892d133"></script>
-<script src="pron.js?v=f0cead82"></script>
+<script src="data/manifest.js?v=789543cf"></script>
+<script src="pron.js?v=ec44c0c4"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=e5005567"></script>
-<script src="app.js?v=85927a38"></script>
+<script src="app.js?v=be3f27fc"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
