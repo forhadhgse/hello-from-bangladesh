@@ -122,6 +122,90 @@
    "lang": "en",
    "wrap": "en-GB",
    "rate": "-5%"
+  },
+  {
+   "name": "hd-Aarti-HD-bn",
+   "voice": "en-IN-Aarti:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-BD",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Aarti-HD-en",
+   "voice": "en-IN-Aarti:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-IN",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Meera-HD-bn",
+   "voice": "en-IN-Meera:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-BD",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Meera-HD-en",
+   "voice": "en-IN-Meera:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-IN",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Neerja-HD-bn",
+   "voice": "en-IN-Neerja:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-BD",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Neerja-HD-en",
+   "voice": "en-IN-Neerja:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-IN",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Arjun-HD-bn",
+   "voice": "en-IN-Arjun:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-BD",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Arjun-HD-en",
+   "voice": "en-IN-Arjun:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-IN",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Sonia-HD-bn",
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-BD",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Sonia-HD-en",
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-GB",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Ada-HD-bn",
+   "voice": "en-GB-Ada:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-BD",
+   "rate": "-6%"
+  },
+  {
+   "name": "hd-Ada-HD-en",
+   "voice": "en-GB-Ada:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-GB",
+   "rate": "-6%"
   }
  ]
 }
