@@ -808,8 +808,8 @@
       // recorded voices for this chapter: the AI narrators and/or a teacher; each must still match the text line by line
       const V = window.VOICES || {}, fits = v => v && v.t.length === flat.length ? v : null;
       const srcs = [
-        { id: 'ai', v: fits(V[`${K}-${n}-${lang}-ai`]), label: '🎙️ AI কণ্ঠ (তানিশা ও ভাস্কর)' },
-        { id: 'rec', v: fits(V[`${K}-${n}-${lang}`]), label: '👨‍🏫 শিক্ষকের কণ্ঠ' },
+        { id: 'ai', v: fits(V[`${K}-${n}-${lang}-ai`]), label: lang === 'en' ? '🎙️ AI voice' : '🎙️ AI কণ্ঠ' },
+        { id: 'rec', v: fits(V[`${K}-${n}-${lang}`]), label: lang === 'en' ? '👨‍🏫 Teacher\'s voice' : '👨‍🏫 শিক্ষকের কণ্ঠ' },
       ].filter(x => x.v);
       const want = LS.get('aal.listen.src', srcs[0] ? srcs[0].id : 'phone');
       const pick = want === 'phone' ? null : (srcs.find(x => x.id === want) || srcs[0] || null);
@@ -840,7 +840,7 @@
           <div class="lis-sp">${lang === 'en' ? 'Speed' : 'গতি'}: ${speeds.map(v => `<button type="button" class="chip-b${v === speed ? ' on' : ''}" data-sp="${v}">${lang === 'en' ? v + '×' : bn(v) + '×'}</button>`).join('')}</div>
         </div>
         <div class="lis-text" id="lis-text">${secs.map((s, si) => `<section class="lis-sec" id="ls-${si}"><h2 class="lis-h"><button type="button" data-go="${si}">▶</button> ${shown(s.h)}</h2><p>${s.lines.map((l, li) => `<span class="lis-s" data-i="${flat.findIndex(f => f.si === si && f.li === li)}">${shown(l)}</span>`).join(' ')}</p></section>`).join('')}</div>
-        <p class="muted" style="margin-top:1rem;font-size:.92rem">${lang === 'en' ? 'This audio reads Aalonova\'s lesson for this chapter, written to follow the NCTB textbook. Read the textbook chapter too.' : (pick && pick.id === 'rec' ? 'এই অধ্যায়টি পড়ে শুনিয়েছেন একজন শিক্ষক। ' : pick && pick.id === 'ai' ? 'এই অধ্যায়টি পড়েছে Microsoft Azure-এর AI কণ্ঠ (তানিশা ও ভাস্কর)। ' : '') + 'এই অডিওতে পাঠ্যবইয়ের অধ্যায় অনুসরণ করে লেখা Aalonova-র পাঠটি পড়ে শোনানো হয়। পাঠ্যবইয়ের অধ্যায়টিও পড়ো বা কাউকে পড়ে শোনাতে বলো।'}</p>
+        <p class="muted" style="margin-top:1rem;font-size:.92rem">${lang === 'en' ? 'This audio reads Aalonova\'s lesson for this chapter, written to follow the NCTB textbook. Read the textbook chapter too.' : (pick && pick.id === 'rec' ? 'এই অধ্যায়টি পড়ে শুনিয়েছেন একজন শিক্ষক। ' : pick && pick.id === 'ai' ? 'এই অধ্যায়টি পড়েছে Microsoft Azure-এর AI কণ্ঠ। ' : '') + 'এই অডিওতে পাঠ্যবইয়ের অধ্যায় অনুসরণ করে লেখা Aalonova-র পাঠটি পড়ে শোনানো হয়। পাঠ্যবইয়ের অধ্যায়টিও পড়ো বা কাউকে পড়ে শোনাতে বলো।'}</p>
       </div>`;
       app.querySelectorAll('[data-ll]').forEach(b => b.addEventListener('click', () => { stopListen(); lang = b.dataset.ll; draw(); }));
       app.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => { stopListen(); LS.set('aal.listen.src', b.dataset.src); draw(); }));

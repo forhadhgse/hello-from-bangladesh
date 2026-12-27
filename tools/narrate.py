@@ -17,10 +17,14 @@ if not KEY or not REGION:
 URL = f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1'
 SR = 24000
 
-def say(text, voice, pros, out_mp3):
-    lang = voice[:5]
-    ssml = (f"<speak version='1.0' xml:lang='{lang}'><voice name='{voice}'>"
-            f"<prosody rate='{pros.get('rate', '0%')}' pitch='{pros.get('pitch', '0%')}'>{html.escape(text)}</prosody></voice></speak>")
+def say(text, voice, pros, out_mp3, speak_lang=None):
+    lang = speak_lang or voice[:5]
+    p = f"rate='{pros.get('rate', '0%')}'" + (f" pitch='{pros['pitch']}'" if pros.get('pitch') else '')
+    body = f"<prosody {p}>{html.escape(text)}</prosody>"
+    if speak_lang and not voice.startswith(speak_lang):   # a multilingual (HD) voice told which language to speak
+        body = f"<lang xml:lang='{speak_lang}'>{body}</lang>"
+    ssml = (f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang='{lang}'>"
+            f"<voice name='{voice}'>{body}</voice></speak>")
     for attempt in range(8):
         req = urllib.request.Request(URL, data=ssml.encode('utf-8'), method='POST', headers={
             'Ocp-Apim-Subscription-Key': KEY, 'Content-Type': 'application/ssml+xml',
@@ -47,18 +51,19 @@ def wav(mp3):
 done = []
 for path in sorted(glob.glob('voice/azure/*.json')):
     J = json.load(open(path, encoding='utf-8'))
-    if os.path.exists(J['out']): continue
+    if os.path.exists(J['out']) and json.load(open(J['out'] + '.json')).get('job_rev') == J.get('rev'): continue
     os.makedirs(os.path.dirname(J['out']), exist_ok=True); tmp = 'tmp_narrate'; os.makedirs(tmp, exist_ok=True)
     parts, starts, t = [], [], 0.0
     for i, L in enumerate(J['lines']):
         if i: gap = J['part_gap'] if L.get('new_part') else J['gap']; parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
-        m = f'{tmp}/{i:03d}.mp3'; say(L['say'], L['voice'], J['prosody'].get(L['voice'], {}), m); time.sleep(0.4)
+        m = f'{tmp}/{i:03d}.mp3'; say(L['say'], L['voice'], J['prosody'].get(L['voice'], {}), m, J.get('speak_lang')); time.sleep(0.4)
         a = wav(m); starts.append(round(t, 2)); parts.append(a); t += len(a) / SR
     parts.append(np.zeros(int(0.6 * SR), np.float32))
     sf.write(f'{tmp}/all.wav', np.concatenate(parts), SR)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{tmp}/all.wav', '-af', 'highpass=f=60,loudnorm=I=-17:TP=-1.5', '-c:a', 'aac', '-b:a', '32k', '-ar', str(SR), '-ac', '1', '-movflags', '+faststart', J['out']], check=True)
-    res = {'key': J['key'], 'src': J['out'], 't': starts, 'dur': round(t + 0.6, 1), 'mb': round(os.path.getsize(J['out']) / 1048576, 1),
+    res = {'key': J['key'], 'src': J['out'], 'who': J.get('who', ''), 't': starts, 'dur': round(t + 0.6, 1), 'mb': round(os.path.getsize(J['out']) / 1048576, 1),
            'voices': sorted({L['voice'] for L in J['lines']})}
+    res['job_rev'] = J.get('rev')
     json.dump(res, open(J['out'] + '.json', 'w'), indent=0)
     done.append(J['key']); print('made', J['key'], res['dur'], 's', res['mb'], 'MB')
 print('done', done)

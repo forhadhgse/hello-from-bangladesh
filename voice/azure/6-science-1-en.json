@@ -1,0 +1,395 @@
+{
+ "key": "6-science-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch01-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 1. Scientific Process and Measurement.",
+   "text": "Chapter 1. Scientific Process and Measurement.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Every day we look for answers to questions like: How tall am I?",
+   "text": "Every day we look for answers to questions like: How tall am I?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "How much do I weigh?",
+   "text": "How much do I weigh?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "What time is it?",
+   "text": "What time is it?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "What is the temperature today?",
+   "text": "What is the temperature today?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We find these answers by measuring, and finding the amount of something is called measurement.",
+   "text": "We find these answers by measuring, and finding the amount of something is called measurement.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Buying rice at the market, adding oil while cooking, a tailor making a shirt or checking a fever with a thermometer: measurement is needed everywhere.",
+   "text": "Buying rice at the market, adding oil while cooking, a tailor making a shirt or checking a fever with a thermometer: measurement is needed everywhere.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And finding answers by asking questions, observing and testing is the scientific process.",
+   "text": "And finding answers by asking questions, observing and testing is the scientific process.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn both.",
+   "text": "In this chapter we learn both.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. State the steps of the scientific process in order.",
+   "text": "One. State the steps of the scientific process in order.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Name the international (SI) units of length, mass and time.",
+   "text": "Two. Name the international (SI) units of length, mass and time.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Choose the right instrument and measure accurately.",
+   "text": "Three. Choose the right instrument and measure accurately.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: How a scientist thinks.",
+   "text": "Idea 1: How a scientist thinks.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tania noticed the marigold in her pot leaning towards the window.",
+   "text": "Tania noticed the marigold in her pot leaning towards the window.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "She wondered, \"Do plants grow towards light?\" She took two similar seedlings: one by the window, one in a dark corner.",
+   "text": "She wondered, \"Do plants grow towards light?\" She took two similar seedlings: one by the window, one in a dark corner.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "For a week she looked every day and wrote notes.",
+   "text": "For a week she looked every day and wrote notes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The window seedling was green and leaning to the light.",
+   "text": "The window seedling was green and leaning to the light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tania found her answer by following the scientific process!",
+   "text": "Tania found her answer by following the scientific process!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Step 1: a question or problem: \"Do plants grow towards light?\"",
+   "text": "Step 1: a question or problem: \"Do plants grow towards light?\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Steps 2-3: gather information and write a likely answer (hypothesis).",
+   "text": "Steps 2-3: gather information and write a likely answer (hypothesis).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Step 4: experiment: one seedling in light, one in the dark.",
+   "text": "Step 4: experiment: one seedling in light, one in the dark.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Steps 5-6: analyse results, conclude and share the results.",
+   "text": "Steps 5-6: analyse results, conclude and share the results.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scientific process: question, then gather information, then hypothesis, then experiment and observation, then analyse results, then conclude and share.",
+   "text": "Scientific process: question → gather information → hypothesis → experiment and observation → analyse results → conclude and share.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In an experiment change only one thing (such as light) and keep everything else the same.",
+   "text": "In an experiment change only one thing (such as light) and keep everything else the same.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Which shop has fresher eggs, which pen lasts longer: guessing, comparing, seeing the result and deciding is everyday science.",
+   "text": "Which shop has fresher eggs, which pen lasts longer: guessing, comparing, seeing the result and deciding is everyday science.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Measurement and units.",
+   "text": "Idea 2: Measurement and units.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi measured a table with his hand span: 6 spans.",
+   "text": "Rafi measured a table with his hand span: 6 spans.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "His father measured: 4 spans!",
+   "text": "His father measured: 4 spans!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Same table, two measurements, because hands differ.",
+   "text": "Same table, two measurements, because hands differ.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So the world agreed on the same units: metre, kilogram, second.",
+   "text": "So the world agreed on the same units: metre, kilogram, second.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "With a ruler both got 1.2 metres.",
+   "text": "With a ruler both got 1.2 metres.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Hand spans differ from person to person.",
+   "text": "Hand spans differ from person to person.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Length is measured in metres (m); small lengths in centimetres (cm).",
+   "text": "Length is measured in metres (m); small lengths in centimetres (cm).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mass is measured in kilograms (kg) with a balance.",
+   "text": "Mass is measured in kilograms (kg) with a balance.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Time is measured in seconds (s) with a stopwatch.",
+   "text": "Time is measured in seconds (s) with a stopwatch.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "SI units: length equals metre (m), mass equals kilogram (kg), time equals second (s).",
+   "text": "SI units: length = metre (m), mass = kilogram (kg), time = second (s).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "1 metres equals 100 centimetres, 1 kilograms equals 1000 grams, 1 minute equals 60 seconds.",
+   "text": "1 m = 100 cm, 1 kg = 1000 g, 1 minute = 60 s.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When reading a scale, keep your eye straight in line with the mark.",
+   "text": "When reading a scale, keep your eye straight in line with the mark.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A tailor uses a tape for body size, a shopkeeper weighs rice in kilograms, races are timed in seconds.",
+   "text": "A tailor uses a tape for body size, a shopkeeper weighs rice in kilograms, races are timed in seconds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A thermometer measures fever.",
+   "text": "A thermometer measures fever.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A pencil is 15 centimetres long.",
+   "text": "A pencil is 15 cm long.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "How long is it in metres?",
+   "text": "How long is it in metres?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "1 metres equals 100 centimetres, so 1 centimetres equals 1 over 100 metres.",
+   "text": "1 m = 100 cm, so 1 cm = {1/100} m.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "15 centimetres equals 15 divided by 100 equals 0.15 metres.",
+   "text": "15 cm = 15 ÷ 100 = 0.15 m.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: 0.15 metres",
+   "text": "Answer: 0.15 metres",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scientific process: question, then gather information, then hypothesis, then experiment and observation, then analyse results, then conclude and share.",
+   "text": "Scientific process: question → gather information → hypothesis → experiment and observation → analyse results → conclude and share.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In an experiment change only one thing (such as light) and keep everything else the same.",
+   "text": "In an experiment change only one thing (such as light) and keep everything else the same.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "SI units: length equals metre (m), mass equals kilogram (kg), time equals second (s).",
+   "text": "SI units: length = metre (m), mass = kilogram (kg), time = second (s).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "1 metres equals 100 centimetres, 1 kilograms equals 1000 grams, 1 minute equals 60 seconds.",
+   "text": "1 m = 100 cm, 1 kg = 1000 g, 1 minute = 60 s.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When reading a scale, keep your eye straight in line with the mark.",
+   "text": "When reading a scale, keep your eye straight in line with the mark.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: science, experiment, observation, hypothesis, measurement, unit, length, mass.",
+   "text": "Key words of this chapter: science, experiment, observation, hypothesis, measurement, unit, length, mass.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)"
+}
