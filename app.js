@@ -1260,7 +1260,7 @@
       <p class="muted" style="font-weight:600">${BN_ORD[n - 1]} অধ্যায়</p>
       <h1 class="pt">${L(c.title)}</h1>
       <a class="card listen-cta" href="#${B}/${n}/listen"><span class="ic" aria-hidden="true">🎧</span><span><b>${L(T('অধ্যায়টি শোনো', 'Listen to the chapter', 'استمع إلى الفصل'), true)}</b><br><span class="muted">${prog()[`${K}-${n}-listen`] ? '✓ পুরোটা শোনা হয়েছে · ' : ''}পড়তে কষ্ট হলে পুরো অধ্যায় অডিওবুকের মতো শুনে নাও</span></span><span class="go" aria-hidden="true">▶</span></a>
-      <p style="margin-top:.4rem">${bookLinks(n)}</p>
+      <p style="margin-top:.4rem">${bookLinks(n)}</p>${bookAudio(n)}
       <div class="card why" style="margin-top:.8rem"><b>${L(T('কেন শিখব?', 'Why learn this?', 'لماذا نتعلّم هذا؟'), true)}</b><div style="margin-top:.4rem">${L(c.why)}</div></div>
       <div class="path">
         <a href="#${B}/${n}/learn/1"><div class="ic">🎬</div><div class="nm">${L(T('১. শিখি', '1. Learn', '١. نتعلّم'))}</div><p class="muted">${bn(c.concepts.length)}টি ধারণা: গল্প, অ্যানিমেশন, বাস্তব প্রয়োগ</p></a>
@@ -1319,6 +1319,15 @@
     return en ? `<a href="${b}" target="_blank" rel="noopener" lang="en">📗 Read this chapter in the textbook (English version)</a>`
       : `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি পাঠ্যবইয়ে পড়ো (বাংলা ভার্সন)</a> ${pageNote(n)}`;
   };
+  // a recorded reading of the textbook chapter itself (window.BOOKAUDIO, in data/voices.js), in the chosen version
+  const bookAudio = n => {
+    const lang = MEDIUM === 'en' ? 'en' : 'bn', A = (window.BOOKAUDIO || {})[`${K}-${n}-${lang}`];
+    if (!A) return '';
+    const mins = Math.round(A.dur / 60);
+    return `<details class="book-audio"><summary>🎧 ${lang === 'en' ? `<span lang="en">Listen to this textbook chapter</span> <span class="muted">(${mins} min · ${A.mb} MB)</span>` : `পাঠ্যবইয়ের অধ্যায়টি শোনো <span class="muted">(${bn(mins)} মিনিট · ${bn(A.mb)} MB)</span>`}</summary>
+      <audio controls preload="none" src="${A.src}" data-book="${n}"></audio>
+      <p class="muted" style="font-size:.88rem;margin-top:.3rem">${lang === 'en' ? `<span lang="en">Read aloud by ${esc(A.by)}. Follow along in the textbook.</span>` : `পড়ে শুনিয়েছে ${esc(A.byBn || A.by)}। পাঠ্যবই খুলে সঙ্গে সঙ্গে দেখো।`}</p></details>`;
+  };
   function pageConcept(n, k) {
     const c = ch(n); if (!c) return pageChapters();
     const cp = c.concepts[k - 1]; if (!cp) return go(`${B}/${n}/ex/1`, true);
@@ -1339,7 +1348,7 @@
     // The tick can be given only after the student has opened this chapter in the textbook.
     const openKey = `aal.opened.${K}-${n}`, opened = read || !!LS.get(openKey, false);
     const check = `<div class="bookcheck${read ? ' done' : ''}">
-      <div class="bc-link">${bookLinks(n)}</div>
+      <div class="bc-link">${bookLinks(n)}</div>${bookAudio(n)}
       <label class="${opened ? '' : 'locked'}"><input type="checkbox" id="bookread"${read ? ' checked disabled' : opened ? '' : ' disabled'}> <span>📖 ${L(T('আমি মূল পাঠ্যবইয়ের এই অধ্যায়টি পড়েছি', 'I have read this chapter in the textbook', 'قرأتُ هذا الفصل في الكتاب المدرسي'), true)}</span></label>
       ${opened ? '' : `<small class="muted bc-hint">${L(T('আগে ওপরের লিংক থেকে পাঠ্যবইয়ের অধ্যায়টি খুলে পড়ো, তারপর টিক দিতে পারবে।', 'First open and read the chapter from the link above; then you can tick.', 'افتح الفصل من الرابط أعلاه واقرأه أولًا، ثم ضع العلامة.'), true)}</small>`}</div>`;
     app.innerHTML = `<div class="wrap">${chapterCrumbs(n, 'শিখি')}
@@ -1353,9 +1362,11 @@
       ${cp.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(cp.teacher)}</div>` : ''}
     </div>`;
     const cb = $('bookread');
-    app.querySelectorAll('.bc-link a').forEach(a => a.addEventListener('click', () => {
+    const unlock = () => {
       LS.set(openKey, true); if (cb && !read) { cb.disabled = false; cb.closest('label').classList.remove('locked'); const h = app.querySelector('.bc-hint'); if (h) h.remove(); }
-    }));
+    };
+    app.querySelectorAll('.bc-link a').forEach(a => a.addEventListener('click', unlock));
+    app.querySelectorAll('audio[data-book]').forEach(a => a.addEventListener('play', unlock));   // listening counts as opening the book
     if (cb && !read) cb.addEventListener('change', () => { if (!cb.checked) return; setStars(bookKey(n), 1); cb.disabled = true; cb.closest('.bookcheck').classList.add('done'); if (window.AalSound) AalSound.chime('done'); });
     NEXT = k < c.concepts.length ? { href: `${B}/${n}/learn/${k + 1}`, label: 'পরের ধারণা' } : { href: `${B}/${n}/ex/1`, label: 'উদাহরণ' };
   }

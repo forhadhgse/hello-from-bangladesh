@@ -453,6 +453,8 @@
   .self-ok { display: flex; align-items: center; gap: .6rem; cursor: pointer; font-weight: 600; }
   .self-ok input { width: 24px; height: 24px; accent-color: var(--green); flex: none; }
   .self-msg { margin-top: .5rem; color: #0B6B3A; font-weight: 700; }
+  .book-audio { margin-top: .6rem; } .book-audio summary { cursor: pointer; font-weight: 700; color: var(--green-deep); padding: .35rem 0; }
+  .book-audio audio { width: 100%; max-width: 520px; margin-top: .4rem; }
   .now-ch { display: flex; align-items: center; gap: .9rem; margin-top: .9rem; text-decoration: none; color: inherit; border: 2px solid var(--green); background: #F4FBF6; max-width: 640px; }
   .now-ch .now-n { flex: none; display: grid; justify-items: center; background: var(--green); color: #fff; border-radius: 14px; padding: .45rem .8rem; font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
   .now-ch .now-n small { font-size: .72rem; font-weight: 600; opacity: .9; }
@@ -553,8 +555,8 @@
 <script src="data/manifest.js?v=6e72e2bf"></script>
 <script src="pron.js?v=a1a18a8f"></script>
 <script src="sound.js?v=0b1619d1"></script>
-<script src="data/voices.js?v=e5005567"></script>
-<script src="app.js?v=62e29e4a"></script>
+<script src="data/voices.js?v=3fc3741a"></script>
+<script src="app.js?v=a6c4872c"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
