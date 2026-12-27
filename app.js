@@ -718,6 +718,7 @@
 
   // ---------- audiobook: listen to the whole chapter (phone's own voice, nothing downloaded) ----------
   // Turns written maths into words a voice can read: 1/100, =, ×, units after numbers, short forms.
+  const VERB_O = new Set('আঁকব আঁকল আসত আসব উঠব উঠল এসেছিল কমল করছিল করত করব করল করেছিল কাটব কাটল কিনল খাব খেল গড়ল গাইব গিয়েছিল গেল ঘটল চলব চলল চাইব চাইল চিনব চেয়েছিল ছিল ছেড়েছিল জমল জানত জানব জানল জানাব জানাল তাকাব তুলব তুলল থাকত থাকব থামল দাঁড়াব দিত দিয়েছিল দিল দেখব দেখল দেখাব দেখাল ধরব ধরল নামল নিত নিয়েছিল নিল পড়ত পড়ব পড়ল পাঠাব পাব পারত পারব পারল পেত পেয়েছিল পেল পৌঁছাল ফেলব ফেলল বদলাব বদলাল বলত বলব বলল বলেছিল বসল বসাব বাঁচাল বানাত বানাব বানাল বুঝল বোঝাল ভাবব ভাবল মাপব মাপল মেশাব মেশাল রইল রাখত রাখব রাখল লাগল লাগাব লিখব লিখল লিখেছিল লুকাল শিখব শিখল শুনব শুনল শেখাল হাঁটব দেব নেব যাব হব হত যেত থাকল খেলল বুঝব বুঝত শেখাব খুঁজব খুঁজল মেলাব মেলাল এল'.split(' '));
   function speakable(s, lang) {
     s = String(s || '').replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '');
     if (lang === 'bn') {
@@ -738,6 +739,8 @@
         .replace(/\s*=\s*/g, ' সমান ').replace(/\s*×\s*/g, ' গুণ ').replace(/\s*÷\s*/g, ' ভাগ ').replace(/\s+\+\s+/g, ' যোগ ').replace(/\s+[−-]\s+/g, ' বিয়োগ ')
         .replace(/\s*→\s*/g, ', তারপর ').replace(/%/g, ' শতাংশ').replace(/°/g, ' ডিগ্রি').replace(/²/g, ' বর্গ').replace(/³/g, ' ঘন')
         .replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+      // spoken Bangla: শিখব is said শিখবো, ভাবল is said ভাবলো (the page keeps the standard spelling)
+      s = s.replace(/[\u0980-\u09FF]+/g, w => (VERB_O.has(w) || /(?:ে|য়ে)ছিল$/.test(w)) ? w + 'ো' : w);
     } else {
       s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1 over $2')
         .replace(/(\d)\s*(km|cm|mm|kg|mg|ml|m|g|L|l|s)\b/g, (_, d, u) => d + ' ' + ({ km: 'kilometres', cm: 'centimetres', mm: 'millimetres', kg: 'kilograms', mg: 'milligrams', ml: 'millilitres', m: 'metres', g: 'grams', L: 'litres', l: 'litres', s: 'seconds' }[u]))
