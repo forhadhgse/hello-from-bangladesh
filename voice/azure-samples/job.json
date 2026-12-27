@@ -1,0 +1,127 @@
+{
+ "text": {
+  "bn": "প্রতিদিনই আমাদের নানা প্রশ্নের উত্তর খুঁজতে হয়: আমার উচ্চতা কত, ওজন কত, এখন কয়টা বাজে। এসব প্রশ্নের উত্তর মেলে মাপজোখ থেকে। তানিয়া দেখল, তাদের টবের গাঁদা গাছ জানালার দিকে হেলে আছে। সে ভাবল, গাছ কি আলোর দিকে বাড়ে? তানিয়া বৈজ্ঞানিক প্রক্রিয়া মেনে উত্তর খুঁজে পেল।",
+  "en": "Every day we look for answers to questions like these: how tall am I, how much do I weigh, what time is it? We find the answers by measuring. Tania noticed that the marigold plant in their pot was leaning towards the window. She wondered, does a plant grow towards the light? Tania followed the scientific process and found the answer."
+ },
+ "samples": [
+  {
+   "name": "bn-Nabanita",
+   "voice": "bn-BD-NabanitaNeural",
+   "lang": "bn",
+   "rate": "-8%",
+   "pitch": "-3%"
+  },
+  {
+   "name": "bn-Pradeep",
+   "voice": "bn-BD-PradeepNeural",
+   "lang": "bn",
+   "rate": "-8%",
+   "pitch": "-3%"
+  },
+  {
+   "name": "bn-Tanishaa",
+   "voice": "bn-IN-TanishaaNeural",
+   "lang": "bn",
+   "rate": "-8%",
+   "pitch": "-3%"
+  },
+  {
+   "name": "bn-Bashkar",
+   "voice": "bn-IN-BashkarNeural",
+   "lang": "bn",
+   "rate": "-8%",
+   "pitch": "-3%"
+  },
+  {
+   "name": "en-GB-Sonia",
+   "voice": "en-GB-SoniaNeural",
+   "lang": "en",
+   "rate": "-8%",
+   "pitch": "0%"
+  },
+  {
+   "name": "en-GB-Libby",
+   "voice": "en-GB-LibbyNeural",
+   "lang": "en",
+   "rate": "-8%",
+   "pitch": "0%"
+  },
+  {
+   "name": "en-GB-Ryan",
+   "voice": "en-GB-RyanNeural",
+   "lang": "en",
+   "rate": "-8%",
+   "pitch": "0%"
+  },
+  {
+   "name": "en-IN-Neerja",
+   "voice": "en-IN-NeerjaNeural",
+   "lang": "en",
+   "rate": "-8%",
+   "pitch": "0%"
+  },
+  {
+   "name": "en-IN-Prabhat",
+   "voice": "en-IN-PrabhatNeural",
+   "lang": "en",
+   "rate": "-8%",
+   "pitch": "0%"
+  },
+  {
+   "name": "both-Ava-HD-bn",
+   "voice": "en-US-Ava:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-IN",
+   "rate": "-5%"
+  },
+  {
+   "name": "both-Ava-HD-en",
+   "voice": "en-US-Ava:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-GB",
+   "rate": "-5%"
+  },
+  {
+   "name": "both-Andrew-HD-bn",
+   "voice": "en-US-Andrew:DragonHDLatestNeural",
+   "lang": "bn",
+   "wrap": "bn-IN",
+   "rate": "-5%"
+  },
+  {
+   "name": "both-Andrew-HD-en",
+   "voice": "en-US-Andrew:DragonHDLatestNeural",
+   "lang": "en",
+   "wrap": "en-GB",
+   "rate": "-5%"
+  },
+  {
+   "name": "both-Ava-Multi-bn",
+   "voice": "en-US-AvaMultilingualNeural",
+   "lang": "bn",
+   "wrap": "bn-IN",
+   "rate": "-5%"
+  },
+  {
+   "name": "both-Ava-Multi-en",
+   "voice": "en-US-AvaMultilingualNeural",
+   "lang": "en",
+   "wrap": "en-GB",
+   "rate": "-5%"
+  },
+  {
+   "name": "both-Andrew-Multi-bn",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "lang": "bn",
+   "wrap": "bn-IN",
+   "rate": "-5%"
+  },
+  {
+   "name": "both-Andrew-Multi-en",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "lang": "en",
+   "wrap": "en-GB",
+   "rate": "-5%"
+  }
+ ]
+}

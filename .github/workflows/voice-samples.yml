@@ -1,0 +1,20 @@
+# Azure voice samples to compare (not part of the site). Runs when voice/azure-samples/job.json changes.
+name: Azure voice samples
+on:
+  push:
+    paths: ['voice/azure-samples/job.json', 'tools/voice_list.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/voice_list.py
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      - run: |
+          git config user.name "aalonova-bot"; git config user.email "bot@aalonova.com"
+          git add voice; git diff --cached --quiet || (git commit -m "Azure voice samples" && git pull --rebase && git push)
