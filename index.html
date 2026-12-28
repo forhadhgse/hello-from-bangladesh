@@ -681,7 +681,8 @@
   .outc div { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: 14px; padding: .9rem 1rem; line-height: 1.6; }
   .parts { counter-reset: p; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; }
   .parts a { display: flex; gap: .6rem; align-items: center; text-decoration: none; color: var(--ink); padding: .65rem .9rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
-  .parts a::before { counter-increment: p; content: counter(p, bengali); display: grid; place-items: center; min-width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--paper-2); font-size: .9rem; color: var(--muted); }
+  .parts .pno { flex: none; min-width: 4rem; text-align: center; font-size: .8rem; font-weight: 700; background: #E6ECFA; color: var(--navy-2); border-radius: 999px; padding: .1rem .5rem; }
+  .parts a.cur .pno { background: var(--navy-2); color: #fff; }
   .parts a:hover { border-color: var(--navy-2); } .parts a.cur { border-color: var(--sun); box-shadow: 0 0 0 3px #FFEBC4; font-weight: 700; }
   .parts .tick { margin-left: auto; color: var(--teal); font-weight: 700; }
   .parts .k { font-size: .78rem; font-weight: 700; border-radius: 6px; padding: 0 .45rem; background: #E6ECFA; color: var(--navy-2); white-space: nowrap; }
@@ -871,7 +872,7 @@
 <script src="pron.js?v=14b50c5f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=fdc5886c"></script>
+<script src="app.js?v=b51344f4"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
