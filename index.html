@@ -681,6 +681,15 @@
   .partnav a:hover { box-shadow: var(--shadow-s); } .partnav .muted { font-size: 1rem; align-self: center; }
   .allparts { margin-top: .5rem; } .allparts > summary { cursor: pointer; color: var(--muted); font-size: .98rem; margin-bottom: .6rem; }
 
+  /* bottom bar: three clear buttons, with words even on a phone */
+  .gobar .navbtn { font-size: 1rem; padding: .45rem .95rem; }
+  .gobar #nav-next { font-size: 1.05rem; padding: .55rem 1.2rem; }
+  @media (max-width: 600px) {
+    .gobar .navbtn .lbl { display: inline; }
+    .gobar .grow { display: none; } .gobar .wrap { justify-content: space-between; gap: .4rem; }
+    .gobar .navbtn { padding: .4rem .7rem; font-size: .95rem; } .gobar #nav-next { padding: .5rem .9rem; font-size: 1rem; }
+  }
+
   /* video lessons */
   .vcard { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 20px; overflow: hidden; cursor: pointer; background: #0E1C3F; box-shadow: var(--shadow); text-align: left; font: inherit; color: #fff; }
   .vcard .vposter { display: block; aspect-ratio: 16 / 9; } .vcard .vposter svg { width: 100%; height: 100%; display: block; }
@@ -783,7 +792,7 @@
 <script src="pron.js?v=14b50c5f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=ebf8ac71"></script>
+<script src="app.js?v=98758532"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

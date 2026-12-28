@@ -188,7 +188,7 @@
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); go(a.getAttribute('href').slice(1));
   });
-  $('nav-back').addEventListener('click', () => { if (idx > 0) history.back(); else go('/', true); });
+  $('nav-back').addEventListener('click', () => { const h = $('nav-back').dataset.href; if (h) go(h); else if (idx > 0) history.back(); else go('/', true); });
   $('nav-fwd').addEventListener('click', () => { if (idx < maxIdx) history.forward(); });
   const langLabels = () => { const o = $('lang-sel').options; const en = MEDIUM === 'en';
     const sm = window.innerWidth < 600;
@@ -213,7 +213,17 @@
       const nm = String(NEXT.href).match(/^\/c\/(\d+)\/([a-z0-9]+)\/(\d+)(?:\/|$)/);
       if (nm && nm[1] === cm[1] && nm[2] === cm[2]) NEXT = { ...NEXT, label: nm[3] === cm[3] ? 'সামনে' : 'পরের অধ্যায়' };
     }
-    $('nav-fwd').hidden = !!(NEXT && NEXT.label === 'সামনে');   // no second "সামনে" (the browser's forward step) beside it
+    $('nav-fwd').hidden = true;   // one clear way forward only: the big button on the right
+    // the left button: inside a chapter "আগের পাতা" (the previous page of the chapter), elsewhere "পেছনে"
+    const back = $('nav-back'); delete back.dataset.href;
+    let backLbl = 'পেছনে';
+    if (cm && typeof ch === 'function' && K === `${cm[1]}-${cm[2]}` && ch(+cm[3])) {
+      const ps = chapterParts(+cm[3]), i = ps.findIndex(x => x.id === partId(path().split('/').filter(Boolean).slice(4)));
+      back.dataset.href = i > 0 ? ps[i - 1].href : B; backLbl = i > 0 ? 'আগের পাতা' : 'সূচিপত্র';
+      back.disabled = false;
+    }
+    back.innerHTML = `← <span class="lbl">${backLbl}</span>`;
+    $('nav-home').innerHTML = `🏠 <span class="lbl">হোম</span>`;
     if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
     const u = me();
     const top = path().split('/')[1] || 'home';
@@ -1436,12 +1446,10 @@
   const partId = rest => { const [a, b] = rest; if (!a) return 'intro'; if (a === 'learn') return `learn/${+b || 1}`; if (a === 'ex') return 'ex'; if (a === 'practice' || a === 'p') return 'practice'; return a; };
   const partsList = (n, cur) => `<div class="parts">${chapterParts(n).map(p => `<a href="#${p.href}"${p.id === cur ? ' class="cur" aria-current="page"' : ''}>${p.k ? `<span class="k">${esc(L1(p.k))}</span>` : ''}<span class="pt2">${esc(L1(p.t))}</span>${p.done && p.id !== 'intro' ? '<span class="tick" title="শেষ">✓</span>' : ''}</a>`).join('')}</div>`;
   function partNav(n, cur) {
-    const ps = chapterParts(n), i = ps.findIndex(p => p.id === cur); if (i < 0) return '';
-    const pv = ps[i - 1], nx = ps[i + 1], en = MEDIUM === 'en';
-    return `<div class="partnav">${pv ? `<a href="#${pv.href}">← ${en ? 'Previous' : 'আগের অংশ'}: ${esc(L1(pv.t))}</a>` : `<span class="muted">${en ? 'This is the first part' : 'এটিই প্রথম অংশ'}</span>`}
-      ${nx ? `<a href="#${nx.href}">${en ? 'Next' : 'সামনে'}: ${esc(L1(nx.t))} →</a>` : n < (window.CHAPTERS[K] || []).length ? `<a href="#${B}/${n + 1}">${en ? 'Next chapter' : 'পরের অধ্যায়'} →</a>` : `<a href="#${B}/test">🏁 ${en ? 'Final assessment' : 'সমাপনী মূল্যায়ন'} →</a>`}</div>
-      <details class="allparts"><summary>${en ? 'All parts of this chapter' : 'এই অধ্যায়ের সব অংশ'}</summary>${partsList(n, cur)}</details>`;
+    // a map of the chapter (no arrows: moving on is done only with the bar at the bottom)
+    return `<details class="allparts"><summary>📑 ${MEDIUM === 'en' ? 'All parts of this chapter' : 'এই অধ্যায়ের সব অংশ'}</summary>${partsList(n, cur)}</details>`;
   }
+
   const ribbonHTML = (n) => {
     const ps = chapterParts(n), d = ps.filter(p => p.done && p.id !== 'intro').length, t = ps.length - 1, Cn = (CLASSES.find(c => c.id === CLS) || CLASSES[0]).name;
     return `<div class="ribbon"><div class="wrap">${crumbs([['Aalonova', '/'], [MEDIUM === 'en' ? Cn.en : Cn.bn, '/shelf'], [L1(SUBJ().name), B], [`${MEDIUM === 'en' ? 'Chapter' : 'অধ্যায়'} ${bn(n)}`, `${B}/${n}`]])}<span class="rb">${MEDIUM === 'en' ? 'Done' : 'শেষ'} ${bn(d)}/${bn(t)}<span class="bar2" aria-hidden="true"><i style="width:${Math.round(100 * d / t)}%"></i></span></span></div></div>`;
@@ -1522,7 +1530,6 @@
         ${c.gloss.map(g => `<tr><td>${esc(g[0])}</td><td class="en">${esc(g[1])}</td><td class="ar" lang="ar">${esc(g[2])}<span class="tr">${esc(g[3] || (window.pronAr ? window.pronAr(g[2]) : ''))}</span></td></tr>`).join('')}
       </tbody></table></div>
       ${c.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(c.teacher)}</div>` : ''}
-      ${partNav(n, 'intro')}
     </div>`;
     NEXT = { href: `${B}/${n}/learn/1`, label: 'শিখি' };
   }
