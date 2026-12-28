@@ -1124,10 +1124,10 @@
     <div class="wrap">
       <div class="sec-head" style="margin-top:2rem"><p class="eyebrow">${X('পূর্ণ কোর্স', 'Full courses')}</p><h2>${lang === 'both' ? X('ইংরেজি ও আরবি পাঠ্যবইয়ের কোর্স', 'English and Arabic textbook courses') : lang === 'en' ? X('ইংরেজি পাঠ্যবইয়ের কোর্স', 'English textbook courses') : X('আরবি পাঠ্যবইয়ের কোর্স', 'Arabic textbook course')}</h2></div>
       <div class="courses">${courses.map(([ic, id, nm, sub]) => `<a class="card course" href="#/c/6/${id}"><span class="ic">${ic}</span><span><b>${esc(nm)}</b><small>${esc(sub)} · ${bn(MS('6-' + id)[0])} ${X('অধ্যায়', 'chapters')}</small></span></a>`).join('')}</div>
-      <div class="sec-head"><p class="eyebrow">${X('শব্দ শিখি', 'Learn words')}</p><h2>${X('শব্দ-কার্ড ও যাচাই', 'Word cards and a quick check')}</h2></div>
+      <div class="sec-head"><p class="eyebrow">${X('শব্দ শিখি', 'Learn words')}</p><h2>${X('শব্দ-কার্ডে একটার পর একটা শব্দ', 'Word cards, one word after another')}</h2></div>
       <div class="src-pick"><label for="l2src">${X('কোন বইয়ের শব্দ?', 'Words from which book?')}</label>
         <select id="l2src">${srcs.map(s => `<option value="${cls}-${s.id}"${`${cls}-${s.id}` === src ? ' selected' : ''}>${esc(en ? s.name.en : s.name.bn)} (${bn(MS(`${cls}-${s.id}`)[3])})</option>`).join('')}<option value="all"${src === 'all' ? ' selected' : ''}>${X('সব বই', 'All books')} (${bn(allN)})</option></select>
-        <button class="pill navy" type="button" id="wk-next" disabled>${X('পরবর্তী শব্দ', 'Next word')} →</button></div>
+</div>
       <div id="l2box"><div class="card flash"><p class="muted">${X('শব্দ লোড হচ্ছে…', 'Loading words…')}</p></div></div>
       <p class="muted" style="text-align:center;font-size:.92rem;margin-top:.8rem">${X('🔊 শুনতে ফোনের নিজস্ব কণ্ঠ ব্যবহার হয়; কোনো ফোনে আরবি কণ্ঠ না থাকলে উচ্চারণ লেখা দেখে বলো।', '🔊 Uses the phone\'s own voice; if a phone has no Arabic voice, read the written pronunciation.')}</p>
     </div>${siteFoot()}`;
@@ -1159,7 +1159,6 @@
       const wordHTML = (w, only) => { const L = only || lang; return L === 'both' ? `<div class="wpair">${one(w.en, w.enPr, 'en')}${one(w.ar, w.arPr, 'ar')}</div>` : L === 'en' ? one(w.en, w.enPr, 'en') : one(w.ar, w.arPr, 'ar'); };
       // one word after another, in chapter order; the place is remembered for each book
       const posKey = `aal.l2pos.${lang}.${src}`; let i = Math.min(LS.get(posKey, 0), words.length - 1), shown = false;
-      const nextBtn = $('wk-next'); nextBtn.disabled = false;
       const draw = () => {
         const w = words[i], k = words.filter(isKnown).length; LS.set(posKey, i);
         box.innerHTML = `<div class="card flash${lang === 'both' ? ' wide' : ''}">${wrapped ? `<p class="guest-note" style="margin-top:0">🎉 ${X('এই বইয়ের সব শব্দ একবার দেখা হলো! আবার প্রথম শব্দ থেকে।', 'You have seen every word in this book! Back to the first word.')}</p>` : ''}<p class="wfrom">📖 ${esc(w.from)}</p>${wordHTML(w)}
@@ -1176,7 +1175,6 @@
       };
       let wrapped = false;
       const next = () => { shown = false; wrapped = i + 1 >= words.length; i = wrapped ? 0 : i + 1; draw(); };
-      nextBtn.onclick = next;
       draw();
     }).catch(() => { const box = $('l2box'); if (box) box.innerHTML = `<div class="card flash"><p class="err">${X('ইন্টারনেট সংযোগ নেই, তাই শব্দ লোড হয়নি।', 'No internet, so the words did not load.')}</p></div>`; });
   }
