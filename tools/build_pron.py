@@ -41,7 +41,7 @@ tpl = foreign(tpl)
 # the rest go into one small pack per subject (pron/<key>.js), loaded together with that subject's lessons.
 import os, collections
 def subj_key(f):
-    m = re.match(r'c(\d+)-([a-z]+\d*)(?:-(?:\d+|assess-[a-z]|video))?\.js$', os.path.basename(f))
+    m = re.match(r'c(\d+)-([a-z]+\d*)(?:-(?:\d+|assess-[a-z]|video|parts))?\.js$', os.path.basename(f))
     return f'{m.group(1)}-{m.group(2)}' if m else None
 TRE = re.compile(r"T\(\s*(['`])(?:\\.|(?!\1).)*\1\s*,\s*(['`])((?:\\.|(?!\2).)*)\2\s*,\s*(['`])((?:\\.|(?!\4).)*)\4")
 TRE2 = re.compile(r"T\(\s*(['`])(?:\\.|(?!\1).)*\1\s*,\s*(['`])((?:\\.|(?!\2).)*)\2")
