@@ -990,7 +990,7 @@
     const live = C.subjects.filter(s => subjectStatus(C.id, s.id) === 'live').length;
     return `<section class="shelf" id="shelf">
       <div class="shelf-head"><div><p class="eyebrow">${en ? 'Academic learning · NCTB 2026' : 'একাডেমিক শিক্ষা · NCTB ২০২৬'}</p><h2>${opts.title || (en ? 'Choose your book' : 'তোমার বই বেছে নাও')}</h2></div>
-      <div class="tabs" role="radiogroup" aria-label="ভার্সন"><button type="button" data-med="bn" aria-pressed="${!en}">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${en}" lang="en">English Version</button></div></div>
+      ${opts.noMed ? '' : `<div class="tabs" role="radiogroup" aria-label="ভার্সন"><button type="button" data-med="bn" aria-pressed="${!en}">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${en}" lang="en">English Version</button></div>`}</div>
       <div class="tabs" role="group" aria-label="শ্রেণি" style="margin-top:.8rem">${CLASSES.map(c => `<button type="button" data-shelf="${c.id}" aria-pressed="${c.id === C.id}">${en ? 'Class ' + c.id : c.name.bn}</button>`).join('')}</div>
       <p class="shelf-note">${en ? `${C.name.en}: ${live} of ${C.subjects.length} books have full lessons; the others open the NCTB textbook.` : `${C.name.bn}: ${bn(C.subjects.length)}টি বইয়ের ${bn(live)}টিতে পূর্ণ পাঠ আছে; বাকিগুলোতে এখন NCTB পাঠ্যবই খোলে।`}</p>
       <div class="shelf-row">${C.subjects.map((s, i) => {
@@ -1039,7 +1039,10 @@
           <div class="cta"><a class="pill solid" href="#/shelf">📚 ${X('পাঠ্যবই শিখি', 'Study my textbooks')}</a><a class="pill ghost" href="#/languages">🌐 ${X('ভাষা শিখি', 'Learn a language')}</a></div>
           <div class="stats"><div><b>${bn(total)}</b><span>${X('পাঠ্যবই', 'textbooks')}</span></div><div><b>${bn(nc)}</b><span>${X('অধ্যায়', 'chapters')}</span></div><div><b>${bn(nq)}</b><span>${X('উদাহরণ ও অনুশীলন', 'examples & practice')}</span></div><div><b>${bn(nw)}</b><span>${X('তিন ভাষার শব্দ', 'words in 3 languages')}</span></div></div>
         </div>
-        ${NOVA_ART}
+        <div class="hero-side">${NOVA_ART}
+          <div class="hero-med"><span>${X('কোন ভার্সনে পড়বে?', 'Which version will you study?')}</span>
+            <div class="tabs" role="radiogroup" aria-label="ভার্সন"><button type="button" data-med="bn" aria-pressed="${!en}">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${en}" lang="en">English Version</button></div></div>
+        </div>
       </div></section>
     <div class="wrap">
       <div class="pillars">
@@ -1068,7 +1071,7 @@
         <div class="jstep"><div class="ic">🎯</div><h3>${X('যাচাই', 'Check')}</h3><p>${X('কুইজ, শেষে সমাপনী মূল্যায়ন', 'Quiz, then the final assessment')}</p></div>
       </div>
 
-      ${shelfHTML()}
+      ${shelfHTML({ noMed: true })}
 
       <section class="langband">
         <div><p class="eyebrow">${X('ভাষা শিক্ষা', 'Language learning')}</p><h2>${X('প্রতিটি পাঠে তিন ভাষা', 'Three languages in every lesson')}</h2>
