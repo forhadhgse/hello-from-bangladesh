@@ -1,0 +1,125 @@
+{
+ "key": "6-science-1-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-1-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One day Tania noticed that the marigold in her pot was leaning towards the window.",
+   "text": "One day Tania noticed that the marigold in her pot was leaning towards the window.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Surprised, she wondered why the plant was leaning like that.",
+   "text": "Surprised, she wondered why the plant was leaning like that.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scientists begin exactly like this, with a question.",
+   "text": "Scientists begin exactly like this: with a question.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tania's question, do plants grow towards light?",
+   "text": "Tania's question: do plants grow towards light?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Next she gathered information by reading and asking her mother.",
+   "text": "Next she gathered information by reading and asking her mother.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Then she wrote a likely answer, maybe plants grow towards light. This is called a hypothesis.",
+   "text": "Then she wrote a likely answer: maybe plants grow towards light. This is called a hypothesis.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Now the experiment. She took two similar seedlings.",
+   "text": "Now the experiment. She took two similar seedlings.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "She kept one by the window in the light, and the other in a dark corner of the room.",
+   "text": "She kept one by the window in the light, and the other in a dark corner of the room.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water, soil and pot stayed the same; only the light was different.",
+   "text": "Water, soil and pot stayed the same; only the light was different.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "For a week she looked at both seedlings every day and wrote it down. This is called observation.",
+   "text": "For a week she looked at both seedlings every day and wrote it down. This is called observation.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "At the end of the week, the seedling in the light was green and leaning towards the light.",
+   "text": "At the end of the week, the seedling in the light was green and leaning towards the light.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The one in the dark was pale and weak.",
+   "text": "The one in the dark was pale and weak.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tania compared the results, her hypothesis was right.",
+   "text": "Tania compared the results: her hypothesis was right.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Conclusion, plants grow towards light. She shared the result with her class.",
+   "text": "Conclusion: plants grow towards light. She shared the result with her class.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "These steps are called the scientific process.",
+   "text": "These steps are called the scientific process.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Question, gathering information, hypothesis, experiment and observation, analysing the results, then concluding and sharing.",
+   "text": "Question, gathering information, hypothesis, experiment and observation, analysing the results, then concluding and sharing.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Science is not only in a laboratory. Finding out which shop has fresher eggs, or which pen lasts longer, by guessing and comparing is science too.",
+   "text": "Science is not only in a laboratory. Finding out which shop has fresher eggs, or which pen lasts longer, by guessing and comparing is science too.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, in an experiment, change only one thing at a time and keep everything else the same.",
+   "text": "Remember: in an experiment, change only one thing at a time and keep everything else the same.",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "rev": "vid-sonia-1",
+ "who": "Sonia HD (Microsoft Azure)"
+}

@@ -35,7 +35,7 @@ window.MANIFEST = {
 "data/c6-buddhist-1.js?v=32f464ac",
 "data/c6-buddhist-2.js?v=a0b108ad",
 "data/c6-buddhist-3.js?v=f550c2fc",
-"pron/6-buddhist.js?v=557ea45c"
+"pron/6-buddhist.js?v=f60640af"
 ],
 "6-charupath": [
 "data/c6-charupath-1.js?v=dd803fbf",
@@ -107,25 +107,30 @@ window.MANIFEST = {
 "data/c6-pali-1.js?v=27cbe1f8",
 "data/c6-pali-2.js?v=d4d4bec8",
 "data/c6-pali-3.js?v=70a79652",
-"pron/6-pali.js?v=f8b52d42"
+"pron/6-pali.js?v=b23d8af1"
 ],
 "6-sanskrit": [
 "data/c6-sanskrit-1.js?v=7c4e6c99",
 "data/c6-sanskrit-2.js?v=12315a56",
 "data/c6-sanskrit-3.js?v=1702d426",
 "data/c6-sanskrit-4.js?v=0ce67c35",
-"pron/6-sanskrit.js?v=d3239da7"
+"pron/6-sanskrit.js?v=3bd4e74a"
 ],
 "6-science": [
 "data/c6-science-1.js?v=973672a0",
 "data/c6-science-2.js?v=6046fefc",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
-"pron/6-science.js?v=594704e3"
+"data/c6-science-video.js?v=30311a31",
+"pron/6-science.js?v=f7873970"
 ],
 "6-work": [
 "data/c6-work.js?v=c9966374",
 "pron/6-work.js?v=d9cd93dc"
+],
+"_video": [
+"data/vidaudio.js?v=f62851d4",
+"video.js?v=5b0fe23a"
 ]
 };
 // [chapters, concepts, worked examples + practice questions] per subject, for the bookshelf

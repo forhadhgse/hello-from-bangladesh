@@ -1575,6 +1575,26 @@
       <audio controls preload="none" src="${A.src}" data-book="${n}"></audio>
       <p class="muted" style="font-size:.88rem;margin-top:.3rem">${lang === 'en' ? `<span lang="en">Read aloud by ${esc(A.by)}. Follow along in the textbook.</span>` : `পড়ে শুনিয়েছে ${esc(A.byBn || A.by)}। পাঠ্যবই খুলে সঙ্গে সঙ্গে দেখো।`}</p></details>`;
   };
+
+  // ---------- video lessons (video.js draws them; downloaded only when a lesson has one) ----------
+  const vidAudio = id => { const lang = MEDIUM === 'en' ? 'en' : 'bn'; return (window.VIDAUDIO || {})[`${id}-${lang}`] || null; };
+  function videoCard(id) {
+    const V = window.VIDEOS[id], lang = MEDIUM === 'en' ? 'en' : 'bn', A = vidAudio(id), en = lang === 'en';
+    const watched = !!prog()[`${id}-vid`];
+    return `<button class="vcard" type="button" data-vid="${id}"><span class="vposter" aria-hidden="true"></span><span class="vplay-ic" aria-hidden="true">▶</span>
+      <span class="vmeta"><b>${esc(en ? V.title.en : V.title.bn)}</b><span>🎬 ${en ? 'Video lesson' : 'ভিডিও পাঠ'} · <span class="vdur"></span><span class="vsrc"></span>${watched ? ` · ✓ ${en ? 'watched' : 'দেখা হয়েছে'}` : ''}</span></span></button>`;
+  }
+  function mountVideos() {
+    const cards = app.querySelectorAll('.vcard'); if (!cards.length) return;
+    loadSubj('_video').then(() => cards.forEach(c => {
+      const id = c.dataset.vid, V = (window.VIDEOS || {})[id], lang = MEDIUM === 'en' ? 'en' : 'bn'; if (!V || !window.AalVideo) return;
+      c.querySelector('.vposter').innerHTML = AalVideo.poster(V, lang);
+      c.querySelector('.vdur').textContent = AalVideo.fmt(AalVideo.duration(V, lang, vidAudio(id)), lang);
+      if (!vidAudio(id)) c.querySelector('.vsrc').textContent = lang === 'en' ? ' · device voice' : ' · ফোনের কণ্ঠ';
+      c.onclick = () => AalVideo.open(V, { lang, audio: vidAudio(id), onEnd: () => { if (me() && me().role === 'teacher') return; setStars(`${id}-vid`, 1); } });
+    })).catch(() => {});
+  }
+
   function pageConcept(n, k) {
     const c = ch(n); if (!c) return pageChapters();
     const cp = c.concepts[k - 1]; if (!cp) return go(`${B}/${n}/ex/1`, true);
@@ -1603,7 +1623,7 @@
       <h1 class="pt" style="margin-top:1rem">${L(cp.title)}</h1>
       ${check}
       ${way('story', `<div class="card">${highlight(L(cp.story), keys)}</div>${summary}`)}
-      ${cp.scenes ? way('anim', scenePlayer(cp.scenes, cp.title)) : cp.anim ? way('anim', `<div class="anim-slot" data-anim="${cp.anim}"></div>`) : ''}
+      ${(window.VIDEOS || {})[`${K}-${n}-${k}`] ? way('anim', videoCard(`${K}-${n}-${k}`)) : cp.scenes ? way('anim', scenePlayer(cp.scenes, cp.title)) : cp.anim ? way('anim', `<div class="anim-slot" data-anim="${cp.anim}"></div>`) : ''}
       ${way('apply', `<div class="card">${L(cp.apply)}</div>`)}
       ${cp.scenes ? way('rule', `<div class="card">${L(cp.rule)}</div>`) : ''}
       ${cp.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(cp.teacher)}</div>` : ''}
@@ -2349,7 +2369,7 @@
     const cols = ['#006A4E', '#F42A41', '#E3A82B', '#1D5FA8', '#7A3E8E'];
     for (let j = 0; j < 26; j++) { const d = document.createElement('i'); d.className = 'mc'; d.style.left = (Math.random() * 100) + '%'; d.style.background = cols[j % cols.length]; d.style.animationDelay = (Math.random() * 0.4) + 's'; d.style.setProperty('--x', ((Math.random() - 0.5) * 120) + 'px'); host.appendChild(d); setTimeout(() => d.remove(), 2200); }
   }
-  function mountAnims() { mountScenes(); app.querySelectorAll('.anim-slot').forEach(el => { const p = window.mountAnim && window.mountAnim(el, el.dataset.anim, L); if (p) players.push(p); }); }
+  function mountAnims() { mountScenes(); mountVideos(); app.querySelectorAll('.anim-slot').forEach(el => { const p = window.mountAnim && window.mountAnim(el, el.dataset.anim, L); if (p) players.push(p); }); }
 
   // ---------- confetti ----------
   function confetti() {

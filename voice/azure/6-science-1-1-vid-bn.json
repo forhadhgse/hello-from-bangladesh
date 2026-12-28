@@ -1,0 +1,125 @@
+{
+ "key": "6-science-1-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-1-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তানিয়া একদিন দেখলো, টবের গাঁদা গাছটি জানালার দিকে হেলে আছে।",
+   "text": "তানিয়া একদিন দেখল, টবের গাঁদা গাছটি জানালার দিকে হেলে আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সে অবাক হয়ে ভাবলো, গাছটি এমন হেলে আছে কেন?",
+   "text": "সে অবাক হয়ে ভাবল, গাছটি এমন হেলে আছে কেন?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিজ্ঞানীরা ঠিক এভাবেই শুরু করেন, একটি প্রশ্ন দিয়ে।",
+   "text": "বিজ্ঞানীরা ঠিক এভাবেই শুরু করেন: একটি প্রশ্ন দিয়ে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তানিয়ার প্রশ্ন, গাছ কি আলোর দিকে বাড়ে?",
+   "text": "তানিয়ার প্রশ্ন: গাছ কি আলোর দিকে বাড়ে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এরপর সে বই পড়ে আর মাকে জিজ্ঞেস করে তথ্য জোগাড় করলো।",
+   "text": "এরপর সে বই পড়ে আর মাকে জিজ্ঞেস করে তথ্য জোগাড় করল।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তারপর একটি সম্ভাব্য উত্তর লিখলো, হয়তো গাছ আলোর দিকে বাড়ে। একে বলে অনুমান।",
+   "text": "তারপর একটি সম্ভাব্য উত্তর লিখল: হয়তো গাছ আলোর দিকে বাড়ে। একে বলে অনুমান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এবার পরীক্ষা। সে একই রকম দুটি চারা নিলো।",
+   "text": "এবার পরীক্ষা। সে একই রকম দুটি চারা নিল।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একটি রাখলো জানালার পাশে আলোতে, অন্যটি ঘরের অন্ধকার কোণে।",
+   "text": "একটি রাখল জানালার পাশে আলোতে, অন্যটি ঘরের অন্ধকার কোণে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি, মাটি আর টব একই রাখলো; বদলালো শুধু আলো।",
+   "text": "পানি, মাটি আর টব একই রাখল; বদলাল শুধু আলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক সপ্তাহ ধরে প্রতিদিন সে চারা দুটি দেখলো আর খাতায় লিখে রাখলো। একে বলে পর্যবেক্ষণ।",
+   "text": "এক সপ্তাহ ধরে প্রতিদিন সে চারা দুটি দেখল আর খাতায় লিখে রাখল। একে বলে পর্যবেক্ষণ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সপ্তাহ শেষে দেখা গেলো, আলোর চারাটি সবুজ আর আলোর দিকে হেলানো।",
+   "text": "সপ্তাহ শেষে দেখা গেল, আলোর চারাটি সবুজ আর আলোর দিকে হেলানো।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর অন্ধকারের চারাটি ফ্যাকাশে ও দুর্বল।",
+   "text": "আর অন্ধকারের চারাটি ফ্যাকাশে ও দুর্বল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তানিয়া ফল মিলিয়ে দেখলো, তার অনুমান ঠিক।",
+   "text": "তানিয়া ফল মিলিয়ে দেখল: তার অনুমান ঠিক।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সিদ্ধান্ত, গাছ আলোর দিকে বাড়ে। সে ক্লাসে সবাইকে ফলটি জানালো।",
+   "text": "সিদ্ধান্ত: গাছ আলোর দিকে বাড়ে। সে ক্লাসে সবাইকে ফলটি জানাল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই ধাপগুলোকেই বলে বৈজ্ঞানিক প্রক্রিয়া।",
+   "text": "এই ধাপগুলোকেই বলে বৈজ্ঞানিক প্রক্রিয়া।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রশ্ন, তথ্য সংগ্রহ, অনুমান, পরীক্ষা ও পর্যবেক্ষণ, ফল বিশ্লেষণ, তারপর সিদ্ধান্ত ও প্রকাশ।",
+   "text": "প্রশ্ন, তথ্য সংগ্রহ, অনুমান, পরীক্ষা ও পর্যবেক্ষণ, ফল বিশ্লেষণ, তারপর সিদ্ধান্ত ও প্রকাশ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিজ্ঞান শুধু গবেষণাগারে নয়। কোন দোকানের ডিম বেশি তাজা বা কোন কলম বেশি দিন চলে, তা অনুমান আর তুলনা করে বের করাও বিজ্ঞান।",
+   "text": "বিজ্ঞান শুধু গবেষণাগারে নয়। কোন দোকানের ডিম বেশি তাজা বা কোন কলম বেশি দিন চলে, তা অনুমান আর তুলনা করে বের করাও বিজ্ঞান।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, পরীক্ষায় একবারে শুধু একটি জিনিস বদলাতে হয়, বাকি সব একই রাখতে হয়।",
+   "text": "মনে রাখো: পরীক্ষায় একবারে শুধু একটি জিনিস বদলাতে হয়, বাকি সব একই রাখতে হয়।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "rev": "vid-sonia-1",
+ "who": "Sonia HD (Microsoft Azure)"
+}
