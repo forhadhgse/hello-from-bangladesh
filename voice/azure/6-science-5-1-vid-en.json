@@ -1,0 +1,65 @@
+{
+ "key": "6-science-5-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-5-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mother cooks rice on a stove with rice and water. Plants cook too!",
+   "text": "Mother cooks rice on a stove with rice and water. Plants cook too!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The plant's stove is sunlight. The green chlorophyll in the leaf absorbs that light.",
+   "text": "The plant's stove is sunlight. The green chlorophyll in the leaf absorbs that light.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water comes up from the soil through the roots.",
+   "text": "Water comes up from the soil through the roots.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And carbon dioxide enters from the air through tiny pores in the leaf.",
+   "text": "And carbon dioxide enters from the air through tiny pores in the leaf.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The meal is sugar, which is food. And instead of smoke, out comes oxygen, which we breathe.",
+   "text": "The meal is sugar, which is food. And instead of smoke, out comes oxygen, which we breathe.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is called photosynthesis.",
+   "text": "This is called photosynthesis.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, water and carbon dioxide, with sunlight and chlorophyll, become sugar and oxygen.",
+   "text": "Remember: water and carbon dioxide, with sunlight and chlorophyll, become sugar and oxygen.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This happens in daylight, mainly in the leaves.",
+   "text": "This happens in daylight, mainly in the leaves.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-1e0115e7"
+}

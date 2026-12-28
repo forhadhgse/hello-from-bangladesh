@@ -1,0 +1,59 @@
+{
+ "key": "6-science-3-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-3-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Think of a cell as a factory.",
+   "text": "Think of a cell as a factory.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The nucleus is the manager's office, all the instructions come from there.",
+   "text": "The nucleus is the manager's office: all the instructions come from there.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The cytoplasm is the factory floor, where the work happens. The membrane is the gatekeeper, it decides what goes in and out.",
+   "text": "The cytoplasm is the factory floor, where the work happens. The membrane is the gatekeeper: it decides what goes in and out.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Plant cells also have a strong cell wall and green chloroplasts, where food is made.",
+   "text": "Plant cells also have a strong cell wall and green chloroplasts, where food is made.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animal cells are usually round; they have no cell wall and no chloroplasts.",
+   "text": "Animal cells are usually round; they have no cell wall and no chloroplasts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, both cells have a membrane, cytoplasm and a nucleus.",
+   "text": "Remember: both cells have a membrane, cytoplasm and a nucleus.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Only plant cells have a cell wall, chloroplasts and a large vacuole.",
+   "text": "Only plant cells have a cell wall, chloroplasts and a large vacuole.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-40c9b50c"
+}

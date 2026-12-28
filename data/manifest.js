@@ -121,8 +121,8 @@ window.MANIFEST = {
 "data/c6-science-2.js?v=6046fefc",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
-"data/c6-science-video.js?v=97106bad",
-"pron/6-science.js?v=f7873970"
+"data/c6-science-video.js?v=08eca620",
+"pron/6-science.js?v=73c0ec9e"
 ],
 "6-work": [
 "data/c6-work.js?v=c9966374",
@@ -130,7 +130,7 @@ window.MANIFEST = {
 ],
 "_video": [
 "data/vidaudio.js?v=666e5c8f",
-"video.js?v=b30a53bf"
+"video.js?v=9b17a52b"
 ]
 };
 // [chapters, concepts, worked examples + practice questions] per subject, for the bookshelf

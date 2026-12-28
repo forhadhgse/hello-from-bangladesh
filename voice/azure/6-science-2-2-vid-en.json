@@ -1,0 +1,65 @@
+{
+ "key": "6-science-2-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-2-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "At the fish market there were hilsa, rui, prawns and crabs. Rafi said, they are all fish!",
+   "text": "At the fish market there were hilsa, rui, prawns and crabs. Rafi said, they are all fish!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Father said, hilsa and rui have a backbone inside. Prawns and crabs have no backbone, only a hard shell.",
+   "text": "Father said, hilsa and rui have a backbone inside. Prawns and crabs have no backbone, only a hard shell.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Grouping living things by their similarities and differences is called classification.",
+   "text": "Grouping living things by their similarities and differences is called classification.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animals with a backbone are vertebrates, fish, frogs, snakes, birds and people.",
+   "text": "Animals with a backbone are vertebrates: fish, frogs, snakes, birds and people.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animals without a backbone are invertebrates, prawns, snails, butterflies and earthworms.",
+   "text": "Animals without a backbone are invertebrates: prawns, snails, butterflies and earthworms.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Plants form two groups too, flowering plants like mango and rice, and non-flowering plants like ferns and algae.",
+   "text": "Plants form two groups too: flowering plants like mango and rice, and non-flowering plants like ferns and algae.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And some living things are so small that we cannot see them without a microscope. They are microorganisms.",
+   "text": "And some living things are so small that we cannot see them without a microscope. They are microorganisms.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, classification helps us know and remember many living things easily. That is why, in science, a prawn is not a fish!",
+   "text": "Remember: classification helps us know and remember many living things easily. That is why, in science, a prawn is not a fish!",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-1137a772"
+}

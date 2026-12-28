@@ -1,0 +1,65 @@
+{
+ "key": "6-science-2-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-2-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mina asked her little brother, a toy car and a kitten, which one is alive?",
+   "text": "Mina asked her little brother: a toy car and a kitten, which one is alive?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "He said, both of them move! Mina laughed, moving alone does not make something alive.",
+   "text": "He said, both of them move! Mina laughed: moving alone does not make something alive.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things eat food and breathe.",
+   "text": "Living things eat food and breathe.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things grow, a small seedling becomes a big tree.",
+   "text": "Living things grow: a small seedling becomes a big tree.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things produce young of their own kind, a hen's egg hatches into a chick. This is reproduction.",
+   "text": "Living things produce young of their own kind: a hen's egg hatches into a chick. This is reproduction.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things respond, touch-me-not leaves fold when touched.",
+   "text": "Living things respond: touch-me-not leaves fold when touched.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, feeding, breathing, growth, movement or response, reproduction and getting rid of waste are features of living things.",
+   "text": "Remember: feeding, breathing, growth, movement or response, reproduction and getting rid of waste are features of living things.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Non-living things do not have these features.",
+   "text": "Non-living things do not have these features.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-6348df5f"
+}

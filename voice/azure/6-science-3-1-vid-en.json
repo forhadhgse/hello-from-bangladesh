@@ -1,0 +1,53 @@
+{
+ "key": "6-science-3-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-3-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina saw her mother cutting onions. She took the thin, clear onion skin to school.",
+   "text": "Rina saw her mother cutting onions. She took the thin, clear onion skin to school.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Under the microscope she was amazed, rows of tiny brick-like rooms!",
+   "text": "Under the microscope she was amazed: rows of tiny brick-like rooms!",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The teacher said, these are cells. Your body has trillions of them too.",
+   "text": "The teacher said, these are cells. Your body has trillions of them too.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The cell is the unit of structure and function of living bodies.",
+   "text": "The cell is the unit of structure and function of living bodies.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Similar cells make a tissue, tissues make an organ, organs make a system, and together they make the whole body.",
+   "text": "Similar cells make a tissue, tissues make an organ, organs make a system, and together they make the whole body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, most cells cannot be seen with the naked eye; we need a microscope.",
+   "text": "Remember: most cells cannot be seen with the naked eye; we need a microscope.",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-764bd9ba"
+}

@@ -1,0 +1,59 @@
+{
+ "key": "6-science-5-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-5-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গরু ঘাস খায়, আর আমরা খাই গরুর দুধ। কিন্তু ঘাস খাবার পেলো কোথা থেকে?",
+   "text": "গরু ঘাস খায়, আর আমরা খাই গরুর দুধ। কিন্তু ঘাস খাবার পেল কোথা থেকে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সূর্যের আলো থেকে, সালোকসংশ্লেষণে! তাই সবুজ উদ্ভিদকে বলে উৎপাদক।",
+   "text": "সূর্যের আলো থেকে, সালোকসংশ্লেষণে! তাই সবুজ উদ্ভিদকে বলে উৎপাদক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যশৃঙ্খল সবসময় সবুজ উদ্ভিদ দিয়ে শুরু, ঘাস, তারপর গরু, তারপর মানুষ।",
+   "text": "খাদ্যশৃঙ্খল সবসময় সবুজ উদ্ভিদ দিয়ে শুরু: ঘাস, তারপর গরু, তারপর মানুষ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গাছ যে অক্সিজেন ছাড়ে, আমরা তা শ্বাসে নিই।",
+   "text": "গাছ যে অক্সিজেন ছাড়ে, আমরা তা শ্বাসে নিই।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বন কাটলে বাতাসে কার্বন ডাই-অক্সাইড বাড়ে আর অক্সিজেন কমে।",
+   "text": "বন কাটলে বাতাসে কার্বন ডাই-অক্সাইড বাড়ে আর অক্সিজেন কমে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, সবুজ উদ্ভিদ উৎপাদক; সব প্রাণী সরাসরি বা পরোক্ষভাবে উদ্ভিদের খাবারের ওপর নির্ভর করে।",
+   "text": "মনে রাখো: সবুজ উদ্ভিদ উৎপাদক; সব প্রাণী সরাসরি বা পরোক্ষভাবে উদ্ভিদের খাবারের ওপর নির্ভর করে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সালোকসংশ্লেষণ বাতাসে অক্সিজেন আর কার্বন ডাই-অক্সাইডের ভারসাম্য রাখে। তাই গাছ লাগাও।",
+   "text": "সালোকসংশ্লেষণ বাতাসে অক্সিজেন আর কার্বন ডাই-অক্সাইডের ভারসাম্য রাখে। তাই গাছ লাগাও।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-83f02ded"
+}

@@ -1,0 +1,59 @@
+{
+ "key": "6-science-4-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-4-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mina pulled up a mustard seedling and some durba grass.",
+   "text": "Mina pulled up a mustard seedling and some durba grass.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The mustard had one thick root going straight down, with thin side branches. This is a tap root.",
+   "text": "The mustard had one thick root going straight down, with thin side branches. This is a tap root.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The grass had many equal thin roots in a bunch. These are fibrous roots.",
+   "text": "The grass had many equal thin roots in a bunch. These are fibrous roots.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Leaves differ too. Mango leaves have veins spread like a net, net venation.",
+   "text": "Leaves differ too. Mango leaves have veins spread like a net: net venation.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rice and grass leaves have veins running side by side, parallel venation.",
+   "text": "Rice and grass leaves have veins running side by side: parallel venation.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, usually, plants with a tap root have net-veined leaves,",
+   "text": "Remember: usually, plants with a tap root have net-veined leaves,",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "and plants with fibrous roots have parallel-veined leaves.",
+   "text": "and plants with fibrous roots have parallel-veined leaves.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-79d05916"
+}

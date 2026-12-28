@@ -1,0 +1,53 @@
+{
+ "key": "6-science-3-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-3-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনা দেখলো, মা পেঁয়াজ কাটছেন। পেঁয়াজের পাতলা স্বচ্ছ খোসাটা সে স্কুলে নিয়ে গেলো।",
+   "text": "রিনা দেখল, মা পেঁয়াজ কাটছেন। পেঁয়াজের পাতলা স্বচ্ছ খোসাটা সে স্কুলে নিয়ে গেল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অণুবীক্ষণ যন্ত্রে দেখে সে অবাক! সারি সারি ছোট্ট ইটের মতো ঘর।",
+   "text": "অণুবীক্ষণ যন্ত্রে দেখে সে অবাক! সারি সারি ছোট্ট ইটের মতো ঘর।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শিক্ষক বললেন, এগুলো কোষ। তোমার শরীরেও আছে লক্ষ কোটি কোষ।",
+   "text": "শিক্ষক বললেন, এগুলো কোষ। তোমার শরীরেও আছে লক্ষ কোটি কোষ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষ হলো জীবদেহের গঠন ও কাজের একক।",
+   "text": "কোষ হলো জীবদেহের গঠন ও কাজের একক।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একই রকম কোষ মিলে টিস্যু, টিস্যু মিলে অঙ্গ, অঙ্গ মিলে তন্ত্র, আর সব মিলে পুরো দেহ।",
+   "text": "একই রকম কোষ মিলে টিস্যু, টিস্যু মিলে অঙ্গ, অঙ্গ মিলে তন্ত্র, আর সব মিলে পুরো দেহ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, বেশির ভাগ কোষ খালি চোখে দেখা যায় না, দেখতে লাগে অণুবীক্ষণ যন্ত্র।",
+   "text": "মনে রাখো: বেশির ভাগ কোষ খালি চোখে দেখা যায় না, দেখতে লাগে অণুবীক্ষণ যন্ত্র।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-58ca6aa2"
+}

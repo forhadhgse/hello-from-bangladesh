@@ -1,0 +1,65 @@
+{
+ "key": "6-science-4-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-4-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the storm the papaya tree leaned but did not fall. Grandpa said, the roots hold it firmly under the ground.",
+   "text": "In the storm the papaya tree leaned but did not fall. Grandpa said, the roots hold it firmly under the ground.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi asked, why water the base and not the leaves? Grandpa smiled, roots draw up water and the stem carries it to the leaves.",
+   "text": "Rafi asked, why water the base and not the leaves? Grandpa smiled: roots draw up water and the stem carries it to the leaves.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The root anchors the plant and absorbs water and minerals.",
+   "text": "The root anchors the plant and absorbs water and minerals.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The stem holds up the branches and leaves and carries water and food.",
+   "text": "The stem holds up the branches and leaves and carries water and food.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The leaf makes food using sunlight.",
+   "text": "The leaf makes food using sunlight.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The flower is the reproductive organ. Flowers become fruits, with seeds inside.",
+   "text": "The flower is the reproductive organ. Flowers become fruits, with seeds inside.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "From a seed, a new plant grows again.",
+   "text": "From a seed, a new plant grows again.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, roots anchor and absorb, stems support and carry, leaves make food, and flowers give fruits and seeds.",
+   "text": "Remember: roots anchor and absorb, stems support and carry, leaves make food, and flowers give fruits and seeds.",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-821ca21a"
+}

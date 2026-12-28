@@ -1,0 +1,59 @@
+{
+ "key": "6-science-5-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-5-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cows eat grass and we drink their milk. But where did the grass get its food?",
+   "text": "Cows eat grass and we drink their milk. But where did the grass get its food?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "From sunlight, through photosynthesis! So green plants are called producers.",
+   "text": "From sunlight, through photosynthesis! So green plants are called producers.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A food chain always starts with green plants, grass, then a cow, then a person.",
+   "text": "A food chain always starts with green plants: grass, then a cow, then a person.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We breathe in the oxygen that trees give out.",
+   "text": "We breathe in the oxygen that trees give out.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cutting down forests raises carbon dioxide in the air and lowers oxygen.",
+   "text": "Cutting down forests raises carbon dioxide in the air and lowers oxygen.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, green plants are producers; all animals depend on plant food directly or indirectly.",
+   "text": "Remember: green plants are producers; all animals depend on plant food directly or indirectly.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Photosynthesis keeps oxygen and carbon dioxide balanced in the air. So plant trees.",
+   "text": "Photosynthesis keeps oxygen and carbon dioxide balanced in the air. So plant trees.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-e99c59df"
+}

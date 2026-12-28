@@ -1,0 +1,59 @@
+{
+ "key": "6-science-4-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-4-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিনা একটা সরিষার চারা আর এক গোছা দূর্বা ঘাস তুললো।",
+   "text": "মিনা একটা সরিষার চারা আর এক গোছা দূর্বা ঘাস তুলল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সরিষার একটা মোটা মূল সোজা নিচে গেছে, পাশে সরু শাখা। একে বলে প্রধান মূল।",
+   "text": "সরিষার একটা মোটা মূল সোজা নিচে গেছে, পাশে সরু শাখা। একে বলে প্রধান মূল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘাসের অনেকগুলো সমান সরু মূল গুচ্ছ হয়ে আছে। একে বলে গুচ্ছমূল।",
+   "text": "ঘাসের অনেকগুলো সমান সরু মূল গুচ্ছ হয়ে আছে। একে বলে গুচ্ছমূল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাতাও আলাদা। আমপাতার শিরা জালের মতো ছড়ানো, জালিকা শিরাবিন্যাস।",
+   "text": "পাতাও আলাদা। আমপাতার শিরা জালের মতো ছড়ানো: জালিকা শিরাবিন্যাস।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধান আর ঘাসের পাতার শিরা পাশাপাশি সমান্তরাল, সমান্তরাল শিরাবিন্যাস।",
+   "text": "ধান আর ঘাসের পাতার শিরা পাশাপাশি সমান্তরাল: সমান্তরাল শিরাবিন্যাস।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, সাধারণত প্রধান মূলের গাছে জালিকা শিরার পাতা,",
+   "text": "মনে রাখো: সাধারণত প্রধান মূলের গাছে জালিকা শিরার পাতা,",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর গুচ্ছমূলের গাছে সমান্তরাল শিরার পাতা থাকে।",
+   "text": "আর গুচ্ছমূলের গাছে সমান্তরাল শিরার পাতা থাকে।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-41f12123"
+}

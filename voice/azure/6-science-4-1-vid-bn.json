@@ -1,0 +1,65 @@
+{
+ "key": "6-science-4-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-4-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঝড়ে পেঁপে গাছটা হেলে পড়লো, কিন্তু ভাঙল না। দাদু বললেন, মাটির নিচে মূল গাছটাকে শক্ত করে ধরে রাখে।",
+   "text": "ঝড়ে পেঁপে গাছটা হেলে পড়ল, কিন্তু ভাঙল না। দাদু বললেন, মাটির নিচে মূল গাছটাকে শক্ত করে ধরে রাখে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফি জিজ্ঞেস করলো, পানি পাতায় না দিয়ে গোড়ায় দিলেন কেন? দাদু হাসলেন, মূল পানি টানে, কাণ্ড সেটা পাতায় পৌঁছে দেয়।",
+   "text": "রাফি জিজ্ঞেস করল, পানি পাতায় না দিয়ে গোড়ায় দিলেন কেন? দাদু হাসলেন: মূল পানি টানে, কাণ্ড সেটা পাতায় পৌঁছে দেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল গাছকে মাটিতে আটকে রাখে আর পানি ও খনিজ শোষণ করে।",
+   "text": "মূল গাছকে মাটিতে আটকে রাখে আর পানি ও খনিজ শোষণ করে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কাণ্ড ডালপালা ধরে রাখে আর পানি ও খাবার বহন করে।",
+   "text": "কাণ্ড ডালপালা ধরে রাখে আর পানি ও খাবার বহন করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাতা সূর্যের আলো দিয়ে খাবার তৈরি করে।",
+   "text": "পাতা সূর্যের আলো দিয়ে খাবার তৈরি করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ফুল হলো প্রজনন অঙ্গ। ফুল থেকে ফল হয়, ফলের ভেতরে বীজ।",
+   "text": "ফুল হলো প্রজনন অঙ্গ। ফুল থেকে ফল হয়, ফলের ভেতরে বীজ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বীজ থেকে আবার নতুন গাছ জন্মায়।",
+   "text": "বীজ থেকে আবার নতুন গাছ জন্মায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, মূল আটকায় ও শোষে, কাণ্ড ধরে রাখে ও বহন করে, পাতা খাবার বানায়, আর ফুল থেকে হয় ফল ও বীজ।",
+   "text": "মনে রাখো: মূল আটকায় ও শোষে, কাণ্ড ধরে রাখে ও বহন করে, পাতা খাবার বানায়, আর ফুল থেকে হয় ফল ও বীজ।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-e77d4b44"
+}
