@@ -1,0 +1,905 @@
+{
+ "key": "arw-6-sanskrit",
+ "lang": "ar",
+ "out": "audio/arw/6-sanskrit.m4a",
+ "lines": [
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حَرْفٌ",
+   "text": "حَرْفٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حَرْفُ عِلَّةٍ",
+   "text": "حَرْفُ عِلَّةٍ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حَرْفٌ صَامِتٌ",
+   "text": "حَرْفٌ صَامِتٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مَجْمُوعَةٌ",
+   "text": "مَجْمُوعَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مَخْرَجٌ",
+   "text": "مَخْرَجٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَنُوسْفَارَا",
+   "text": "أَنُوسْفَارَا",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "فِيسَارْغَا",
+   "text": "فِيسَارْغَا",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَلِمَةٌ سَنْسِكْرِيتِيَّةٌ",
+   "text": "كَلِمَةٌ سَنْسِكْرِيتِيَّةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "اسْمٌ",
+   "text": "اسْمٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "جِنْسٌ",
+   "text": "جِنْسٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "عَدَدٌ",
+   "text": "عَدَدٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُفْرَدٌ",
+   "text": "مُفْرَدٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُثَنًّى",
+   "text": "مُثَنًّى",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "جَمْعٌ",
+   "text": "جَمْعٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُحَايِدٌ",
+   "text": "مُحَايِدٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَلِمَةٌ مُعْرَبَةٌ",
+   "text": "كَلِمَةٌ مُعْرَبَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "صِفَةٌ",
+   "text": "صِفَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مَوْصُوفٌ",
+   "text": "مَوْصُوفٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "جَمِيلٌ",
+   "text": "جَمِيلٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَبْيَضُ",
+   "text": "أَبْيَضُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حُلْوٌ",
+   "text": "حُلْوٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَبِيرٌ",
+   "text": "كَبِيرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "صَغِيرٌ",
+   "text": "صَغِيرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُطَابَقَةٌ",
+   "text": "مُطَابَقَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "ضَمِيرٌ",
+   "text": "ضَمِيرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المُتَكَلِّمُ",
+   "text": "المُتَكَلِّمُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المُخَاطَبُ",
+   "text": "المُخَاطَبُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الغَائِبُ",
+   "text": "الغَائِبُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَنَا",
+   "text": "أَنَا",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَنْتَ",
+   "text": "أَنْتَ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "هُوَ",
+   "text": "هُوَ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مَنْ",
+   "text": "مَنْ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَلِمَةٌ ثَابِتَةٌ",
+   "text": "كَلِمَةٌ ثَابِتَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "وَ",
+   "text": "وَ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَيْضًا",
+   "text": "أَيْضًا",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَا",
+   "text": "لَا",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "هُنَا",
+   "text": "هُنَا",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "هُنَاكَ",
+   "text": "هُنَاكَ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَيْنَ",
+   "text": "أَيْنَ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "اليَوْمَ",
+   "text": "اليَوْمَ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَارَكَا",
+   "text": "كَارَكَا",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَاحِقَةُ الإِعْرَابِ",
+   "text": "لَاحِقَةُ الإِعْرَابِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الفَاعِلُ",
+   "text": "الفَاعِلُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المَفْعُولُ",
+   "text": "المَفْعُولُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الأَدَاةُ",
+   "text": "الأَدَاةُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المُسْتَفِيدُ",
+   "text": "المُسْتَفِيدُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المَصْدَرُ",
+   "text": "المَصْدَرُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المَكَانُ",
+   "text": "المَكَانُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الإِلَهُ",
+   "text": "الإِلَهُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الخَالِقُ",
+   "text": "الخَالِقُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "العَالَمُ",
+   "text": "العَالَمُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "فِي كُلِّ مَكَانٍ",
+   "text": "فِي كُلِّ مَكَانٍ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "تَحِيَّةُ إِجْلَالٍ",
+   "text": "تَحِيَّةُ إِجْلَالٍ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لُطْفٌ",
+   "text": "لُطْفٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَائِنٌ حَيٌّ",
+   "text": "كَائِنٌ حَيٌّ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "امْتِنَانٌ",
+   "text": "امْتِنَانٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الأُمُّ",
+   "text": "الأُمُّ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الأَبُ",
+   "text": "الأَبُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الوَالِدَانِ",
+   "text": "الوَالِدَانِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حَنَانٌ",
+   "text": "حَنَانٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "خِدْمَةٌ",
+   "text": "خِدْمَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "وَاجِبٌ",
+   "text": "وَاجِبٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُرَكَّبٌ عَطْفِيٌّ",
+   "text": "مُرَكَّبٌ عَطْفِيٌّ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "ابْنٌ/بِنْتٌ",
+   "text": "ابْنٌ/بِنْتٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُعَلِّمٌ",
+   "text": "مُعَلِّمٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "تِلْمِيذٌ",
+   "text": "تِلْمِيذٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "إِجْلَالٌ",
+   "text": "إِجْلَالٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مَدْرَسَةُ المُعَلِّمِ",
+   "text": "مَدْرَسَةُ المُعَلِّمِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "صَوْمَعَةٌ",
+   "text": "صَوْمَعَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَمْرٌ",
+   "text": "أَمْرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حَقْلٌ",
+   "text": "حَقْلٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَرَكَةٌ",
+   "text": "بَرَكَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الخَرِيفُ",
+   "text": "الخَرِيفُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "فَصْلٌ",
+   "text": "فَصْلٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "سَمَاءٌ",
+   "text": "سَمَاءٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "سَحَابٌ",
+   "text": "سَحَابٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "زَهْرُ الكَاش",
+   "text": "زَهْرُ الكَاش",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "يَاسَمِينُ اللَّيْلِ",
+   "text": "يَاسَمِينُ اللَّيْلِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "نَهْرٌ",
+   "text": "نَهْرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "ضَوْءُ القَمَرِ",
+   "text": "ضَوْءُ القَمَرِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَلَدٌ",
+   "text": "بَلَدٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "عَاصِمَةٌ",
+   "text": "عَاصِمَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَلَدُ الأَنْهَارِ",
+   "text": "بَلَدُ الأَنْهَارِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الوَطَنُ الأُمُّ",
+   "text": "الوَطَنُ الأُمُّ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لُغَةٌ",
+   "text": "لُغَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الاسْتِقْلَالُ",
+   "text": "الاسْتِقْلَالُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "النَّاسُ",
+   "text": "النَّاسُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَخْضَرُ بِالزُّرُوعِ",
+   "text": "أَخْضَرُ بِالزُّرُوعِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "ابْنُ آوَى",
+   "text": "ابْنُ آوَى",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَزْرَقُ اللَّوْنِ",
+   "text": "أَزْرَقُ اللَّوْنِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "غَابَةٌ",
+   "text": "غَابَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "وِعَاءُ النِّيلَةِ",
+   "text": "وِعَاءُ النِّيلَةِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مَلِكٌ",
+   "text": "مَلِكٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حَيَوَانٌ",
+   "text": "حَيَوَانٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "تَنَكُّرٌ",
+   "text": "تَنَكُّرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "خِدَاعٌ",
+   "text": "خِدَاعٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "حَكِيمٌ",
+   "text": "حَكِيمٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "فَأْرٌ",
+   "text": "فَأْرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "قِطٌّ",
+   "text": "قِطٌّ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَلْبٌ",
+   "text": "كَلْبٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "نَمِرٌ",
+   "text": "نَمِرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "صَوْمَعَةُ الغَابَةِ",
+   "text": "صَوْمَعَةُ الغَابَةِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "جَاحِدٌ",
+   "text": "جَاحِدٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كُنْ",
+   "text": "كُنْ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "غُرَابٌ",
+   "text": "غُرَابٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "سُمَّانٌ",
+   "text": "سُمَّانٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "رَاعِي البَقَرِ",
+   "text": "رَاعِي البَقَرِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَبَنٌ رَائِبٌ",
+   "text": "لَبَنٌ رَائِبٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "وِعَاءٌ",
+   "text": "وِعَاءٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "صُحْبَةٌ",
+   "text": "صُحْبَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "شِرِّيرٌ",
+   "text": "شِرِّيرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَرِيءٌ",
+   "text": "بَرِيءٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَيْتُ شِعْرٍ",
+   "text": "بَيْتُ شِعْرٍ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "أَخْلَاقٌ",
+   "text": "أَخْلَاقٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "شَطْرٌ",
+   "text": "شَطْرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "وَزْنٌ",
+   "text": "وَزْنٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "وَزْنُ أَنُوشْتُوبْه",
+   "text": "وَزْنُ أَنُوشْتُوبْه",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "عِلْمٌ",
+   "text": "عِلْمٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "نَفْعُ الغَيْرِ",
+   "text": "نَفْعُ الغَيْرِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "إِلْقَاءٌ",
+   "text": "إِلْقَاءٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "تَصْرِيفُ الاسْمِ",
+   "text": "تَصْرِيفُ الاسْمِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "جَذْعُ الاسْمِ",
+   "text": "جَذْعُ الاسْمِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُنْتَهٍ بِـ a",
+   "text": "مُنْتَهٍ بِـ a",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُنْتَهٍ بِـ ā",
+   "text": "مُنْتَهٍ بِـ ā",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُنْتَهٍ بِـ i",
+   "text": "مُنْتَهٍ بِـ i",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "كَلِمَةٌ نَمُوذَجِيَّةٌ",
+   "text": "كَلِمَةٌ نَمُوذَجِيَّةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَاحِقَةٌ",
+   "text": "لَاحِقَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "جَذْرُ الفِعْلِ",
+   "text": "جَذْرُ الفِعْلِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "زَمَنٌ",
+   "text": "زَمَنٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المُضَارِعُ",
+   "text": "المُضَارِعُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المَاضِي",
+   "text": "المَاضِي",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "المُسْتَقْبَلُ",
+   "text": "المُسْتَقْبَلُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "الأَمْرُ",
+   "text": "الأَمْرُ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "صِيَغُ المُتَعَدِّي",
+   "text": "صِيَغُ المُتَعَدِّي",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "صِيَغُ الذَّاتِ",
+   "text": "صِيَغُ الذَّاتِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَوَاحِقُ الأَسْمَاءِ",
+   "text": "لَوَاحِقُ الأَسْمَاءِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَوَاحِقُ الأَفْعَالِ",
+   "text": "لَوَاحِقُ الأَفْعَالِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَادَا اسْمِيَّةٌ",
+   "text": "بَادَا اسْمِيَّةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَادَا فِعْلِيَّةٌ",
+   "text": "بَادَا فِعْلِيَّةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "بَانِينِي",
+   "text": "بَانِينِي",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "جُمْلَةٌ",
+   "text": "جُمْلَةٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُذَكَّرٌ",
+   "text": "مُذَكَّرٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "مُؤَنَّثٌ",
+   "text": "مُؤَنَّثٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَاحِقَةُ التَّأْنِيثِ",
+   "text": "لَاحِقَةُ التَّأْنِيثِ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَاحِقَةُ ā",
+   "text": "لَاحِقَةُ ā",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "لَاحِقَةُ ī",
+   "text": "لَاحِقَةُ ī",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "قَامُوسٌ",
+   "text": "قَامُوسٌ",
+   "new_part": false
+  },
+  {
+   "voice": "ar-SA-ZariyahNeural",
+   "say": "إِعْرَابٌ بِسَبَبِ كَلِمَةٍ",
+   "text": "إِعْرَابٌ بِسَبَبِ كَلِمَةٍ",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "ar-SA-ZariyahNeural": {
+   "rate": "-12%"
+  }
+ },
+ "speak_lang": "ar-SA",
+ "gap": 0.4,
+ "part_gap": 0.4,
+ "rev": "arw-1bbdb82d",
+ "who": "Zariyah (Microsoft Azure, Arabic)"
+}

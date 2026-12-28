@@ -1004,7 +1004,20 @@
     app.querySelectorAll('[data-shelf]').forEach(b => b.addEventListener('click', () => { SHELF_CLS = +b.dataset.shelf; LS.set('aal.cls', SHELF_CLS); const y = window.scrollY; render(true); window.scrollTo(0, y); }));
   }
   // speak a word in English (British) or Arabic with the phone's own voice
+  // Arabic words play from their own recording (pron/<subject>.js lists where each word sits); otherwise the device voice
+  let arAud = null, arStop = 0;
+  const arFind = t => { const W = window.ARW || {}, k0 = String(t).trim(), k1 = k0.replace(/[.,؟!?:،]+$/, ''); for (const k in W) { const x = W[k].w[k0] || W[k].w[k1]; if (x) return { src: W[k].src, s: x[0], e: x[1] }; } return null; };
   function sayWord(text, lang) {
+    if (lang === 'ar') {
+      const f = arFind(text);
+      if (f) {
+        if (window.speechSynthesis) speechSynthesis.cancel(); clearTimeout(arStop);
+        if (!arAud || arAud.dataset.src !== f.src) { if (arAud) arAud.pause(); arAud = new Audio(f.src); arAud.dataset.src = f.src; arAud.preload = 'auto'; }
+        const go = () => { arAud.currentTime = f.s; arAud.play().then(() => { arStop = setTimeout(() => arAud.pause(), Math.max(300, (f.e - f.s) * 1000 + 120)); }).catch(() => {}); };
+        if (arAud.readyState >= 1) go(); else arAud.addEventListener('loadedmetadata', go, { once: true });
+        return;
+      }
+    }
     if (!window.speechSynthesis || !text) return;
     const vs = speechSynthesis.getVoices(), pref = lang === 'ar' ? ['ar-SA', 'ar'] : ['en-GB', 'en-IN', 'en'];
     let v = null; for (const p of pref) { v = vs.find(x => x.lang && x.lang.replace('_', '-').startsWith(p)); if (v) break; }
@@ -1546,7 +1559,7 @@
       ${partsList(n, 'intro')}
       <h2 class="st">${LM(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', ''))}</h2>
       <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>বাংলা</th><th>English</th><th style="text-align:right">العربية (উচ্চারণ)</th></tr></thead><tbody>
-        ${c.gloss.map(g => `<tr><td>${esc(g[0])}</td><td class="en">${esc(g[1])}</td><td class="ar" lang="ar">${esc(g[2])}<span class="tr">${esc(g[3] || (window.pronAr ? window.pronAr(g[2]) : ''))}</span></td></tr>`).join('')}
+        ${c.gloss.map(g => `<tr><td>${esc(g[0])}</td><td class="en">${esc(g[1])} <button class="say-s" type="button" data-say="${esc(g[1])}" data-lang="en" aria-label="English শোনো">🔊</button></td><td class="ar" lang="ar"><button class="say-s" type="button" data-say="${esc(g[2])}" data-lang="ar" aria-label="আরবি শোনো">🔊</button> ${esc(g[2])}<span class="tr">${esc(g[3] || (window.pronAr ? window.pronAr(g[2]) : ''))}</span></td></tr>`).join('')}
       </tbody></table></div>
       ${c.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(c.teacher)}</div>` : ''}
     </div>`;

@@ -78,11 +78,23 @@ out = tpl.replace('__EN__', js(EN_core)).replace('__AR__', js(AR_core))
 open('pron.js', 'w', encoding='utf-8').write(out)
 os.makedirs('pron', exist_ok=True)
 for old in glob.glob('pron/*.js'): os.remove(old)
+import hashlib
 packs = {}
 for k in groups:
     pe = {w: en[w] for w in sorted(use_e[k]) if w in en and w not in EN_core}
     pa = {w: ar[w] for w in sorted(use_a[k]) if w in ar and w not in AR_core}
-    open(f'pron/{k}.js', 'w', encoding='utf-8').write(f'window.pronAdd({js(pe)},{js(pa)});\n')
+    pack = f'window.pronAdd({js(pe)},{js(pa)});\n'
+    # recorded Arabic words (voice/azure/arw-<key>.json, made by tools/narrate.py): where each word sits in the subject's recording
+    _jp = f'voice/azure/arw-{k}.json'
+    if os.path.exists(_jp):
+        _J = json.load(open(_jp, encoding='utf-8')); _o = _J['out']
+        if os.path.exists(_o) and os.path.exists(_o + '.json'):
+            _r = json.load(open(_o + '.json')); _t = _r['t']
+            if len(_t) == len(_J['lines']):
+                _w = {L['text']: [round(_t[i], 2), round((_t[i + 1] - _J['gap'] * .6) if i + 1 < len(_t) else _r['dur'], 2)] for i, L in enumerate(_J['lines'])}
+                _src = f"{_o}?v={hashlib.md5(open(_o, 'rb').read()).hexdigest()[:8]}"
+                pack += f'(window.ARW = window.ARW || {{}})[{js(k)}] = {{ src: {js(_src)}, w: {js(_w)} }};\n'
+    open(f'pron/{k}.js', 'w', encoding='utf-8').write(pack)
     packs[k] = f'pron/{k}.js'
 print('en', len(en), 'ar', len(ar), '| core en', len(EN_core), 'ar', len(AR_core))
 
