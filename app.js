@@ -226,11 +226,12 @@
     const parts = p.split('/').filter(Boolean);
     NEXT = null; WHERE = '';
     stopAnims(); stopListen();
-    const open = ['', 'signup', 'signin', 'privacy', 'shelf', 'how', 'teachers', 'c', 'subject', 'soon', 'home'];   // learning is open to everyone; an account keeps progress on every device
+    const open = ['', 'signup', 'signin', 'privacy', 'shelf', 'how', 'teachers', 'languages', 'c', 'subject', 'soon', 'home'];   // learning is open to everyone; an account keeps progress on every device
     if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/signin'); return render(); }
     try {
       if (!parts.length) pageWelcome();
       else if (parts[0] === 'shelf' || parts[0] === 'how' || parts[0] === 'teachers') pageWelcome(parts[0]);
+      else if (parts[0] === 'languages') pageLanguages();
       else if (parts[0] === 'signup') pageSignup(parts[1] === 'teacher' ? 'teacher' : 'student', parts[2]);
       else if (parts[0] === 'privacy') pagePrivacy();
       else if (parts[0] === 'signin') pageSignin(parts[1]);
@@ -954,102 +955,193 @@
   let SHELF_CLS = null;
   function shelfHTML(opts = {}) {
     const u = me(); let cls = SHELF_CLS || LS.get('aal.cls', (u && u.cls) || 6); if (cls === 10) cls = 9;
-    const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
+    const C = CLASSES.find(c => c.id === cls) || CLASSES[0], en = MEDIUM === 'en';
     const live = C.subjects.filter(s => subjectStatus(C.id, s.id) === 'live').length;
     return `<section class="shelf" id="shelf">
-      <p class="eyebrow">${MEDIUM === 'en' ? 'The bookshelf' : 'বইয়ের তাক'}</p>
-      <h2>${opts.title || (MEDIUM === 'en' ? 'Find your book' : 'তোমার বইটি বেছে নাও')}</h2>
-      <div class="tabs" role="group" aria-label="শ্রেণি">${CLASSES.map(c => `<button type="button" data-shelf="${c.id}" aria-pressed="${c.id === C.id}">${MEDIUM === 'en' ? 'Class ' + c.id : c.name.bn}</button>`).join('')}</div>
-      <div class="tabs" role="radiogroup" aria-label="ভার্সন" style="margin-top:.5rem"><button type="button" data-med="bn" aria-pressed="${MEDIUM !== 'en'}">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${MEDIUM === 'en'}" lang="en">English Version</button></div>
-      <p style="margin-top:.8rem;font-size:.95rem;opacity:.85">${MEDIUM === 'en' ? `${C.name.en}: ${live} of ${C.subjects.length} books have full lessons; the rest open the NCTB textbook.` : `${C.name.bn}: ${bn(C.subjects.length)}টি বইয়ের ${bn(live)}টিতে পূর্ণ পাঠ আছে; বাকিগুলোতে এখন NCTB পাঠ্যবই খোলে।`}</p>
+      <div class="shelf-head"><div><p class="eyebrow">${en ? 'Academic learning · NCTB 2026' : 'একাডেমিক শিক্ষা · NCTB ২০২৬'}</p><h2>${opts.title || (en ? 'Choose your book' : 'তোমার বই বেছে নাও')}</h2></div>
+      <div class="tabs" role="radiogroup" aria-label="ভার্সন"><button type="button" data-med="bn" aria-pressed="${!en}">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${en}" lang="en">English Version</button></div></div>
+      <div class="tabs" role="group" aria-label="শ্রেণি" style="margin-top:.8rem">${CLASSES.map(c => `<button type="button" data-shelf="${c.id}" aria-pressed="${c.id === C.id}">${en ? 'Class ' + c.id : c.name.bn}</button>`).join('')}</div>
+      <p class="shelf-note">${en ? `${C.name.en}: ${live} of ${C.subjects.length} books have full lessons; the others open the NCTB textbook.` : `${C.name.bn}: ${bn(C.subjects.length)}টি বইয়ের ${bn(live)}টিতে পূর্ণ পাঠ আছে; বাকিগুলোতে এখন NCTB পাঠ্যবই খোলে।`}</p>
       <div class="shelf-row">${C.subjects.map((s, i) => {
         const k = `${C.id}-${s.id}`, stt = subjectStatus(C.id, s.id), d = stt === 'live' ? bookDone(k) : 0;
         const href = stt === 'live' ? `#/c/${C.id}/${s.id}` : `#/subject/${C.id}/${s.id}`;
-        return `<a class="book" href="${href}">${coverHTML(C, s, i)}${d ? `<span class="meter" title="${Math.round(d * 100)}%"><i style="width:${Math.round(d * 100)}%"></i></span>` : ''}</a>`;
+        return `<a class="book" href="${href}">${coverHTML(C, s, i)}<span class="bk-nm"${en ? ' lang="en"' : ''}>${esc(en && s.ev && s.ev !== s.bv ? s.name.en : s.name.bn)}</span>${stt === 'live' ? `<span class="meter" title="${Math.round(d * 100)}%"><i style="width:${Math.round(d * 100)}%"></i></span>` : ''}</a>`;
       }).join('')}</div>
     </section>`;
   }
   function wireShelf() {
     app.querySelectorAll('[data-shelf]').forEach(b => b.addEventListener('click', () => { SHELF_CLS = +b.dataset.shelf; LS.set('aal.cls', SHELF_CLS); const y = window.scrollY; render(true); window.scrollTo(0, y); }));
   }
-  const SHELF_ART = `<svg class="shelf-art" viewBox="0 0 470 380" role="img" aria-label="বইয়ের তাক">
-    <rect x="20" y="318" width="430" height="20" rx="4" fill="#9A6533"/><rect x="34" y="338" width="16" height="30" fill="#6E4521"/><rect x="420" y="338" width="16" height="30" fill="#6E4521"/>
-    ${[['#B4233C', 40, 150], ['#1D5FA8', 82, 120], ['#E39A14', 122, 170], ['#0F6E5C', 170, 135], ['#6B3FA0', 210, 160], ['#C2741B', 258, 128]].map(([c, x, h], i) => `<rect x="${x}" y="${318 - h}" width="${i === 2 ? 46 : 38}" height="${h}" rx="4" fill="${c}"/><rect x="${x + 6}" y="${318 - h + 16}" width="${i === 2 ? 34 : 26}" height="5" rx="2" fill="#fff" opacity=".55"/><rect x="${x + 6}" y="${318 - 30}" width="${i === 2 ? 34 : 26}" height="5" rx="2" fill="#fff" opacity=".35"/>`).join('')}
-    <g transform="rotate(8 360 230)"><rect x="300" y="128" width="130" height="182" rx="8" fill="#0F6E5C" stroke="#24201B" stroke-width="3"/><rect x="312" y="140" width="106" height="30" rx="4" fill="#FBF5E9"/><text x="365" y="161" text-anchor="middle" font-size="16" font-weight="700" fill="#0F6E5C" font-family="Noto Serif Bengali, serif">আলোনোভা</text><circle cx="365" cy="232" r="38" fill="#FBF5E9"/><circle cx="365" cy="232" r="13" fill="#B4233C"/><circle cx="365" cy="232" r="24" fill="none" stroke="#0F6E5C" stroke-width="5"/></g>
-    <g class="floaty"><rect x="40" y="70" width="64" height="64" rx="16" fill="#fff" stroke="#E4D6BB" stroke-width="2"/><text x="72" y="113" text-anchor="middle" font-size="32">🎧</text></g>
-    <g class="floaty d2"><rect x="190" y="30" width="64" height="64" rx="16" fill="#fff" stroke="#E4D6BB" stroke-width="2"/><text x="222" y="73" text-anchor="middle" font-size="32">🧩</text></g>
-    <g class="floaty d3"><rect x="372" y="40" width="64" height="64" rx="16" fill="#fff" stroke="#E4D6BB" stroke-width="2"/><text x="404" y="83" text-anchor="middle" font-size="32">🎯</text></g>
+  // speak a word in English (British) or Arabic with the phone's own voice
+  function sayWord(text, lang) {
+    if (!window.speechSynthesis || !text) return;
+    const vs = speechSynthesis.getVoices(), pref = lang === 'ar' ? ['ar-SA', 'ar'] : ['en-GB', 'en-IN', 'en'];
+    let v = null; for (const p of pref) { v = vs.find(x => x.lang && x.lang.replace('_', '-').startsWith(p)); if (v) break; }
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'ar' ? 'ar-SA' : 'en-GB'; if (v) u.voice = v; u.rate = .85; speechSynthesis.speak(u);
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); sayWord(b.dataset.say, b.dataset.lang); } });
+  const NOVA_ART = `<svg class="nova-art" viewBox="0 0 460 400" role="img" aria-label="আলোনোভা: শিক্ষা আর ভাষার আলো">
+    <defs><radialGradient id="sunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".55" stop-color="#F5A623"/><stop offset="1" stop-color="#F5A623" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="230" cy="200" r="150" fill="url(#sunG)" opacity=".55"/>
+    <g class="spin-slow"><ellipse cx="230" cy="200" rx="185" ry="70" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 8"/></g>
+    <path d="M230 120 L248 182 L312 200 L248 218 L230 280 L212 218 L148 200 L212 182 Z" fill="#FFF3D1"/><circle cx="230" cy="200" r="22" fill="#F5A623"/>
+    <g class="floaty"><rect x="18" y="70" width="150" height="88" rx="18" fill="#FFFFFF"/><text x="38" y="104" font-size="26">📚</text><text x="74" y="104" font-size="17" font-weight="700" fill="#13254F" font-family="Anek Bangla, sans-serif">পাঠ্যবই</text><text x="38" y="138" font-size="14" fill="#5B6478" font-family="Hind Siliguri, sans-serif">৬ষ্ঠ–১০ম শ্রেণি</text></g>
+    <g class="floaty d2"><rect x="292" y="40" width="152" height="104" rx="18" fill="#0E9F87"/><text x="310" y="74" font-size="20" font-weight="700" fill="#fff" font-family="Anek Bangla, sans-serif">আলো</text><text x="310" y="100" font-size="18" fill="#E2F5F0">light</text><text x="430" y="128" font-size="22" fill="#FFE3A3" text-anchor="end" font-family="Noto Naskh Arabic, serif">نُور</text></g>
+    <g class="floaty d3"><rect x="270" y="270" width="170" height="80" rx="18" fill="#FFFFFF"/><text x="290" y="320" font-size="28">🎧</text><text x="330" y="305" font-size="16" font-weight="700" fill="#13254F" font-family="Anek Bangla, sans-serif">শুনে শিখি</text><text x="330" y="330" font-size="13" fill="#5B6478" font-family="Hind Siliguri, sans-serif">অধ্যায় অডিওবুক</text></g>
+    <g class="floaty d2"><rect x="30" y="268" width="150" height="80" rx="18" fill="#FFFFFF"/><text x="50" y="318" font-size="28">🎯</text><text x="90" y="303" font-size="16" font-weight="700" fill="#13254F" font-family="Anek Bangla, sans-serif">যাচাই করি</text><text x="90" y="328" font-size="13" fill="#5B6478" font-family="Hind Siliguri, sans-serif">কুইজ ও পরীক্ষা</text></g>
   </svg>`;
-  const siteFoot = () => `<footer class="site-foot"><div class="cols">
-      <div><b style="color:var(--ink)">Aalonova</b> · ${MEDIUM === 'en' ? 'free lessons for Classes 6–10, following the NCTB 2026 curriculum.' : 'ষষ্ঠ থেকে দশম শ্রেণির বিনামূল্যের পাঠ, NCTB ২০২৬ শিক্ষাক্রম অনুযায়ী।'}<br><span style="font-size:.88rem">${MEDIUM === 'en' ? 'This is not the official NCTB website. Lessons support the textbook; they do not replace it.' : 'এটি NCTB-র অফিসিয়াল ওয়েবসাইট নয়। পাঠগুলো পাঠ্যবইয়ের সহায়ক, বিকল্প নয়।'}</span></div>
-      <div><a href="#/shelf">বইয়ের তাক</a> · <a href="#/how">কীভাবে শিখবে</a> · <a href="#/teachers">শিক্ষক ও অভিভাবক</a> · <a href="#/privacy">গোপনীয়তা নীতি</a></div>
+  const siteFoot = () => `<footer class="site-foot"><div class="wrap cols">
+      <div><b>Aalonova</b> · ${MEDIUM === 'en' ? 'school subjects and languages, free, for Classes 6–10.' : 'ষষ্ঠ–দশম শ্রেণির পাঠ্যবিষয় ও ভাষা শিক্ষা, বিনামূল্যে।'}<br><span style="font-size:.88rem">${MEDIUM === 'en' ? 'This is not the official NCTB website. Lessons support the textbook; they do not replace it.' : 'এটি NCTB-র অফিসিয়াল ওয়েবসাইট নয়। পাঠগুলো পাঠ্যবইয়ের সহায়ক, বিকল্প নয়।'}</span></div>
+      <div><a href="#/shelf">পাঠ্যবই</a> · <a href="#/languages">ভাষা শিখি</a> · <a href="#/how">কীভাবে শিখবে</a> · <a href="#/teachers">শিক্ষক-অভিভাবক</a> · <a href="#/privacy">গোপনীয়তা নীতি</a></div>
     </div></footer>`;
   function pageWelcome(focus) {
     WHERE = 'শুরু';
-    const u = me(), M = window.MSTAT || {};
-    let nb = 0, nc = 0, nq = 0; Object.values(M).forEach(v => { nb++; nc += v[0]; nq += v[2]; });
+    const u = me(), M = window.MSTAT || {}, en = MEDIUM === 'en';
+    let nc = 0, nq = 0, nw = 0; Object.values(M).forEach(v => { nc += v[0]; nq += v[2]; nw += v[3] || 0; });
     const total = CLASSES.reduce((a, c) => a + c.subjects.length, 0);
-    const feats = [
-      ['🎬', T('গল্প ও অ্যানিমেশনে শিখি', 'Learn through stories and animation', 'نتعلّم بالقصص والرسوم المتحركة'), T('প্রতিটি ধারণা একটি চেনা গল্প, চলমান ছবি আর বাস্তব জীবনের উদাহরণ দিয়ে শুরু।', 'Every idea starts with a familiar story, a moving picture and a real-life example.', ''), 0],
-      ['🧩', T('ধাপে ধাপে উদাহরণ', 'Worked examples, step by step', 'أمثلة محلولة خطوة بخطوة'), T('আগে নিজে চেষ্টা, না পারলে পুরো সমাধান।', 'Try first; if you can\'t, see the whole solution.', ''), 0],
-      ['🏆', T('নিজে করি, তারা জিতি', 'Do it yourself, win stars', 'اعمل بنفسك واربح النجوم'), T('আটকে গেলে যেখানে আটকেছ ঠিক সেখানেই ইঙ্গিত; শেষটা তুমি করবে।', 'Stuck? A hint right where you stopped; you finish it yourself.', ''), 1],
-      ['🪜', T('গভীরভাবে ভাবি', 'Think deeper', 'نفكّر بعمق'), T('ব্লুমের ছয় ধাপের প্রশ্ন, খাতায় লিখে নমুনা উত্তরের সাথে মেলাও।', 'Questions on Bloom\'s six levels: write, then compare with a model answer.', ''), 1],
-      ['🎯', T('ধারাবাহিক ও সমাপনী মূল্যায়ন', 'Formative and final assessment', 'تقييم تكويني وختامي'), T('প্রতি অধ্যায়ে কুইজ; বই শেষে MCQ, সত্য/মিথ্যা, সংক্ষিপ্ত ও রচনামূলক পরীক্ষা, শিখনফলসহ ফলাফল।', 'A quiz in every chapter; at the end, a full exam with a learning-outcome report.', ''), 1],
-      ['🎧', T('পড়তে কষ্ট? শুনে নাও', 'Hard to read? Listen', 'القراءة صعبة؟ استمع'), T('পুরো অধ্যায় অডিওবুকের মতো শোনো, যে লাইন পড়া হচ্ছে তা আলো হয়ে থাকে।', 'Hear the whole chapter like an audiobook, with the line being read lit up.', ''), 1],
-      ['🌐', T('তিন ভাষায় শিখি', 'Learn in three languages', 'نتعلّم بثلاث لغات'), T('বাংলার সাথে English ও العربية, উচ্চারণসহ শব্দভান্ডার।', 'English and Arabic alongside Bangla, with a pronounced word bank.', ''), 1],
-      ['📶', T('কম ইন্টারনেটেও চলে', 'Works on weak internet', 'يعمل مع إنترنت ضعيف'), T('একবার খোলা বই পরে ইন্টারনেট ছাড়াও খোলে; ফোনের জন্য হালকা।', 'A book opened once opens again offline; light for phones.', ''), 1],
-    ];
-    app.innerHTML = `<div class="statbar"><div class="wrap"><span>${MEDIUM === 'en' ? 'Classes 6–10 · completely free · no sign-up needed to learn' : 'ষষ্ঠ–দশম শ্রেণি · সম্পূর্ণ বিনামূল্যে · শিখতে অ্যাকাউন্ট লাগে না'}</span><span><b>${bn(total)}</b>টি বই</span><span><b>${bn(nc)}</b>টি অধ্যায়</span><span><b>${bn(nq)}</b>টি উদাহরণ ও অনুশীলন</span></div></div>
-    <div class="wrap">
-      <section class="hero2">
+    const X = (b, e) => en ? e : b;
+    app.innerHTML = `<section class="hero3"><div class="wrap">
         <div>
-          <p class="eyebrow">${MEDIUM === 'en' ? 'National curriculum · in Bangla, English and Arabic' : 'জাতীয় শিক্ষাক্রম · বাংলা, English ও العربية'}</p>
-          <h1>${MEDIUM === 'en' ? 'See it, do it,<br><span class="mark-hl">learn it!</span>' : 'দেখে বুঝি, নিজে করি,<br><span class="mark-hl">শিখে ফেলি!</span>'}</h1>
-          <div class="lead">${LM(T('পাঠ্যবইয়ের প্রতিটি অধ্যায় এখানে গল্প, অ্যানিমেশন, ধাপে ধাপে অনুশীলন আর শোনার মতো অডিও হয়ে ওঠে। নিজে চেষ্টা করো, আটকে গেলে ইঙ্গিত নাও, শেষে যাচাই করো কতটা শিখলে।', 'Every textbook chapter becomes stories, animations, step-by-step practice and audio you can listen to. Try it yourself, take a hint when stuck, then check how much you learned.', 'كل فصل من الكتاب المدرسي يصبح قصصًا ورسومًا متحركة وتمارين خطوة بخطوة وصوتًا تستمع إليه.'))}</div>
-          <div class="cta"><a class="pill solid" href="#/shelf">📚 ${MEDIUM === 'en' ? 'Open the bookshelf' : 'বইয়ের তাকে যাও'}</a>${u ? `<a class="pill" href="#/home">${MEDIUM === 'en' ? 'My page' : 'আমার পাতা'} →</a>` : `<a class="pill" href="#/signup/student">${MEDIUM === 'en' ? 'Create a free account' : 'বিনামূল্যে অ্যাকাউন্ট খোলো'}</a>`}</div>
+          <p class="eyebrow">✦ ${X('শেখার নতুন আলো', 'A new light for learning')}</p>
+          <h1>${X('পাঠ্যবই আর ভাষা,<br><span class="glow">এক জায়গায় শিখি</span>', 'School subjects and languages,<br><span class="glow">learned in one place</span>')}</h1>
+          <p class="lead">${X('ষষ্ঠ থেকে দশম শ্রেণির জাতীয় শিক্ষাক্রমের সব বিষয়, সাথে English ও আরবি ভাষা শিক্ষা। গল্পে বোঝো, নিজে করো, শুনে শেখো, যাচাই করো। সম্পূর্ণ বিনামূল্যে।', 'Every national-curriculum subject for Classes 6 to 10, plus English and Arabic. Understand through stories, do it yourself, learn by listening, check yourself. Completely free.')}</p>
+          <div class="cta"><a class="pill solid" href="#/shelf">📚 ${X('পাঠ্যবই শিখি', 'Study my textbooks')}</a><a class="pill ghost" href="#/languages">🌐 ${X('ভাষা শিখি', 'Learn a language')}</a></div>
+          <div class="stats"><div><b>${bn(total)}</b><span>${X('পাঠ্যবই', 'textbooks')}</span></div><div><b>${bn(nc)}</b><span>${X('অধ্যায়', 'chapters')}</span></div><div><b>${bn(nq)}</b><span>${X('উদাহরণ ও অনুশীলন', 'examples & practice')}</span></div><div><b>${bn(nw)}</b><span>${X('তিন ভাষার শব্দ', 'words in 3 languages')}</span></div></div>
         </div>
-        ${SHELF_ART}
-      </section>
+        ${NOVA_ART}
+      </div></section>
+    <div class="wrap">
+      <div class="pillars">
+        <div class="pillar p-acad"><div class="ic">📚</div><h3>${X('একাডেমিক শিক্ষা', 'Academic learning')}</h3>
+          <p>${X('NCTB-র ২০২৬ সালের পাঠ্যবই অনুযায়ী প্রতিটি অধ্যায়: গল্প ও অ্যানিমেশনে ধারণা, ধাপে ধাপে উদাহরণ, নিজে অনুশীলন, চিন্তার প্রশ্ন আর মূল্যায়ন।', 'Every chapter of the NCTB 2026 textbooks: ideas through stories and animation, worked examples, practice, thinking questions and assessment.')}</p>
+          <div class="chips"><span>${X('ষষ্ঠ–দশম শ্রেণি', 'Classes 6–10')}</span><span>${X('বাংলা ও English ভার্সন', 'Bangla & English versions')}</span><span>${X('ধারাবাহিক ও সমাপনী মূল্যায়ন', 'formative & final assessment')}</span></div>
+          <a class="pill navy" href="#/shelf">${X('বই বেছে নাও', 'Choose a book')} →</a></div>
+        <div class="pillar p-lang"><div class="ic">🌐</div><h3>${X('ভাষা শিক্ষা', 'Language learning')}</h3>
+          <p>${X('বাংলার পাশাপাশি English ও العربية: প্রতিটি পাঠের শব্দ উচ্চারণসহ, শব্দ-কার্ড, শুনে বলা আর ছোট যাচাই; সাথে English ও আরবি পাঠ্যবইয়ের পূর্ণ কোর্স।', 'English and Arabic alongside Bangla: words from every lesson with pronunciation, word cards, listen-and-say and quick checks, plus full English and Arabic textbook courses.')}</p>
+          <div class="chips"><span>English</span><span lang="ar">العربية</span><span>${X('উচ্চারণসহ শব্দভান্ডার', 'pronounced word bank')}</span><span>${X('শুনে শিখি', 'listen & learn')}</span></div>
+          <a class="pill teal" href="#/languages">${X('ভাষা শেখা শুরু করো', 'Start a language')} →</a></div>
+      </div>
+      <div class="minis">
+        <div class="card mini"><div class="ic">🎧</div><h3>${X('পড়তে কষ্ট? শুনে নাও', 'Hard to read? Listen')}</h3><p>${X('পুরো অধ্যায় অডিওবুকের মতো, যে লাইন পড়া হচ্ছে তা আলো হয়ে থাকে।', 'The whole chapter as an audiobook, with the line being read lit up.')}</p></div>
+        <div class="card mini"><div class="ic">🆘</div><h3>${X('আটকে গেলে ইঙ্গিত', 'A hint when stuck')}</h3><p>${X('যেখানে আটকেছ ঠিক সেখানেই সাহায্য; শেষটা তুমিই করবে।', 'Help right where you stopped; you finish it yourself.')}</p></div>
+        <div class="card mini"><div class="ic">👩‍🏫</div><h3>${X('শিক্ষকের গ্রুপ', 'Teacher groups')}</h3><p>${X('কাজ দেওয়া, অগ্রগতি দেখা, বাড়ির কাজে নম্বর।', 'Set work, see progress, mark homework.')}</p></div>
+        <div class="card mini"><div class="ic">📶</div><h3>${X('কম ইন্টারনেটেও চলে', 'Works on weak internet')}</h3><p>${X('একবার খোলা বই পরে ইন্টারনেট ছাড়াও খোলে।', 'A book opened once opens again offline.')}</p></div>
+      </div>
 
-      <section id="how">
-        <p class="eyebrow">${MEDIUM === 'en' ? 'How to learn' : 'কীভাবে শিখবে'}</p>
-        <h2 class="st" style="margin-top:.2rem">${MEDIUM === 'en' ? 'Three steps to your chapter' : 'তিন ধাপে পৌঁছে যাও তোমার অধ্যায়ে'}</h2>
-        <div class="steps3">
-          <div class="card step3"><span class="n">${bn(1)}</span><h3>${LM(T('শ্রেণি বাছো', 'Choose your class', 'اختر صفّك'), true)}</h3><p class="muted">${LM(T('বইয়ের তাকে তোমার শ্রেণি আর ভার্সন (বাংলা বা English) বেছে নাও।', 'On the bookshelf pick your class and version (Bangla or English).', ''), true)}</p></div>
-          <div class="card step3"><span class="n">${bn(2)}</span><h3>${LM(T('বই বাছো', 'Choose a book', 'اختر كتابًا'), true)}</h3><p class="muted">${LM(T('সূচিপত্র থেকে অধ্যায় খোলো; কোথায় আছ, Aalonova মনে রাখবে।', 'Open a chapter from the contents; Aalonova remembers where you are.', ''), true)}</p></div>
-          <div class="card step3"><span class="n">${bn(3)}</span><h3>${LM(T('শিখি, করি, যাচাই করি', 'Learn, do, check', 'نتعلّم، نعمل، نتحقّق'), true)}</h3><p class="muted">${LM(T('গল্পে বোঝো, উদাহরণ দেখো, নিজে অনুশীলন করো, কুইজে যাচাই করো।', 'Understand the story, study examples, practise yourself, check with the quiz.', ''), true)}</p></div>
-        </div>
-      </section>
-
-      <p class="eyebrow" style="margin-top:2.6rem">${MEDIUM === 'en' ? 'Inside every chapter' : 'প্রতিটি অধ্যায়ে যা আছে'}</p>
-      <h2 class="st" style="margin-top:.2rem">${MEDIUM === 'en' ? 'Every chapter is a small journey' : 'প্রতিটি অধ্যায় যেন একটি ছোট্ট সিঁড়ি'}</h2>
-      <div class="feat-grid">${feats.map(([ic, h, p, plus]) => `<div class="card feat${plus ? ' plus' : ''}"><div class="ic" aria-hidden="true">${ic}</div><h3>${LM(h, true)}</h3><p>${LM(p, true)}</p></div>`).join('')}</div>
+      <div class="sec-head" id="how"><p class="eyebrow">${X('কীভাবে শিখবে', 'How you learn')}</p><h2>${X('প্রতিটি অধ্যায়ে শেখার পাঁচ ধাপ', 'Five steps in every chapter')}</h2><p>${X('শিক্ষাবিজ্ঞানের প্রমাণিত ক্রমে: আগে বোঝা, তারপর দেখা, নিজে করা, গভীরে ভাবা, শেষে যাচাই।', 'In a proven order: understand, see it done, do it yourself, think deeper, then check.')}</p></div>
+      <div class="journey">
+        <div class="jstep"><div class="ic">🎬</div><h3>${X('শিখি', 'Learn')}</h3><p>${X('গল্প, অ্যানিমেশন, বাস্তব উদাহরণ', 'Story, animation, real life')}</p></div>
+        <div class="jstep"><div class="ic">🧩</div><h3>${X('উদাহরণ', 'Examples')}</h3><p>${X('আগে নিজে, তারপর সমাধান', 'Try first, then the solution')}</p></div>
+        <div class="jstep"><div class="ic">🏆</div><h3>${X('অনুশীলন', 'Practice')}</h3><p>${X('নিজে করলে ৩টি তারা', 'Three stars if you do it yourself')}</p></div>
+        <div class="jstep"><div class="ic">🪜</div><h3>${X('ভাবো', 'Think')}</h3><p>${X('ব্লুমের ছয় ধাপের প্রশ্ন', 'Questions on Bloom\'s six levels')}</p></div>
+        <div class="jstep"><div class="ic">🎯</div><h3>${X('যাচাই', 'Check')}</h3><p>${X('কুইজ, শেষে সমাপনী মূল্যায়ন', 'Quiz, then the final assessment')}</p></div>
+      </div>
 
       ${shelfHTML()}
 
-      <section id="teachers">
-        <p class="eyebrow" style="margin-top:2.6rem">${MEDIUM === 'en' ? 'For teachers and parents' : 'শিক্ষক ও অভিভাবকদের জন্য'}</p>
-        <h2 class="st" style="margin-top:.2rem">${MEDIUM === 'en' ? 'See how each child is learning' : 'প্রতিটি শিক্ষার্থীর শেখা চোখের সামনে'}</h2>
-        <div class="duo">
-          <div class="card"><h3>👩‍🏫 ${MEDIUM === 'en' ? 'Teachers' : 'শিক্ষক'}</h3><ul>
-            <li>${LM(T('কোড দিয়ে গ্রুপ খুলুন, শিক্ষার্থীরা কোড দিয়ে যোগ দেবে।', 'Open a group with a code; students join with it.', ''), true)}</li>
-            <li>${LM(T('অধ্যায়, অনুশীলন, কুইজ বা বাড়ির কাজ দিন, শেষ তারিখসহ।', 'Set chapters, practice, quizzes or homework with a due date.', ''), true)}</li>
-            <li>${LM(T('কে কোনটা শেষ করেছে, এক টেবিলে দেখুন; বাড়ির কাজে নম্বর ও মন্তব্য দিন।', 'See who finished what in one table; mark homework with comments.', ''), true)}</li>
-            <li>${LM(T('প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" পাঠদান-পরামর্শ।', 'Teaching notes in every chapter.', ''), true)}</li></ul>
-            <p style="margin-top:.8rem"><a class="pill sm" href="${u ? '#/groups' : '#/signup/teacher'}">${u ? (MEDIUM === 'en' ? 'My groups' : 'আমার গ্রুপ') : (MEDIUM === 'en' ? 'Teacher account' : 'শিক্ষক অ্যাকাউন্ট খুলুন')} →</a></p></div>
-          <div class="card"><h3>👪 ${MEDIUM === 'en' ? 'Parents' : 'অভিভাবক'}</h3><ul>
-            <li>${LM(T('পাঠ NCTB-র ২০২৬ সালের বই অনুযায়ী; পাঠ্যবইয়ের বিকল্প নয়, সহায়ক।', 'Lessons follow the NCTB 2026 books; they support the textbook, not replace it.', ''), true)}</li>
-            <li>${LM(T('কোনো টাকা লাগে না, বিজ্ঞাপন নেই।', 'No fees and no ads.', ''), true)}</li>
-            <li>${LM(T('"আমার ফলাফল" পাতায় সন্তানের কুইজ ও পরীক্ষার ফল দেখুন।', 'See your child\'s quiz and exam results on "My results".', ''), true)}</li>
-            <li>${LM(T('পড়তে অসুবিধা হলে শিশু অধ্যায়টি শুনে নিতে পারে।', 'A child who finds reading hard can listen to the chapter.', ''), true)}</li></ul></div>
-        </div>
+      <section class="langband">
+        <div><p class="eyebrow">${X('ভাষা শিক্ষা', 'Language learning')}</p><h2>${X('প্রতিটি পাঠে তিন ভাষা', 'Three languages in every lesson')}</h2>
+          <p>${X('মাতৃভাষার পাশাপাশি আরও ভাষা জানা দেশে-বিদেশে পড়াশোনা ও কাজের সুযোগ বাড়ায়।', 'Knowing more languages besides your mother tongue opens study and work at home and abroad.')}</p>
+          <ul><li>${X('ওপরের ভাষা-বোতামে পুরো সাইট বাংলা, English বা তিন ভাষায় দেখো', 'Switch the whole site to Bangla, English or all three with the language button')}</li><li>${X(`${bn(nw)}টি শব্দ উচ্চারণসহ, শব্দ-কার্ডে শেখো`, `${nw} words with pronunciation, as word cards`)}</li><li>${X('শুনে বলো, তারপর ছোট যাচাই', 'Listen and say, then a quick check')}</li></ul>
+          <a class="pill solid" href="#/languages">🌐 ${X('ভাষা শিখি', 'Learn a language')}</a></div>
+        <div class="wordcards">${[['আলো', 'light', 'نُور', 'নূর'], ['বই', 'book', 'كِتَاب', 'কিতাব'], ['বন্ধু', 'friend', 'صَدِيق', 'সাদিক']].map(w => `<div class="wcard"><div><b>${w[0]}</b><small><span lang="en">${w[1]}</span> · <span lang="ar">${w[2]}</span> (${w[3]})</small></div><span><button class="say" type="button" data-say="${w[1]}" data-lang="en" aria-label="English শোনো">🔊</button> <button class="say" type="button" data-say="${w[2]}" data-lang="ar" aria-label="আরবি শোনো">🔈</button></span></div>`).join('')}</div>
       </section>
-      ${!u ? `<p style="text-align:center;margin-top:1.6rem">${MEDIUM === 'en' ? 'Already have an account?' : 'আগেই অ্যাকাউন্ট আছে?'} <a href="#/signin">${MEDIUM === 'en' ? 'Sign in' : 'এখানে ঢোকো'}</a></p>` : ''}
-      ${siteFoot()}
-    </div>`;
+
+      <div class="sec-head" id="teachers"><p class="eyebrow">${X('শিক্ষক ও অভিভাবক', 'Teachers and parents')}</p><h2>${X('প্রতিটি শিক্ষার্থীর শেখা চোখের সামনে', 'See how each child is learning')}</h2></div>
+      <div class="duo">
+        <div class="card"><h3>👩‍🏫 ${X('শিক্ষক', 'Teachers')}</h3><ul>
+          <li>${X('কোড দিয়ে গ্রুপ খুলুন, শিক্ষার্থীরা কোড দিয়ে যোগ দেবে।', 'Open a group with a code; students join with it.')}</li>
+          <li>${X('অধ্যায়, অনুশীলন, কুইজ বা বাড়ির কাজ দিন, শেষ তারিখসহ।', 'Set chapters, practice, quizzes or homework with a due date.')}</li>
+          <li>${X('কে কোনটা শেষ করেছে এক টেবিলে দেখুন; বাড়ির কাজে নম্বর ও মন্তব্য দিন।', 'See who finished what in one table; mark homework with comments.')}</li></ul>
+          <p style="margin-top:.8rem"><a class="pill sm navy" href="${u ? '#/groups' : '#/signup/teacher'}">${u ? X('আমার গ্রুপ', 'My groups') : X('শিক্ষক অ্যাকাউন্ট খুলুন', 'Teacher account')} →</a></p></div>
+        <div class="card"><h3>👪 ${X('অভিভাবক', 'Parents')}</h3><ul>
+          <li>${X('পাঠ NCTB-র ২০২৬ সালের বই অনুযায়ী; পাঠ্যবইয়ের সহায়ক।', 'Lessons follow the NCTB 2026 books and support the textbook.')}</li>
+          <li>${X('কোনো টাকা লাগে না, বিজ্ঞাপন নেই।', 'No fees and no ads.')}</li>
+          <li>${X('"আমার ফলাফল" পাতায় কুইজ ও পরীক্ষার ফল দেখুন।', 'See quiz and exam results on "My results".')}</li></ul></div>
+      </div>
+      ${!u ? `<p style="text-align:center;margin-top:1.6rem">${X('শিখতে অ্যাকাউন্ট লাগে না। সব ডিভাইসে অগ্রগতি রাখতে', 'No account needed to learn. To keep progress on every device,')} <a href="#/signup/student">${X('বিনামূল্যে অ্যাকাউন্ট খোলো', 'create a free account')}</a> · <a href="#/signin">${X('ঢোকো', 'sign in')}</a></p>` : ''}
+    </div>
+    ${siteFoot()}`;
     wireShelf();
-    NEXT = { href: '/shelf', label: 'বইয়ের তাক' };
+    NEXT = { href: '/shelf', label: 'পাঠ্যবই' };
     if (focus) setTimeout(() => { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
+  }
+
+  // ---------- language learning: word cards and a quick check, from the word banks of the lessons ----------
+  function pageLanguages() {
+    WHERE = 'ভাষা শিখি';
+    const en = MEDIUM === 'en', X = (b, e) => en ? e : b;
+    const lang = LS.get('aal.l2', 'en');
+    const cls = 6, C = CLASSES.find(c => c.id === cls);
+    const srcs = C.subjects.filter(s => subjectStatus(cls, s.id) === 'live' && (MS(`${cls}-${s.id}`)[3] || 0) > 0);
+    let src = LS.get('aal.l2src', '6-science'); if (!srcs.some(s => `${cls}-${s.id}` === src)) src = srcs.length ? `${cls}-${srcs[0].id}` : '';
+    const mode = LS.get('aal.l2mode', 'cards');
+    const courses = lang === 'en'
+      ? [['🔤', 'english', 'English For Today', X('ষষ্ঠ শ্রেণির ইংরেজি পাঠ্যবই', 'Class 6 English textbook')], ['📝', 'english2', 'English Grammar and Composition', X('ব্যাকরণ ও লেখা', 'Grammar and writing')]]
+      : [['🌙', 'arabic', 'সচিত্র আরবি পাঠ', X('ষষ্ঠ শ্রেণির আরবি পাঠ্যবই', 'Class 6 Arabic textbook')]];
+    app.innerHTML = `<section class="lhero"><div class="wrap">
+        <p class="eyebrow">🌐 ${X('ভাষা শিক্ষা', 'Language learning')}</p>
+        <h1>${lang === 'en' ? X('English শিখি', 'Learn English') : X('আরবি শিখি', 'Learn Arabic')}</h1>
+        <p>${X('পাঠ্যবইয়ের প্রতিটি পাঠের শব্দ দিয়ে শেখো: শোনো, বলো, মনে রাখো, যাচাই করো।', 'Learn with the words of every lesson: listen, say, remember, check.')}</p>
+        <div class="tabs" role="radiogroup" aria-label="ভাষা"><button type="button" data-l2="en" aria-pressed="${lang === 'en'}">English</button><button type="button" data-l2="ar" aria-pressed="${lang === 'ar'}" lang="ar">العربية</button></div>
+      </div></section>
+    <div class="wrap">
+      <div class="sec-head" style="margin-top:2rem"><p class="eyebrow">${X('পূর্ণ কোর্স', 'Full courses')}</p><h2>${lang === 'en' ? X('ইংরেজি পাঠ্যবইয়ের কোর্স', 'English textbook courses') : X('আরবি পাঠ্যবইয়ের কোর্স', 'Arabic textbook course')}</h2></div>
+      <div class="courses">${courses.map(([ic, id, nm, sub]) => `<a class="card course" href="#/c/6/${id}"><span class="ic">${ic}</span><span><b>${esc(nm)}</b><small>${esc(sub)} · ${bn(MS('6-' + id)[0])} ${X('অধ্যায়', 'chapters')}</small></span></a>`).join('')}</div>
+      <div class="sec-head"><p class="eyebrow">${X('শব্দ শিখি', 'Learn words')}</p><h2>${X('শব্দ-কার্ড ও যাচাই', 'Word cards and a quick check')}</h2></div>
+      <div class="src-pick"><label for="l2src">${X('কোন বইয়ের শব্দ?', 'Words from which book?')}</label>
+        <select id="l2src">${srcs.map(s => `<option value="${cls}-${s.id}"${`${cls}-${s.id}` === src ? ' selected' : ''}>${esc(en ? s.name.en : s.name.bn)} (${bn(MS(`${cls}-${s.id}`)[3])})</option>`).join('')}</select>
+        <div class="tabs" role="radiogroup"><button type="button" data-l2mode="cards" aria-pressed="${mode === 'cards'}">🃏 ${X('শব্দ-কার্ড', 'Cards')}</button><button type="button" data-l2mode="quiz" aria-pressed="${mode === 'quiz'}">🎯 ${X('যাচাই', 'Check')}</button></div></div>
+      <div id="l2box"><div class="card flash"><p class="muted">${X('শব্দ লোড হচ্ছে…', 'Loading words…')}</p></div></div>
+      <p class="muted" style="text-align:center;font-size:.92rem;margin-top:.8rem">${X('🔊 শুনতে ফোনের নিজস্ব কণ্ঠ ব্যবহার হয়; কোনো ফোনে আরবি কণ্ঠ না থাকলে উচ্চারণ লেখা দেখে বলো।', '🔊 Uses the phone\'s own voice; if a phone has no Arabic voice, read the written pronunciation.')}</p>
+    </div>${siteFoot()}`;
+    app.querySelectorAll('[data-l2]').forEach(b => b.addEventListener('click', () => { LS.set('aal.l2', b.dataset.l2); render(true); }));
+    app.querySelectorAll('[data-l2mode]').forEach(b => b.addEventListener('click', () => { LS.set('aal.l2mode', b.dataset.l2mode); render(true); }));
+    const sel = $('l2src'); if (sel) sel.addEventListener('change', () => { LS.set('aal.l2src', sel.value); render(true); });
+    NEXT = { href: '/shelf', label: 'পাঠ্যবই' };
+    if (!src) return;
+    const here = path();
+    (LOADED[src] ? Promise.resolve() : loadSubj(src)).then(() => {
+      if (path() !== here) return;
+      const words = []; const seen = new Set();
+      (window.CHAPTERS[src] || []).forEach(c => (c.gloss || []).forEach(g => {
+        const t = lang === 'en' ? String(g[1] || '').trim() : String(g[2] || '').trim(); if (!t || seen.has(t)) return; seen.add(t);
+        words.push({ t, bn: g[0], pr: lang === 'en' ? (window.pronEn ? window.pronEn(t) : '') : (g[3] || (window.pronAr ? window.pronAr(t) : '')) });
+      }));
+      const known = new Set(LS.get('aal.words', []));
+      const kid = w => `${lang}:${w.t}`;
+      const box = $('l2box'); if (!box || !words.length) return;
+      const isAr = lang === 'ar';
+      const wordHTML = w => `<div class="word"${isAr ? ' lang="ar" dir="rtl"' : ' lang="en"'}>${esc(w.t)}</div>${w.pr ? `<div class="pr">(${esc(w.pr)})</div>` : ''}<button class="bigsay" type="button" data-say="${esc(w.t)}" data-lang="${lang}" aria-label="শোনো">🔊</button>`;
+      if (mode === 'cards') {
+        let order = words.filter(w => !known.has(kid(w))).concat(words.filter(w => known.has(kid(w)))), i = 0, shown = false;
+        const draw = () => {
+          const w = order[i % order.length], k = words.filter(x => known.has(kid(x))).length;
+          box.innerHTML = `<div class="card flash">${wordHTML(w)}<div class="mean">${shown ? esc(w.bn) : ''}</div>
+            <div class="row3">${shown ? `<button class="pill teal" type="button" id="wk-yes">✓ ${X('জানি', 'I know it')}</button><button class="pill" type="button" id="wk-no">↻ ${X('আবার দেখব', 'Show again')}</button>` : `<button class="pill navy" type="button" id="wk-show">${X('অর্থ দেখো', 'Show the meaning')}</button>`}</div>
+            <div class="count">${X(`${bn(words.length)}টি শব্দের ${bn(k)}টি শেখা হয়েছে`, `${k} of ${words.length} words learned`)}</div></div>`;
+          const s = $('wk-show'); if (s) s.onclick = () => { shown = true; draw(); };
+          const y = $('wk-yes'); if (y) y.onclick = () => { known.add(kid(w)); LS.set('aal.words', [...known]); shown = false; i++; draw(); };
+          const n = $('wk-no'); if (n) n.onclick = () => { known.delete(kid(w)); LS.set('aal.words', [...known]); order.push(w); shown = false; i++; draw(); };
+        };
+        draw();
+      } else {
+        let score = 0, asked = 0; const N = Math.min(10, words.length);
+        const pool = words.slice().sort(() => Math.random() - .5).slice(0, N);
+        const ask = () => {
+          if (asked >= N) { box.innerHTML = `<div class="card flash"><div class="word">${bn(score)}/${bn(N)}</div><p class="mean">${score >= N * .8 ? X('দারুণ!', 'Excellent!') : score >= N * .5 ? X('ভালো, আরেকবার চেষ্টা করো।', 'Good, try once more.') : X('শব্দ-কার্ডে আগে একটু দেখে নাও।', 'Look at the word cards first.')}</p><div class="row3"><button class="pill navy" type="button" id="wq-again">↻ ${X('আবার', 'Again')}</button></div></div>`; $('wq-again').onclick = () => render(true); return; }
+          const w = pool[asked], opts = [w.bn, ...words.filter(x => x.bn !== w.bn).sort(() => Math.random() - .5).slice(0, 3).map(x => x.bn)].sort(() => Math.random() - .5);
+          box.innerHTML = `<div class="card flash"><p class="muted">${X(`প্রশ্ন ${bn(asked + 1)}/${bn(N)}: এই শব্দের অর্থ কী?`, `Question ${asked + 1}/${N}: what does this word mean?`)}</p>${wordHTML(w)}<div class="wq-opts">${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+          box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+            const ok = b.dataset.o === w.bn; if (ok) { score++; known.add(kid(w)); LS.set('aal.words', [...known]); }
+            box.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === w.bn) x.classList.add('ok'); });
+            if (!ok) b.classList.add('no'); if (window.SND) { try { SND.chime(ok ? 'right' : 'wrong'); } catch (e) {} }
+            setTimeout(() => { asked++; ask(); }, ok ? 700 : 1500);
+          });
+        };
+        ask();
+      }
+    }).catch(() => { const box = $('l2box'); if (box) box.innerHTML = `<div class="card flash"><p class="err">${X('ইন্টারনেট সংযোগ নেই, তাই শব্দ লোড হয়নি।', 'No internet, so the words did not load.')}</p></div>`; });
   }
 
   // signed-in start page: carry on, homework, then the shelf
@@ -1064,8 +1156,7 @@
       ${homeWorkBox()}
       ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> <a href="#/groups">আমার গ্রুপ</a>: কাজ দিন, অগ্রগতি দেখুন, বাড়ির কাজ মূল্যায়ন করুন। প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে।</div>` : ''}
       ${shelfHTML({ title: MEDIUM === 'en' ? 'Your books' : 'তোমার বইগুলো' })}
-      ${siteFoot()}
-    </div>`;
+    </div>${siteFoot()}`;
     wireShelf(); fillHomeWorkBox();
     if (lastC) NEXT = { href: last.href, label: 'চালিয়ে যাও' };
   }
