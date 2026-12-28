@@ -1,0 +1,19 @@
+{
+"key": "6-science-13-2-en",
+"src": "audio/6-science/en/vid-13-2.m4a",
+"who": "Sonia HD (Microsoft Azure)",
+"t": [
+0.0,
+3.79,
+9.13,
+13.06,
+21.04,
+26.21
+],
+"dur": 30.6,
+"mb": 0.1,
+"voices": [
+"en-GB-Sonia:DragonHDLatestNeural"
+],
+"job_rev": "vid-sonia-a620dfe2"
+}
