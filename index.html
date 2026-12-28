@@ -681,12 +681,15 @@
   .partnav a:hover { box-shadow: var(--shadow-s); } .partnav .muted { font-size: 1rem; align-self: center; }
   .allparts { margin-top: .5rem; } .allparts > summary { cursor: pointer; color: var(--muted); font-size: .98rem; margin-bottom: .6rem; }
 
-  /* bottom bar: three clear buttons, with words even on a phone */
+  /* bottom bar: back | home + page number | forward */
+  .gobar .gocenter { display: flex; align-items: center; justify-content: center; gap: .6rem; overflow: visible; }
+  .gobar .nav-page { font-size: .95rem; font-weight: 600; color: var(--navy); background: var(--paper-2); border-radius: 999px; padding: .2rem .7rem; white-space: nowrap; }
+  .gobar .nav-page:empty { display: none; }
   .gobar .navbtn { font-size: 1rem; padding: .45rem .95rem; }
   .gobar #nav-next { font-size: 1.05rem; padding: .55rem 1.2rem; }
   @media (max-width: 600px) {
     .gobar .navbtn .lbl { display: inline; }
-    .gobar .grow { display: none; } .gobar .wrap { justify-content: space-between; gap: .4rem; }
+    .gobar .wrap { justify-content: space-between; gap: .3rem; } .gobar .gocenter { flex-direction: column; gap: .1rem; } .gobar .gocenter .navbtn { padding: .15rem .6rem; font-size: .9rem; } .gobar .nav-page { font-size: .78rem; padding: 0 .5rem; }
     .gobar .navbtn { padding: .4rem .7rem; font-size: .95rem; } .gobar #nav-next { padding: .5rem .9rem; font-size: 1rem; }
   }
 
@@ -779,8 +782,7 @@
 <nav class="gobar" aria-label="সামনে-পেছনে যাও">
   <div class="wrap">
     <button class="navbtn" id="nav-back" type="button" aria-label="পেছনে যাও">← <span class="lbl">পেছনে</span></button>
-    <a class="navbtn" id="nav-home" href="#/home" aria-label="প্রথম পাতা">⌂ <span class="lbl">হোম</span></a>
-    <span class="grow" id="nav-where"></span>
+    <span class="grow gocenter"><a class="navbtn" id="nav-home" href="#/home" aria-label="প্রথম পাতা">🏠 <span class="lbl">হোম</span></a><span class="nav-page" id="nav-page"></span><span id="nav-where" hidden></span></span>
     <button class="navbtn" id="nav-fwd" type="button" aria-label="সামনে যাও"><span class="lbl">সামনে</span> →</button>
     <a class="btn btn-solid" id="nav-next" href="#" hidden>এরপর →</a>
   </div>
@@ -792,7 +794,7 @@
 <script src="pron.js?v=14b50c5f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=98758532"></script>
+<script src="app.js?v=5b982c15"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

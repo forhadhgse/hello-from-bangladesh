@@ -214,15 +214,19 @@
       if (nm && nm[1] === cm[1] && nm[2] === cm[2]) NEXT = { ...NEXT, label: nm[3] === cm[3] ? 'সামনে' : 'পরের অধ্যায়' };
     }
     $('nav-fwd').hidden = true;   // one clear way forward only: the big button on the right
-    // the left button: inside a chapter "আগের পাতা" (the previous page of the chapter), elsewhere "পেছনে"
+    // left: "পেছনে" inside a chapter, "আগের অধ্যায়" on a chapter's first page; middle: home and the page number
     const back = $('nav-back'); delete back.dataset.href;
-    let backLbl = 'পেছনে';
+    let backLbl = 'পেছনে', pageNo = '';
     if (cm && typeof ch === 'function' && K === `${cm[1]}-${cm[2]}` && ch(+cm[3])) {
-      const ps = chapterParts(+cm[3]), i = ps.findIndex(x => x.id === partId(path().split('/').filter(Boolean).slice(4)));
-      back.dataset.href = i > 0 ? ps[i - 1].href : B; backLbl = i > 0 ? 'আগের পাতা' : 'সূচিপত্র';
+      const n0 = +cm[3], ps = chapterParts(n0), i = Math.max(0, ps.findIndex(x => x.id === partId(path().split('/').filter(Boolean).slice(4))));
+      if (i > 0) { back.dataset.href = ps[i - 1].href; backLbl = 'পেছনে'; }
+      else if (n0 > 1) { back.dataset.href = `${B}/${n0 - 1}`; backLbl = 'আগের অধ্যায়'; }
+      else { back.dataset.href = B; backLbl = 'সূচিপত্র'; }
       back.disabled = false;
+      pageNo = MEDIUM === 'en' ? `Page ${i + 1}/${ps.length}` : `পৃষ্ঠা ${bn(i + 1)}/${bn(ps.length)}`;
     }
     back.innerHTML = `← <span class="lbl">${backLbl}</span>`;
+    $('nav-page').textContent = pageNo;
     $('nav-home').innerHTML = `🏠 <span class="lbl">হোম</span>`;
     if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
     const u = me();
@@ -1080,7 +1084,7 @@
     </div>
     ${siteFoot()}`;
     wireShelf();
-    NEXT = { href: '/shelf', label: 'পাঠ্যবই' };
+    NEXT = { href: '/shelf', label: 'কোর্স নির্বাচন' };
     if (focus) setTimeout(() => { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
   }
 
@@ -1115,7 +1119,7 @@
     app.querySelectorAll('[data-l2]').forEach(b => b.addEventListener('click', () => { LS.set('aal.l2', b.dataset.l2); render(true); }));
     app.querySelectorAll('[data-l2mode]').forEach(b => b.addEventListener('click', () => { LS.set('aal.l2mode', b.dataset.l2mode); render(true); }));
     const sel = $('l2src'); if (sel) sel.addEventListener('change', () => { LS.set('aal.l2src', sel.value); render(true); });
-    NEXT = { href: '/shelf', label: 'পাঠ্যবই' };
+    NEXT = { href: '/shelf', label: 'কোর্স নির্বাচন' };
     if (!src) return;
     const here = path();
     (LOADED[src] ? Promise.resolve() : loadSubj(src)).then(() => {
