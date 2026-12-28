@@ -1,0 +1,107 @@
+{
+ "key": "6-science-1-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-1-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফি হাতের বিঘত দিয়ে টেবিলটা মাপলো, ছয় বিঘত।",
+   "text": "রাফি হাতের বিঘত দিয়ে টেবিলটা মাপল: ছয় বিঘত।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তারপর বাবা মাপলেন, মাত্র চার বিঘত!",
+   "text": "তারপর বাবা মাপলেন: মাত্র চার বিঘত!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একই টেবিল, অথচ দুই রকম মাপ। কেন এমন হলো?",
+   "text": "একই টেবিল, অথচ দুই রকম মাপ। কেন এমন হলো?",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কারণ সবার হাত সমান নয়। বাবার হাত বড়, রাফির হাত ছোট।",
+   "text": "কারণ সবার হাত সমান নয়। বাবার হাত বড়, রাফির হাত ছোট।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তাই পৃথিবীর সবাই মিলে ঠিক করেছে একই মাপের একক।",
+   "text": "তাই পৃথিবীর সবাই মিলে ঠিক করেছে একই মাপের একক।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈর্ঘ্যের একক মিটার, ভরের একক কিলোগ্রাম, আর সময়ের একক সেকেন্ড। এদের বলে এস আই একক।",
+   "text": "দৈর্ঘ্যের একক মিটার, ভরের একক কিলোগ্রাম, আর সময়ের একক সেকেন্ড। এদের বলে SI একক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এবার স্কেল দিয়ে মাপা হলো। রাফি আর বাবা, দুজনেই পেলো এক দশমিক দুই মিটার।",
+   "text": "এবার স্কেল দিয়ে মাপা হলো। রাফি আর বাবা, দুজনেই পেল ১.২ মিটার।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একই একক ব্যবহার করলে সবার মাপ মিলে যায়।",
+   "text": "একই একক ব্যবহার করলে সবার মাপ মিলে যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, এক মিটারে একশো সেন্টিমিটার,",
+   "text": "মনে রাখো: এক মিটারে একশো সেন্টিমিটার,",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক কিলোগ্রামে এক হাজার গ্রাম, আর এক মিনিটে ষাট সেকেন্ড।",
+   "text": "এক কিলোগ্রামে এক হাজার গ্রাম, আর এক মিনিটে ষাট সেকেন্ড।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে আমরা সবসময় মাপি। দোকানি কিলোগ্রামে চাল মাপেন,",
+   "text": "দৈনন্দিন জীবনে আমরা সবসময় মাপি। দোকানি কিলোগ্রামে চাল মাপেন,",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দর্জি ফিতা দিয়ে গায়ের মাপ নেন, আর দৌড় প্রতিযোগিতায় সময় মাপা হয় সেকেন্ডে।",
+   "text": "দর্জি ফিতা দিয়ে গায়ের মাপ নেন, আর দৌড় প্রতিযোগিতায় সময় মাপা হয় সেকেন্ডে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর জ্বর মাপতে লাগে থার্মোমিটার।",
+   "text": "আর জ্বর মাপতে লাগে থার্মোমিটার।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মাপার সময় চোখ রাখতে হয় দাগের ঠিক সোজাসুজি।",
+   "text": "মাপার সময় চোখ রাখতে হয় দাগের ঠিক সোজাসুজি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাঁকা করে দেখলে মাপ ভুল হয়।",
+   "text": "বাঁকা করে দেখলে মাপ ভুল হয়।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "rev": "vid-sonia-1",
+ "who": "Sonia HD (Microsoft Azure)"
+}

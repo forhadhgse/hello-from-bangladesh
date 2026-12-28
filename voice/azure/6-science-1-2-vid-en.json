@@ -1,0 +1,107 @@
+{
+ "key": "6-science-1-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-1-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi measured the table with his hand span, six spans.",
+   "text": "Rafi measured the table with his hand span: six spans.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Then his father measured it, only four spans!",
+   "text": "Then his father measured it: only four spans!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The same table, yet two different measurements. Why?",
+   "text": "The same table, yet two different measurements. Why?",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Because hands are not all the same size. Father's hand is big; Rafi's is small.",
+   "text": "Because hands are not all the same size. Father's hand is big; Rafi's is small.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So people all over the world agreed on the same units.",
+   "text": "So people all over the world agreed on the same units.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The unit of length is the metre, of mass the kilogram, and of time the second. These are called SI units.",
+   "text": "The unit of length is the metre, of mass the kilogram, and of time the second. These are called SI units.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Now they used a measuring scale. Rafi and his father both got one point two metres.",
+   "text": "Now they used a measuring scale. Rafi and his father both got 1.2 metres.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When everyone uses the same unit, the measurements agree.",
+   "text": "When everyone uses the same unit, the measurements agree.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, one metre is one hundred centimetres,",
+   "text": "Remember: one metre is one hundred centimetres,",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "one kilogram is one thousand grams, and one minute is sixty seconds.",
+   "text": "one kilogram is one thousand grams, and one minute is sixty seconds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life we measure all the time. A shopkeeper weighs rice in kilograms,",
+   "text": "In daily life we measure all the time. A shopkeeper weighs rice in kilograms,",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "a tailor measures the body with a tape, and races are timed in seconds.",
+   "text": "a tailor measures the body with a tape, and races are timed in seconds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And a thermometer measures a fever.",
+   "text": "And a thermometer measures a fever.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When reading a scale, keep your eye straight in line with the mark.",
+   "text": "When reading a scale, keep your eye straight in line with the mark.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Looking from a slant gives a wrong reading.",
+   "text": "Looking from a slant gives a wrong reading.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "rev": "vid-sonia-1",
+ "who": "Sonia HD (Microsoft Azure)"
+}

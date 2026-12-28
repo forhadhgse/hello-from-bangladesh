@@ -58,3 +58,51 @@ VIDEOS['6-science-1-1'] = {
         ['bubble', 430, 230, 1.75, 0, 'pop', { t: T('একবারে শুধু একটি', 'Change only one'), t2: T('জিনিস বদলাও', 'thing at a time'), fs: 28 }]] },
   ],
 };
+
+VIDEOS['6-science-1-2'] = {
+  title: T('পরিমাপ ও একক', 'Measurement and units'),
+  scenes: [
+    { bg: 'room', lines: [
+        T('রাফি হাতের বিঘত দিয়ে টেবিলটা মাপল: ছয় বিঘত।', 'Rafi measured the table with his hand span: six spans.'),
+        T('তারপর বাবা মাপলেন: মাত্র চার বিঘত!', 'Then his father measured it: only four spans!')],
+      items: [['table', 360, 82, 2.9, 0, ''], ['boy', 150, 330, 1.5, 0, 'bob', { pose: 'point' }],
+        ...[0, 1, 2, 3, 4, 5].map(i => ['hand', 400 + i * 88, 340, .42, 0, 'pop', { d: i * .35 }]),
+        ['label', 560, 170, 1, 0, 'pop', { t: T('৬ বিঘত', '6 spans'), bg: '#3B82F6', d: 2.2 }],
+        ['man', 1020, 300, 1.3, 1, 'bob', { pose: 'point' }], ['label', 960, 80, 1, 1, 'pop', { t: T('৪ বিঘত', '4 spans'), bg: '#0E9F87' }]] },
+    { bg: 'plain', lines: [
+        T('একই টেবিল, অথচ দুই রকম মাপ। কেন এমন হলো?', 'The same table, yet two different measurements. Why?'),
+        T('কারণ সবার হাত সমান নয়। বাবার হাত বড়, রাফির হাত ছোট।', 'Because hands are not all the same size. Father\'s hand is big; Rafi\'s is small.')],
+      items: [['question', 540, 40, 1.1, 0, 'pulse'], ['hand', 250, 300, 1.2, 1, 'pop'], ['hand', 760, 250, 1.45, 1, 'pop', { big: 1, c: '#C98B63' }],
+        ['label', 250, 540, .9, 1, 'pop', { t: T('রাফির হাত', 'Rafi\'s hand'), bg: '#3B82F6' }], ['label', 800, 540, .9, 1, 'pop', { t: T('বাবার হাত', 'Father\'s hand'), bg: '#0E9F87' }]] },
+    { bg: 'plain', lines: [
+        T('তাই পৃথিবীর সবাই মিলে ঠিক করেছে একই মাপের একক।', 'So people all over the world agreed on the same units.'),
+        { ...T('দৈর্ঘ্যের একক মিটার, ভরের একক কিলোগ্রাম, আর সময়ের একক সেকেন্ড। এদের বলে SI একক।', 'The unit of length is the metre, of mass the kilogram, and of time the second. These are called SI units.'), bnSay: 'দৈর্ঘ্যের একক মিটার, ভরের একক কিলোগ্রাম, আর সময়ের একক সেকেন্ড। এদের বলে এস আই একক।' }],
+      items: [['label', 540, 30, 1.1, 0, 'pop', { t: T('সবার জন্য একই একক', 'The same units for everyone'), w: 470, bg: '#F5A623', fg: '#13254F' }],
+        ['step', 110, 230, 1.45, 1, 'pop', { n: '১', ic: '📏', t: T('দৈর্ঘ্য: মিটার (m)', 'Length: metre (m)'), d: 0, fs: 18 }],
+        ['step', 470, 230, 1.45, 1, 'pop', { n: '২', ic: '⚖️', t: T('ভর: কিলোগ্রাম (kg)', 'Mass: kilogram (kg)'), d: 1.4, fs: 18 }],
+        ['step', 830, 230, 1.45, 1, 'pop', { n: '৩', ic: '⏱️', t: T('সময়: সেকেন্ড (s)', 'Time: second (s)'), d: 2.8, fs: 18 }]] },
+    { bg: 'room', lines: [
+        { ...T('এবার স্কেল দিয়ে মাপা হলো। রাফি আর বাবা, দুজনেই পেল ১.২ মিটার।', 'Now they used a measuring scale. Rafi and his father both got 1.2 metres.'), bnSay: 'এবার স্কেল দিয়ে মাপা হলো। রাফি আর বাবা, দুজনেই পেলো এক দশমিক দুই মিটার।', enSay: 'Now they used a measuring scale. Rafi and his father both got one point two metres.' },
+        T('একই একক ব্যবহার করলে সবার মাপ মিলে যায়।', 'When everyone uses the same unit, the measurements agree.')],
+      items: [['table', 360, 82, 2.9, 0, ''], ['ruler', 380, 94, 2.8, 0, 'slide'], ['boy', 150, 330, 1.5, 0, 'bob', { mood: 'wow' }], ['man', 1020, 300, 1.3, 0, 'bob'],
+        ['label', 560, 120, 1.1, 0, 'pop', { t: T('১.২ মিটার', '1.2 metres'), bg: '#0E9F87', d: 1.2 }], ['check', 1030, 60, .8, 1, 'pop']] },
+    { bg: 'board', lines: [
+        T('মনে রাখো: এক মিটারে একশো সেন্টিমিটার,', 'Remember: one metre is one hundred centimetres,'),
+        T('এক কিলোগ্রামে এক হাজার গ্রাম, আর এক মিনিটে ষাট সেকেন্ড।', 'one kilogram is one thousand grams, and one minute is sixty seconds.')],
+      items: [['label', 540, 50, 1.3, 0, 'pop', { t: T('১ মিটার = ১০০ সেন্টিমিটার', '1 metre = 100 centimetres'), w: 520, bg: '#F5A623', fg: '#13254F' }],
+        ['label', 540, 190, 1.3, 1, 'pop', { t: T('১ কিলোগ্রাম = ১০০০ গ্রাম', '1 kilogram = 1000 grams'), w: 520, bg: '#FFFFFF', fg: '#13254F' }],
+        ['label', 540, 330, 1.3, 1, 'pop', { t: T('১ মিনিট = ৬০ সেকেন্ড', '1 minute = 60 seconds'), w: 520, bg: '#FFFFFF', fg: '#13254F', d: 2.4 }]] },
+    { bg: 'market', lines: [
+        T('দৈনন্দিন জীবনে আমরা সবসময় মাপি। দোকানি কিলোগ্রামে চাল মাপেন,', 'In daily life we measure all the time. A shopkeeper weighs rice in kilograms,'),
+        T('দর্জি ফিতা দিয়ে গায়ের মাপ নেন, আর দৌড় প্রতিযোগিতায় সময় মাপা হয় সেকেন্ডে।', 'a tailor measures the body with a tape, and races are timed in seconds.'),
+        T('আর জ্বর মাপতে লাগে থার্মোমিটার।', 'And a thermometer measures a fever.')],
+      items: [['sack', 90, 360, 1.2, 0, 'pop', { t: T('চাল', 'Rice') }], ['scale', 300, 340, 1.3, 0, 'sway'], ['weight', 284, 388, .55, 0, 'pop', { t: T('১ kg', '1 kg') }],
+        ['tape', 560, 390, 1.1, 1, 'pop'], ['stopwatch', 790, 330, 1.2, 1, 'pop', { d: 1.5 }], ['thermo', 1040, 330, 1.25, 2, 'pop', { lv: 95 }]] },
+    { bg: 'plain', lines: [
+        T('মাপার সময় চোখ রাখতে হয় দাগের ঠিক সোজাসুজি।', 'When reading a scale, keep your eye straight in line with the mark.'),
+        T('বাঁকা করে দেখলে মাপ ভুল হয়।', 'Looking from a slant gives a wrong reading.')],
+      items: [['label', 540, 30, 1.1, 0, 'pop', { t: T('মনে রাখো', 'Remember'), bg: '#EF5B4B' }], ['ruler', 640, 330, 2.4, 0, ''],
+        ['eye', 180, 260, .9, 0, 'pop'], ['dash', 350, 250, 1, 0, 'slide', { len: 420 }], ['check', 290, 130, .55, 0, 'pop'],
+        ['eye', 180, 470, .9, 1, 'pop'], ['dash', 350, 470, 1, 1, 'slide', { len: 420, dy: -160 }], ['cross', 290, 560, .55, 1, 'pop']] },
+  ],
+};
