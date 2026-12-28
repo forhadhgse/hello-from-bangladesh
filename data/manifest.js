@@ -129,7 +129,7 @@ window.MANIFEST = {
 "pron/6-work.js?v=d9cd93dc"
 ],
 "_video": [
-"data/vidaudio.js?v=f62851d4",
+"data/vidaudio.js?v=0bb6f690",
 "video.js?v=5b0fe23a"
 ]
 };
