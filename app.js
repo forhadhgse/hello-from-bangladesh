@@ -144,8 +144,11 @@
     if (r.ok) { LS.set('aal.qpending', []); LS.set(quizKey(), mergeQuiz(quizzes(), r.quizzes)); }
   }
   function signedIn(r) {
+    const gP = LS.get('aal.prog.x', {}), gQ = LS.get('aal.quiz.x', []);   // what was done before signing in
     LS.set('aal.token', r.token); LS.set('aal.user', r.user);
-    LS.set(progKey(), mergeProg(prog(), r.progress)); LS.set('aal.pending', {});
+    LS.set(progKey(), mergeProg(mergeProg(prog(), r.progress), gP)); LS.set('aal.pending', gP);
+    if (gQ.length) { LS.set(quizKey(), mergeQuiz(quizzes(), gQ)); LS.set('aal.qpending', mergeQuiz(LS.get('aal.qpending', []), gQ)); }
+    LS.del('aal.prog.x'); LS.del('aal.quiz.x'); setTimeout(() => { syncPending(); syncQuiz(); }, 50);
     LS.set(quizKey(), mergeQuiz(quizzes(), r.quizzes));
     if (r.user.cls) LS.set('aal.cls', r.user.cls);
   }
@@ -206,10 +209,14 @@
     const nb = $('nav-next');
     if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
     const u = me();
+    const top = path().split('/')[1] || 'home';
+    document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.dataset.nav === (top === '' ? 'home' : top)));
+    $('signin-btn').hidden = !!u || ['signin', 'signup'].includes(top);
     const chip = $('user-chip');
     if (u) { chip.hidden = false; chip.textContent = (u.role === 'teacher' ? '👩‍🏫 ' : '🧒 ') + u.name; } else chip.hidden = true;
     document.body.classList.toggle('role-teacher', !!u && u.role === 'teacher');
     $('nav-home').setAttribute('href', u ? '#/home' : '#/');
+    document.body.classList.toggle('guest', !u);
     edBtn();
   }
   const path = () => (location.hash || '#/').slice(1) || '/';
@@ -219,10 +226,11 @@
     const parts = p.split('/').filter(Boolean);
     NEXT = null; WHERE = '';
     stopAnims(); stopListen();
-    const open = ['', 'signup', 'signin', 'privacy'];
-    if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/'); return render(); }
+    const open = ['', 'signup', 'signin', 'privacy', 'shelf', 'how', 'teachers', 'c', 'subject', 'soon', 'home'];   // learning is open to everyone; an account keeps progress on every device
+    if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/signin'); return render(); }
     try {
       if (!parts.length) pageWelcome();
+      else if (parts[0] === 'shelf' || parts[0] === 'how' || parts[0] === 'teachers') pageWelcome(parts[0]);
       else if (parts[0] === 'signup') pageSignup(parts[1] === 'teacher' ? 'teacher' : 'student', parts[2]);
       else if (parts[0] === 'privacy') pagePrivacy();
       else if (parts[0] === 'signin') pageSignin(parts[1]);
@@ -256,6 +264,12 @@
         else if (parts[4] === 'listen') pageListen(n);
         else if (parts[4] === 'quiz') pageQuiz(n);
         else pageChapters();
+        const n2 = +parts[3];
+        if (n2 && parts[4] && !['listen'].includes(parts[4]) && ch(n2)) {
+          const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', partNav(n2, partId(parts.slice(4))));
+          if (!app.querySelector('.ribbon')) app.insertAdjacentHTML('afterbegin', ribbonHTML(n2));
+        }
+        LS.set('aal.last', { cls: CLS, sid: SID, href: p, label: WHERE });
       } else pageWelcome();
     } catch (err) {
       console.error(err);
@@ -922,39 +936,140 @@
     NEXT = { href: `${B}/${n}/learn/1`, label: 'শিখি' };
   }
   // ---------- pages ----------
-  function pageWelcome() {
-    WHERE = 'শুরু';
-    const u = me();
-    const how = [
-      ['👤', T('প্রথমে অ্যাকাউন্ট খোলো: "আমি শিক্ষার্থী" বা "আমি শিক্ষক" বেছে নাম, বিদ্যালয়, ঠিকানা, ইউজারনেম ও পাসওয়ার্ড দাও। যেকোনো ডিভাইস থেকে ঢুকতে পারবে।', 'First create an account: choose "Student" or "Teacher", then give your name, school, address, a username and a password. You can sign in from any device.', 'أولًا أنشئ حسابًا: اختر "طالب" أو "معلّم"، ثم اكتب اسمك ومدرستك وعنوانك واسم مستخدم وكلمة مرور. يمكنك الدخول من أي جهاز.')],
-      ['🏫', T('পরের পাতায় ওপরে তোমার শ্রেণি বাছো, তারপর বিষয় বাছো।', 'On the next page choose your class at the top, then choose a subject.', 'في الصفحة التالية اختر صفّك في الأعلى، ثم اختر المادة.')],
-      ['🎬', T('অধ্যায় খুলে আগে "শিখি": গল্প, অ্যানিমেশন আর বাস্তব উদাহরণে বোঝো।', 'Open a chapter and start with "Learn": understand through stories, animations and real-life examples.', 'افتح فصلًا وابدأ بـ "نتعلّم": افهم من خلال القصص والرسوم المتحركة والأمثلة الواقعية.')],
-      ['✏️', T('তারপর "উদাহরণ" দেখে "অনুশীলন" করো। নিজে করলে ৩টি তারা!', 'Then study the "Examples" and do the "Practice". Solve it yourself to earn 3 stars!', 'ثم ادرس "الأمثلة" وقم بـ "التمارين". حُلَّها بنفسك لتربح 3 نجوم!')],
-      ['🆘', T('আটকে গেলে "আটকে গেছি" বোতাম চাপো। যেখানে আটকেছ, সেখান থেকে ইঙ্গিত পাবে, কিন্তু অঙ্কটা তুমিই শেষ করবে।', 'Stuck? Press "I\'m stuck". You get a hint right where you stopped, but you finish the sum yourself.', 'هل توقفت؟ اضغط "توقفت". ستحصل على تلميح في المكان الذي توقفت فيه، لكنك أنت من يُكمل المسألة.')],
-      ['🌐', T('ওপরের ভাষা-বোতামে বাংলার সাথে English ও العربية দেখো, তিন ভাষা একসাথে শেখো।', 'Use the language button at the top to see English and Arabic with Bangla, and learn three languages together.', 'استخدم زر اللغة في الأعلى لترى الإنجليزية والعربية مع البنغالية، وتعلّم ثلاث لغات معًا.')],
-    ];
-    app.innerHTML = `<div class="wrap">
-      <section class="hero">
-        <div class="big-logo"><span class="brand-dot" aria-hidden="true"></span><span>Aalonova <small>জাতীয় পাঠ্যক্রম</small></span></div>
-        <h1>${L(T('দেখে বুঝি, নিজে করি, তিন ভাষায় শিখি।', 'See it, do it yourself, learn in three languages.', 'نرى ونفهم، نعمل بأنفسنا، نتعلّم بثلاث لغات.'))}</h1>
-        <p class="muted" style="max-width:60ch;margin:.6rem auto 0">${L(T('জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) বই অনুযায়ী ষষ্ঠ থেকে দশম শ্রেণির জন্য। সম্পূর্ণ বিনামূল্যে।', 'For Classes 6 to 10, following the National Curriculum and Textbook Board (NCTB) books. Completely free.', 'للصفوف من السادس إلى العاشر، وفق كتب المجلس الوطني للمناهج والكتب المدرسية (NCTB). مجانًا بالكامل.'))}</p>
-      </section>
-      <section class="why-lang" style="max-width:70ch;margin:1.2rem auto 0;padding:1rem 1.2rem;border-radius:14px;background:#EEF6F1;border-left:6px solid #006A4E">
-        <h2 class="st" style="margin-top:0">${L(T('কেন তিন ভাষায় শিখব?', 'Why learn in three languages?', 'لماذا نتعلّم بثلاث لغات؟'))}</h2>
-        <p style="margin:.4rem 0 0">${L(T('মাতৃভাষার পাশাপাশি আরও এক বা একাধিক ভাষা জানা একটি বিশেষ দক্ষতা। যে মানুষ একাধিক ভাষা জানে, দেশে কিংবা বিদেশে চাকরি ও ব্যবসায় তার সুযোগ বেশি; সাফল্য ও উপার্জনের সম্ভাবনাও বেশি, আর সবখানে সে বাড়তি মূল্য পায়। তাই Aalonova-তে প্রতিটি পাঠ বাংলার পাশাপাশি ইংরেজি ও আরবিতে দেওয়া হয়েছে, সাথে বাংলা হরফে উচ্চারণ, যাতে বিষয় শেখার সাথে সাথে ভাষাও শেখা হয়ে যায়।', 'Knowing one or more languages besides your mother tongue is a special skill. People who know several languages have more opportunities in jobs and business, at home and abroad; they have better chances of success and higher earnings, and they are valued more wherever they go. That is why every lesson on Aalonova is given in English and Arabic alongside Bangla, with pronunciation in Bangla script, so you learn languages while you learn your subjects.', 'إتقانُ لغةٍ أو أكثر إلى جانب اللغة الأم مهارةٌ خاصة. فمن يعرف عدة لغات تكون فرصه في العمل والتجارة، داخل الوطن وخارجه، أكبر، وحظوظه في النجاح والكسب أوفر، ويُقدَّر أكثر أينما ذهب. لذلك يُقدَّم كل درس في Aalonova بالإنجليزية والعربية إلى جانب البنغالية، مع النطق بالحروف البنغالية، لتتعلّم اللغات وأنت تتعلّم المواد.'))}</p>
-      </section>
-      <h2 class="st">${L(T('কীভাবে ব্যবহার করবে', 'How to use', 'طريقة الاستخدام'))}</h2>
-      <div class="steps-howto">${how.map(([ic, t], i) => `<div class="howto"><b class="n">${bn(i + 1)}</b><div class="ic" aria-hidden="true">${ic}</div>${L(t)}</div>`).join('')}</div>
-      <h2 class="st">${L(T('তুমি কে? বেছে নাও', 'Who are you? Choose one', 'من أنت؟ اختر'))}</h2>
-      ${u ? `<p class="note">তুমি এখন <b>${esc(u.name)}</b> হিসেবে ঢুকে আছ। <a href="#/home">সরাসরি তোমার পাতায় যাও →</a></p>` : ''}
-      <div class="role-cards">
-        <a class="role-card" href="#/signup/student">${roleSVG.student}<span><span class="rn">আমি শিক্ষার্থী</span>${L(T('পাঠ দেখো, অনুশীলন করো, তারা জেতো।', 'Watch lessons, practise, win stars.', 'شاهد الدروس، تدرّب، واربح النجوم.'))}</span></a>
-        <a class="role-card" href="#/signup/teacher">${roleSVG.teacher}<span><span class="rn">আমি শিক্ষক</span>${L(T('ক্লাসে পাঠ দেখান, শিক্ষক-নির্দেশনা পান।', 'Show lessons in class and get teaching notes.', 'اعرض الدروس في الصف واحصل على إرشادات التدريس.'))}</span></a>
-      </div>
-      <p style="text-align:center;margin-top:1.2rem">আগেই অ্যাকাউন্ট আছে? <a href="#/signin">এখানে ঢোকো</a> · <a href="#/privacy">গোপনীয়তা নীতি</a></p>
-    </div>`;
-    NEXT = u ? { href: '/home', label: 'আমার পাতা' } : null;
+  // ===== 2027 redesign: landing, bookshelf, book page, chapter page =====
+  // the site's own words (menus, cards, book names) in the chosen version only; lessons keep all three languages
+  const L1 = o => (o && (typeof o === 'string' ? o : MEDIUM === 'en' ? (o.en || o.bn) : o.bn)) || '';
+  const LM = o => esc(L1(o));
+  const COVERS = ['#0F6E5C', '#B4233C', '#1D5FA8', '#C2741B', '#6B3FA0', '#2E7D32', '#A23B72', '#00838F', '#8D5524', '#3949AB', '#AD1457', '#558B2F', '#5D4037', '#C62828', '#00695C', '#283593', '#9E6A00', '#4E342E', '#7B1FA2', '#1565C0', '#EF6C00', '#37474F'];
+  const MS = k => (window.MSTAT || {})[k] || [0, 0, 0];
+  const bookDone = k => { const n = MS(k)[0]; if (!n) return 0; const Q = quizzes(); let d = 0; for (let i = 1; i <= n; i++) if (Q.some(a => a.qid === `${k}-q${i}`)) d++; return d / n; };
+  function coverHTML(C, s, i, big) {
+    const k = `${C.id}-${s.id}`, live = subjectStatus(C.id, s.id) === 'live', n = MS(k)[0];
+    const nm = MEDIUM === 'en' && s.ev && s.ev !== s.bv ? s.name.en : s.name.bn;
+    return `<span class="cover${live ? '' : ' soon'}" style="background:linear-gradient(150deg, ${COVERS[i % COVERS.length]}, ${COVERS[i % COVERS.length]}cc)">
+      <span class="cv-cls">${MEDIUM === 'en' ? 'Class ' + C.id : C.name.bn}</span>
+      ${live && n ? `<span class="chip">${MEDIUM === 'en' ? n + ' chapters' : bn(n) + 'টি অধ্যায়'}</span>` : !live ? `<span class="chip" style="background:#E8DCC4">${MEDIUM === 'en' ? 'soon' : 'শীঘ্রই'}</span>` : ''}
+      <span class="ic" aria-hidden="true">${s.ic}</span><span class="tt"${MEDIUM === 'en' ? ' lang="en"' : ''}>${esc(nm)}</span></span>`;
   }
+  let SHELF_CLS = null;
+  function shelfHTML(opts = {}) {
+    const u = me(); let cls = SHELF_CLS || LS.get('aal.cls', (u && u.cls) || 6); if (cls === 10) cls = 9;
+    const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
+    const live = C.subjects.filter(s => subjectStatus(C.id, s.id) === 'live').length;
+    return `<section class="shelf" id="shelf">
+      <p class="eyebrow">${MEDIUM === 'en' ? 'The bookshelf' : 'বইয়ের তাক'}</p>
+      <h2>${opts.title || (MEDIUM === 'en' ? 'Find your book' : 'তোমার বইটি বেছে নাও')}</h2>
+      <div class="tabs" role="group" aria-label="শ্রেণি">${CLASSES.map(c => `<button type="button" data-shelf="${c.id}" aria-pressed="${c.id === C.id}">${MEDIUM === 'en' ? 'Class ' + c.id : c.name.bn}</button>`).join('')}</div>
+      <div class="tabs" role="radiogroup" aria-label="ভার্সন" style="margin-top:.5rem"><button type="button" data-med="bn" aria-pressed="${MEDIUM !== 'en'}">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${MEDIUM === 'en'}" lang="en">English Version</button></div>
+      <p style="margin-top:.8rem;font-size:.95rem;opacity:.85">${MEDIUM === 'en' ? `${C.name.en}: ${live} of ${C.subjects.length} books have full lessons; the rest open the NCTB textbook.` : `${C.name.bn}: ${bn(C.subjects.length)}টি বইয়ের ${bn(live)}টিতে পূর্ণ পাঠ আছে; বাকিগুলোতে এখন NCTB পাঠ্যবই খোলে।`}</p>
+      <div class="shelf-row">${C.subjects.map((s, i) => {
+        const k = `${C.id}-${s.id}`, stt = subjectStatus(C.id, s.id), d = stt === 'live' ? bookDone(k) : 0;
+        const href = stt === 'live' ? `#/c/${C.id}/${s.id}` : `#/subject/${C.id}/${s.id}`;
+        return `<a class="book" href="${href}">${coverHTML(C, s, i)}${d ? `<span class="meter" title="${Math.round(d * 100)}%"><i style="width:${Math.round(d * 100)}%"></i></span>` : ''}</a>`;
+      }).join('')}</div>
+    </section>`;
+  }
+  function wireShelf() {
+    app.querySelectorAll('[data-shelf]').forEach(b => b.addEventListener('click', () => { SHELF_CLS = +b.dataset.shelf; LS.set('aal.cls', SHELF_CLS); const y = window.scrollY; render(true); window.scrollTo(0, y); }));
+  }
+  const SHELF_ART = `<svg class="shelf-art" viewBox="0 0 470 380" role="img" aria-label="বইয়ের তাক">
+    <rect x="20" y="318" width="430" height="20" rx="4" fill="#9A6533"/><rect x="34" y="338" width="16" height="30" fill="#6E4521"/><rect x="420" y="338" width="16" height="30" fill="#6E4521"/>
+    ${[['#B4233C', 40, 150], ['#1D5FA8', 82, 120], ['#E39A14', 122, 170], ['#0F6E5C', 170, 135], ['#6B3FA0', 210, 160], ['#C2741B', 258, 128]].map(([c, x, h], i) => `<rect x="${x}" y="${318 - h}" width="${i === 2 ? 46 : 38}" height="${h}" rx="4" fill="${c}"/><rect x="${x + 6}" y="${318 - h + 16}" width="${i === 2 ? 34 : 26}" height="5" rx="2" fill="#fff" opacity=".55"/><rect x="${x + 6}" y="${318 - 30}" width="${i === 2 ? 34 : 26}" height="5" rx="2" fill="#fff" opacity=".35"/>`).join('')}
+    <g transform="rotate(8 360 230)"><rect x="300" y="128" width="130" height="182" rx="8" fill="#0F6E5C" stroke="#24201B" stroke-width="3"/><rect x="312" y="140" width="106" height="30" rx="4" fill="#FBF5E9"/><text x="365" y="161" text-anchor="middle" font-size="16" font-weight="700" fill="#0F6E5C" font-family="Noto Serif Bengali, serif">আলোনোভা</text><circle cx="365" cy="232" r="38" fill="#FBF5E9"/><circle cx="365" cy="232" r="13" fill="#B4233C"/><circle cx="365" cy="232" r="24" fill="none" stroke="#0F6E5C" stroke-width="5"/></g>
+    <g class="floaty"><rect x="40" y="70" width="64" height="64" rx="16" fill="#fff" stroke="#E4D6BB" stroke-width="2"/><text x="72" y="113" text-anchor="middle" font-size="32">🎧</text></g>
+    <g class="floaty d2"><rect x="190" y="30" width="64" height="64" rx="16" fill="#fff" stroke="#E4D6BB" stroke-width="2"/><text x="222" y="73" text-anchor="middle" font-size="32">🧩</text></g>
+    <g class="floaty d3"><rect x="372" y="40" width="64" height="64" rx="16" fill="#fff" stroke="#E4D6BB" stroke-width="2"/><text x="404" y="83" text-anchor="middle" font-size="32">🎯</text></g>
+  </svg>`;
+  const siteFoot = () => `<footer class="site-foot"><div class="cols">
+      <div><b style="color:var(--ink)">Aalonova</b> · ${MEDIUM === 'en' ? 'free lessons for Classes 6–10, following the NCTB 2026 curriculum.' : 'ষষ্ঠ থেকে দশম শ্রেণির বিনামূল্যের পাঠ, NCTB ২০২৬ শিক্ষাক্রম অনুযায়ী।'}<br><span style="font-size:.88rem">${MEDIUM === 'en' ? 'This is not the official NCTB website. Lessons support the textbook; they do not replace it.' : 'এটি NCTB-র অফিসিয়াল ওয়েবসাইট নয়। পাঠগুলো পাঠ্যবইয়ের সহায়ক, বিকল্প নয়।'}</span></div>
+      <div><a href="#/shelf">বইয়ের তাক</a> · <a href="#/how">কীভাবে শিখবে</a> · <a href="#/teachers">শিক্ষক ও অভিভাবক</a> · <a href="#/privacy">গোপনীয়তা নীতি</a></div>
+    </div></footer>`;
+  function pageWelcome(focus) {
+    WHERE = 'শুরু';
+    const u = me(), M = window.MSTAT || {};
+    let nb = 0, nc = 0, nq = 0; Object.values(M).forEach(v => { nb++; nc += v[0]; nq += v[2]; });
+    const total = CLASSES.reduce((a, c) => a + c.subjects.length, 0);
+    const feats = [
+      ['🎬', T('গল্প ও অ্যানিমেশনে শিখি', 'Learn through stories and animation', 'نتعلّم بالقصص والرسوم المتحركة'), T('প্রতিটি ধারণা একটি চেনা গল্প, চলমান ছবি আর বাস্তব জীবনের উদাহরণ দিয়ে শুরু।', 'Every idea starts with a familiar story, a moving picture and a real-life example.', ''), 0],
+      ['🧩', T('ধাপে ধাপে উদাহরণ', 'Worked examples, step by step', 'أمثلة محلولة خطوة بخطوة'), T('আগে নিজে চেষ্টা, না পারলে পুরো সমাধান।', 'Try first; if you can\'t, see the whole solution.', ''), 0],
+      ['🏆', T('নিজে করি, তারা জিতি', 'Do it yourself, win stars', 'اعمل بنفسك واربح النجوم'), T('আটকে গেলে যেখানে আটকেছ ঠিক সেখানেই ইঙ্গিত; শেষটা তুমি করবে।', 'Stuck? A hint right where you stopped; you finish it yourself.', ''), 1],
+      ['🪜', T('গভীরভাবে ভাবি', 'Think deeper', 'نفكّر بعمق'), T('ব্লুমের ছয় ধাপের প্রশ্ন, খাতায় লিখে নমুনা উত্তরের সাথে মেলাও।', 'Questions on Bloom\'s six levels: write, then compare with a model answer.', ''), 1],
+      ['🎯', T('ধারাবাহিক ও সমাপনী মূল্যায়ন', 'Formative and final assessment', 'تقييم تكويني وختامي'), T('প্রতি অধ্যায়ে কুইজ; বই শেষে MCQ, সত্য/মিথ্যা, সংক্ষিপ্ত ও রচনামূলক পরীক্ষা, শিখনফলসহ ফলাফল।', 'A quiz in every chapter; at the end, a full exam with a learning-outcome report.', ''), 1],
+      ['🎧', T('পড়তে কষ্ট? শুনে নাও', 'Hard to read? Listen', 'القراءة صعبة؟ استمع'), T('পুরো অধ্যায় অডিওবুকের মতো শোনো, যে লাইন পড়া হচ্ছে তা আলো হয়ে থাকে।', 'Hear the whole chapter like an audiobook, with the line being read lit up.', ''), 1],
+      ['🌐', T('তিন ভাষায় শিখি', 'Learn in three languages', 'نتعلّم بثلاث لغات'), T('বাংলার সাথে English ও العربية, উচ্চারণসহ শব্দভান্ডার।', 'English and Arabic alongside Bangla, with a pronounced word bank.', ''), 1],
+      ['📶', T('কম ইন্টারনেটেও চলে', 'Works on weak internet', 'يعمل مع إنترنت ضعيف'), T('একবার খোলা বই পরে ইন্টারনেট ছাড়াও খোলে; ফোনের জন্য হালকা।', 'A book opened once opens again offline; light for phones.', ''), 1],
+    ];
+    app.innerHTML = `<div class="statbar"><div class="wrap"><span>${MEDIUM === 'en' ? 'Classes 6–10 · completely free · no sign-up needed to learn' : 'ষষ্ঠ–দশম শ্রেণি · সম্পূর্ণ বিনামূল্যে · শিখতে অ্যাকাউন্ট লাগে না'}</span><span><b>${bn(total)}</b>টি বই</span><span><b>${bn(nc)}</b>টি অধ্যায়</span><span><b>${bn(nq)}</b>টি উদাহরণ ও অনুশীলন</span></div></div>
+    <div class="wrap">
+      <section class="hero2">
+        <div>
+          <p class="eyebrow">${MEDIUM === 'en' ? 'National curriculum · in Bangla, English and Arabic' : 'জাতীয় শিক্ষাক্রম · বাংলা, English ও العربية'}</p>
+          <h1>${MEDIUM === 'en' ? 'See it, do it,<br><span class="mark-hl">learn it!</span>' : 'দেখে বুঝি, নিজে করি,<br><span class="mark-hl">শিখে ফেলি!</span>'}</h1>
+          <div class="lead">${LM(T('পাঠ্যবইয়ের প্রতিটি অধ্যায় এখানে গল্প, অ্যানিমেশন, ধাপে ধাপে অনুশীলন আর শোনার মতো অডিও হয়ে ওঠে। নিজে চেষ্টা করো, আটকে গেলে ইঙ্গিত নাও, শেষে যাচাই করো কতটা শিখলে।', 'Every textbook chapter becomes stories, animations, step-by-step practice and audio you can listen to. Try it yourself, take a hint when stuck, then check how much you learned.', 'كل فصل من الكتاب المدرسي يصبح قصصًا ورسومًا متحركة وتمارين خطوة بخطوة وصوتًا تستمع إليه.'))}</div>
+          <div class="cta"><a class="pill solid" href="#/shelf">📚 ${MEDIUM === 'en' ? 'Open the bookshelf' : 'বইয়ের তাকে যাও'}</a>${u ? `<a class="pill" href="#/home">${MEDIUM === 'en' ? 'My page' : 'আমার পাতা'} →</a>` : `<a class="pill" href="#/signup/student">${MEDIUM === 'en' ? 'Create a free account' : 'বিনামূল্যে অ্যাকাউন্ট খোলো'}</a>`}</div>
+        </div>
+        ${SHELF_ART}
+      </section>
+
+      <section id="how">
+        <p class="eyebrow">${MEDIUM === 'en' ? 'How to learn' : 'কীভাবে শিখবে'}</p>
+        <h2 class="st" style="margin-top:.2rem">${MEDIUM === 'en' ? 'Three steps to your chapter' : 'তিন ধাপে পৌঁছে যাও তোমার অধ্যায়ে'}</h2>
+        <div class="steps3">
+          <div class="card step3"><span class="n">${bn(1)}</span><h3>${LM(T('শ্রেণি বাছো', 'Choose your class', 'اختر صفّك'), true)}</h3><p class="muted">${LM(T('বইয়ের তাকে তোমার শ্রেণি আর ভার্সন (বাংলা বা English) বেছে নাও।', 'On the bookshelf pick your class and version (Bangla or English).', ''), true)}</p></div>
+          <div class="card step3"><span class="n">${bn(2)}</span><h3>${LM(T('বই বাছো', 'Choose a book', 'اختر كتابًا'), true)}</h3><p class="muted">${LM(T('সূচিপত্র থেকে অধ্যায় খোলো; কোথায় আছ, Aalonova মনে রাখবে।', 'Open a chapter from the contents; Aalonova remembers where you are.', ''), true)}</p></div>
+          <div class="card step3"><span class="n">${bn(3)}</span><h3>${LM(T('শিখি, করি, যাচাই করি', 'Learn, do, check', 'نتعلّم، نعمل، نتحقّق'), true)}</h3><p class="muted">${LM(T('গল্পে বোঝো, উদাহরণ দেখো, নিজে অনুশীলন করো, কুইজে যাচাই করো।', 'Understand the story, study examples, practise yourself, check with the quiz.', ''), true)}</p></div>
+        </div>
+      </section>
+
+      <p class="eyebrow" style="margin-top:2.6rem">${MEDIUM === 'en' ? 'Inside every chapter' : 'প্রতিটি অধ্যায়ে যা আছে'}</p>
+      <h2 class="st" style="margin-top:.2rem">${MEDIUM === 'en' ? 'Every chapter is a small journey' : 'প্রতিটি অধ্যায় যেন একটি ছোট্ট সিঁড়ি'}</h2>
+      <div class="feat-grid">${feats.map(([ic, h, p, plus]) => `<div class="card feat${plus ? ' plus' : ''}"><div class="ic" aria-hidden="true">${ic}</div><h3>${LM(h, true)}</h3><p>${LM(p, true)}</p></div>`).join('')}</div>
+
+      ${shelfHTML()}
+
+      <section id="teachers">
+        <p class="eyebrow" style="margin-top:2.6rem">${MEDIUM === 'en' ? 'For teachers and parents' : 'শিক্ষক ও অভিভাবকদের জন্য'}</p>
+        <h2 class="st" style="margin-top:.2rem">${MEDIUM === 'en' ? 'See how each child is learning' : 'প্রতিটি শিক্ষার্থীর শেখা চোখের সামনে'}</h2>
+        <div class="duo">
+          <div class="card"><h3>👩‍🏫 ${MEDIUM === 'en' ? 'Teachers' : 'শিক্ষক'}</h3><ul>
+            <li>${LM(T('কোড দিয়ে গ্রুপ খুলুন, শিক্ষার্থীরা কোড দিয়ে যোগ দেবে।', 'Open a group with a code; students join with it.', ''), true)}</li>
+            <li>${LM(T('অধ্যায়, অনুশীলন, কুইজ বা বাড়ির কাজ দিন, শেষ তারিখসহ।', 'Set chapters, practice, quizzes or homework with a due date.', ''), true)}</li>
+            <li>${LM(T('কে কোনটা শেষ করেছে, এক টেবিলে দেখুন; বাড়ির কাজে নম্বর ও মন্তব্য দিন।', 'See who finished what in one table; mark homework with comments.', ''), true)}</li>
+            <li>${LM(T('প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" পাঠদান-পরামর্শ।', 'Teaching notes in every chapter.', ''), true)}</li></ul>
+            <p style="margin-top:.8rem"><a class="pill sm" href="${u ? '#/groups' : '#/signup/teacher'}">${u ? (MEDIUM === 'en' ? 'My groups' : 'আমার গ্রুপ') : (MEDIUM === 'en' ? 'Teacher account' : 'শিক্ষক অ্যাকাউন্ট খুলুন')} →</a></p></div>
+          <div class="card"><h3>👪 ${MEDIUM === 'en' ? 'Parents' : 'অভিভাবক'}</h3><ul>
+            <li>${LM(T('পাঠ NCTB-র ২০২৬ সালের বই অনুযায়ী; পাঠ্যবইয়ের বিকল্প নয়, সহায়ক।', 'Lessons follow the NCTB 2026 books; they support the textbook, not replace it.', ''), true)}</li>
+            <li>${LM(T('কোনো টাকা লাগে না, বিজ্ঞাপন নেই।', 'No fees and no ads.', ''), true)}</li>
+            <li>${LM(T('"আমার ফলাফল" পাতায় সন্তানের কুইজ ও পরীক্ষার ফল দেখুন।', 'See your child\'s quiz and exam results on "My results".', ''), true)}</li>
+            <li>${LM(T('পড়তে অসুবিধা হলে শিশু অধ্যায়টি শুনে নিতে পারে।', 'A child who finds reading hard can listen to the chapter.', ''), true)}</li></ul></div>
+        </div>
+      </section>
+      ${!u ? `<p style="text-align:center;margin-top:1.6rem">${MEDIUM === 'en' ? 'Already have an account?' : 'আগেই অ্যাকাউন্ট আছে?'} <a href="#/signin">${MEDIUM === 'en' ? 'Sign in' : 'এখানে ঢোকো'}</a></p>` : ''}
+      ${siteFoot()}
+    </div>`;
+    wireShelf();
+    NEXT = { href: '/shelf', label: 'বইয়ের তাক' };
+    if (focus) setTimeout(() => { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
+  }
+
+  // signed-in start page: carry on, homework, then the shelf
+  function pageHome() {
+    const u = me(); if (!u) return pageWelcome();
+    WHERE = 'আমার পাতা';
+    const last = LS.get('aal.last', null);
+    let lastC = null; if (last) { const C = CLASSES.find(c => c.id === last.cls), s = C && C.subjects.find(x => x.id === last.sid); if (s) lastC = { C, s }; }
+    app.innerHTML = `<div class="wrap">
+      <h1 class="pt" style="margin-top:1.4rem">${LM(T(`স্বাগতম, ${u.name}!`, `Welcome, ${u.name}!`, `مرحبًا، \u2068${u.name}\u2069!`))}</h1>
+      ${lastC ? `<a class="card now-ch" href="#${last.href}" style="margin-top:.8rem"><span class="now-n"><small>${MEDIUM === 'en' ? 'Carry on' : 'যেখানে ছিলে'}</small>${lastC.s.ic}</span><span class="now-t">${LM(lastC.s.name, true)}<span class="muted now-p">${esc(last.label || '')}</span></span><span class="go" aria-hidden="true">▶</span></a>` : ''}
+      ${homeWorkBox()}
+      ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> <a href="#/groups">আমার গ্রুপ</a>: কাজ দিন, অগ্রগতি দেখুন, বাড়ির কাজ মূল্যায়ন করুন। প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে।</div>` : ''}
+      ${shelfHTML({ title: MEDIUM === 'en' ? 'Your books' : 'তোমার বইগুলো' })}
+      ${siteFoot()}
+    </div>`;
+    wireShelf(); fillHomeWorkBox();
+    if (lastC) NEXT = { href: last.href, label: 'চালিয়ে যাও' };
+  }
+
 
   // ---------- location (registration) ----------
   const BD = {
@@ -1177,30 +1292,7 @@
       </div></div>`;
   }
 
-  function pageHome() {
-    const u = me(); WHERE = 'শ্রেণি ও বিষয়';
-    let cls = LS.get('aal.cls', u.cls || 6); if (cls === 10) cls = 9;
-    const C = CLASSES.find(c => c.id === cls) || CLASSES[0];
-    app.innerHTML = `<div class="wrap">
-      <section class="card" style="margin-top:1rem">
-        <p class="muted" style="font-weight:600">${L(T('শ্রেণি নির্বাচন করো', 'Choose your class', 'اختر صفّك'), true)}</p>
-        <div class="class-row" role="group" aria-label="শ্রেণি">${CLASSES.map(c => `<button class="cls" type="button" data-cls="${c.id}" aria-pressed="${c.id === C.id}">${c.name.bn}</button>`).join('')}</div>
-      </section>
-      <h1 class="pt" style="margin-top:1.4rem">${L(T(`স্বাগতম, ${u.name}!`, `Welcome, ${u.name}!`, `مرحبًا، \u2068${u.name}\u2069!`))}</h1>
-      <p class="muted">${L(T(`${C.name.bn}: একটি বিষয় বেছে নাও`, `${C.name.en}: choose a subject`, `${C.name.ar}: اختر مادة`))}</p>
-      ${homeWorkBox()}
-      ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে। অ্যানিমেশন প্রজেক্টরে দেখাতে পারেন। উত্তরপত্রসহ ছাপার উপযোগী ওয়ার্কশিট বানাতে <a href="lab.html#worksheets">গণিত ল্যাবের ওয়ার্কশিট মেকার</a> ব্যবহার করুন।</div>` : ''}
-      <div class="subj-grid">${C.subjects.map(s => {
-        const stt = subjectStatus(C.id, s.id);
-        const href = stt === 'live' ? `#/c/${C.id}/${s.id}` : `#/subject/${C.id}/${s.id}`;
-        const badge = stt === 'live' ? '<span class="badge b-live">সম্পূর্ণ পাঠ + পাঠ্যবই</span>' : stt === 'lab' ? '<span class="badge b-lab">পাঠ্যবই + গণিত ল্যাব</span>' : '<span class="badge b-soon">পাঠ্যবই · পাঠ শীঘ্রই</span>';
-        return `<a class="subj" href="${href}"><span class="ic" aria-hidden="true">${s.ic}</span><span><span class="nm">${L(s.name)}</span>${badge}</span></a>`;
-      }).join('')}</div>
-    </div>`;
-    app.querySelectorAll('[data-cls]').forEach(b => b.addEventListener('click', () => { LS.set('aal.cls', +b.dataset.cls); render(true); }));
-    if (C.id === 6) NEXT = { href: '/c/6/math', label: 'গণিত' };
-    fillHomeWorkBox();
-  }
+
 
   const bookButtons = s => { const hasEn = s.ev && s.ev !== s.bv, med = hasEn ? MEDIUM : 'bn';
     return `<div class="books-wrap">
@@ -1227,61 +1319,122 @@
     NEXT = { href: '/home', label: 'সব বিষয়' };
   }
 
+
+  // the parts of a chapter, in order, for the chapter page's list, the ribbon and the next/previous links
+  function chapterParts(n) {
+    const c = ch(n), P = prog(), [s, m] = chStars(n);
+    const quizDone = quizzes().some(a => a.qid === `${K}-q${n}`), learnDone = !!(P[`${K}-${n}-learn`] || P[`${K}-${n}-listen`]);
+    const exDone = c.examples.every((_, k) => P[`${K}-${n}-e${k + 1}`]);
+    const pr = c.problems.every((_, i) => P[`${K}-${n}-p${i + 1}`]);
+    const out = [{ id: 'intro', href: `${B}/${n}`, t: T('ভূমিকা', 'Introduction', 'مقدّمة'), done: true }];
+    c.concepts.forEach((cp, i) => out.push({ id: `learn/${i + 1}`, href: `${B}/${n}/learn/${i + 1}`, k: T('শিখি', 'Learn', 'نتعلّم'), t: cp.title, done: learnDone }));
+    out.push({ id: 'ex', href: `${B}/${n}/ex/1`, k: T('উদাহরণ', 'Examples', 'أمثلة'), t: T(`${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে`, `${c.examples.length} worked examples`, ''), done: exDone });
+    out.push({ id: 'practice', href: `${B}/${n}/practice`, k: T('অনুশীলন', 'Practice', 'تمارين'), t: T(`${bn(c.problems.length)}টি ${QW().bn} · ★ ${bn(s)}/${bn(m)}`, `${c.problems.length} questions · ★ ${s}/${m}`, ''), done: pr });
+    out.push({ id: 'bloom', href: `${B}/${n}/bloom`, k: T('ভাবো', 'Think', 'فكّر'), t: T('চিন্তার ছয় ধাপের প্রশ্ন', 'Questions on six levels of thinking', ''), done: false });
+    out.push({ id: 'listen', href: `${B}/${n}/listen`, k: T('শোনো', 'Listen', 'استمع'), t: T('পুরো অধ্যায়টি অডিওবুকের মতো', 'The whole chapter as an audiobook', ''), done: !!P[`${K}-${n}-listen`] });
+    out.push({ id: 'quiz', href: `${B}/${n}/quiz`, k: T('কুইজ', 'Quiz', 'اختبار'), t: T('ধারাবাহিক মূল্যায়ন: শিখনফল যাচাই', 'Formative check of the learning outcomes', ''), done: quizDone });
+    return out;
+  }
+  const partId = rest => { const [a, b] = rest; if (!a) return 'intro'; if (a === 'learn') return `learn/${+b || 1}`; if (a === 'ex') return 'ex'; if (a === 'practice' || a === 'p') return 'practice'; return a; };
+  const partsList = (n, cur) => `<div class="parts">${chapterParts(n).map(p => `<a href="#${p.href}"${p.id === cur ? ' class="cur" aria-current="page"' : ''}>${p.k ? `<span class="k">${esc(L1(p.k))}</span>` : ''}<span class="pt2">${esc(L1(p.t))}</span>${p.done && p.id !== 'intro' ? '<span class="tick" title="শেষ">✓</span>' : ''}</a>`).join('')}</div>`;
+  function partNav(n, cur) {
+    const ps = chapterParts(n), i = ps.findIndex(p => p.id === cur); if (i < 0) return '';
+    const pv = ps[i - 1], nx = ps[i + 1], en = MEDIUM === 'en';
+    return `<div class="partnav">${pv ? `<a href="#${pv.href}">← ${en ? 'Previous' : 'আগের অংশ'}: ${esc(L1(pv.t))}</a>` : `<span class="muted">${en ? 'This is the first part' : 'এটিই প্রথম অংশ'}</span>`}
+      ${nx ? `<a href="#${nx.href}">${en ? 'Next' : 'পরের অংশ'}: ${esc(L1(nx.t))} →</a>` : n < (window.CHAPTERS[K] || []).length ? `<a href="#${B}/${n + 1}">${en ? 'Next chapter' : 'পরের অধ্যায়'} →</a>` : `<a href="#${B}/test">🏁 ${en ? 'Final assessment' : 'সমাপনী মূল্যায়ন'} →</a>`}</div>
+      <details class="allparts"><summary>${en ? 'All parts of this chapter' : 'এই অধ্যায়ের সব অংশ'}</summary>${partsList(n, cur)}</details>`;
+  }
+  const ribbonHTML = (n) => {
+    const ps = chapterParts(n), d = ps.filter(p => p.done && p.id !== 'intro').length, t = ps.length - 1, Cn = (CLASSES.find(c => c.id === CLS) || CLASSES[0]).name;
+    return `<div class="ribbon"><div class="wrap">${crumbs([['Aalonova', '/'], [MEDIUM === 'en' ? Cn.en : Cn.bn, '/shelf'], [L1(SUBJ().name), B], [`${MEDIUM === 'en' ? 'Chapter' : 'অধ্যায়'} ${bn(n)}`, `${B}/${n}`]])}<span class="rb">${MEDIUM === 'en' ? 'Done' : 'শেষ'} ${bn(d)}/${bn(t)}<span class="bar2" aria-hidden="true"><i style="width:${Math.round(100 * d / t)}%"></i></span></span></div></div>`;
+  };
+  const guestNote = () => me() ? '' : `<p class="guest-note">💾 ${MEDIUM === 'en' ? 'Your progress is being saved on this device. To keep it on every device and join a teacher\'s group,' : 'তোমার অগ্রগতি এই ডিভাইসে জমা হচ্ছে। সব ডিভাইসে রাখতে আর শিক্ষকের গ্রুপে যোগ দিতে'} <a href="#/signup/student">${MEDIUM === 'en' ? 'create a free account' : 'বিনামূল্যে অ্যাকাউন্ট খোলো'}</a>।</p>`;
+
   function pageChapters() {
-    const S = SUBJ(), Cn = (CLASSES.find(c => c.id === CLS) || CLASSES[0]).name;
+    const S = SUBJ(), Cc = CLASSES.find(c => c.id === CLS) || CLASSES[0], Cn = Cc.name;
     WHERE = `${Cn.bn} · ${S.name.bn}`;
-    const list = window.CHAPTERS[K] || [];
-    // the chapter to study now: the first one whose quiz has not been taken (a chapter ends with its quiz)
+    const list = window.CHAPTERS[K] || [], en = MEDIUM === 'en';
     const quizDone = n => quizzes().some(a => a.qid === `${K}-q${n}`);
     let nowN = 0; for (let n = 1; n <= list.length; n++) if (!quizDone(n)) { nowN = n; break; }
     const doneN = list.filter((c, i) => quizDone(i + 1)).length;
     const nowC = nowN ? list[nowN - 1] : null;
-    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [Cn.bn], [S.name.bn]])}
-      <div class="subj-top">
-        <div><h1 class="pt"><span aria-hidden="true">${S.ic || ''}</span> ${L(T(`${Cn.bn}: ${S.name.bn}`, `${Cn.en}: ${S.name.en}`, `${Cn.ar}: ${S.name.ar || ''}`))}</h1>
-        ${nowC ? `<a class="card now-ch" href="#${B}/${nowN}"><span class="now-n"><small>${doneN ? 'এখন পড়ো' : 'শুরু করো'}</small>অধ্যায় ${bn(nowN)}</span><span class="now-t">${L(nowC.title)}<span class="muted now-p">${bn(doneN)}/${bn(list.length)}টি অধ্যায় শেষ</span></span><span class="go" aria-hidden="true">▶</span></a>`
-          : `<a class="card now-ch done" href="#${B}/test"><span class="now-n"><small>সব অধ্যায় শেষ</small>🏁</span><span class="now-t">${L(T('এবার সমাপনী মূল্যায়ন দাও', 'Now take the final assessment', 'الآن أدِّ التقييم الختامي'))}</span><span class="go" aria-hidden="true">▶</span></a>`}</div>
-        <div class="assess-cta"><a class="card" href="#${B}/test"><span class="ic">🏁</span><span><b>${L(T('সমাপনী মূল্যায়ন', 'Final assessment', 'التقييم الختامي'), true)}</b><br><span class="muted">${(() => { const d = list.filter((c, i) => quizzes().some(a => a.qid === `${K}-q${i + 1}`)).length; return d < list.length ? `🔒 সব অধ্যায়ের কুইজ শেষে খুলবে (${bn(d)}/${bn(list.length)})` : 'MCQ, সত্য/মিথ্যা, সংক্ষিপ্ত ও রচনামূলক · শিখনফল অনুযায়ী ফলাফল'; })()}</span></span></a><a class="card" href="#${B}/results"><span class="ic">📊</span><span><b>${L(T('আমার ফলাফল', 'My results', 'نتائجي'), true)}</b><br><span class="muted">${myQ().length ? `${bn(myQ().length)}টি কুইজের ফলাফল · দুর্বল শিখনফল` : 'সব কুইজ ও পরীক্ষার ফলাফল এক জায়গায়'}</span></span></a></div>
+    const hasEn = S.ev && S.ev !== S.bv, med = hasEn ? MEDIUM : 'bn';
+    const nQ = list.reduce((a, c) => a + c.problems.length, 0), nCp = list.reduce((a, c) => a + c.concepts.length, 0);
+    const idx = Cc.subjects.findIndex(x => x.id === S.id);
+    app.innerHTML = `<div class="wrap">${crumbs([['Aalonova', '/'], [en ? Cn.en : Cn.bn, '/shelf'], [L1(S.name)]])}
+      ${guestNote()}
+      <div class="bookpage">
+        <aside class="card bookside">
+          ${coverHTML(Cc, S, idx)}
+          <h1>${LM(S.name)}</h1>
+          <div class="facts"><span>${en ? Cn.en : Cn.bn}</span><span>${bn(list.length)} ${en ? 'chapters' : 'অধ্যায়'}</span><span>${bn(nCp)} ${en ? 'ideas' : 'ধারণা'}</span><span>${bn(nQ)} ${en ? 'questions' : 'প্রশ্ন'}</span></div>
+          <div class="stack">
+            ${hasEn ? `<div class="tabs" role="radiogroup" style="margin:0 auto .3rem;background:var(--paper-2)"><button type="button" data-med="bn" aria-pressed="${med === 'bn'}" style="color:var(--ink)">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${med === 'en'}" lang="en" style="color:var(--ink)">English Version</button></div>` : ''}
+            <a class="pill" href="${bookUrl(med === 'en' ? S.ev : S.bv)}" target="_blank" rel="noopener">📖 ${en ? 'NCTB textbook (PDF)' : 'NCTB পাঠ্যবই (PDF)'}</a>
+            <a class="pill" href="#${B}/test">🏁 ${en ? 'Final assessment' : 'সমাপনী মূল্যায়ন'}${doneN < list.length ? ` <span class="muted" style="font-weight:400">🔒 ${bn(doneN)}/${bn(list.length)}</span>` : ''}</a>
+            <a class="pill" href="#${B}/results">📊 ${en ? 'My results' : 'আমার ফলাফল'}</a>
+          </div>
+          <p class="muted" style="font-size:.88rem;margin-top:.8rem">${en ? 'Every chapter: Learn → Examples → Practice → Think → Quiz (formative). After all chapters, the final assessment.' : 'প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ (ধারাবাহিক মূল্যায়ন)। সব অধ্যায় শেষে সমাপনী মূল্যায়ন।'}</p>
+        </aside>
+        <div>
+          ${nowC ? `<a class="card now-ch" href="#${B}/${nowN}"><span class="now-n"><small>${doneN ? (en ? 'Read now' : 'এখন পড়ো') : (en ? 'Start' : 'শুরু করো')}</small>${en ? 'Ch.' : 'অধ্যায়'} ${bn(nowN)}</span><span class="now-t">${L(nowC.title)}<span class="muted now-p">${bn(doneN)}/${bn(list.length)} ${en ? 'chapters done' : 'টি অধ্যায় শেষ'}</span></span><span class="go" aria-hidden="true">▶</span></a>`
+            : `<a class="card now-ch done" href="#${B}/test"><span class="now-n"><small>${en ? 'All chapters done' : 'সব অধ্যায় শেষ'}</small>🏁</span><span class="now-t">${L(T('এবার সমাপনী মূল্যায়ন দাও', 'Now take the final assessment', 'الآن أدِّ التقييم الختامي'))}</span><span class="go" aria-hidden="true">▶</span></a>`}
+          <section class="toc" style="margin-top:1.4rem"><h2 class="st">📑 ${en ? 'Contents' : 'সূচিপত্র'}</h2>
+          ${list.map((c, i) => { const n = i + 1, [s, m] = chStars(n), dn = quizDone(n); return `<a class="toc-row${dn ? ' done' : ''}${n === nowN ? ' now' : ''}" href="#${B}/${n}"><span class="n">${dn ? '✓' : bn(n)}</span><span><span class="t">${LM(c.title)}</span><span class="sub">${c.concepts.map(x => esc(L1(x.title))).join(' · ')}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span><span class="go2">${dn ? (en ? 'Revise' : 'আবার দেখো') : (en ? 'Read →' : 'পড়ো →')}</span></a>`; }).join('')}
+          </section>
+          <p class="note-line">🎧 ${LM(T('প্রতিটি অধ্যায় শুনতেও পারো: অধ্যায় খুলে "শোনো" চাপো।', 'You can also listen to every chapter: open it and tap "Listen".', 'يمكنك أيضًا الاستماع إلى كل فصل.'), true)}</p>
+        </div>
       </div>
-      <p class="muted">${L(T(`NCTB-র ${Cn.bn}র "${S.name.bn}" বইয়ের অধ্যায় অনুযায়ী। প্রতিটি অধ্যায়: শিখি → উদাহরণ → অনুশীলন → ভাবো → কুইজ (ধারাবাহিক মূল্যায়ন)। সব অধ্যায় শেষে সমাপনী মূল্যায়ন।`, `Following the chapters of the NCTB ${Cn.en} "${S.name.en}" book. Each chapter: Learn → Examples → Practice → Think deeper → Quiz (formative assessment). After all chapters: the final (summative) assessment.`, `وفق فصول كتاب "${S.name.ar || S.name.en}" لـ${Cn.ar} من NCTB. كل فصل: نتعلّم ← أمثلة ← تمارين ← فكّر بعمق ← اختبار (تقييم تكويني). وبعد كل الفصول: التقييم الختامي.`))}</p>
-      <div class="card" style="margin-top:1rem">${bookButtons(SUBJ())}</div>
-      <p class="note-line">🎧 ${L(T('প্রতিটি অধ্যায় শুনতেও পারো: অধ্যায় খুলে "অধ্যায়টি শোনো" চাপো।', 'You can also listen to every chapter: open it and tap "Listen to the chapter".', 'يمكنك أيضًا الاستماع إلى كل فصل.'), true)}${navigator.serviceWorker && navigator.serviceWorker.controller ? `<br>📶 <span class="muted">এই বিষয়টি ফোনে সংরক্ষিত, পরেরবার ইন্টারনেট ছাড়াও খুলবে।</span>` : ''}</p>
-      <div class="ch-list">${list.map((c, i) => { const [s, m] = chStars(i + 1); return `<a class="ch" href="#${B}/${i + 1}"><span class="num"><small class="chl">অধ্যায়${LANG !== 'bn' ? '<br><span lang="en">Chapter</span>' : ''}</small>${bn(i + 1)}</span><span class="body"><span class="nm">${L(c.title)}</span><span class="meter"><i style="width:${m ? Math.round(100 * s / m) : 0}%"></i></span></span>${prog()[bookKey(i + 1)] ? '<span class="bookok" title="পাঠ্যবই পড়া হয়েছে">📖✓</span>' : ''}<span class="stars" aria-label="তারা">★ ${bn(s)}/${bn(m)}</span></a>`; }).join('')}</div>
     </div>`;
     NEXT = nowN ? { href: `${B}/${nowN}`, label: `অধ্যায় ${bn(nowN)} ${doneN ? 'পড়ো' : 'শুরু'}` } : { href: `${B}/test`, label: 'সমাপনী মূল্যায়ন' };
-  }
-
-  function chapterCrumbs(n, extra) {
-    return crumbs([['হোম', '/home'], [SUBJ().name.bn, B], [`অধ্যায় ${bn(n)}`, extra ? `${B}/${n}` : null], ...(extra ? [[extra]] : [])]);
   }
 
   function pageChapter(n) {
     const c = ch(n); if (!c) return pageChapters();
     WHERE = `অধ্যায় ${bn(n)}: ${c.title.bn}`;
-    const [s, m] = chStars(n);
-    app.innerHTML = `<div class="wrap">${chapterCrumbs(n)}
-      <p class="muted" style="font-weight:600">${BN_ORD[n - 1]} অধ্যায়</p>
-      <h1 class="pt">${L(c.title)}</h1>
-      <a class="card listen-cta" href="#${B}/${n}/listen"><span class="ic" aria-hidden="true">🎧</span><span><b>${L(T('অধ্যায়টি শোনো', 'Listen to the chapter', 'استمع إلى الفصل'), true)}</b><br><span class="muted">${prog()[`${K}-${n}-listen`] ? '✓ পুরোটা শোনা হয়েছে · ' : ''}পড়তে কষ্ট হলে পুরো অধ্যায় অডিওবুকের মতো শুনে নাও</span></span><span class="go" aria-hidden="true">▶</span></a>
-      <p style="margin-top:.4rem">${bookLinks(n)}</p>${bookAudio(n)}
-      <div class="card why" style="margin-top:.8rem"><b>${L(T('কেন শিখব?', 'Why learn this?', 'لماذا نتعلّم هذا؟'), true)}</b><div style="margin-top:.4rem">${L(c.why)}</div></div>
-      <div class="path">
-        <a href="#${B}/${n}/learn/1"><div class="ic">🎬</div><div class="nm">${L(T('১. শিখি', '1. Learn', '١. نتعلّم'))}</div><p class="muted">${bn(c.concepts.length)}টি ধারণা: গল্প, অ্যানিমেশন, বাস্তব প্রয়োগ</p></a>
-        <a href="#${B}/${n}/ex/1"><div class="ic">🧩</div><div class="nm">${L(T('২. উদাহরণ', '2. Examples', '٢. أمثلة'))}</div><p class="muted">${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে</p></a>
-        <a href="#${B}/${n}/practice"><div class="ic">🏆</div><div class="nm">${L(T('৩. অনুশীলন', '3. Practice', '٣. تمارين'))}</div><p class="muted">${bn(c.problems.length)}টি ${QW().bn} · <span class="stars">★ ${bn(s)}/${bn(m)}</span></p></a>
-        <a href="#${B}/${n}/bloom"><div class="ic">🪜</div><div class="nm">${L(T('৪. ভাবো', '4. Think deeper', '٤. فكّر بعمق'))}</div><p class="muted">চিন্তার ৬ ধাপের প্রশ্ন (ব্লুম), বাস্তব জীবন থেকে</p></a>
-        <a href="#${B}/${n}/quiz"><div class="ic">🎯</div><div class="nm">${L(T('৫. কুইজ', '5. Quiz', '٥. اختبار'))}</div><p class="muted">${bn(chapterQuiz(n).length)}টি প্রশ্ন · ${(() => { const b = quizzes().filter(a => a.qid === `${K}-q${n}`); return b.length ? `সেরা ${bn(Math.max(...b.map(a => pct(a.score, a.total))))}%` : 'শিখনফল যাচাই'; })()}</p></a>
-      </div>
-      <h2 class="st">${L(T('এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে', 'After studying this chapter properly, you will be able to', 'ما ستستطيع فعله بعد دراسة هذا الفصل دراسةً وافية'))}</h2>
-      <div class="card"><ul style="padding-left:1.2rem">${c.outcomes.map(o => `<li style="margin:.3rem 0">${L(o)}</li>`).join('')}</ul></div>
-      <h2 class="st">${L(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', 'بنك الكلمات بثلاث لغات'))}</h2>
+    const en = MEDIUM === 'en', Cn = (CLASSES.find(x => x.id === CLS) || CLASSES[0]).name;
+    app.innerHTML = `${ribbonHTML(n)}<div class="wrap">
+      ${guestNote()}
+      <section class="ch-hero">
+        <div>
+          <span class="ch-tag">${en ? `${Cn.en} · ${SUBJ().name.en} · Chapter ${n}` : `${Cn.bn} · ${SUBJ().name.bn} · ${BN_ORD[n - 1]} অধ্যায়`}</span>
+          <h1>${L(c.title)}</h1>
+          <div class="cta" style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem">
+            <a class="pill solid" href="#${B}/${n}/learn/1">▶ ${en ? 'Start learning' : 'শেখা শুরু করো'}</a>
+            <a class="pill" href="#${B}/${n}/listen">🎧 ${en ? 'Listen' : 'শোনো'}</a>
+          </div>
+          <div class="why2">${L(c.why)}</div>
+          <p style="margin-top:.7rem">${bookLinks(n)}</p>${bookAudio(n)}
+        </div>
+        <div class="card ch-glance">
+          <p class="eyebrow" style="margin-bottom:.3rem">${en ? 'In this chapter' : 'এই অধ্যায়ে'}</p>
+          <div class="row"><span>🎬 ${en ? 'Ideas, with stories' : 'ধারণা, গল্পসহ'}</span><b>${bn(c.concepts.length)}</b></div>
+          <div class="row"><span>🧩 ${en ? 'Worked examples' : 'উদাহরণ'}</span><b>${bn(c.examples.length)}</b></div>
+          <div class="row"><span>🏆 ${en ? 'Practice questions' : 'অনুশীলনের প্রশ্ন'}</span><b>${bn(c.problems.length)}</b></div>
+          <div class="row"><span>🎯 ${en ? 'Quiz questions' : 'কুইজের প্রশ্ন'}</span><b>${bn(chapterQuiz(n).length)}</b></div>
+          <div class="row"><span>🌐 ${en ? 'Words in 3 languages' : 'তিন ভাষার শব্দ'}</span><b>${bn(c.gloss.length)}</b></div>
+        </div>
+      </section>
+      <h2 class="st">${LM(T('এই অধ্যায়ে আমরা শিখব', 'In this chapter we will learn to', ''))}</h2>
+      <div class="outc">${c.outcomes.map(o => `<div>${L(o, true)}</div>`).join('')}</div>
+      <h2 class="st">${en ? 'All parts of this chapter' : 'এই অধ্যায়ের সব অংশ'}</h2>
+      ${partsList(n, 'intro')}
+      <h2 class="st">${LM(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', ''))}</h2>
       <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>বাংলা</th><th>English</th><th style="text-align:right">العربية (উচ্চারণ)</th></tr></thead><tbody>
         ${c.gloss.map(g => `<tr><td>${esc(g[0])}</td><td class="en">${esc(g[1])}</td><td class="ar" lang="ar">${esc(g[2])}<span class="tr">${esc(g[3] || (window.pronAr ? window.pronAr(g[2]) : ''))}</span></td></tr>`).join('')}
       </tbody></table></div>
       ${c.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(c.teacher)}</div>` : ''}
+      ${partNav(n, 'intro')}
     </div>`;
     NEXT = { href: `${B}/${n}/learn/1`, label: 'শিখি' };
   }
+
+
+  function chapterCrumbs(n, extra) {
+    return crumbs([['হোম', '/home'], [SUBJ().name.bn, B], [`অধ্যায় ${bn(n)}`, extra ? `${B}/${n}` : null], ...(extra ? [[extra]] : [])]);
+  }
+
+
 
   const WAYS = {
     story: ['🧒', T('গল্পে বুঝি', 'Understand through a story', 'نفهم من خلال قصة')],

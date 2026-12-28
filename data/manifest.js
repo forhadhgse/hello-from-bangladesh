@@ -3,55 +3,55 @@ window.MANIFEST = {
 "6-agri": [
 "data/c6-agri-1.js?v=f2e1dbe3",
 "data/c6-agri-2.js?v=3d73170a",
-"pron/6-agri.js?v=0beec73c"
+"pron/6-agri.js?v=b22b2c78"
 ],
 "6-anandapath": [
 "data/c6-anandapath-1.js?v=7de37a13",
 "data/c6-anandapath-2.js?v=8b67eba3",
-"pron/6-anandapath.js?v=8a118bd5"
+"pron/6-anandapath.js?v=67e3a25f"
 ],
 "6-arabic": [
 "data/c6-arabic-1.js?v=e47e6ce4",
 "data/c6-arabic-2.js?v=ef7282f9",
-"pron/6-arabic.js?v=9a666792"
+"pron/6-arabic.js?v=35a1fa7a"
 ],
 "6-arts": [
 "data/c6-arts-1.js?v=2a6f1d20",
 "data/c6-arts-2.js?v=7d7dd8c0",
-"pron/6-arts.js?v=c23317e5"
+"pron/6-arts.js?v=ec61dcd6"
 ],
 "6-bangla2": [
 "data/c6-bangla2-1.js?v=9dd14088",
 "data/c6-bangla2-2.js?v=a45180ba",
 "data/c6-bangla2-3.js?v=0f51abe5",
-"pron/6-bangla2.js?v=b89a7d01"
+"pron/6-bangla2.js?v=c71abb4b"
 ],
 "6-bgs": [
 "data/c6-bgs-1.js?v=9d99d0ab",
 "data/c6-bgs-2.js?v=aed7203c",
-"pron/6-bgs.js?v=113ed0dd"
+"pron/6-bgs.js?v=0ab4470b"
 ],
 "6-buddhist": [
 "data/c6-buddhist-1.js?v=32f464ac",
 "data/c6-buddhist-2.js?v=a0b108ad",
 "data/c6-buddhist-3.js?v=f550c2fc",
-"pron/6-buddhist.js?v=dcf4add7"
+"pron/6-buddhist.js?v=975c8919"
 ],
 "6-charupath": [
 "data/c6-charupath-1.js?v=dd803fbf",
 "data/c6-charupath-2.js?v=d6e0d905",
 "data/c6-charupath-3.js?v=735f7b4b",
-"pron/6-charupath.js?v=4328617e"
+"pron/6-charupath.js?v=2e2ff6d0"
 ],
 "6-christian": [
 "data/c6-christian-1.js?v=4db87a02",
 "data/c6-christian-2.js?v=abb48290",
-"pron/6-christian.js?v=c6485cf2"
+"pron/6-christian.js?v=3cd62075"
 ],
 "6-english2": [
 "data/c6-english2-1.js?v=0c612f9c",
 "data/c6-english2-2.js?v=91dbcfd1",
-"pron/6-english2.js?v=d60b67e9"
+"pron/6-english2.js?v=70a7a6df"
 ],
 "6-english": [
 "data/c6-english-1.js?v=cfaa5743",
@@ -60,30 +60,30 @@ window.MANIFEST = {
 "data/c6-english-4.js?v=22897e80",
 "data/c6-english-5.js?v=bb315715",
 "data/c6-english-6.js?v=d3293d8d",
-"pron/6-english.js?v=19c7863b"
+"pron/6-english.js?v=a02e1295"
 ],
 "6-health": [
 "data/c6-health.js?v=328c5551",
-"pron/6-health.js?v=43feda2d"
+"pron/6-health.js?v=84dea15d"
 ],
 "6-hindu": [
 "data/c6-hindu-1.js?v=f6573dcc",
 "data/c6-hindu-2.js?v=aa39757e",
-"pron/6-hindu.js?v=8ac1cecf"
+"pron/6-hindu.js?v=64048f94"
 ],
 "6-home": [
 "data/c6-home-1.js?v=ccf5179e",
 "data/c6-home-2.js?v=9393d673",
 "data/c6-home-3.js?v=7b3e9b8a",
-"pron/6-home.js?v=63500af6"
+"pron/6-home.js?v=10b7716f"
 ],
 "6-ict": [
 "data/c6-ict.js?v=6046c1fe",
-"pron/6-ict.js?v=5d9750a8"
+"pron/6-ict.js?v=2ee272b5"
 ],
 "6-islam": [
 "data/c6-islam.js?v=ef24be88",
-"pron/6-islam.js?v=3c50604e"
+"pron/6-islam.js?v=64e4be4a"
 ],
 "6-math": [
 "data/c6-math-1.js?v=d9ca33c5",
@@ -97,34 +97,36 @@ window.MANIFEST = {
 "data/c6-math-assess-a.js?v=dc4ddac2",
 "data/c6-math-assess-b.js?v=fa85ea0e",
 "anims.js?v=25eb09b0",
-"pron/6-math.js?v=823f1d19"
+"pron/6-math.js?v=13a197af"
 ],
 "6-music": [
 "data/c6-music.js?v=a264743c",
-"pron/6-music.js?v=176525e6"
+"pron/6-music.js?v=d0831d48"
 ],
 "6-pali": [
 "data/c6-pali-1.js?v=27cbe1f8",
 "data/c6-pali-2.js?v=d4d4bec8",
 "data/c6-pali-3.js?v=70a79652",
-"pron/6-pali.js?v=424cb60a"
+"pron/6-pali.js?v=e5c5e597"
 ],
 "6-sanskrit": [
 "data/c6-sanskrit-1.js?v=7c4e6c99",
 "data/c6-sanskrit-2.js?v=12315a56",
 "data/c6-sanskrit-3.js?v=1702d426",
 "data/c6-sanskrit-4.js?v=0ce67c35",
-"pron/6-sanskrit.js?v=399c1cd7"
+"pron/6-sanskrit.js?v=8e5828f1"
 ],
 "6-science": [
 "data/c6-science-1.js?v=973672a0",
 "data/c6-science-2.js?v=6046fefc",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
-"pron/6-science.js?v=5e8c02ed"
+"pron/6-science.js?v=0d4afa53"
 ],
 "6-work": [
 "data/c6-work.js?v=c9966374",
-"pron/6-work.js?v=332b93dc"
+"pron/6-work.js?v=d9cd93dc"
 ]
 };
+// [chapters, concepts, worked examples + practice questions] per subject, for the bookshelf
+window.MSTAT = {"6-agri":[6,12,24],"6-anandapath":[10,20,40],"6-arabic":[5,10,20],"6-arts":[7,14,28],"6-bangla2":[14,28,56],"6-bgs":[8,16,32],"6-buddhist":[11,22,44],"6-charupath":[18,36,72],"6-christian":[10,20,40],"6-english":[33,66,132],"6-english2":[10,20,40],"6-health":[5,10,20],"6-hindu":[8,16,32],"6-home":[15,30,60],"6-ict":[5,10,20],"6-islam":[5,10,20],"6-math":[8,25,64],"6-music":[4,8,16],"6-pali":[12,24,48],"6-sanskrit":[20,40,80],"6-science":[14,28,56],"6-work":[3,6,12]};
