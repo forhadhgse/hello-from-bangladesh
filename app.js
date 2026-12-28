@@ -1105,22 +1105,23 @@
   function pageLanguages() {
     WHERE = 'ভাষা শিখি';
     const en = MEDIUM === 'en', X = (b, e) => en ? e : b;
-    const lang = LS.get('aal.l2', 'en');
+    let lang = LS.get('aal.l2', 'both'); if (!['both', 'en', 'ar'].includes(lang)) lang = 'both';
     const cls = 6, C = CLASSES.find(c => c.id === cls);
     const srcs = C.subjects.filter(s => subjectStatus(cls, s.id) === 'live' && (MS(`${cls}-${s.id}`)[3] || 0) > 0);
     let src = LS.get('aal.l2src', '6-science'); if (!srcs.some(s => `${cls}-${s.id}` === src)) src = srcs.length ? `${cls}-${srcs[0].id}` : '';
     const mode = LS.get('aal.l2mode', 'cards');
-    const courses = lang === 'en'
-      ? [['🔤', 'english', 'English For Today', X('ষষ্ঠ শ্রেণির ইংরেজি পাঠ্যবই', 'Class 6 English textbook')], ['📝', 'english2', 'English Grammar and Composition', X('ব্যাকরণ ও লেখা', 'Grammar and writing')]]
-      : [['🌙', 'arabic', 'সচিত্র আরবি পাঠ', X('ষষ্ঠ শ্রেণির আরবি পাঠ্যবই', 'Class 6 Arabic textbook')]];
+    const cEn = [['🔤', 'english', 'English For Today', X('ষষ্ঠ শ্রেণির ইংরেজি পাঠ্যবই', 'Class 6 English textbook')], ['📝', 'english2', 'English Grammar and Composition', X('ব্যাকরণ ও লেখা', 'Grammar and writing')]];
+    const cAr = [['🌙', 'arabic', 'সচিত্র আরবি পাঠ', X('ষষ্ঠ শ্রেণির আরবি পাঠ্যবই', 'Class 6 Arabic textbook')]];
+    const courses = lang === 'en' ? cEn : lang === 'ar' ? cAr : cEn.concat(cAr);
+    const title = lang === 'both' ? X('English ও আরবি একসাথে শিখি', 'Learn English and Arabic together') : lang === 'en' ? X('English শিখি', 'Learn English') : X('আরবি শিখি', 'Learn Arabic');
     app.innerHTML = `<section class="lhero"><div class="wrap">
         <p class="eyebrow">🌐 ${X('ভাষা শিক্ষা', 'Language learning')}</p>
-        <h1>${lang === 'en' ? X('English শিখি', 'Learn English') : X('আরবি শিখি', 'Learn Arabic')}</h1>
+        <h1>${title}</h1>
         <p>${X('পাঠ্যবইয়ের প্রতিটি পাঠের শব্দ দিয়ে শেখো: শোনো, বলো, মনে রাখো, যাচাই করো।', 'Learn with the words of every lesson: listen, say, remember, check.')}</p>
-        <div class="tabs" role="radiogroup" aria-label="ভাষা"><button type="button" data-l2="en" aria-pressed="${lang === 'en'}">English</button><button type="button" data-l2="ar" aria-pressed="${lang === 'ar'}" lang="ar">العربية</button></div>
+        <div class="tabs" role="radiogroup" aria-label="ভাষা"><button type="button" data-l2="both" aria-pressed="${lang === 'both'}">English + <span lang="ar">العربية</span></button><button type="button" data-l2="en" aria-pressed="${lang === 'en'}">${X('শুধু English', 'English only')}</button><button type="button" data-l2="ar" aria-pressed="${lang === 'ar'}">${X('শুধু', 'Only')} <span lang="ar">العربية</span></button></div>
       </div></section>
     <div class="wrap">
-      <div class="sec-head" style="margin-top:2rem"><p class="eyebrow">${X('পূর্ণ কোর্স', 'Full courses')}</p><h2>${lang === 'en' ? X('ইংরেজি পাঠ্যবইয়ের কোর্স', 'English textbook courses') : X('আরবি পাঠ্যবইয়ের কোর্স', 'Arabic textbook course')}</h2></div>
+      <div class="sec-head" style="margin-top:2rem"><p class="eyebrow">${X('পূর্ণ কোর্স', 'Full courses')}</p><h2>${lang === 'both' ? X('ইংরেজি ও আরবি পাঠ্যবইয়ের কোর্স', 'English and Arabic textbook courses') : lang === 'en' ? X('ইংরেজি পাঠ্যবইয়ের কোর্স', 'English textbook courses') : X('আরবি পাঠ্যবইয়ের কোর্স', 'Arabic textbook course')}</h2></div>
       <div class="courses">${courses.map(([ic, id, nm, sub]) => `<a class="card course" href="#/c/6/${id}"><span class="ic">${ic}</span><span><b>${esc(nm)}</b><small>${esc(sub)} · ${bn(MS('6-' + id)[0])} ${X('অধ্যায়', 'chapters')}</small></span></a>`).join('')}</div>
       <div class="sec-head"><p class="eyebrow">${X('শব্দ শিখি', 'Learn words')}</p><h2>${X('শব্দ-কার্ড ও যাচাই', 'Word cards and a quick check')}</h2></div>
       <div class="src-pick"><label for="l2src">${X('কোন বইয়ের শব্দ?', 'Words from which book?')}</label>
@@ -1137,37 +1138,45 @@
     const here = path();
     (LOADED[src] ? Promise.resolve() : loadSubj(src)).then(() => {
       if (path() !== here) return;
-      const words = []; const seen = new Set();
+      // each word: Bangla meaning with its English and Arabic forms and their pronunciations (in Bangla letters)
+      const words = [], seen = new Set();
       (window.CHAPTERS[src] || []).forEach(c => (c.gloss || []).forEach(g => {
-        const t = lang === 'en' ? String(g[1] || '').trim() : String(g[2] || '').trim(); if (!t || seen.has(t)) return; seen.add(t);
-        words.push({ t, bn: g[0], pr: lang === 'en' ? (window.pronEn ? window.pronEn(t) : '') : (g[3] || (window.pronAr ? window.pronAr(t) : '')) });
+        const e = String(g[1] || '').trim(), a = String(g[2] || '').trim();
+        if (lang === 'en' && !e || lang === 'ar' && !a || lang === 'both' && !(e && a)) return;
+        const id = lang === 'ar' ? a : e; if (seen.has(id)) return; seen.add(id);
+        words.push({ bn: g[0], en: e, ar: a, enPr: window.pronEn ? window.pronEn(e) : '', arPr: g[3] || (window.pronAr ? window.pronAr(a) : '') });
       }));
       const known = new Set(LS.get('aal.words', []));
-      const kid = w => `${lang}:${w.t}`;
-      const box = $('l2box'); if (!box || !words.length) return;
-      const isAr = lang === 'ar';
-      const wordHTML = w => `<div class="word"${isAr ? ' lang="ar" dir="rtl"' : ' lang="en"'}>${esc(w.t)}</div>${w.pr ? `<div class="pr">(${esc(w.pr)})</div>` : ''}<button class="bigsay" type="button" data-say="${esc(w.t)}" data-lang="${lang}" aria-label="শোনো">🔊</button>`;
+      const kids = w => lang === 'both' ? [`en:${w.en}`, `ar:${w.ar}`] : lang === 'en' ? [`en:${w.en}`] : [`ar:${w.ar}`];
+      const isKnown = w => kids(w).every(k => known.has(k));
+      const mark = (w, on) => { kids(w).forEach(k => on ? known.add(k) : known.delete(k)); LS.set('aal.words', [...known]); };
+      const box = $('l2box'); if (!box) return;
+      if (!words.length) { box.innerHTML = `<div class="card flash"><p class="muted">${X('এই বইয়ে এখনো শব্দ নেই।', 'No words in this book yet.')}</p></div>`; return; }
+      const one = (t, pr, l) => `<div class="wl ${l}"><span class="wtag">${l === 'en' ? 'English' : '<span lang="ar">العربية</span>'}</span><div class="word"${l === 'ar' ? ' lang="ar" dir="rtl"' : ' lang="en"'}>${esc(t)}</div>${pr ? `<div class="pr">(${esc(pr)})</div>` : ''}<button class="bigsay" type="button" data-say="${esc(t)}" data-lang="${l}" aria-label="${l === 'en' ? 'English শোনো' : 'আরবি শোনো'}">🔊</button></div>`;
+      const wordHTML = (w, only) => { const L = only || lang; return L === 'both' ? `<div class="wpair">${one(w.en, w.enPr, 'en')}${one(w.ar, w.arPr, 'ar')}</div>` : L === 'en' ? one(w.en, w.enPr, 'en') : one(w.ar, w.arPr, 'ar'); };
       if (mode === 'cards') {
-        let order = words.filter(w => !known.has(kid(w))).concat(words.filter(w => known.has(kid(w)))), i = 0, shown = false;
+        const order = words.filter(w => !isKnown(w)).concat(words.filter(isKnown)); let i = 0, shown = false;
         const draw = () => {
-          const w = order[i % order.length], k = words.filter(x => known.has(kid(x))).length;
-          box.innerHTML = `<div class="card flash">${wordHTML(w)}<div class="mean">${shown ? esc(w.bn) : ''}</div>
+          const w = order[i % order.length], k = words.filter(isKnown).length;
+          box.innerHTML = `<div class="card flash${lang === 'both' ? ' wide' : ''}">${wordHTML(w)}<div class="mean">${shown ? `${X('বাংলা', 'Bangla')}: ${esc(w.bn)}` : ''}</div>
             <div class="row3">${shown ? `<button class="pill teal" type="button" id="wk-yes">✓ ${X('জানি', 'I know it')}</button><button class="pill" type="button" id="wk-no">↻ ${X('আবার দেখব', 'Show again')}</button>` : `<button class="pill navy" type="button" id="wk-show">${X('অর্থ দেখো', 'Show the meaning')}</button>`}</div>
-            <div class="count">${X(`${bn(words.length)}টি শব্দের ${bn(k)}টি শেখা হয়েছে`, `${k} of ${words.length} words learned`)}</div></div>`;
+            <div class="count">${X(`${bn(words.length)}টি শব্দের ${bn(k)}টি শেখা হয়েছে`, `${k} of ${words.length} words learned`)}${lang === 'both' ? X(' (দুই ভাষাতেই)', ' (in both languages)') : ''}</div></div>`;
           const s = $('wk-show'); if (s) s.onclick = () => { shown = true; draw(); };
-          const y = $('wk-yes'); if (y) y.onclick = () => { known.add(kid(w)); LS.set('aal.words', [...known]); shown = false; i++; draw(); };
-          const n = $('wk-no'); if (n) n.onclick = () => { known.delete(kid(w)); LS.set('aal.words', [...known]); order.push(w); shown = false; i++; draw(); };
+          const y = $('wk-yes'); if (y) y.onclick = () => { mark(w, true); shown = false; i++; draw(); };
+          const n = $('wk-no'); if (n) n.onclick = () => { mark(w, false); order.push(w); shown = false; i++; draw(); };
         };
         draw();
       } else {
+        // the check: "what does this word mean?" In both-language mode the questions take turns: English, then Arabic
         let score = 0, asked = 0; const N = Math.min(10, words.length);
         const pool = words.slice().sort(() => Math.random() - .5).slice(0, N);
         const ask = () => {
           if (asked >= N) { box.innerHTML = `<div class="card flash"><div class="word">${bn(score)}/${bn(N)}</div><p class="mean">${score >= N * .8 ? X('দারুণ!', 'Excellent!') : score >= N * .5 ? X('ভালো, আরেকবার চেষ্টা করো।', 'Good, try once more.') : X('শব্দ-কার্ডে আগে একটু দেখে নাও।', 'Look at the word cards first.')}</p><div class="row3"><button class="pill navy" type="button" id="wq-again">↻ ${X('আবার', 'Again')}</button></div></div>`; $('wq-again').onclick = () => render(true); return; }
-          const w = pool[asked], opts = [w.bn, ...words.filter(x => x.bn !== w.bn).sort(() => Math.random() - .5).slice(0, 3).map(x => x.bn)].sort(() => Math.random() - .5);
-          box.innerHTML = `<div class="card flash"><p class="muted">${X(`প্রশ্ন ${bn(asked + 1)}/${bn(N)}: এই শব্দের অর্থ কী?`, `Question ${asked + 1}/${N}: what does this word mean?`)}</p>${wordHTML(w)}<div class="wq-opts">${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+          const w = pool[asked], L = lang === 'both' ? (asked % 2 ? 'ar' : 'en') : lang;
+          const opts = [w.bn, ...words.filter(x => x.bn !== w.bn).sort(() => Math.random() - .5).slice(0, 3).map(x => x.bn)].sort(() => Math.random() - .5);
+          box.innerHTML = `<div class="card flash"><p class="muted">${X(`প্রশ্ন ${bn(asked + 1)}/${bn(N)}: এই ${L === 'en' ? 'ইংরেজি' : 'আরবি'} শব্দের অর্থ কী?`, `Question ${asked + 1}/${N}: what does this ${L === 'en' ? 'English' : 'Arabic'} word mean?`)}</p>${wordHTML(w, L)}<div class="wq-opts">${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
           box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
-            const ok = b.dataset.o === w.bn; if (ok) { score++; known.add(kid(w)); LS.set('aal.words', [...known]); }
+            const ok = b.dataset.o === w.bn; if (ok) { score++; known.add(`${L}:${L === 'en' ? w.en : w.ar}`); LS.set('aal.words', [...known]); }
             box.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === w.bn) x.classList.add('ok'); });
             if (!ok) b.classList.add('no'); if (window.SND) { try { SND.chime(ok ? 'right' : 'wrong'); } catch (e) {} }
             setTimeout(() => { asked++; ask(); }, ok ? 700 : 1500);
@@ -1177,6 +1186,7 @@
       }
     }).catch(() => { const box = $('l2box'); if (box) box.innerHTML = `<div class="card flash"><p class="err">${X('ইন্টারনেট সংযোগ নেই, তাই শব্দ লোড হয়নি।', 'No internet, so the words did not load.')}</p></div>`; });
   }
+
 
   // signed-in start page: carry on, homework, then the shelf
   function pageHome() {

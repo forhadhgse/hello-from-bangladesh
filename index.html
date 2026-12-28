@@ -729,6 +729,14 @@
   .flash .mean { font-size: 1.5rem; font-weight: 700; margin-top: 1rem; color: var(--teal); min-height: 2.2rem; }
   .flash .row3 { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
   .flash .count { color: var(--muted); font-size: .95rem; margin-top: .8rem; }
+  .flash.wide { max-width: 860px; }
+  .wpair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .wl { border-radius: 18px; padding: 1rem .8rem 1.1rem; background: #F5F8FF; border: 1px solid #DCE6F7; }
+  .wl.ar { background: #F0FAF6; border-color: #CDEBDD; }
+  .wtag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 0 .6rem; background: #E6ECFA; color: var(--navy-2); margin-bottom: .3rem; }
+  .wl.ar .wtag { background: #DDF2E9; color: #0B7F6C; }
+  .wpair .word { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+  @media (max-width: 600px) { .wpair { grid-template-columns: 1fr; gap: .6rem; } .wpair .bigsay { width: 3rem; height: 3rem; font-size: 1.3rem; } }
   .bigsay { font-size: 1.6rem; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 0; background: #E2F5F0; cursor: pointer; margin-top: .6rem; }
   .wq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
   .wq-opts button { font: inherit; font-size: 1.1rem; padding: .8rem; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
@@ -803,7 +811,7 @@
 <script src="pron.js?v=14b50c5f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=83446e44"></script>
+<script src="app.js?v=3b8b5be7"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
