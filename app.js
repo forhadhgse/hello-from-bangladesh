@@ -1013,7 +1013,10 @@
       if (f) {
         if (window.speechSynthesis) speechSynthesis.cancel(); clearTimeout(arStop);
         if (!arAud || arAud.dataset.src !== f.src) { if (arAud) arAud.pause(); arAud = new Audio(f.src); arAud.dataset.src = f.src; arAud.preload = 'auto'; }
-        const go = () => { arAud.currentTime = f.s; arAud.play().then(() => { arStop = setTimeout(() => arAud.pause(), Math.max(300, (f.e - f.s) * 1000 + 120)); }).catch(() => {}); };
+        const go = () => {
+          arAud.currentTime = f.s;
+          arAud.play().then(() => { if (Math.abs(arAud.currentTime - f.s) > .3) arAud.currentTime = f.s; arStop = setTimeout(() => arAud.pause(), Math.max(300, (f.e - f.s) * 1000 + 120)); }).catch(() => {});
+        };
         if (arAud.readyState >= 1) go(); else arAud.addEventListener('loadedmetadata', go, { once: true });
         return;
       }
