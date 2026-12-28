@@ -534,7 +534,8 @@
   .bar { height: 66px; }
   .brand-dot { background: var(--sun); box-shadow: 0 0 0 7px var(--navy), 0 0 18px 9px rgba(245,166,35,.35); }
   .topnav { display: flex; gap: .15rem; margin-right: .4rem; }
-  .topnav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1rem; padding: .35rem .75rem; border-radius: 999px; }
+  .topnav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1rem; padding: .35rem .75rem; border-radius: 999px; white-space: nowrap; }
+  @media (max-width: 1240px) { .topnav a[data-nav="how"], .topnav a[data-nav="teachers"] { display: none; } }
   .topnav a:hover { background: var(--paper-2); }
   .topnav a.on { background: var(--navy); color: #fff; }
   .signin-btn { text-decoration: none; font-weight: 600; color: var(--navy); background: #FFE7B8; padding: .38rem 1rem; border-radius: 999px; white-space: nowrap; }
@@ -794,7 +795,7 @@
 <script src="pron.js?v=14b50c5f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=5b982c15"></script>
+<script src="app.js?v=3e1d23f5"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

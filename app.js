@@ -212,6 +212,7 @@
     if (NEXT && cm) {
       const nm = String(NEXT.href).match(/^\/c\/(\d+)\/([a-z0-9]+)\/(\d+)(?:\/|$)/);
       if (nm && nm[1] === cm[1] && nm[2] === cm[2]) NEXT = { ...NEXT, label: nm[3] === cm[3] ? 'সামনে' : 'পরের অধ্যায়' };
+      else if (String(NEXT.href).endsWith('/test')) NEXT = { ...NEXT, label: 'সমাপনী মূল্যায়ন' };
     }
     $('nav-fwd').hidden = true;   // one clear way forward only: the big button on the right
     // left: "পেছনে" inside a chapter, "আগের অধ্যায়" on a chapter's first page; middle: home and the page number
@@ -225,9 +226,11 @@
       back.disabled = false;
       pageNo = MEDIUM === 'en' ? `Page ${i + 1}/${ps.length}` : `পৃষ্ঠা ${bn(i + 1)}/${bn(ps.length)}`;
     }
+    const EN = { 'পেছনে': 'Back', 'আগের অধ্যায়': 'Previous chapter', 'সূচিপত্র': 'Contents', 'সামনে': 'Next', 'পরের অধ্যায়': 'Next chapter', 'সমাপনী মূল্যায়ন': 'Final assessment', 'কোর্স নির্বাচন': 'Choose a course' };
+    if (MEDIUM === 'en') { backLbl = EN[backLbl] || backLbl; if (NEXT && EN[NEXT.label]) NEXT = { ...NEXT, label: EN[NEXT.label] }; }
     back.innerHTML = `← <span class="lbl">${backLbl}</span>`;
     $('nav-page').textContent = pageNo;
-    $('nav-home').innerHTML = `🏠 <span class="lbl">হোম</span>`;
+    $('nav-home').innerHTML = `🏠 <span class="lbl">${MEDIUM === 'en' ? 'Home' : 'হোম'}</span>`;
     if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
     const u = me();
     const top = path().split('/')[1] || 'home';
