@@ -1839,7 +1839,7 @@
     if (n) {
       const c = ch(n), a = asmt(n); if (!c || !a) return pageChapters();
       WHERE = `অধ্যায় ${bn(n)} · কুইজ`;
-      return runQuiz({ qid: `${K}-q${n}`, crumbs: chapterCrumbs(n, 'কুইজ'), title: T(`অধ্যায় ${bn(n)}-এর কুইজ`, `Chapter ${n} quiz`, `اختبار الفصل ${digits(n, 'ar')}`), sub: c.title, items: chapterQuiz(n), done: { href: `${B}/${n}`, label: 'অধ্যায়' } });
+      return runQuiz({ qid: `${K}-q${n}`, crumbs: chapterCrumbs(n, 'কুইজ'), title: T(`অধ্যায় ${bn(n)}-এর কুইজ`, `Chapter ${n} quiz`, `اختبار الفصل ${digits(n, 'ar')}`), sub: c.title, items: chapterQuiz(n), done: n < (window.CHAPTERS[K] || []).length ? { href: `${B}/${n + 1}`, label: 'পরের অধ্যায়' } : { href: `${B}/test`, label: 'সমাপনী মূল্যায়ন' } });
     }
     WHERE = `${SUBJ().name.bn} · সম্পূর্ণ মূল্যায়ন`;
     let set = null; try { set = JSON.parse(sessionStorage.getItem('aal.test.' + K) || 'null'); } catch (e) {}
