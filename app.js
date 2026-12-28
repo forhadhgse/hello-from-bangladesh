@@ -298,6 +298,7 @@
         else pageChapters();
         const n2 = +parts[3];
         if (n2 && parts[4] && ch(n2)) {
+          const SN = LS.get('aal.seen', {}); SN[`${K}-${n2}-${partId(parts.slice(4))}`] = 1; LS.set('aal.seen', SN);
           const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', partNav(n2, partId(parts.slice(4))));
           if (!app.querySelector('.ribbon')) app.insertAdjacentHTML('afterbegin', ribbonHTML(n2));
         }
@@ -1545,8 +1546,28 @@
     const BPs = (window.BOOKPARTS || {})[`${K}-${n}`];
     const P = prog(), [st, sm] = chStars(n), quizDone = quizzes().some(a => a.qid === `${K}-q${n}`);
     const goLbl = g => g.startsWith('learn') ? X('▶ ভিডিও পাঠ দেখো', '▶ Watch the video lesson') : g.startsWith('ex') ? X('🧩 উদাহরণ দেখো', '🧩 See the examples') : g === 'practice' ? X('🏆 অনুশীলন করো', '🏆 Practise') : g === 'bloom' ? X('🪜 নিজে উত্তর লেখো', '🪜 Write your answers') : X('খুলে দেখো', 'Open');
-    const partsHTML = BPs ? `<div class="bparts">${BPs.map((p, i) => `<details class="bpart"${i === 0 ? ' open' : ''}><summary><span class="bno">${p.no ? esc(p.no) : '•'}</span><span class="btt">${LM(p.t)}</span><span class="chev" aria-hidden="true">▾</span></summary>
-        <div class="bbody"><p class="bsum">💡 ${L(p.sum, true)}</p>${p.act ? `<p class="bact">🧪 <b>${X('কাজ', 'Activity')}:</b> ${L(p.act, true)}</p>` : ''}${p.go ? `<a class="pill sm navy" href="#${B}/${n}/${p.go}">${goLbl(p.go)} →</a>` : ''}</div></details>`).join('')}</div>` : partsList(n, 'intro');
+    // One list: the chapter's lessons in order (the same numbers as "পাঠ x শেষ" and "পৃষ্ঠা x/y"), each holding the textbook parts it covers.
+    const ps = chapterParts(n), SN = LS.get('aal.seen', {});
+    const isDone = p => p.id === 'intro' || (p.id === 'quiz' ? quizDone : !!SN[`${K}-${n}-${p.id}`] || (!p.id.startsWith('learn') && p.id !== 'bloom' && p.done) || (p.id.startsWith('learn') && p.done));
+    const nDone = ps.filter(isDone).length - 1, nextI = ps.findIndex((p, i) => i > 0 && !isDone(p));
+    const bpFor = id => (BPs || []).filter(p => { const g = p.go || ''; return (g.startsWith('learn') ? `learn/${+g.split('/')[1] || 1}` : g.startsWith('ex') ? 'ex' : g) === id; });
+    const openLbl = id => id.startsWith('learn') ? X('▶ এই পাঠটি শুরু করো', '▶ Start this lesson') : id === 'ex' ? X('🧩 উদাহরণগুলো দেখো', '🧩 See the examples') : id === 'practice' ? X('🏆 অনুশীলন করো', '🏆 Practise') : id === 'bloom' ? X('🪜 নিজে উত্তর লেখো', '🪜 Write your answers') : id === 'listen' ? X('🎧 অধ্যায়টি শোনো', '🎧 Listen to the chapter') : X('🎯 কুইজ দাও', '🎯 Take the quiz');
+    const plbl = p => `${p.k ? `<span class="lk">${L1(p.k)}</span> ` : ''}${L1(p.t)}`;
+    const bpHTML = list => list.length ? `<p class="lbp-h">📖 ${X('পাঠ্যবইয়ের যে অংশগুলো এই পাঠে আছে', 'Textbook parts in this lesson')}</p>${list.map(q => `<div class="lbp"><div class="lbp-t"><span class="bno">${q.no ? esc(X(q.no.replace('পাঠ', 'বইয়ের পাঠ'), q.no.replace('পাঠ', 'Book'))) : X('বই', 'Book')}</span> ${LM(q.t)}</div><p class="bsum">💡 ${L(q.sum, true)}</p>${q.act ? `<p class="bact">🧪 <b>${X('কাজ', 'Activity')}:</b> ${L(q.act, true)}</p>` : ''}</div>`).join('')}` : '';
+    const startBtn = nextI < 0 ? `<a class="pill solid" href="#${ps[1].href}">↺ ${X('আবার শুরু থেকে শেখো', 'Learn it again from the start')}</a>`
+      : nDone <= 0 ? `<a class="pill solid" href="#${ps[1].href}">▶ ${X('শুরু থেকে শেষ পর্যন্ত শেখো', 'Learn it from start to end')}</a>`
+      : `<a class="pill solid" href="#${ps[nextI].href}">▶ ${X(`যেখানে থেমেছিলে সেখান থেকে: পাঠ ${bn(nextI + 1)}`, `Continue from lesson ${nextI + 1}`)}</a>`;
+    const partsHTML = `<div class="lpath">
+      <div class="card lp-top">
+        <div class="lp-ways"><div><b>① ${X('পুরো অধ্যায় একটানা', 'The whole chapter in one go')}</b><span>${X('নিচের বোতাম চাপো। প্রতিটি পাঠের শেষে "পরের পাঠে যাও →" চাপলেই পরের পাঠ আসবে, এভাবে অধ্যায় শেষ হবে।', 'Press the button below. At the end of each lesson press "Next lesson →" and the next one opens, until the chapter is done.')}</span></div>
+          <div><b>② ${X('একটা একটা পাঠ', 'One lesson at a time')}</b><span>${X('নিচের তালিকা থেকে যেকোনো পাঠ খোলো, সারাংশ পড়ো, তারপর সেই পাঠটি শেষ করো।', 'Open any lesson in the list below, read its summary, then finish that lesson.')}</span></div></div>
+        <div class="lp-bar"><span>${X(`${bn(Math.max(nDone, 0))}/${bn(ps.length - 1)}টি পাঠ খোলা হয়েছে`, `${Math.max(nDone, 0)} of ${ps.length - 1} lessons opened`)}</span><i><b style="width:${Math.round(100 * Math.max(nDone, 0) / (ps.length - 1))}%"></b></i></div>
+        <div class="cta" style="display:flex;flex-wrap:wrap;gap:.6rem">${startBtn}<a class="pill" href="#${B}/${n}/listen">🎧 ${X('পুরো অধ্যায় শোনো', 'Listen to the whole chapter')}</a></div>
+      </div>
+      <div class="lstep here"><div class="lsum"><span class="lno">${X('পাঠ ১', 'Lesson 1')}</span><span class="ltt">${L1(ps[0].t)} <small>· ${X('এই পাতা', 'this page')}</small></span><span class="ldone">✓</span></div></div>
+      ${ps.slice(1).map((p, j) => { const i = j + 1, d = isDone(p), nx = i === nextI; return `<details class="lstep${d ? ' done' : ''}${nx ? ' next' : ''}"${nx && BPs ? ' open' : ''}><summary class="lsum"><span class="lno">${X(`পাঠ ${bn(i + 1)}`, `Lesson ${i + 1}`)}</span><span class="ltt">${plbl(p)}${nx ? ` <small class="lnext">${X('এখন এটি', 'up next')}</small>` : ''}</span>${d ? '<span class="ldone" title="খোলা হয়েছে">✓</span>' : ''}<span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="bbody">${bpHTML(bpFor(p.id))}${p.id === 'listen' ? `<p class="bsum">${X('পড়তে অসুবিধা হলে পুরো অধ্যায়টি অডিওবুকের মতো শুনে নাও।', 'If reading is hard, listen to the whole chapter like an audiobook.')}</p>` : ''}${p.id === 'quiz' ? `<p class="bsum">${X('অধ্যায়ের শিখনফল যাচাইয়ের কুইজ। প্রতিটি উত্তর দেওয়ার সঙ্গে সঙ্গে ঠিক বা ভুল দেখাবে।', 'A quiz on the chapter\'s learning outcomes. Each answer shows right or wrong at once.')}</p>` : ''}<a class="pill sm navy" href="#${p.href}">${openLbl(p.id)} →</a></div></details>`; }).join('')}
+    </div>`;
     app.innerHTML = `${ribbonHTML(n)}<div class="wrap">
       ${guestNote()}
       <section class="ch-hero">
@@ -1572,20 +1593,16 @@
       <h2 class="st"><span class="stn">২</span> 🎯 ${LM(T('এই অধ্যায়ে আমরা যা শিখব', 'In this chapter we will learn to', ''))}</h2>
       <div class="outc">${c.outcomes.map(o => `<div>${L(o, true)}</div>`).join('')}</div>
 
-      <h2 class="st"><span class="stn">৩</span> 📑 ${X('এই অধ্যায়ের সব অংশ', 'All parts of this chapter')}</h2>
-      <p class="muted" style="margin:-.4rem 0 .9rem">${X('পাঠ্যবইয়ের ক্রমে সাজানো। যেকোনো অংশে চাপ দিলে সেই অংশের দরকারি কথাগুলো দেখবে।', 'In the order of the textbook. Tap any part to see what you need to learn from it.')}</p>
+      <h2 class="st"><span class="stn">৩</span> 📑 ${X('এই অধ্যায়ের সব পাঠ', 'All lessons of this chapter')}</h2>
+      <p class="muted" style="margin:-.4rem 0 .9rem">${X('পাঠ্যবইয়ের প্রতিটি অংশ তার পাঠের ভেতরে রাখা আছে। যেকোনো পাঠে চাপ দিলে সেই পাঠের দরকারি কথাগুলো দেখবে।', 'Each textbook part sits inside its lesson. Tap any lesson to see what you need to learn from it.')}</p>
       ${partsHTML}
 
-      <h2 class="st"><span class="stn">৪</span> ▶ ${X('এবার ধাপে ধাপে শেখো', 'Now learn it step by step')}</h2>
-      <div class="card ch-start"><p>${X('ভিডিও পাঠ দিয়ে শুরু করো, তারপর উদাহরণ আর অনুশীলন। পড়তে অসুবিধা হলে পুরো অধ্যায়টি শুনে নাও।', 'Start with the video lessons, then the examples and practice. If reading is hard, listen to the whole chapter.')}</p>
-        <div class="cta" style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem"><a class="pill solid" href="#${B}/${n}/learn/1">▶ ${X('শেখা শুরু করো', 'Start learning')}</a><a class="pill" href="#${B}/${n}/listen">🎧 ${X('শোনো', 'Listen')}</a></div></div>
-
-      <h2 class="st"><span class="stn">৫</span> 🌐 ${LM(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', ''))}</h2>
+      <h2 class="st"><span class="stn">৪</span> 🌐 ${LM(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', ''))}</h2>
       <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>বাংলা</th><th>English</th><th style="text-align:right">العربية (উচ্চারণ)</th></tr></thead><tbody>
         ${c.gloss.map(g => `<tr><td>${esc(g[0])}</td><td class="en">${esc(g[1])} <button class="say-s" type="button" data-say="${esc(g[1])}" data-lang="en" aria-label="English শোনো">🔊</button></td><td class="ar" lang="ar"><button class="say-s" type="button" data-say="${esc(g[2])}" data-lang="ar" aria-label="আরবি শোনো">🔊</button> ${esc(g[2])}<span class="tr">${esc(g[3] || (window.pronAr ? window.pronAr(g[2]) : ''))}</span></td></tr>`).join('')}
       </tbody></table></div>
 
-      <h2 class="st"><span class="stn">৬</span> 🏁 ${X('কুইজ ও শিখন মূল্যায়ন', 'Quiz and learning check')}</h2>
+      <h2 class="st"><span class="stn">৫</span> 🏁 ${X('কুইজ ও শিখন মূল্যায়ন', 'Quiz and learning check')}</h2>
       <div class="assess3">
         <a class="card as" href="#${B}/${n}/practice"><span class="ic">🏆</span><b>${X('অনুশীলন', 'Practice')}</b><small>${X(`${bn(c.problems.length)}টি প্রশ্ন · ★ ${bn(st)}/${bn(sm)}`, `${c.problems.length} questions · ★ ${st}/${sm}`)}</small></a>
         <a class="card as" href="#${B}/${n}/bloom"><span class="ic">🪜</span><b>${X('ভাবো', 'Think')}</b><small>${X('চিন্তার ছয় ধাপের প্রশ্ন, নমুনা উত্তরসহ', 'Six levels of thinking, with model answers')}</small></a>
