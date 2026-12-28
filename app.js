@@ -230,11 +230,18 @@
     if (MEDIUM === 'en') { backLbl = EN[backLbl] || backLbl; if (NEXT && EN[NEXT.label]) NEXT = { ...NEXT, label: EN[NEXT.label] }; }
     back.innerHTML = `← <span class="lbl">${backLbl}</span>`;
     $('nav-page').textContent = pageNo;
-    $('nav-home').innerHTML = `🏠 <span class="lbl">${MEDIUM === 'en' ? 'Home' : 'হোম'}</span>`;
+    // bottom middle: "আমার পাতা" (your own page: carry on, homework, your books) when signed in; the main page otherwise.
+    // The top menu's "মূল পাতা" is always the platform's main page.
+    const en2 = MEDIUM === 'en', u = me();
+    $('nav-home').setAttribute('href', u ? '#/home' : '#/');
+    $('nav-home').innerHTML = u ? `👤 <span class="lbl">${en2 ? 'My page' : 'আমার পাতা'}</span>` : `🏠 <span class="lbl">${en2 ? 'Main page' : 'মূল পাতা'}</span>`;
+    $('nav-home').title = u ? (en2 ? 'Your page: carry on, homework and your books' : 'তোমার পাতা: যেখানে ছিলে, বাড়ির কাজ, তোমার বই') : (en2 ? 'Aalonova main page' : 'Aalonova-র মূল পাতা');
+    const TN = en2 ? { home: '🏠 Main page', shelf: 'Textbooks', languages: 'Languages', how: 'How to learn', teachers: 'Teachers & parents' } : { home: '🏠 মূল পাতা', shelf: 'পাঠ্যবই', languages: 'ভাষা শিখি', how: 'কীভাবে শিখবে', teachers: 'শিক্ষক-অভিভাবক' };
+    document.querySelectorAll('.topnav a').forEach(a => { if (TN[a.dataset.nav]) a.textContent = TN[a.dataset.nav]; });
     if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
-    const u = me();
+    // (u is set above)
     const top = path().split('/')[1] || 'home';
-    document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.dataset.nav === (top === '' ? 'home' : top)));
+    document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.dataset.nav === 'home' ? path() === '/' : a.dataset.nav === top));
     $('signin-btn').hidden = !!u || ['signin', 'signup'].includes(top);
     const chip = $('user-chip');
     if (u) { chip.hidden = false; chip.textContent = (u.role === 'teacher' ? '👩‍🏫 ' : '🧒 ') + u.name; } else chip.hidden = true;

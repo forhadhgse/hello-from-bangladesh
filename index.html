@@ -532,7 +532,9 @@
   body, body.gridbg { background: var(--paper); background-image: none; font-size: 1.1rem; line-height: 1.75; }
   header.top { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
   .bar { height: 66px; }
-  .brand-dot { background: var(--sun); box-shadow: 0 0 0 7px var(--navy), 0 0 18px 9px rgba(245,166,35,.35); }
+  .brand-dot { background: #F42A41; box-shadow: 0 0 0 7px #006A4E, 0 0 14px 8px rgba(0,106,78,.28); }   /* the flag of Bangladesh: red disc on green */
+  .brand { flex: none; margin-right: auto; }
+  @media (max-width: 1500px) { .brand-name small { display: none; } }
   .topnav { display: flex; gap: .15rem; margin-right: .4rem; }
   .topnav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1rem; padding: .35rem .75rem; border-radius: 999px; white-space: nowrap; }
   @media (max-width: 1240px) { .topnav a[data-nav="how"], .topnav a[data-nav="teachers"] { display: none; } }
@@ -763,7 +765,7 @@
       <span class="brand-name">Aalonova <small>জাতীয় পাঠ্যক্রম</small></span>
     </a>
     <nav class="topnav" aria-label="প্রধান মেনু">
-      <a href="#/" data-nav="home">হোম</a>
+      <a href="#/" data-nav="home" title="Aalonova-র মূল পাতা">🏠 মূল পাতা</a>
       <a href="#/shelf" data-nav="shelf">পাঠ্যবই</a>
       <a href="#/languages" data-nav="languages">ভাষা শিখি</a>
       <a href="#/how" data-nav="how">কীভাবে শিখবে</a>
@@ -795,7 +797,7 @@
 <script src="pron.js?v=14b50c5f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=3e1d23f5"></script>
+<script src="app.js?v=51a40177"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
