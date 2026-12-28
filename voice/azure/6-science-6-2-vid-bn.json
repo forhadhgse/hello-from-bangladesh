@@ -1,0 +1,59 @@
+{
+ "key": "6-science-6-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-6-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখ যেন একটা ক্যামেরা।",
+   "text": "চোখ যেন একটা ক্যামেরা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো কর্নিয়া পেরিয়ে তারারন্ধ্র দিয়ে ঢোকে। লেন্স ছবিটাকে পেছনের রেটিনায় ফেলে।",
+   "text": "আলো কর্নিয়া পেরিয়ে তারারন্ধ্র দিয়ে ঢোকে। লেন্স ছবিটাকে পেছনের রেটিনায় ফেলে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তারপর একটা স্নায়ু ছবির খবর মস্তিষ্কে পাঠায়।",
+   "text": "তারপর একটা স্নায়ু ছবির খবর মস্তিষ্কে পাঠায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর কান? ঢোল বাজালে বাতাস কাঁপে। সেই কম্পন কানের পর্দায় লাগে, পর্দাও কাঁপে।",
+   "text": "আর কান? ঢোল বাজালে বাতাস কাঁপে। সেই কম্পন কানের পর্দায় লাগে, পর্দাও কাঁপে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তারপর স্নায়ু সেই খবর মস্তিষ্কে পৌঁছে দেয়।",
+   "text": "তারপর স্নায়ু সেই খবর মস্তিষ্কে পৌঁছে দেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, চোখের অংশ কর্নিয়া, আইরিস, তারারন্ধ্র, লেন্স ও রেটিনা।",
+   "text": "মনে রাখো: চোখের অংশ কর্নিয়া, আইরিস, তারারন্ধ্র, লেন্স ও রেটিনা।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যত্ন নাও, ভালো আলোয় পড়ো, চোখ ঘষো না, আর জোরে শব্দ এড়িয়ে চলো।",
+   "text": "যত্ন নাও: ভালো আলোয় পড়ো, চোখ ঘষো না, আর জোরে শব্দ এড়িয়ে চলো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-ab5c3bbb"
+}

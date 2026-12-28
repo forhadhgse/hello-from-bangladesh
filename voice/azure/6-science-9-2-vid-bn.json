@@ -1,0 +1,59 @@
+{
+ "key": "6-science-9-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-9-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সকালে রাফি আয়নায় চুল আঁচড়াল। আলো মসৃণ আয়নায় লেগে ফিরে আসে, তাই সে নিজেকে দেখে। এটা প্রতিফলন।",
+   "text": "সকালে রাফি আয়নায় চুল আঁচড়াল। আলো মসৃণ আয়নায় লেগে ফিরে আসে, তাই সে নিজেকে দেখে। এটা প্রতিফলন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আয়নায় ডান-বাম উল্টে যায়।",
+   "text": "আয়নায় ডান-বাম উল্টে যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুপুরে পুকুরে মাছ ধরতে গিয়ে রাফি দেখলো, পানিতে ডোবানো বাঁশের কঞ্চি যেন পানির ওপরে ভেঙে গেছে!",
+   "text": "দুপুরে পুকুরে মাছ ধরতে গিয়ে রাফি দেখল, পানিতে ডোবানো বাঁশের কঞ্চি যেন পানির ওপরে ভেঙে গেছে!",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি থেকে বাতাসে যেতে আলো দিক বদলায়। এটা প্রতিসরণ।",
+   "text": "পানি থেকে বাতাসে যেতে আলো দিক বদলায়। এটা প্রতিসরণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বৃষ্টির ফোঁটায় আলোর প্রতিসরণে আকাশে রংধনু তৈরি হয়।",
+   "text": "বৃষ্টির ফোঁটায় আলোর প্রতিসরণে আকাশে রংধনু তৈরি হয়।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, প্রতিফলনে আলো কোনো তলে লেগে ফিরে আসে, যেমন আয়না বা স্থির পানি।",
+   "text": "মনে রাখো: প্রতিফলনে আলো কোনো তলে লেগে ফিরে আসে, যেমন আয়না বা স্থির পানি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতিসরণে আলো এক মাধ্যম থেকে আরেক মাধ্যমে যেতে দিক বদলায়, যেমন বাতাস আর পানি।",
+   "text": "প্রতিসরণে আলো এক মাধ্যম থেকে আরেক মাধ্যমে যেতে দিক বদলায়, যেমন বাতাস আর পানি।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-0cfc56ee"
+}

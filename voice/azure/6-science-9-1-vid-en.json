@@ -1,0 +1,59 @@
+{
+ "key": "6-science-9-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-9-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When the power went out, Mina lit a candle.",
+   "text": "When the power went out, Mina lit a candle.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A huge shadow of her hand fell on the wall. She made a rabbit!",
+   "text": "A huge shadow of her hand fell on the wall. She made a rabbit!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her brother asked, why do shadows form? Mina said, light always travels in straight lines.",
+   "text": "Her brother asked, why do shadows form? Mina said, light always travels in straight lines.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When a hand blocks the light, light cannot reach behind it. That dark area is the shadow.",
+   "text": "When a hand blocks the light, light cannot reach behind it. That dark area is the shadow.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Something that gives out its own light is a light source, the sun is natural; a torch and a candle are artificial.",
+   "text": "Something that gives out its own light is a light source: the sun is natural; a torch and a candle are artificial.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "All light passes through glass, transparent. Some passes through oiled paper, translucent. None passes through wood, opaque.",
+   "text": "All light passes through glass: transparent. Some passes through oiled paper: translucent. None passes through wood: opaque.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, light travels in straight lines; an opaque object in its path casts a shadow behind it.",
+   "text": "Remember: light travels in straight lines; an opaque object in its path casts a shadow behind it.",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-d15dd521"
+}

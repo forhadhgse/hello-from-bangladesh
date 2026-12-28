@@ -1,0 +1,59 @@
+{
+ "key": "6-science-9-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-9-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিদ্যুৎ চলে গেলে মিনা মোমবাতি জ্বালাল।",
+   "text": "বিদ্যুৎ চলে গেলে মিনা মোমবাতি জ্বালাল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দেয়ালে হাতের বিশাল ছায়া পড়লো। সে বানালো একটা খরগোশ!",
+   "text": "দেয়ালে হাতের বিশাল ছায়া পড়ল। সে বানাল একটা খরগোশ!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভাই জিজ্ঞেস করলো, ছায়া হয় কেন? মিনা বললো, আলো সবসময় সোজা পথে চলে।",
+   "text": "ভাই জিজ্ঞেস করল, ছায়া হয় কেন? মিনা বলল, আলো সবসময় সোজা পথে চলে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "হাত আলো আটকে দিলে পেছনে আলো পৌঁছাতে পারে না। সেই অন্ধকার জায়গাটাই ছায়া।",
+   "text": "হাত আলো আটকে দিলে পেছনে আলো পৌঁছাতে পারে না। সেই অন্ধকার জায়গাটাই ছায়া।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যা নিজে আলো দেয়, তা আলোর উৎস, সূর্য প্রাকৃতিক; টর্চ আর মোমবাতি কৃত্রিম।",
+   "text": "যা নিজে আলো দেয়, তা আলোর উৎস: সূর্য প্রাকৃতিক; টর্চ আর মোমবাতি কৃত্রিম।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কাচে সব আলো যায়, স্বচ্ছ। তেলমাখা কাগজে কিছু যায়, ঈষৎ স্বচ্ছ। কাঠে কিছুই যায় না, অস্বচ্ছ।",
+   "text": "কাচে সব আলো যায়: স্বচ্ছ। তেলমাখা কাগজে কিছু যায়: ঈষৎ স্বচ্ছ। কাঠে কিছুই যায় না: অস্বচ্ছ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, আলো সোজা পথে চলে; পথে অস্বচ্ছ বস্তু থাকলে তার পেছনে ছায়া পড়ে।",
+   "text": "মনে রাখো: আলো সোজা পথে চলে; পথে অস্বচ্ছ বস্তু থাকলে তার পেছনে ছায়া পড়ে।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-c7b2e278"
+}

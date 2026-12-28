@@ -1,0 +1,65 @@
+{
+ "key": "6-science-6-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-6-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina went to a pitha festival.",
+   "text": "Rina went to a pitha festival.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her eyes saw colourful cakes, her nose smelled jaggery, and her ears heard the sizzle of frying.",
+   "text": "Her eyes saw colourful cakes, her nose smelled jaggery, and her ears heard the sizzle of frying.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her hands held a warm puli pitha, and her tongue tasted sweetness.",
+   "text": "Her hands held a warm puli pitha, and her tongue tasted sweetness.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five sense organs sent messages to her brain, and the brain said, wonderful!",
+   "text": "Five sense organs sent messages to her brain, and the brain said: wonderful!",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When the hand touches something hot, the skin sends a message to the brain through nerves.",
+   "text": "When the hand touches something hot, the skin sends a message to the brain through nerves.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "At once the brain gives an order, pull your hand away!",
+   "text": "At once the brain gives an order: pull your hand away!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, eyes see, ears hear, the nose smells, the tongue tastes and the skin feels touch.",
+   "text": "Remember: eyes see, ears hear, the nose smells, the tongue tastes and the skin feels touch.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A sense organ receives the stimulus, nerves carry it, and the brain understands and responds.",
+   "text": "A sense organ receives the stimulus, nerves carry it, and the brain understands and responds.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-3cdedbf5"
+}

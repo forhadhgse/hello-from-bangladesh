@@ -1,0 +1,59 @@
+{
+ "key": "6-science-8-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-8-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mother mixed rice and lentils for khichuri.",
+   "text": "Mother mixed rice and lentils for khichuri.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The rice stayed rice and the lentils stayed lentils; they could be picked apart. This is a mixture.",
+   "text": "The rice stayed rice and the lentils stayed lentils; they could be picked apart. This is a mixture.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi stirred sugar and lemon into water to make a drink. The sugar cannot be seen, but the sweet taste shows it is there.",
+   "text": "Rafi stirred sugar and lemon into water to make a drink. The sugar cannot be seen, but the sweet taste shows it is there.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A mixture blended evenly like this is a solution. Sugar is the solute, water is the solvent.",
+   "text": "A mixture blended evenly like this is a solution. Sugar is the solute, water is the solvent.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "But sand does not dissolve in water; after a while it settles at the bottom.",
+   "text": "But sand does not dissolve in water; after a while it settles at the bottom.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, in a mixture each part keeps its own properties and can be separated by physical means.",
+   "text": "Remember: in a mixture each part keeps its own properties and can be separated by physical means.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A solution is an even mixture of solute and solvent. The most common solvent is water.",
+   "text": "A solution is an even mixture of solute and solvent. The most common solvent is water.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-db03271c"
+}

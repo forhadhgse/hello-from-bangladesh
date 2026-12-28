@@ -1,0 +1,65 @@
+{
+ "key": "6-science-7-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-7-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On a winter morning Mother was boiling date juice into jaggery. Rafi saw drops of water forming under the lid.",
+   "text": "On a winter morning Mother was boiling date juice into jaggery. Rafi saw drops of water forming under the lid.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Heat turns a solid into a liquid, melting.",
+   "text": "Heat turns a solid into a liquid: melting.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "More heat turns a liquid into vapour, boiling or evaporation.",
+   "text": "More heat turns a liquid into vapour: boiling or evaporation.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When it cools, vapour turns back into water, condensation. That is what the drops on the lid were.",
+   "text": "When it cools, vapour turns back into water: condensation. That is what the drops on the lid were.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Wax near the stove melted and set again when cool, still wax. This is a physical change.",
+   "text": "Wax near the stove melted and set again when cool: still wax. This is a physical change.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "But a matchstick burned to ash, and ash can never become a matchstick again. This is a chemical change.",
+   "text": "But a matchstick burned to ash, and ash can never become a matchstick again. This is a chemical change.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, a physical change makes no new substance and can usually be reversed.",
+   "text": "Remember: a physical change makes no new substance and can usually be reversed.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A chemical change makes a new substance and is not easily reversed, burning, rusting, cooking.",
+   "text": "A chemical change makes a new substance and is not easily reversed: burning, rusting, cooking.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-43a4da1d"
+}

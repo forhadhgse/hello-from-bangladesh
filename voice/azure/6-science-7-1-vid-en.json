@@ -1,0 +1,59 @@
+{
+ "key": "6-science-7-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-7-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We put ice in a glass of water.",
+   "text": "We put ice in a glass of water.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Ice has its own shape, it is a solid. Water takes the shape of its container, it is a liquid.",
+   "text": "Ice has its own shape: it is a solid. Water takes the shape of its container: it is a liquid.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Steam from boiling water spreads through the room, it is a gas. One substance, three forms!",
+   "text": "Steam from boiling water spreads through the room: it is a gas. One substance, three forms!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The difference is how close the particles are and how much they move.",
+   "text": "The difference is how close the particles are and how much they move.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In a solid they are packed tight; in a liquid a little apart and sliding; in a gas far apart and rushing about.",
+   "text": "In a solid they are packed tight; in a liquid a little apart and sliding; in a gas far apart and rushing about.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, a solid has a fixed shape and a fixed volume.",
+   "text": "Remember: a solid has a fixed shape and a fixed volume.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A liquid has a fixed volume but no fixed shape. A gas has neither.",
+   "text": "A liquid has a fixed volume but no fixed shape. A gas has neither.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-bf4d1f13"
+}

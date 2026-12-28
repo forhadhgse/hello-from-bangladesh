@@ -221,3 +221,108 @@ VIDEOS['6-science-5-2'] = { title: T('কেন সালোকসংশ্ল�
       T('সালোকসংশ্লেষণ বাতাসে অক্সিজেন আর কার্বন ডাই-অক্সাইডের ভারসাম্য রাখে। তাই গাছ লাগাও।', 'Photosynthesis keeps oxygen and carbon dioxide balanced in the air. So plant trees.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), VE('🌳', 220, 200, 1), VE('⚖️', 540, 200, 1, 1), VE('🌱', 860, 200, 1, 1, { t: T('গাছ লাগাও', 'Plant trees'), tfs: 24 })] },
 ] };
+
+// ===== Chapter 6: sense organs =====
+VIDEOS['6-science-6-1'] = { title: T('পাঁচ ইন্দ্রিয়, এক মস্তিষ্ক', 'Five senses, one brain'), scenes: [
+  { bg: 'market', lines: [T('রিনা গেল পিঠা উৎসবে।', 'Rina went to a pitha festival.'),
+      T('চোখে দেখল রঙিন পিঠা, নাকে পেল গুড়ের গন্ধ, কানে শুনল ভাজার ছ্যাঁৎ শব্দ।', 'Her eyes saw colourful cakes, her nose smelled jaggery, and her ears heard the sizzle of frying.'),
+      T('হাতে ধরল গরম পুলি পিঠা, আর জিভে পেল মিষ্টি স্বাদ।', 'Her hands held a warm puli pitha, and her tongue tasted sweetness.')],
+    items: [['girl', 540, 300, 1.5, 0, 'bob', { mood: 'wow' }], VE('👁️', 100, 120, .7, 1), VE('👃', 320, 80, .7, 1, { d: .6 }), VE('👂', 800, 80, .7, 1, { d: 1.2 }), VE('✋', 1000, 160, .7, 2), VE('👅', 200, 330, .7, 2, { d: .6 }), VE('🥟', 840, 340, .8, 1)] },
+  { bg: 'plain', lines: [T('পাঁচটি ইন্দ্রিয় বার্তা পাঠাল মস্তিষ্কে, আর মস্তিষ্ক বলল: দারুণ!', 'Five sense organs sent messages to her brain, and the brain said: wonderful!')],
+    items: [VE('🧠', 500, 200, 1.4), ...['👁️', '👂', '👃', '👅', '✋'].map((e, i) => VE(e, [120, 140, 900, 940, 520][i], [100, 360, 100, 360, 470][i], .55, 0, { d: i * .4 })), ['bubble', 800, 230, .9, 0, 'pop', { t: T('দারুণ!', 'Wonderful!'), fs: 36, d: 2.4 }]] },
+  { bg: 'room', lines: [T('গরম কিছুতে হাত লাগলে ত্বক স্নায়ুর মাধ্যমে মস্তিষ্কে বার্তা পাঠায়।', 'When the hand touches something hot, the skin sends a message to the brain through nerves.'),
+      T('মস্তিষ্ক সঙ্গে সঙ্গে আদেশ দেয়: হাত সরাও!', 'At once the brain gives an order: pull your hand away!')],
+    items: [VE('🔥', 260, 300, .9), ['hand', 420, 260, .8, 0, 'pop'], ['dash', 560, 300, 1, 0, 'slide', { len: 220, dy: -120, c: '#F5A623' }], VE('🧠', 820, 100, 1), ['bubble', 840, 360, .9, 1, 'pop', { t: T('হাত সরাও!', 'Pull away!'), fs: 34 }]] },
+  { bg: 'board', lines: [T('মনে রাখো: চোখে দেখি, কানে শুনি, নাকে গন্ধ পাই, জিভে স্বাদ নিই, আর ত্বকে স্পর্শ বুঝি।', 'Remember: eyes see, ears hear, the nose smells, the tongue tastes and the skin feels touch.'),
+      T('ইন্দ্রিয় উদ্দীপনা গ্রহণ করে, স্নায়ু তা বহন করে, আর মস্তিষ্ক বুঝে সাড়া দেয়।', 'A sense organ receives the stimulus, nerves carry it, and the brain understands and responds.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['👁️', T('দেখা', 'Sight')], ['👂', T('শোনা', 'Hearing')], ['👃', T('গন্ধ', 'Smell')], ['👅', T('স্বাদ', 'Taste')], ['✋', T('স্পর্শ', 'Touch')]].map(([e, t], i) => VE(e, 110 + i * 200, 190, .7, 0, { t, tfs: 26, d: i * .4 })), VL(T('ইন্দ্রিয় → স্নায়ু → মস্তিষ্ক', 'Sense organ → nerve → brain'), 540, 380, 1, { w: 560, bg: '#FFFFFF', fg: '#13254F' })] },
+] };
+VIDEOS['6-science-6-2'] = { title: T('আমরা কীভাবে দেখি ও শুনি', 'How we see and hear'), scenes: [
+  { bg: 'plain', lines: [T('চোখ যেন একটা ক্যামেরা।', 'The eye is like a camera.'), T('আলো কর্নিয়া পেরিয়ে তারারন্ধ্র দিয়ে ঢোকে। লেন্স ছবিটাকে পেছনের রেটিনায় ফেলে।', 'Light passes the cornea and enters through the pupil. The lens focuses the picture onto the retina at the back.'),
+      T('তারপর একটা স্নায়ু ছবির খবর মস্তিষ্কে পাঠায়।', 'Then a nerve sends the picture to the brain.')],
+    items: [VE('📷', 120, 220, .9), ['eyed', 470, 180, 1.6, 1, 'pop'], VL(T('লেন্স', 'Lens'), 470, 70, 1, { bg: '#C99A1E', s: .8 }), VL(T('রেটিনা', 'Retina'), 820, 70, 1, { bg: '#EF5B4B', s: .8 }), VE('🧠', 1060, 230, .7, 2)] },
+  { bg: 'room', lines: [T('আর কান? ঢোল বাজালে বাতাস কাঁপে। সেই কম্পন কানের পর্দায় লাগে, পর্দাও কাঁপে।', 'And the ear? Beating a drum makes the air vibrate. The vibration hits the eardrum, and the eardrum vibrates too.'),
+      T('তারপর স্নায়ু সেই খবর মস্তিষ্কে পৌঁছে দেয়।', 'Then a nerve carries the message to the brain.')],
+    items: [VE('🪘', 120, 280, 1), ['wave', 360, 280, 1.4, 0, 'shine', { c: '#3B82F6' }], VE('👂', 700, 270, 1), ['dash', 880, 300, .8, 1, 'slide', { len: 160, dy: -100, c: '#F5A623' }], VE('🧠', 1040, 130, .8, 1)] },
+  { bg: 'board', lines: [T('মনে রাখো: চোখের অংশ কর্নিয়া, আইরিস, তারারন্ধ্র, লেন্স ও রেটিনা।', 'Remember: the parts of the eye are the cornea, iris, pupil, lens and retina.'),
+      T('যত্ন নাও: ভালো আলোয় পড়ো, চোখ ঘষো না, আর জোরে শব্দ এড়িয়ে চলো।', 'Take care: read in good light, do not rub your eyes, and avoid loud noise.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ['eyed', 330, 140, 1, 0, 'pop'], VE('💡', 160, 360, .6, 1, { t: T('ভালো আলো', 'Good light'), tfs: 22 }), VE('🙅', 540, 360, .6, 1, { t: T('চোখ ঘষো না', 'No rubbing'), tfs: 22, d: .6 }), VE('🔇', 920, 360, .6, 1, { t: T('কম শব্দ', 'Less noise'), tfs: 22, d: 1.2 })] },
+] };
+
+// ===== Chapter 7: matter =====
+VIDEOS['6-science-7-1'] = { title: T('পদার্থের তিন অবস্থা', 'Three states of matter'), scenes: [
+  { bg: 'room', lines: [T('এক গ্লাস পানিতে বরফ দিলাম।', 'We put ice in a glass of water.'), T('বরফের নিজের আকার আছে: কঠিন। পানি পাত্রের আকার নেয়: তরল।', 'Ice has its own shape: it is a solid. Water takes the shape of its container: it is a liquid.'),
+      T('ফুটন্ত পানির বাষ্প সারা ঘরে ছড়িয়ে পড়ে: বায়বীয়। একই পদার্থ, তিন রূপ!', 'Steam from boiling water spreads through the room: it is a gas. One substance, three forms!')],
+    items: [VE('🧊', 140, 260, 1, 1, { t: T('কঠিন', 'Solid'), tfs: 26 }), VE('🥛', 520, 260, 1, 1, { t: T('তরল', 'Liquid'), tfs: 26, d: .8 }), VE('♨️', 900, 260, 1, 2, { t: T('বায়বীয়', 'Gas'), tfs: 26 })] },
+  { bg: 'plain', lines: [T('পার্থক্য হলো কণাগুলো কত কাছাকাছি আর কতটা নড়ে।', 'The difference is how close the particles are and how much they move.'),
+      T('কঠিনে কণা ঠাসাঠাসি; তরলে একটু দূরে, গড়িয়ে চলে; গ্যাসে অনেক দূরে, ছুটে বেড়ায়।', 'In a solid they are packed tight; in a liquid a little apart and sliding; in a gas far apart and rushing about.')],
+    items: [VH(T('কণার সাজ', 'How particles sit')), ['particles', 120, 160, 1.3, 1, 'pop', { st: 'solid' }], ['particles', 500, 160, 1.3, 1, 'pop', { st: 'liquid', d: .8 }], ['particles', 880, 160, 1.3, 1, 'pop', { st: 'gas', d: 1.6 }],
+      VL(T('কঠিন', 'Solid'), 250, 430, 1, { bg: '#1F3C88', s: .9 }), VL(T('তরল', 'Liquid'), 630, 430, 1, { bg: '#3B82F6', s: .9, d: .8 }), VL(T('বায়বীয়', 'Gas'), 1010, 430, 1, { bg: '#5B6478', s: .9, d: 1.6 })] },
+  { bg: 'board', lines: [T('মনে রাখো: কঠিনের আকার ও আয়তন দুটোই নির্দিষ্ট।', 'Remember: a solid has a fixed shape and a fixed volume.'), T('তরলের আয়তন নির্দিষ্ট, আকার নয়। আর গ্যাসের কোনোটাই নির্দিষ্ট নয়।', 'A liquid has a fixed volume but no fixed shape. A gas has neither.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), VL(T('কঠিন: আকার ✓ আয়তন ✓', 'Solid: shape ✓ volume ✓'), 540, 150, 0, { w: 560, bg: '#FFFFFF', fg: '#13254F' }), VL(T('তরল: আকার ✗ আয়তন ✓', 'Liquid: shape ✗ volume ✓'), 540, 270, 1, { w: 560, bg: '#FFFFFF', fg: '#13254F' }), VL(T('গ্যাস: আকার ✗ আয়তন ✗', 'Gas: shape ✗ volume ✗'), 540, 390, 1, { w: 560, bg: '#FFFFFF', fg: '#13254F', d: 1.6 })] },
+] };
+VIDEOS['6-science-7-2'] = { title: T('তাপের প্রভাব ও পরিবর্তন', 'Effects of heat and kinds of change'), scenes: [
+  { bg: 'room', lines: [T('শীতের সকালে মা খেজুরের রস জ্বাল দিয়ে গুড় বানাচ্ছিলেন। রাফি দেখল, ঢাকনার নিচে পানির ফোঁটা জমছে।', 'On a winter morning Mother was boiling date juice into jaggery. Rafi saw drops of water forming under the lid.')],
+    items: [VE('🍯', 400, 280, 1), VE('♨️', 420, 80, .7), ['boy', 800, 300, 1.5, 0, 'bob', { mood: 'wow' }]] },
+  { bg: 'plain', lines: [T('তাপ দিলে কঠিন গলে তরল হয়: গলন।', 'Heat turns a solid into a liquid: melting.'), T('আরও তাপে তরল বাষ্প হয়: স্ফুটন বা বাষ্পীভবন।', 'More heat turns a liquid into vapour: boiling or evaporation.'),
+      T('ঠান্ডা হলে বাষ্প আবার পানি হয়: ঘনীভবন। ঢাকনার ফোঁটাগুলো তাই।', 'When it cools, vapour turns back into water: condensation. That is what the drops on the lid were.')],
+    items: [VE('🧊', 90, 220, .8), VA(260, 270, 0), VE('💧', 380, 220, .8, 0, { t: T('গলন', 'Melting'), tfs: 22 }), VA(560, 270, 1), VE('♨️', 680, 220, .8, 1, { t: T('বাষ্প', 'Vapour'), tfs: 22 }), VA(860, 270, 2), VE('💧', 980, 220, .8, 2, { t: T('ঘনীভবন', 'Condensation'), tfs: 22 })] },
+  { bg: 'room', lines: [T('চুলার পাশে মোম গলে গেল, ঠান্ডা হলে আবার জমল: তখনও মোমই। এটা ভৌত পরিবর্তন।', 'Wax near the stove melted and set again when cool: still wax. This is a physical change.'),
+      T('কিন্তু দেশলাইয়ের কাঠি পুড়ে ছাই হলো, আর ছাই কখনো কাঠি হয় না। এটা রাসায়নিক পরিবর্তন।', 'But a matchstick burned to ash, and ash can never become a matchstick again. This is a chemical change.')],
+    items: [VE('🕯️', 140, 230, .9), VL(T('ভৌত', 'Physical'), 180, 400, 0, { bg: '#3B82F6' }), VE('🔥', 700, 230, .9, 1), VA(880, 280, 1), VE('⚫', 1000, 230, .7, 1, { t: T('ছাই', 'Ash'), tfs: 22 }), VL(T('রাসায়নিক', 'Chemical'), 860, 400, 1, { bg: '#EF5B4B' })] },
+  { bg: 'board', lines: [T('মনে রাখো: ভৌত পরিবর্তনে নতুন পদার্থ হয় না, সাধারণত আগের অবস্থায় ফেরানো যায়।', 'Remember: a physical change makes no new substance and can usually be reversed.'),
+      T('রাসায়নিক পরিবর্তনে নতুন পদার্থ তৈরি হয়, সহজে ফেরানো যায় না: যেমন পোড়া, মরিচা ধরা, রান্না।', 'A chemical change makes a new substance and is not easily reversed: burning, rusting, cooking.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), VE('🧊', 180, 170, .7, 0, { t: T('ফেরানো যায়', 'Reversible'), tfs: 22 }), VE('🕯️', 380, 170, .7), VE('🔥', 640, 330, .7, 1, { t: T('নতুন পদার্থ', 'New substance'), tfs: 22 }), VE('🍳', 860, 330, .7, 1)] },
+] };
+
+// ===== Chapter 8: mixtures =====
+VIDEOS['6-science-8-1'] = { title: T('মিশ্রণ ও দ্রবণ', 'Mixtures and solutions'), scenes: [
+  { bg: 'room', lines: [T('মা খিচুড়ির জন্য চাল আর ডাল মেশালেন।', 'Mother mixed rice and lentils for khichuri.'), T('চাল চালই থাকল, ডাল ডালই থাকল। চাইলে বেছে আলাদা করা যায়। একে বলে মিশ্রণ।', 'The rice stayed rice and the lentils stayed lentils; they could be picked apart. This is a mixture.')],
+    items: [VE('🍚', 160, 260, .9), ['label', 360, 280, .8, 0, 'pop', { t: '+', w: 100, bg: '#13254F' }], VE('🫘', 540, 260, .9), VA(740, 310, 1), VE('🥘', 900, 250, 1, 1, { t: T('মিশ্রণ', 'Mixture'), tfs: 26 })] },
+  { bg: 'plain', lines: [T('রাফি পানিতে চিনি আর লেবু গুলে শরবত বানাল। চিনি আর দেখা যায় না, কিন্তু মিষ্টি স্বাদে বোঝা যায়, সে আছে।', 'Rafi stirred sugar and lemon into water to make a drink. The sugar cannot be seen, but the sweet taste shows it is there.'),
+      T('এমন সমানভাবে মেশা মিশ্রণকে বলে দ্রবণ। চিনি দ্রব, পানি দ্রাবক।', 'A mixture blended evenly like this is a solution. Sugar is the solute, water is the solvent.')],
+    items: [['boy', 120, 300, 1.4, 0, 'bob'], VE('🥄', 460, 200, .7), VE('🍋', 460, 380, .6), VE('🧃', 760, 250, 1, 1, { t: T('দ্রবণ', 'Solution'), tfs: 26 }), VL(T('দ্রব + দ্রাবক', 'Solute + solvent'), 1000, 100, 1, { w: 340, bg: '#0E9F87', s: .85 })] },
+  { bg: 'plain', lines: [T('কিন্তু বালি পানিতে গোলে না; কিছুক্ষণ পর নিচে জমা হয়।', 'But sand does not dissolve in water; after a while it settles at the bottom.')],
+    items: [VE('🏖️', 260, 250, .9), VA(470, 300, 0), VE('🫙', 640, 250, 1, 0, { t: T('তলানি', 'Settles'), tfs: 26, d: 1 })] },
+  { bg: 'board', lines: [T('মনে রাখো: মিশ্রণে প্রতিটি উপাদান নিজের ধর্ম ধরে রাখে, আর ভৌত উপায়ে আলাদা করা যায়।', 'Remember: in a mixture each part keeps its own properties and can be separated by physical means.'),
+      T('দ্রবণ হলো দ্রব আর দ্রাবকের সমসত্ত্ব মিশ্রণ। সবচেয়ে বেশি ব্যবহৃত দ্রাবক পানি।', 'A solution is an even mixture of solute and solvent. The most common solvent is water.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), VE('🥘', 300, 180, .9, 0, { t: T('মিশ্রণ', 'Mixture'), tfs: 24 }), VE('🧃', 720, 180, .9, 1, { t: T('দ্রবণ', 'Solution'), tfs: 24 }), VE('💧', 960, 360, .6, 1, { t: T('দ্রাবক', 'Solvent'), tfs: 22 })] },
+] };
+VIDEOS['6-science-8-2'] = { title: T('মিশ্রণ আলাদা করার কৌশল', 'Ways to separate mixtures'), scenes: [
+  { bg: 'garden', lines: [T('বন্যার পর গ্রামের নলকূপ ভেঙে গেল, পুকুরের পানি ঘোলা। নানি কলসিতে পানি রেখে দিলেন, ময়লা নিচে জমল।', 'After the flood the village tube-well broke and the pond water was muddy. Grandma let the water stand in a pitcher, and the dirt settled.'),
+      T('তারপর পরিষ্কার কাপড়ে ছাঁকলেন, শেষে ফুটিয়ে জীবাণু মারলেন।', 'Then she filtered it through clean cloth, and finally boiled it to kill germs.')],
+    items: [VE('🫙', 140, 260, 1, 0, { t: T('থিতানো', 'Settling'), tfs: 24 }), VA(360, 310, 1), VE('🧻', 500, 260, .9, 1, { t: T('ছাঁকা', 'Filtering'), tfs: 24 }), VA(700, 310, 1), VE('♨️', 840, 260, .9, 1, { t: T('ফোটানো', 'Boiling'), tfs: 24, d: 1.4 })] },
+  { bg: 'garden', lines: [T('লবণচাষিরা সমুদ্রের পানি রোদে শুকিয়ে লবণ পান। পানি উড়ে যায়, লবণ থেকে যায়। এটা বাষ্পীভবন।', 'Salt farmers dry seawater in the sun to get salt. The water goes off and the salt stays. This is evaporation.'),
+      T('আর লোহার গুঁড়া আলাদা করতে চুম্বক ব্যবহার করি।', 'And we use a magnet to pull out iron filings.')],
+    items: [['sun', 980, 30, .8, 0, 'pulse'], VE('🌊', 160, 260, .9), VA(380, 310, 0), VE('🧂', 520, 260, .8, 0, { t: T('লবণ', 'Salt'), tfs: 24, d: 1.2 }), VE('🧲', 860, 300, .9, 1)] },
+  { bg: 'board', lines: [T('মনে রাখো: কোন কৌশল বাছবে, তা নির্ভর করে উপাদানগুলোর কোন ধর্মে পার্থক্য আছে তার ওপর।', 'Remember: choose the method by looking at which property of the parts is different.'),
+      T('আকারে পার্থক্যে ছাঁকনি, ভারী-হালকায় থিতানো, দ্রবীভূত হলে বাষ্পীভবন, আর লোহা হলে চুম্বক।', 'Different sizes: sieve or filter. Heavy and light: settling. Dissolved: evaporation. Iron: a magnet.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['🧻', T('ছাঁকা', 'Filter')], ['🫙', T('থিতানো', 'Settle')], ['☀️', T('বাষ্পীভবন', 'Evaporate')], ['🧲', T('চুম্বক', 'Magnet')]].map(([e, t], i) => VE(e, 140 + i * 250, 230, .75, 1, { t, tfs: 24, d: i * .5 }))] },
+] };
+
+// ===== Chapter 9: light =====
+VIDEOS['6-science-9-1'] = { title: T('আলো সোজা পথে চলে, তাই ছায়া হয়', 'Light travels straight, so shadows form'), scenes: [
+  { bg: 'dark', lines: [T('বিদ্যুৎ চলে গেলে মিনা মোমবাতি জ্বালাল।', 'When the power went out, Mina lit a candle.'), T('দেয়ালে হাতের বিশাল ছায়া পড়ল। সে বানাল একটা খরগোশ!', 'A huge shadow of her hand fell on the wall. She made a rabbit!')],
+    items: [VE('🕯️', 160, 300, .9, 0, { bg: '#4B4F6E' }), ['hand', 480, 250, .8, 1, 'pop'], ['wall', 900, 120, 2, 1, 'pop', { shadow: '🐰' }]] },
+  { bg: 'plain', lines: [T('ভাই জিজ্ঞেস করল, ছায়া হয় কেন? মিনা বলল, আলো সবসময় সোজা পথে চলে।', 'Her brother asked, why do shadows form? Mina said, light always travels in straight lines.'),
+      T('হাত আলো আটকে দিলে পেছনে আলো পৌঁছাতে পারে না। সেই অন্ধকার জায়গাটাই ছায়া।', 'When a hand blocks the light, light cannot reach behind it. That dark area is the shadow.')],
+    items: [['torch', 120, 260, 1.3, 0, 'pop'], ['dash', 380, 230, 1, 0, 'slide', { len: 280, c: '#F5A623' }], ['hand', 640, 240, .7, 1, 'pop'], ['wall', 920, 180, 1.6, 1, 'pop', { shadow: '✋' }]] },
+  { bg: 'plain', lines: [T('যা নিজে আলো দেয়, তা আলোর উৎস: সূর্য প্রাকৃতিক; টর্চ আর মোমবাতি কৃত্রিম।', 'Something that gives out its own light is a light source: the sun is natural; a torch and a candle are artificial.'),
+      T('কাচে সব আলো যায়: স্বচ্ছ। তেলমাখা কাগজে কিছু যায়: ঈষৎ স্বচ্ছ। কাঠে কিছুই যায় না: অস্বচ্ছ।', 'All light passes through glass: transparent. Some passes through oiled paper: translucent. None passes through wood: opaque.')],
+    items: [VE('☀️', 120, 120, .7), VE('🔦', 340, 120, .7), VE('🕯️', 560, 120, .7), VE('🪟', 160, 360, .7, 1, { t: T('স্বচ্ছ', 'Transparent'), tfs: 22 }), VE('📄', 520, 360, .7, 1, { t: T('ঈষৎ স্বচ্ছ', 'Translucent'), tfs: 22, d: .8 }), VE('🪵', 880, 360, .7, 1, { t: T('অস্বচ্ছ', 'Opaque'), tfs: 22, d: 1.6 })] },
+  { bg: 'board', lines: [T('মনে রাখো: আলো সোজা পথে চলে; পথে অস্বচ্ছ বস্তু থাকলে তার পেছনে ছায়া পড়ে।', 'Remember: light travels in straight lines; an opaque object in its path casts a shadow behind it.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ['torch', 180, 220, 1, 0, 'pop'], ['dash', 380, 200, .8, 0, 'slide', { len: 220, c: '#F5A623' }], VE('🧱', 580, 220, .7), ['wall', 820, 170, 1.2, 0, 'pop', { shadow: '⬛' }]] },
+] };
+VIDEOS['6-science-9-2'] = { title: T('প্রতিফলন ও প্রতিসরণ', 'Reflection and refraction'), scenes: [
+  { bg: 'room', lines: [T('সকালে রাফি আয়নায় চুল আঁচড়াল। আলো মসৃণ আয়নায় লেগে ফিরে আসে, তাই সে নিজেকে দেখে। এটা প্রতিফলন।', 'In the morning Rafi combed his hair in a mirror. Light hits the smooth mirror and bounces back, so he sees himself. This is reflection.'),
+      T('আয়নায় ডান-বাম উল্টে যায়।', 'In a mirror, left and right are swapped.')],
+    items: [['boy', 200, 300, 1.5, 0, 'bob'], ['mirror', 560, 180, 1.6, 0, 'pop'], ['boy', 840, 300, 1.5, 1, 'bob', { shirt: '#93B8F5' }], VL(T('প্রতিফলন', 'Reflection'), 640, 60, 0, { bg: '#F5A623', fg: '#13254F' })] },
+  { bg: 'garden', lines: [T('দুপুরে পুকুরে মাছ ধরতে গিয়ে রাফি দেখল, পানিতে ডোবানো বাঁশের কঞ্চি যেন পানির ওপরে ভেঙে গেছে!', 'At noon, fishing in the pond, Rafi saw that a bamboo stick dipped in the water looked broken at the surface!'),
+      T('পানি থেকে বাতাসে যেতে আলো দিক বদলায়। এটা প্রতিসরণ।', 'Light changes direction when it goes from water into air. This is refraction.')],
+    items: [['glasspencil', 380, 160, 1.7, 0, 'pop'], ['boy', 860, 310, 1.4, 0, 'bob', { mood: 'wow' }], VL(T('প্রতিসরণ', 'Refraction'), 490, 40, 1, { bg: '#3B82F6' })] },
+  { bg: 'garden', lines: [T('বৃষ্টির ফোঁটায় আলোর প্রতিসরণে আকাশে রংধনু তৈরি হয়।', 'Refraction of light in raindrops makes a rainbow in the sky.')],
+    items: [['rainbow', 380, 60, 2.6, 0, 'pop'], VE('🌦️', 100, 120, .8)] },
+  { bg: 'board', lines: [T('মনে রাখো: প্রতিফলনে আলো কোনো তলে লেগে ফিরে আসে, যেমন আয়না বা স্থির পানি।', 'Remember: in reflection, light bounces back off a surface, like a mirror or still water.'),
+      T('প্রতিসরণে আলো এক মাধ্যম থেকে আরেক মাধ্যমে যেতে দিক বদলায়, যেমন বাতাস আর পানি।', 'In refraction, light changes direction passing from one medium to another, like air and water.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ['mirror', 230, 160, 1.2, 0, 'pop'], VL(T('প্রতিফলন', 'Reflection'), 290, 420, 0, { s: .85 }), ['glasspencil', 700, 160, 1.2, 1, 'pop'], VL(T('প্রতিসরণ', 'Refraction'), 760, 420, 1, { s: .85 })] },
+] };

@@ -1,0 +1,65 @@
+{
+ "key": "6-science-6-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-6-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনা গেলো পিঠা উৎসবে।",
+   "text": "রিনা গেল পিঠা উৎসবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখে দেখলো রঙিন পিঠা, নাকে পেলো গুড়ের গন্ধ, কানে শুনলো ভাজার ছ্যাঁৎ শব্দ।",
+   "text": "চোখে দেখল রঙিন পিঠা, নাকে পেল গুড়ের গন্ধ, কানে শুনল ভাজার ছ্যাঁৎ শব্দ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "হাতে ধরলো গরম পুলি পিঠা, আর জিভে পেলো মিষ্টি স্বাদ।",
+   "text": "হাতে ধরল গরম পুলি পিঠা, আর জিভে পেল মিষ্টি স্বাদ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাঁচটি ইন্দ্রিয় বার্তা পাঠাল মস্তিষ্কে, আর মস্তিষ্ক বললো, দারুণ!",
+   "text": "পাঁচটি ইন্দ্রিয় বার্তা পাঠাল মস্তিষ্কে, আর মস্তিষ্ক বলল: দারুণ!",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গরম কিছুতে হাত লাগলে ত্বক স্নায়ুর মাধ্যমে মস্তিষ্কে বার্তা পাঠায়।",
+   "text": "গরম কিছুতে হাত লাগলে ত্বক স্নায়ুর মাধ্যমে মস্তিষ্কে বার্তা পাঠায়।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মস্তিষ্ক সঙ্গে সঙ্গে আদেশ দেয়, হাত সরাও!",
+   "text": "মস্তিষ্ক সঙ্গে সঙ্গে আদেশ দেয়: হাত সরাও!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, চোখে দেখি, কানে শুনি, নাকে গন্ধ পাই, জিভে স্বাদ নিই, আর ত্বকে স্পর্শ বুঝি।",
+   "text": "মনে রাখো: চোখে দেখি, কানে শুনি, নাকে গন্ধ পাই, জিভে স্বাদ নিই, আর ত্বকে স্পর্শ বুঝি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ইন্দ্রিয় উদ্দীপনা গ্রহণ করে, স্নায়ু তা বহন করে, আর মস্তিষ্ক বুঝে সাড়া দেয়।",
+   "text": "ইন্দ্রিয় উদ্দীপনা গ্রহণ করে, স্নায়ু তা বহন করে, আর মস্তিষ্ক বুঝে সাড়া দেয়।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-588ba3da"
+}

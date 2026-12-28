@@ -1,0 +1,53 @@
+{
+ "key": "6-science-8-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-8-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After the flood the village tube-well broke and the pond water was muddy. Grandma let the water stand in a pitcher, and the dirt settled.",
+   "text": "After the flood the village tube-well broke and the pond water was muddy. Grandma let the water stand in a pitcher, and the dirt settled.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Then she filtered it through clean cloth, and finally boiled it to kill germs.",
+   "text": "Then she filtered it through clean cloth, and finally boiled it to kill germs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Salt farmers dry seawater in the sun to get salt. The water goes off and the salt stays. This is evaporation.",
+   "text": "Salt farmers dry seawater in the sun to get salt. The water goes off and the salt stays. This is evaporation.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And we use a magnet to pull out iron filings.",
+   "text": "And we use a magnet to pull out iron filings.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, choose the method by looking at which property of the parts is different.",
+   "text": "Remember: choose the method by looking at which property of the parts is different.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Different sizes, sieve or filter. Heavy and light, settling. Dissolved, evaporation. Iron, a magnet.",
+   "text": "Different sizes: sieve or filter. Heavy and light: settling. Dissolved: evaporation. Iron: a magnet.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-f858f1af"
+}

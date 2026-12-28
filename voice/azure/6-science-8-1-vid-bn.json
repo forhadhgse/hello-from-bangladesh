@@ -1,0 +1,59 @@
+{
+ "key": "6-science-8-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-8-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মা খিচুড়ির জন্য চাল আর ডাল মেশালেন।",
+   "text": "মা খিচুড়ির জন্য চাল আর ডাল মেশালেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চাল চালই থাকলো, ডাল ডালই থাকলো। চাইলে বেছে আলাদা করা যায়। একে বলে মিশ্রণ।",
+   "text": "চাল চালই থাকল, ডাল ডালই থাকল। চাইলে বেছে আলাদা করা যায়। একে বলে মিশ্রণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফি পানিতে চিনি আর লেবু গুলে শরবত বানালো। চিনি আর দেখা যায় না, কিন্তু মিষ্টি স্বাদে বোঝা যায়, সে আছে।",
+   "text": "রাফি পানিতে চিনি আর লেবু গুলে শরবত বানাল। চিনি আর দেখা যায় না, কিন্তু মিষ্টি স্বাদে বোঝা যায়, সে আছে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এমন সমানভাবে মেশা মিশ্রণকে বলে দ্রবণ। চিনি দ্রব, পানি দ্রাবক।",
+   "text": "এমন সমানভাবে মেশা মিশ্রণকে বলে দ্রবণ। চিনি দ্রব, পানি দ্রাবক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কিন্তু বালি পানিতে গোলে না; কিছুক্ষণ পর নিচে জমা হয়।",
+   "text": "কিন্তু বালি পানিতে গোলে না; কিছুক্ষণ পর নিচে জমা হয়।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, মিশ্রণে প্রতিটি উপাদান নিজের ধর্ম ধরে রাখে, আর ভৌত উপায়ে আলাদা করা যায়।",
+   "text": "মনে রাখো: মিশ্রণে প্রতিটি উপাদান নিজের ধর্ম ধরে রাখে, আর ভৌত উপায়ে আলাদা করা যায়।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দ্রবণ হলো দ্রব আর দ্রাবকের সমসত্ত্ব মিশ্রণ। সবচেয়ে বেশি ব্যবহৃত দ্রাবক পানি।",
+   "text": "দ্রবণ হলো দ্রব আর দ্রাবকের সমসত্ত্ব মিশ্রণ। সবচেয়ে বেশি ব্যবহৃত দ্রাবক পানি।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-c84792d9"
+}
