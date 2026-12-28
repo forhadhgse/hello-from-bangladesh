@@ -1,0 +1,59 @@
+{
+ "key": "6-science-12-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-12-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মা সেদ্ধ ডিম দুই ভাগ করলেন। রিনা দেখলো, পাতলা খোসা, তারপর মোটা সাদা অংশ, মাঝে হলুদ কুসুম।",
+   "text": "মা সেদ্ধ ডিম দুই ভাগ করলেন। রিনা দেখল: পাতলা খোসা, তারপর মোটা সাদা অংশ, মাঝে হলুদ কুসুম।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শিক্ষক বললেন, পৃথিবীও এমন স্তরে স্তরে সাজানো।",
+   "text": "শিক্ষক বললেন, পৃথিবীও এমন স্তরে স্তরে সাজানো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ওপরে পাতলা কঠিন স্তর ভূত্বক, মাটি, পাথর, সাগরতল। আমরা এর ওপরেই থাকি।",
+   "text": "ওপরে পাতলা কঠিন স্তর ভূত্বক: মাটি, পাথর, সাগরতল। আমরা এর ওপরেই থাকি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তার নিচে পুরু গরম স্তর গুরুমণ্ডল, আংশিক গলিত পাথর।",
+   "text": "তার নিচে পুরু গরম স্তর গুরুমণ্ডল, আংশিক গলিত পাথর।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর মাঝখানে কেন্দ্রমণ্ডল, প্রধানত লোহা আর নিকেল, সবচেয়ে গরম।",
+   "text": "আর মাঝখানে কেন্দ্রমণ্ডল, প্রধানত লোহা আর নিকেল, সবচেয়ে গরম।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, পৃথিবীর তিন প্রধান স্তর ভূত্বক, গুরুমণ্ডল আর কেন্দ্রমণ্ডল।",
+   "text": "মনে রাখো: পৃথিবীর তিন প্রধান স্তর ভূত্বক, গুরুমণ্ডল আর কেন্দ্রমণ্ডল।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যত গভীরে যাবে, তাপ আর চাপ তত বাড়বে।",
+   "text": "যত গভীরে যাবে, তাপ আর চাপ তত বাড়বে।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-e895c947"
+}

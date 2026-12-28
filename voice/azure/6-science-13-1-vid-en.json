@@ -1,0 +1,59 @@
+{
+ "key": "6-science-13-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-13-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi's lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water.",
+   "text": "Rafi's lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The teacher said, your plate is a team!",
+   "text": "The teacher said, your plate is a team!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rice, bread and potatoes have carbohydrates, they give energy.",
+   "text": "Rice, bread and potatoes have carbohydrates: they give energy.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Fish, eggs and lentils have proteins, they build and repair the body.",
+   "text": "Fish, eggs and lentils have proteins: they build and repair the body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Oil, ghee and nuts have fats, they give energy and warmth.",
+   "text": "Oil, ghee and nuts have fats: they give energy and warmth.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Greens and fruit give vitamins and minerals, which fight illness. And water is needed for every process in the body.",
+   "text": "Greens and fruit give vitamins and minerals, which fight illness. And water is needed for every process in the body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, the six nutrients are carbohydrates, proteins, fats, vitamins, minerals and water.",
+   "text": "Remember: the six nutrients are carbohydrates, proteins, fats, vitamins, minerals and water.",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-dfaf17e1"
+}

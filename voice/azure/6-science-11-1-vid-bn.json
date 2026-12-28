@@ -1,0 +1,59 @@
+{
+ "key": "6-science-11-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-11-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মাঠে রাফি থেমে থাকা বলে লাথি দিলো, বল ছুটে গেলো।",
+   "text": "মাঠে রাফি থেমে থাকা বলে লাথি দিল, বল ছুটে গেল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গোলকিপার হাত দিয়ে থামাল, আর মিনা মাথা দিয়ে বলের দিক বদলে দিলো।",
+   "text": "গোলকিপার হাত দিয়ে থামাল, আর মিনা মাথা দিয়ে বলের দিক বদলে দিল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কাদার দলা চাপ দিলে চ্যাপ্টা হয়, আকার বদলায়।",
+   "text": "কাদার দলা চাপ দিলে চ্যাপ্টা হয়: আকার বদলায়।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এসবের পেছনে আছে বল, একটা ধাক্কা বা টান।",
+   "text": "এসবের পেছনে আছে বল: একটা ধাক্কা বা টান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পৃথিবী সবকিছুকে নিচের দিকে টানে। একে বলে মহাকর্ষ, তাই আপেল নিচে পড়ে।",
+   "text": "পৃথিবী সবকিছুকে নিচের দিকে টানে। একে বলে মহাকর্ষ, তাই আপেল নিচে পড়ে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুটি তল ঘষা খেলে চলায় বাধা দেয়, ঘর্ষণ। সাইকেলের ব্রেক এভাবেই কাজ করে।",
+   "text": "দুটি তল ঘষা খেলে চলায় বাধা দেয়: ঘর্ষণ। সাইকেলের ব্রেক এভাবেই কাজ করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, বল বস্তুকে চলতে শুরু করায় বা থামায়, দ্রুতি বা দিক বদলায়, আর আকার বদলাতে পারে।",
+   "text": "মনে রাখো: বল বস্তুকে চলতে শুরু করায় বা থামায়, দ্রুতি বা দিক বদলায়, আর আকার বদলাতে পারে।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-f73f7559"
+}

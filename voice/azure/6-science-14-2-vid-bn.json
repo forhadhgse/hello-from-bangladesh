@@ -1,0 +1,53 @@
+{
+ "key": "6-science-14-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-14-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনার পাড়ার লোকেরা খালে পলিথিন আর ময়লা ফেলত।",
+   "text": "রিনার পাড়ার লোকেরা খালে পলিথিন আর ময়লা ফেলত।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বর্ষায় খাল আটকে রাস্তায় পানি উঠলো, মশা বাড়ল, দুর্গন্ধ ছড়াল।",
+   "text": "বর্ষায় খাল আটকে রাস্তায় পানি উঠল, মশা বাড়ল, দুর্গন্ধ ছড়াল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কলকারখানা, ইটভাটা আর গাড়ির ধোঁয়ায় বায়ুদূষণ।",
+   "text": "কলকারখানা, ইটভাটা আর গাড়ির ধোঁয়ায় বায়ুদূষণ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নদী-খালে পলিথিন, ময়লা আর রাসায়নিকে পানিদূষণ। আর অকারণ হর্ন ও জোরে শব্দে শব্দদূষণ।",
+   "text": "নদী-খালে পলিথিন, ময়লা আর রাসায়নিকে পানিদূষণ। আর অকারণ হর্ন ও জোরে শব্দে শব্দদূষণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনার ক্লাস শুরু করলো খাল বাঁচাও অভিযান, পলিথিনের বদলে কাপড়ের ব্যাগ, ময়লা নির্দিষ্ট জায়গায়, আর পাড়ে গাছ লাগানো।",
+   "text": "রিনার ক্লাস শুরু করল খাল বাঁচাও অভিযান: পলিথিনের বদলে কাপড়ের ব্যাগ, ময়লা নির্দিষ্ট জায়গায়, আর পাড়ে গাছ লাগানো।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো তিনটি আর, কম ব্যবহার, পুনর্ব্যবহার আর পুনঃপ্রক্রিয়াজাত করা।",
+   "text": "মনে রাখো তিনটি আর: কম ব্যবহার, পুনর্ব্যবহার আর পুনঃপ্রক্রিয়াজাত করা।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-4fe1a024"
+}

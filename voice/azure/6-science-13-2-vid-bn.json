@@ -1,0 +1,53 @@
+{
+ "key": "6-science-13-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-13-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিনার ভাই প্রতিদিন শুধু চিপস আর কোমল পানীয় খেতে চায়।",
+   "text": "মিনার ভাই প্রতিদিন শুধু চিপস আর কোমল পানীয় খেতে চায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মা বললেন, এতে পেট ভরে, কিন্তু শরীর যা দরকার, তা পায় না।",
+   "text": "মা বললেন, এতে পেট ভরে, কিন্তু শরীর যা দরকার, তা পায় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সুষম খাদ্য মানে সব উপাদান সঠিক অনুপাতে।",
+   "text": "সুষম খাদ্য মানে সব উপাদান সঠিক অনুপাতে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "থালার অর্ধেক শাকসবজি আর ফল, এক চতুর্থাংশ ভাত বা রুটি, আর এক চতুর্থাংশ মাছ, ডাল বা ডিম।",
+   "text": "থালার অর্ধেক শাকসবজি আর ফল, এক চতুর্থাংশ ভাত বা রুটি, আর এক চতুর্থাংশ মাছ, ডাল বা ডিম।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, চিনি, তেল আর লবণ পরিমিত খাও; নানা রকম দেশি খাবার খাও।",
+   "text": "মনে রাখো: চিনি, তেল আর লবণ পরিমিত খাও; নানা রকম দেশি খাবার খাও।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাওয়ার আগে হাত ধোও, আর নিরাপদ পানি পান করো।",
+   "text": "খাওয়ার আগে হাত ধোও, আর নিরাপদ পানি পান করো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-af321d4b"
+}

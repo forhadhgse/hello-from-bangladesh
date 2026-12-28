@@ -121,15 +121,15 @@ window.MANIFEST = {
 "data/c6-science-2.js?v=6046fefc",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
-"data/c6-science-video.js?v=b485048f",
-"pron/6-science.js?v=fb51d134"
+"data/c6-science-video.js?v=d9d9e101",
+"pron/6-science.js?v=ac40adf0"
 ],
 "6-work": [
 "data/c6-work.js?v=c9966374",
 "pron/6-work.js?v=d9cd93dc"
 ],
 "_video": [
-"data/vidaudio.js?v=666e5c8f",
+"data/vidaudio.js?v=8dc725a1",
 "video.js?v=9b17a52b"
 ]
 };

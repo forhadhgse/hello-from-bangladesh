@@ -326,3 +326,114 @@ VIDEOS['6-science-9-2'] = { title: T('প্রতিফলন ও প্রত�
       T('প্রতিসরণে আলো এক মাধ্যম থেকে আরেক মাধ্যমে যেতে দিক বদলায়, যেমন বাতাস আর পানি।', 'In refraction, light changes direction passing from one medium to another, like air and water.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ['mirror', 230, 160, 1.2, 0, 'pop'], VL(T('প্রতিফলন', 'Reflection'), 290, 420, 0, { s: .85 }), ['glasspencil', 700, 160, 1.2, 1, 'pop'], VL(T('প্রতিসরণ', 'Refraction'), 760, 420, 1, { s: .85 })] },
 ] };
+
+// ===== Chapter 10: motion =====
+VIDEOS['6-science-10-1'] = { title: T('স্থিতি, গতি ও তার ধরন', 'Rest, motion and its kinds'), scenes: [
+  { bg: 'garden', lines: [T('ট্রেনে বসে রিনা দেখল, গাছগুলো যেন পেছনে ছুটছে! মা পাশে চুপচাপ বসে আছেন।', 'On a train, Rina saw the trees seem to rush backwards! Her mother sat still beside her.'),
+      T('রিনা ভাবল, মা কি স্থির? ট্রেনের তুলনায় হ্যাঁ। কিন্তু প্ল্যাটফর্মের লোকের কাছে মা ট্রেনের সঙ্গে চলছেন।', 'Rina wondered, is Mother at rest? Compared with the train, yes. But to someone on the platform, Mother is moving with the train.')],
+    items: [VE('🌳', 60, 260, .7), VE('🌳', 240, 300, .6), ['emo', 420, 230, 1.5, 0, 'slide', { e: '🚆', plain: 1, fs: 150 }], ['think', 900, 70, .9, 1, 'pop', { t: T('মা কি স্থির?', 'Is Mother still?'), fs: 30 }], VE('🧍', 1020, 320, .7, 1)] },
+  { bg: 'plain', lines: [T('তাই গতি আর স্থিতি আপেক্ষিক: কার সাপেক্ষে দেখছি, তার ওপর নির্ভর করে।', 'So motion and rest are relative: they depend on what we compare with.'),
+      T('সোজা রাস্তায় গাড়ি চলে সরলরেখায়: সরল গতি।', 'A car on a straight road moves in a straight line: straight-line motion.'),
+      T('নাগরদোলা আর পাখা ঘোরে: ঘূর্ণন গতি। দোলক একই সময় পরপর দোলে: পর্যাবৃত্ত গতি।', 'A Ferris wheel and a fan turn round: rotation. A pendulum swings again and again in equal times: periodic motion.')],
+    items: [VH(T('গতির ধরন', 'Kinds of motion')), ['emo', 80, 230, 1, 1, 'slide', { e: '🚗', t: T('সরল', 'Straight'), tfs: 24 }], VA(290, 290, 1), VE('🎡', 470, 230, 1, 2, { t: T('ঘূর্ণন', 'Rotation'), tfs: 24 }), ['pendulum', 850, 170, 1.4, 2, 'pop'], VL(T('পর্যাবৃত্ত', 'Periodic'), 900, 430, 2, { s: .85 })] },
+  { bg: 'board', lines: [T('মনে রাখো: সাপেক্ষ বস্তুর তুলনায় অবস্থান বদলালে গতি, না বদলালে স্থিতি।', 'Remember: if the position changes compared with a reference object, it is motion; if not, it is rest.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), VE('🚆', 250, 200, .9), VE('🧍', 520, 200, .9), VE('🌳', 790, 200, .9)] },
+] };
+VIDEOS['6-science-10-2'] = { title: T('দ্রুতি: কত তাড়াতাড়ি', 'Speed: how fast'), scenes: [
+  { bg: 'garden', lines: [T('স্কুলের দৌড়ে তানিয়া ১০০ মিটার দৌড়াল ২০ সেকেন্ডে, আর মিনা ২৫ সেকেন্ডে। কে বেশি দ্রুত?', 'In the school race Tania ran 100 metres in 20 seconds, and Mina in 25 seconds. Who is faster?')],
+    items: [['girl', 160, 300, 1.4, 0, 'bob'], ['girl', 520, 300, 1.4, 0, 'bob', { shirt: '#6A5AE0' }], ['stopwatch', 900, 230, 1.1, 0, 'pop'], VL(T('১০০ মিটার', '100 metres'), 420, 120, 0, { bg: '#13254F' })] },
+  { bg: 'board', lines: [T('প্রতি সেকেন্ডে তানিয়া গেল ১০০ ভাগ ২০, মানে ৫ মিটার।', 'Each second Tania covered 100 divided by 20, that is 5 metres.'), T('আর মিনা গেল ১০০ ভাগ ২৫, মানে ৪ মিটার। তাই তানিয়ার দ্রুতি বেশি।', 'Mina covered 100 divided by 25, that is 4 metres. So Tania\'s speed is greater.')],
+    items: [VL(T('তানিয়া: ১০০ ÷ ২০ = ৫ মিটার/সেকেন্ড', 'Tania: 100 ÷ 20 = 5 m/s'), 540, 150, 0, { w: 760, bg: '#F5A623', fg: '#13254F' }), VL(T('মিনা: ১০০ ÷ ২৫ = ৪ মিটার/সেকেন্ড', 'Mina: 100 ÷ 25 = 4 m/s'), 540, 290, 1, { w: 760, bg: '#FFFFFF', fg: '#13254F' }), VE('🏆', 1010, 120, .6, 1)] },
+  { bg: 'board', lines: [T('মনে রাখো: দ্রুতি সমান অতিক্রান্ত দূরত্ব ভাগ সময়।', 'Remember: speed equals distance covered divided by time.'), T('একক মিটার প্রতি সেকেন্ড, অথবা কিলোমিটার প্রতি ঘণ্টা।', 'Its units are metres per second, or kilometres per hour.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), VL(T('দ্রুতি = দূরত্ব ÷ সময়', 'Speed = distance ÷ time'), 540, 180, 0, { w: 620, bg: '#FFFFFF', fg: '#13254F', fs: 38 }), VL(T('একক: m/s, km/h', 'Units: m/s, km/h'), 540, 320, 1, { w: 420, bg: '#B9E07A', fg: '#13254F' })] },
+] };
+
+// ===== Chapter 11: force and simple machines =====
+VIDEOS['6-science-11-1'] = { title: T('বল: ধাক্কা বা টান', 'Force: a push or a pull'), scenes: [
+  { bg: 'garden', lines: [T('মাঠে রাফি থেমে থাকা বলে লাথি দিল, বল ছুটে গেল।', 'On the field Rafi kicked a still ball and it shot off.'), T('গোলকিপার হাত দিয়ে থামাল, আর মিনা মাথা দিয়ে বলের দিক বদলে দিল।', 'The goalkeeper stopped it with his hands, and Mina headed it in a new direction.')],
+    items: [['boy', 120, 310, 1.4, 0, 'bob', { pose: 'point' }], ['emo', 420, 360, .7, 0, 'slide', { e: '⚽' }], VE('🧤', 760, 280, .8, 1), ['girl', 960, 310, 1.4, 1, 'bob']] },
+  { bg: 'plain', lines: [T('কাদার দলা চাপ দিলে চ্যাপ্টা হয়: আকার বদলায়।', 'A lump of clay goes flat when pressed: its shape changes.'), T('এসবের পেছনে আছে বল: একটা ধাক্কা বা টান।', 'Behind all of these is force: a push or a pull.')],
+    items: [VE('🟤', 260, 240, .9), VA(470, 290, 0), VE('🥞', 620, 240, .9, 0, { d: 1 }), VL(T('বল = ধাক্কা বা টান', 'Force = a push or a pull'), 540, 430, 1, { w: 520, bg: '#F5A623', fg: '#13254F' })] },
+  { bg: 'garden', lines: [T('পৃথিবী সবকিছুকে নিচের দিকে টানে। একে বলে মহাকর্ষ, তাই আপেল নিচে পড়ে।', 'The Earth pulls everything downwards. This is gravity; that is why an apple falls down.'),
+      T('দুটি তল ঘষা খেলে চলায় বাধা দেয়: ঘর্ষণ। সাইকেলের ব্রেক এভাবেই কাজ করে।', 'When two surfaces rub, they resist motion: friction. A bicycle\'s brakes work this way.')],
+    items: [VE('🌳', 100, 120, 1.2), ['emo', 330, 160, .55, 0, 'pop', { e: '🍎' }], ['arrow', 330, 300, .6, 0, 'slide', { c: '#EF5B4B' }], VE('🌍', 300, 420, .5), VE('🚲', 800, 250, 1, 1), VL(T('ঘর্ষণ', 'Friction'), 860, 400, 1, { bg: '#EF5B4B', s: .85 })] },
+  { bg: 'board', lines: [T('মনে রাখো: বল বস্তুকে চলতে শুরু করায় বা থামায়, দ্রুতি বা দিক বদলায়, আর আকার বদলাতে পারে।', 'Remember: a force can start or stop motion, change speed or direction, and change shape.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['⚽', T('চলা', 'Start')], ['🧤', T('থামা', 'Stop')], ['↪️', T('দিক বদল', 'Turn')], ['🥞', T('আকার বদল', 'Shape')]].map(([e, t], i) => VE(e, 140 + i * 250, 220, .75, 0, { t, tfs: 24, d: i * .5 }))] },
+] };
+VIDEOS['6-science-11-2'] = { title: T('সরল যন্ত্র: কম বলে বেশি কাজ', 'Simple machines: more work with less force'), scenes: [
+  { bg: 'garden', lines: [T('ভারী পাথর সরাতে দাদু একটা লম্বা বাঁশ পাথরের নিচে দিলেন, মাঝে একটা ইট।', 'To move a heavy stone, Grandpa put a long bamboo under it, with a brick in the middle.'),
+      T('তারপর অন্য মাথায় চাপ দিতেই পাথরটা সহজে উঠে গেল! এটাই লিভার।', 'Then he pressed the far end, and the stone lifted easily! That is a lever.')],
+    items: [['lever', 360, 260, 1.8, 0, 'pop', { tilt: 0 }], ['man', 920, 290, 1.2, 1, 'bob', { pose: 'point' }], VL(T('লিভার', 'Lever'), 560, 100, 1, { bg: '#F5A623', fg: '#13254F' })] },
+  { bg: 'plain', lines: [T('কাঁচি, চিমটা আর হ্যান্ড পাম্পও লিভার।', 'Scissors, tongs and a hand pump are levers too.'), T('কপিকলে নিচে টেনে কুয়া থেকে পানি তুলি। আর ঢালু তক্তায় ঠেলে ভ্যানে চালের বস্তা তুলি: আনত তল।', 'With a pulley we pull down to lift water up from a well. And on a sloping plank we push sacks of rice onto a van: an inclined plane.')],
+    items: [VE('✂️', 100, 120, .7), VE('🔧', 100, 340, .7), ['pulley', 420, 160, 1.6, 1, 'pop'], VL(T('কপিকল', 'Pulley'), 520, 420, 1, { s: .8 }), ['ramp', 820, 220, 1.5, 1, 'pop'], VL(T('আনত তল', 'Inclined plane'), 970, 420, 1, { s: .8 })] },
+  { bg: 'board', lines: [T('মনে রাখো: সরল যন্ত্র হলো লিভার, কপিকল, আনত তল, চাকা ও অক্ষদণ্ড, স্ক্রু আর কীলক।', 'Remember: simple machines are the lever, pulley, inclined plane, wheel and axle, screw and wedge.'),
+      T('লিভারে আলম্ব থেকে যত দূরে চাপ দেবে, তত কম বল লাগবে।', 'On a lever, the farther from the pivot you push, the less force you need.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ['lever', 380, 160, 1.4, 0, 'pop'], VL(T('দূরে চাপ = কম বল', 'Push far = less force'), 540, 430, 1, { w: 480, bg: '#FFFFFF', fg: '#13254F' })] },
+] };
+
+// ===== Chapter 12: the Earth =====
+VIDEOS['6-science-12-1'] = { title: T('পৃথিবী কীভাবে হলো', 'How the Earth formed'), scenes: [
+  { bg: 'dark', lines: [T('বিজ্ঞানীদের ধারণা, প্রায় ৪৬০ কোটি বছর আগে মহাশূন্যে গ্যাস আর ধূলিকণার বিশাল এক মেঘ ঘুরছিল।', 'Scientists think that about 4.6 billion years ago, a huge cloud of gas and dust was spinning in space.')],
+    items: [['swirl', 440, 140, 2, 0, 'pop'], VE('✨', 120, 100, .5, 0, { plain: 1 }), VE('✨', 1000, 380, .5, 0, { plain: 1 })] },
+  { bg: 'dark', lines: [T('মাঝখানটা জমাট বেঁধে হলো সূর্য, আর চারপাশের ধূলি-পাথর জুড়ে হলো গ্রহগুলো, পৃথিবীও।', 'The centre clumped into the Sun, and the dust and rock around it stuck together to form the planets, including Earth.'),
+      T('পৃথিবী সূর্য থেকে তৃতীয় গ্রহ।', 'Earth is the third planet from the Sun.')],
+    items: [['planets', 240, 120, 3.6, 0, 'pop'], VL(T('পৃথিবী', 'Earth'), 790, 470, 1, { bg: '#3B82F6' })] },
+  { bg: 'plain', lines: [T('শুরুতে পৃথিবী ছিল জ্বলন্ত গলিত গোলা। ধীরে ধীরে বাইরেটা ঠান্ডা হয়ে শক্ত ভূত্বক হলো।', 'At first Earth was a burning molten ball. Slowly the outside cooled and hardened into a crust.'),
+      T('বাষ্প ঘনীভূত হয়ে সাগর হলো, পরে এলো প্রাণ।', 'Vapour condensed into oceans, and later life appeared.')],
+    items: [VE('🔥', 120, 240, .9), VA(330, 290, 0), VE('🌍', 480, 240, .9, 0, { d: 1 }), VA(690, 290, 1), VE('🌊', 840, 160, .7, 1), VE('🌱', 840, 370, .7, 1, { d: .8 })] },
+  { bg: 'board', lines: [T('মনে রাখো: সৌরজগৎ তৈরি হয়েছে গ্যাস আর ধূলির মেঘ থেকে, প্রায় ৪৬০ কোটি বছর আগে।', 'Remember: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ['swirl', 200, 180, 1, 0, 'pop'], VA(450, 260, 0), ['planets', 600, 180, 1.8, 0, 'pop', { d: 1 }]] },
+] };
+VIDEOS['6-science-12-2'] = { title: T('পৃথিবীর ভেতরের স্তর', 'Layers inside the Earth'), scenes: [
+  { bg: 'room', lines: [T('মা সেদ্ধ ডিম দুই ভাগ করলেন। রিনা দেখল: পাতলা খোসা, তারপর মোটা সাদা অংশ, মাঝে হলুদ কুসুম।', 'Mother cut a boiled egg in half. Rina saw a thin shell, then thick white, and a yellow yolk in the middle.'),
+      T('শিক্ষক বললেন, পৃথিবীও এমন স্তরে স্তরে সাজানো।', 'Her teacher said the Earth is built in layers like this too.')],
+    items: [VE('🥚', 340, 260, 1), VA(560, 310, 1), ['layers', 700, 220, 1.4, 1, 'pop'], ['girl', 1040, 300, 1.3, 0, 'bob']] },
+  { bg: 'plain', lines: [T('ওপরে পাতলা কঠিন স্তর ভূত্বক: মাটি, পাথর, সাগরতল। আমরা এর ওপরেই থাকি।', 'On top is the thin solid crust: soil, rock and the ocean floor. We live on it.'),
+      T('তার নিচে পুরু গরম স্তর গুরুমণ্ডল, আংশিক গলিত পাথর।', 'Below it is the thick hot mantle, made of partly molten rock.'),
+      T('আর মাঝখানে কেন্দ্রমণ্ডল, প্রধানত লোহা আর নিকেল, সবচেয়ে গরম।', 'And in the middle is the core, mostly iron and nickel, the hottest part.')],
+    items: [['layers', 140, 150, 1.9, 0, 'pop'], VL(T('ভূত্বক', 'Crust'), 780, 120, 0, { bg: '#7A5236' }), VL(T('গুরুমণ্ডল', 'Mantle'), 780, 250, 1, { bg: '#F08A3C' }), VL(T('কেন্দ্রমণ্ডল', 'Core'), 780, 380, 2, { bg: '#E5402E' })] },
+  { bg: 'board', lines: [T('মনে রাখো: পৃথিবীর তিন প্রধান স্তর ভূত্বক, গুরুমণ্ডল আর কেন্দ্রমণ্ডল।', 'Remember: the Earth\'s three main layers are the crust, the mantle and the core.'), T('যত গভীরে যাবে, তাপ আর চাপ তত বাড়বে।', 'The deeper you go, the higher the temperature and pressure.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ['layers', 300, 150, 1.4, 0, 'pop'], VE('🌡️', 760, 200, .8, 1, { t: T('গভীরে বেশি তাপ', 'Hotter deeper'), tfs: 22 })] },
+] };
+
+// ===== Chapter 13: food and nutrition =====
+VIDEOS['6-science-13-1'] = { title: T('খাদ্যের ছয় উপাদান', 'The six nutrients in food'), scenes: [
+  { bg: 'room', lines: [T('রাফির দুপুরের থালায় ভাত, ডাল, মাছ, লালশাক, এক টুকরো পেয়ারা আর এক গ্লাস পানি।', 'Rafi\'s lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water.'),
+      T('শিক্ষক বললেন, তোমার থালা একটা দল!', 'The teacher said, your plate is a team!')],
+    items: [['plate', 440, 200, 1.5, 0, 'pop'], ['boy', 120, 310, 1.4, 0, 'bob'], ['teacher', 1000, 300, 1.3, 1, 'bob']] },
+  { bg: 'plain', lines: [T('ভাত, রুটি আর আলুতে আছে শর্করা: শক্তি দেয়।', 'Rice, bread and potatoes have carbohydrates: they give energy.'), T('মাছ, ডিম আর ডালে আছে আমিষ: দেহ গঠন ও ক্ষয়পূরণ করে।', 'Fish, eggs and lentils have proteins: they build and repair the body.'),
+      T('তেল, ঘি আর বাদামে আছে স্নেহ: শক্তি আর তাপ দেয়।', 'Oil, ghee and nuts have fats: they give energy and warmth.'), T('শাকসবজি আর ফলে ভিটামিন ও খনিজ: রোগ প্রতিরোধ করে। আর পানি দেহের সব কাজে লাগে।', 'Greens and fruit give vitamins and minerals, which fight illness. And water is needed for every process in the body.')],
+    items: [VE('🍚', 100, 180, .8, 0, { t: T('শর্করা', 'Carbs'), tfs: 24 }), VE('🐟', 380, 180, .8, 1, { t: T('আমিষ', 'Proteins'), tfs: 24 }), VE('🥜', 660, 180, .8, 2, { t: T('স্নেহ', 'Fats'), tfs: 24 }), VE('🥬', 940, 180, .8, 3, { t: T('ভিটামিন, খনিজ', 'Vitamins'), tfs: 22 }), VE('💧', 520, 420, .55, 3)] },
+  { bg: 'board', lines: [T('মনে রাখো: খাদ্যের ছয় উপাদান হলো শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ আর পানি।', 'Remember: the six nutrients are carbohydrates, proteins, fats, vitamins, minerals and water.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...['🍚', '🐟', '🥜', '🍊', '🧂', '💧'].map((e, i) => VE(e, 150 + (i % 3) * 330, 140 + Math.floor(i / 3) * 190, .7, 0, { d: i * .35 }))] },
+] };
+VIDEOS['6-science-13-2'] = { title: T('সুষম খাদ্য', 'A balanced diet'), scenes: [
+  { bg: 'room', lines: [T('মিনার ভাই প্রতিদিন শুধু চিপস আর কোমল পানীয় খেতে চায়।', 'Mina\'s brother wants only crisps and soft drinks every day.'), T('মা বললেন, এতে পেট ভরে, কিন্তু শরীর যা দরকার, তা পায় না।', 'Mother said, they fill you up, but your body does not get what it needs.')],
+    items: [['boy', 200, 320, 1.3, 0, 'bob'], VE('🍟', 460, 250, .8), VE('🥤', 680, 250, .8), ['cross', 600, 80, .5, 1, 'pop'], ['man', 980, 290, 1.1, 1, 'bob', { shirt: '#EF5B4B' }]] },
+  { bg: 'plain', lines: [T('সুষম খাদ্য মানে সব উপাদান সঠিক অনুপাতে।', 'A balanced diet means all nutrients in the right proportions.'), T('থালার অর্ধেক শাকসবজি আর ফল, এক চতুর্থাংশ ভাত বা রুটি, আর এক চতুর্থাংশ মাছ, ডাল বা ডিম।', 'Half the plate vegetables and fruit, a quarter rice or bread, and a quarter fish, lentils or eggs.')],
+    items: [VH(T('সুষম থালা', 'A balanced plate')), ['plate', 420, 140, 1.9, 0, 'pop'], VL(T('অর্ধেক সবজি ও ফল', 'Half: veg & fruit'), 1000, 160, 1, { w: 330, bg: '#2E7D32', s: .8 }), VL(T('¼ ভাত', '¼ rice'), 140, 330, 1, { bg: '#C99A1E', s: .8 }), VL(T('¼ মাছ, ডাল', '¼ fish, lentils'), 140, 160, 1, { w: 260, bg: '#D9683B', s: .8 })] },
+  { bg: 'board', lines: [T('মনে রাখো: চিনি, তেল আর লবণ পরিমিত খাও; নানা রকম দেশি খাবার খাও।', 'Remember: eat sugar, oil and salt in moderation; eat a variety of local food.'), T('খাওয়ার আগে হাত ধোও, আর নিরাপদ পানি পান করো।', 'Wash your hands before eating, and drink safe water.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), VE('🍬', 180, 180, .7, 0, { t: T('পরিমিত', 'Moderate'), tfs: 22 }), VE('🥗', 520, 180, .7, 0, { t: T('নানা রকম', 'Variety'), tfs: 22, d: .6 }), VE('🧼', 300, 380, .6, 1, { t: T('হাত ধোও', 'Wash hands'), tfs: 22 }), VE('💧', 760, 380, .6, 1, { t: T('নিরাপদ পানি', 'Safe water'), tfs: 22, d: .6 })] },
+] };
+
+// ===== Chapter 14: environment =====
+VIDEOS['6-science-14-1'] = { title: T('পরিবেশ ও খাদ্যশৃঙ্খল', 'The environment and food chains'), scenes: [
+  { bg: 'garden', lines: [T('গ্রামের পুকুরে শৈবাল সূর্যের আলোয় খাবার তৈরি করে।', 'In the village pond, algae make food in sunlight.'), T('ছোট পোকা খায় শৈবাল, পুঁটি মাছ খায় পোকা, আর বক ধরে মাছ।', 'Tiny insects eat the algae, puti fish eat the insects, and herons catch the fish.')],
+    items: [['sun', 1060, 30, .7, 0, 'pulse'], VE('🌿', 80, 260, .8, 0, { t: T('শৈবাল', 'Algae'), tfs: 24 }), VA(270, 310, 1), VE('🦗', 380, 260, .8, 1), VA(570, 310, 1), VE('🐟', 680, 260, .8, 1, { d: .8 }), VA(870, 310, 1), VE('🦢', 980, 260, .8, 1, { d: 1.6 })] },
+  { bg: 'garden', lines: [T('বক মারা গেলে ব্যাকটেরিয়া আর ছত্রাক তাকে পচিয়ে খনিজ মাটি আর পানিতে ফিরিয়ে দেয়, যা শৈবাল আবার কাজে লাগায়।', 'When a heron dies, bacteria and fungi decompose it and return minerals to the soil and water, which the algae use again.'),
+      T('একটাই চক্র, সবাই সবার সঙ্গে যুক্ত!', 'One cycle, and everyone is connected!')],
+    items: [VE('🍄', 200, 250, .9, 0, { t: T('বিয়োজক', 'Decomposers'), tfs: 22 }), VE('🦠', 420, 250, .7), VE('♻️', 720, 230, 1.1, 1)] },
+  { bg: 'board', lines: [T('মনে রাখো: পরিবেশ মানে জীব, অর্থাৎ উৎপাদক, খাদক ও বিয়োজক, আর জড় অংশ: পানি, বাতাস, মাটি ও আলো।', 'Remember: the environment is living things, that is producers, consumers and decomposers, plus non-living parts: water, air, soil and light.'),
+      T('খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু; এক কড়ি ক্ষতি হলে পুরো শৃঙ্খলে প্রভাব পড়ে।', 'A food chain always starts with a producer; harming one link affects the whole chain.')],
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...['💧', '🌬️', '🪨', '☀️'].map((e, i) => VE(e, 150 + i * 250, 130, .55, 0, { d: i * .3 })), ['chain', 370, 190, 1.8, 1, 'pop', { items: ['🌿', '🦗', '🐟', '🦢'] }]] },
+] };
+VIDEOS['6-science-14-2'] = { title: T('দূষণ ও আমাদের দায়িত্ব', 'Pollution and our responsibility'), scenes: [
+  { bg: 'market', lines: [T('রিনার পাড়ার লোকেরা খালে পলিথিন আর ময়লা ফেলত।', 'People in Rina\'s neighbourhood dumped polythene and rubbish in the canal.'), T('বর্ষায় খাল আটকে রাস্তায় পানি উঠল, মশা বাড়ল, দুর্গন্ধ ছড়াল।', 'In the rains the canal blocked, water flooded the road, mosquitoes multiplied and it stank.')],
+    items: [VE('🛍️', 140, 280, .8), VE('🗑️', 360, 280, .8), VE('🌊', 620, 280, .8, 1), VE('🦟', 860, 200, .7, 1), ['girl', 1040, 310, 1.3, 1, 'bob', { mood: 'wow' }]] },
+  { bg: 'plain', lines: [T('কলকারখানা, ইটভাটা আর গাড়ির ধোঁয়ায় বায়ুদূষণ।', 'Smoke from factories, brick kilns and vehicles causes air pollution.'), T('নদী-খালে পলিথিন, ময়লা আর রাসায়নিকে পানিদূষণ। আর অকারণ হর্ন ও জোরে শব্দে শব্দদূষণ।', 'Polythene, rubbish and chemicals in rivers cause water pollution. And needless horns and loud sound cause noise pollution.')],
+    items: [VH(T('দূষণ', 'Pollution')), VE('🏭', 120, 220, .9, 0, { t: T('বায়ু', 'Air'), tfs: 26 }), VE('🌊', 520, 220, .9, 1, { t: T('পানি', 'Water'), tfs: 26 }), VE('📢', 920, 220, .9, 1, { t: T('শব্দ', 'Noise'), tfs: 26, d: 1.4 })] },
+  { bg: 'garden', lines: [T('রিনার ক্লাস শুরু করল খাল বাঁচাও অভিযান: পলিথিনের বদলে কাপড়ের ব্যাগ, ময়লা নির্দিষ্ট জায়গায়, আর পাড়ে গাছ লাগানো।', 'Rina\'s class started a Save the Canal campaign: cloth bags instead of polythene, rubbish in the right place, and trees along the banks.')],
+    items: [['girl', 120, 310, 1.3, 0, 'bob', { pose: 'point' }], VE('👜', 420, 240, .8), VE('🗑️', 640, 240, .8, 0, { d: .7 }), VE('🌳', 880, 200, 1, 0, { d: 1.4 })] },
+  { bg: 'board', lines: [T('মনে রাখো তিনটি আর: কম ব্যবহার, পুনর্ব্যবহার আর পুনঃপ্রক্রিয়াজাত করা।', 'Remember the three Rs: reduce, reuse and recycle.')],
+    items: [VH(T('মনে রাখো: ৩R', 'Remember: 3R'), 320), VE('📉', 160, 220, .8, 0, { t: T('কম ব্যবহার', 'Reduce'), tfs: 22 }), VE('🔁', 500, 220, .8, 0, { t: T('পুনর্ব্যবহার', 'Reuse'), tfs: 22, d: .6 }), VE('♻️', 840, 220, .8, 0, { t: T('পুনঃপ্রক্রিয়া', 'Recycle'), tfs: 22, d: 1.2 })] },
+] };

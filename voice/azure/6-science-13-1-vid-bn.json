@@ -1,0 +1,59 @@
+{
+ "key": "6-science-13-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-13-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফির দুপুরের থালায় ভাত, ডাল, মাছ, লালশাক, এক টুকরো পেয়ারা আর এক গ্লাস পানি।",
+   "text": "রাফির দুপুরের থালায় ভাত, ডাল, মাছ, লালশাক, এক টুকরো পেয়ারা আর এক গ্লাস পানি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শিক্ষক বললেন, তোমার থালা একটা দল!",
+   "text": "শিক্ষক বললেন, তোমার থালা একটা দল!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভাত, রুটি আর আলুতে আছে শর্করা, শক্তি দেয়।",
+   "text": "ভাত, রুটি আর আলুতে আছে শর্করা: শক্তি দেয়।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মাছ, ডিম আর ডালে আছে আমিষ, দেহ গঠন ও ক্ষয়পূরণ করে।",
+   "text": "মাছ, ডিম আর ডালে আছে আমিষ: দেহ গঠন ও ক্ষয়পূরণ করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তেল, ঘি আর বাদামে আছে স্নেহ, শক্তি আর তাপ দেয়।",
+   "text": "তেল, ঘি আর বাদামে আছে স্নেহ: শক্তি আর তাপ দেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শাকসবজি আর ফলে ভিটামিন ও খনিজ, রোগ প্রতিরোধ করে। আর পানি দেহের সব কাজে লাগে।",
+   "text": "শাকসবজি আর ফলে ভিটামিন ও খনিজ: রোগ প্রতিরোধ করে। আর পানি দেহের সব কাজে লাগে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, খাদ্যের ছয় উপাদান হলো শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ আর পানি।",
+   "text": "মনে রাখো: খাদ্যের ছয় উপাদান হলো শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ আর পানি।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-f65c3343"
+}

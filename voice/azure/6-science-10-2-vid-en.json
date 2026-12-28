@@ -1,0 +1,47 @@
+{
+ "key": "6-science-10-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-10-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the school race Tania ran 100 metres in 20 seconds, and Mina in 25 seconds. Who is faster?",
+   "text": "In the school race Tania ran 100 metres in 20 seconds, and Mina in 25 seconds. Who is faster?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Each second Tania covered 100 divided by 20, that is 5 metres.",
+   "text": "Each second Tania covered 100 divided by 20, that is 5 metres.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mina covered 100 divided by 25, that is 4 metres. So Tania's speed is greater.",
+   "text": "Mina covered 100 divided by 25, that is 4 metres. So Tania's speed is greater.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, speed equals distance covered divided by time.",
+   "text": "Remember: speed equals distance covered divided by time.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Its units are metres per second, or kilometres per hour.",
+   "text": "Its units are metres per second, or kilometres per hour.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-2993f269"
+}

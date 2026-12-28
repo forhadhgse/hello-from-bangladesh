@@ -1,0 +1,53 @@
+{
+ "key": "6-science-12-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-12-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিজ্ঞানীদের ধারণা, প্রায় ৪৬০ কোটি বছর আগে মহাশূন্যে গ্যাস আর ধূলিকণার বিশাল এক মেঘ ঘুরছিল।",
+   "text": "বিজ্ঞানীদের ধারণা, প্রায় ৪৬০ কোটি বছর আগে মহাশূন্যে গ্যাস আর ধূলিকণার বিশাল এক মেঘ ঘুরছিল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মাঝখানটা জমাট বেঁধে হলো সূর্য, আর চারপাশের ধূলি-পাথর জুড়ে হলো গ্রহগুলো, পৃথিবীও।",
+   "text": "মাঝখানটা জমাট বেঁধে হলো সূর্য, আর চারপাশের ধূলি-পাথর জুড়ে হলো গ্রহগুলো, পৃথিবীও।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পৃথিবী সূর্য থেকে তৃতীয় গ্রহ।",
+   "text": "পৃথিবী সূর্য থেকে তৃতীয় গ্রহ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শুরুতে পৃথিবী ছিলো জ্বলন্ত গলিত গোলা। ধীরে ধীরে বাইরেটা ঠান্ডা হয়ে শক্ত ভূত্বক হলো।",
+   "text": "শুরুতে পৃথিবী ছিল জ্বলন্ত গলিত গোলা। ধীরে ধীরে বাইরেটা ঠান্ডা হয়ে শক্ত ভূত্বক হলো।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাষ্প ঘনীভূত হয়ে সাগর হলো, পরে এলো প্রাণ।",
+   "text": "বাষ্প ঘনীভূত হয়ে সাগর হলো, পরে এলো প্রাণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, সৌরজগৎ তৈরি হয়েছে গ্যাস আর ধূলির মেঘ থেকে, প্রায় ৪৬০ কোটি বছর আগে।",
+   "text": "মনে রাখো: সৌরজগৎ তৈরি হয়েছে গ্যাস আর ধূলির মেঘ থেকে, প্রায় ৪৬০ কোটি বছর আগে।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-974ba286"
+}

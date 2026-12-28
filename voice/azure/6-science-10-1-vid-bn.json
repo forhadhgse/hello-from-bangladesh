@@ -1,0 +1,53 @@
+{
+ "key": "6-science-10-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-10-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ট্রেনে বসে রিনা দেখলো, গাছগুলো যেন পেছনে ছুটছে! মা পাশে চুপচাপ বসে আছেন।",
+   "text": "ট্রেনে বসে রিনা দেখল, গাছগুলো যেন পেছনে ছুটছে! মা পাশে চুপচাপ বসে আছেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনা ভাবলো, মা কি স্থির? ট্রেনের তুলনায় হ্যাঁ। কিন্তু প্ল্যাটফর্মের লোকের কাছে মা ট্রেনের সঙ্গে চলছেন।",
+   "text": "রিনা ভাবল, মা কি স্থির? ট্রেনের তুলনায় হ্যাঁ। কিন্তু প্ল্যাটফর্মের লোকের কাছে মা ট্রেনের সঙ্গে চলছেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তাই গতি আর স্থিতি আপেক্ষিক, কার সাপেক্ষে দেখছি, তার ওপর নির্ভর করে।",
+   "text": "তাই গতি আর স্থিতি আপেক্ষিক: কার সাপেক্ষে দেখছি, তার ওপর নির্ভর করে।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সোজা রাস্তায় গাড়ি চলে সরলরেখায়, সরল গতি।",
+   "text": "সোজা রাস্তায় গাড়ি চলে সরলরেখায়: সরল গতি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নাগরদোলা আর পাখা ঘোরে, ঘূর্ণন গতি। দোলক একই সময় পরপর দোলে, পর্যাবৃত্ত গতি।",
+   "text": "নাগরদোলা আর পাখা ঘোরে: ঘূর্ণন গতি। দোলক একই সময় পরপর দোলে: পর্যাবৃত্ত গতি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, সাপেক্ষ বস্তুর তুলনায় অবস্থান বদলালে গতি, না বদলালে স্থিতি।",
+   "text": "মনে রাখো: সাপেক্ষ বস্তুর তুলনায় অবস্থান বদলালে গতি, না বদলালে স্থিতি।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-49fe0f01"
+}

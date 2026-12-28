@@ -1,0 +1,53 @@
+{
+ "key": "6-science-14-1-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-14-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গ্রামের পুকুরে শৈবাল সূর্যের আলোয় খাবার তৈরি করে।",
+   "text": "গ্রামের পুকুরে শৈবাল সূর্যের আলোয় খাবার তৈরি করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ছোট পোকা খায় শৈবাল, পুঁটি মাছ খায় পোকা, আর বক ধরে মাছ।",
+   "text": "ছোট পোকা খায় শৈবাল, পুঁটি মাছ খায় পোকা, আর বক ধরে মাছ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বক মারা গেলে ব্যাকটেরিয়া আর ছত্রাক তাকে পচিয়ে খনিজ মাটি আর পানিতে ফিরিয়ে দেয়, যা শৈবাল আবার কাজে লাগায়।",
+   "text": "বক মারা গেলে ব্যাকটেরিয়া আর ছত্রাক তাকে পচিয়ে খনিজ মাটি আর পানিতে ফিরিয়ে দেয়, যা শৈবাল আবার কাজে লাগায়।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একটাই চক্র, সবাই সবার সঙ্গে যুক্ত!",
+   "text": "একটাই চক্র, সবাই সবার সঙ্গে যুক্ত!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, পরিবেশ মানে জীব, অর্থাৎ উৎপাদক, খাদক ও বিয়োজক, আর জড় অংশ, পানি, বাতাস, মাটি ও আলো।",
+   "text": "মনে রাখো: পরিবেশ মানে জীব, অর্থাৎ উৎপাদক, খাদক ও বিয়োজক, আর জড় অংশ: পানি, বাতাস, মাটি ও আলো।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু; এক কড়ি ক্ষতি হলে পুরো শৃঙ্খলে প্রভাব পড়ে।",
+   "text": "খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু; এক কড়ি ক্ষতি হলে পুরো শৃঙ্খলে প্রভাব পড়ে।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-42950df0"
+}

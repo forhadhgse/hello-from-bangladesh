@@ -1,0 +1,53 @@
+{
+ "key": "6-science-10-1-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-10-1.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On a train, Rina saw the trees seem to rush backwards! Her mother sat still beside her.",
+   "text": "On a train, Rina saw the trees seem to rush backwards! Her mother sat still beside her.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina wondered, is Mother at rest? Compared with the train, yes. But to someone on the platform, Mother is moving with the train.",
+   "text": "Rina wondered, is Mother at rest? Compared with the train, yes. But to someone on the platform, Mother is moving with the train.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So motion and rest are relative, they depend on what we compare with.",
+   "text": "So motion and rest are relative: they depend on what we compare with.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A car on a straight road moves in a straight line, straight-line motion.",
+   "text": "A car on a straight road moves in a straight line: straight-line motion.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A Ferris wheel and a fan turn round, rotation. A pendulum swings again and again in equal times, periodic motion.",
+   "text": "A Ferris wheel and a fan turn round: rotation. A pendulum swings again and again in equal times: periodic motion.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, if the position changes compared with a reference object, it is motion; if not, it is rest.",
+   "text": "Remember: if the position changes compared with a reference object, it is motion; if not, it is rest.",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-165bddcd"
+}

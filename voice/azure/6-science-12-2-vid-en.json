@@ -1,0 +1,59 @@
+{
+ "key": "6-science-12-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-12-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mother cut a boiled egg in half. Rina saw a thin shell, then thick white, and a yellow yolk in the middle.",
+   "text": "Mother cut a boiled egg in half. Rina saw a thin shell, then thick white, and a yellow yolk in the middle.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her teacher said the Earth is built in layers like this too.",
+   "text": "Her teacher said the Earth is built in layers like this too.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On top is the thin solid crust, soil, rock and the ocean floor. We live on it.",
+   "text": "On top is the thin solid crust: soil, rock and the ocean floor. We live on it.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Below it is the thick hot mantle, made of partly molten rock.",
+   "text": "Below it is the thick hot mantle, made of partly molten rock.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And in the middle is the core, mostly iron and nickel, the hottest part.",
+   "text": "And in the middle is the core, mostly iron and nickel, the hottest part.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, the Earth's three main layers are the crust, the mantle and the core.",
+   "text": "Remember: the Earth's three main layers are the crust, the mantle and the core.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The deeper you go, the higher the temperature and pressure.",
+   "text": "The deeper you go, the higher the temperature and pressure.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-942a105b"
+}

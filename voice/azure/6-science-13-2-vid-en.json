@@ -1,0 +1,53 @@
+{
+ "key": "6-science-13-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-13-2.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mina's brother wants only crisps and soft drinks every day.",
+   "text": "Mina's brother wants only crisps and soft drinks every day.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mother said, they fill you up, but your body does not get what it needs.",
+   "text": "Mother said, they fill you up, but your body does not get what it needs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A balanced diet means all nutrients in the right proportions.",
+   "text": "A balanced diet means all nutrients in the right proportions.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Half the plate vegetables and fruit, a quarter rice or bread, and a quarter fish, lentils or eggs.",
+   "text": "Half the plate vegetables and fruit, a quarter rice or bread, and a quarter fish, lentils or eggs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, eat sugar, oil and salt in moderation; eat a variety of local food.",
+   "text": "Remember: eat sugar, oil and salt in moderation; eat a variety of local food.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Wash your hands before eating, and drink safe water.",
+   "text": "Wash your hands before eating, and drink safe water.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-a620dfe2"
+}
