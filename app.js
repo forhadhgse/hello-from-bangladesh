@@ -207,6 +207,13 @@
     $('nav-fwd').disabled = idx >= maxIdx;
     $('nav-where').textContent = WHERE;
     const nb = $('nav-next');
+    // inside a chapter: the next page of the same chapter is "সামনে"; only leaving a finished chapter is "পরের অধ্যায়"
+    const cm = path().match(/^\/c\/(\d+)\/([a-z0-9]+)\/(\d+)(?:\/|$)/);
+    if (NEXT && cm) {
+      const nm = String(NEXT.href).match(/^\/c\/(\d+)\/([a-z0-9]+)\/(\d+)(?:\/|$)/);
+      if (nm && nm[1] === cm[1] && nm[2] === cm[2]) NEXT = { ...NEXT, label: nm[3] === cm[3] ? 'সামনে' : 'পরের অধ্যায়' };
+    }
+    $('nav-fwd').hidden = !!(NEXT && NEXT.label === 'সামনে');   // no second "সামনে" (the browser's forward step) beside it
     if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
     const u = me();
     const top = path().split('/')[1] || 'home';
@@ -1432,7 +1439,7 @@
     const ps = chapterParts(n), i = ps.findIndex(p => p.id === cur); if (i < 0) return '';
     const pv = ps[i - 1], nx = ps[i + 1], en = MEDIUM === 'en';
     return `<div class="partnav">${pv ? `<a href="#${pv.href}">← ${en ? 'Previous' : 'আগের অংশ'}: ${esc(L1(pv.t))}</a>` : `<span class="muted">${en ? 'This is the first part' : 'এটিই প্রথম অংশ'}</span>`}
-      ${nx ? `<a href="#${nx.href}">${en ? 'Next' : 'পরের অংশ'}: ${esc(L1(nx.t))} →</a>` : n < (window.CHAPTERS[K] || []).length ? `<a href="#${B}/${n + 1}">${en ? 'Next chapter' : 'পরের অধ্যায়'} →</a>` : `<a href="#${B}/test">🏁 ${en ? 'Final assessment' : 'সমাপনী মূল্যায়ন'} →</a>`}</div>
+      ${nx ? `<a href="#${nx.href}">${en ? 'Next' : 'সামনে'}: ${esc(L1(nx.t))} →</a>` : n < (window.CHAPTERS[K] || []).length ? `<a href="#${B}/${n + 1}">${en ? 'Next chapter' : 'পরের অধ্যায়'} →</a>` : `<a href="#${B}/test">🏁 ${en ? 'Final assessment' : 'সমাপনী মূল্যায়ন'} →</a>`}</div>
       <details class="allparts"><summary>${en ? 'All parts of this chapter' : 'এই অধ্যায়ের সব অংশ'}</summary>${partsList(n, cur)}</details>`;
   }
   const ribbonHTML = (n) => {
