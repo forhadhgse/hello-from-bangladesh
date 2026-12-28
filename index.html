@@ -724,6 +724,13 @@
   .assess3 .as.done { border-color: var(--teal); background: #F0FAF6; }
   @media (max-width: 600px) { .assess3 { grid-template-columns: 1fr; } .bpart .bno { min-width: 3.4rem; } .bpart summary { font-size: 1rem; } }
 
+  .partfoot { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin: 2rem 0 1rem; }
+  .partfoot .allparts { flex: 1 1 280px; margin-top: .6rem; }
+  .nextles { display: grid; text-decoration: none; text-align: right; background: #fff; border: 1.5px solid var(--navy-2); border-radius: 18px; padding: .7rem 1.2rem; box-shadow: var(--shadow-s); color: var(--ink); transition: transform .12s; }
+  .nextles:hover { transform: translateX(3px); }
+  .nextles small { color: var(--teal); font-weight: 700; } .nextles span { font-weight: 700; font-size: 1.15rem; color: var(--navy-2); } .nextles em { font-style: normal; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 600px) { .nextles { width: 100%; } }
+
   /* video lessons */
   .vcard { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 20px; overflow: hidden; cursor: pointer; background: #0E1C3F; box-shadow: var(--shadow); text-align: left; font: inherit; color: #fff; }
   .vcard .vposter { display: block; aspect-ratio: 16 / 9; } .vcard .vposter svg { width: 100%; height: 100%; display: block; }
@@ -836,7 +843,7 @@
 <script src="pron.js?v=14b50c5f"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=b4707dd7"></script>
+<script src="app.js?v=553a4460"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

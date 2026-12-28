@@ -297,7 +297,7 @@
         else if (parts[4] === 'quiz') pageQuiz(n);
         else pageChapters();
         const n2 = +parts[3];
-        if (n2 && parts[4] && !['listen'].includes(parts[4]) && ch(n2)) {
+        if (n2 && parts[4] && ch(n2)) {
           const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', partNav(n2, partId(parts.slice(4))));
           if (!app.querySelector('.ribbon')) app.insertAdjacentHTML('afterbegin', ribbonHTML(n2));
         }
@@ -1481,9 +1481,17 @@
   const partId = rest => { const [a, b] = rest; if (!a) return 'intro'; if (a === 'learn') return `learn/${+b || 1}`; if (a === 'ex') return 'ex'; if (a === 'practice' || a === 'p') return 'practice'; return a; };
   const partsList = (n, cur) => `<div class="parts">${chapterParts(n).map(p => `<a href="#${p.href}"${p.id === cur ? ' class="cur" aria-current="page"' : ''}>${p.k ? `<span class="k">${esc(L1(p.k))}</span>` : ''}<span class="pt2">${esc(L1(p.t))}</span>${p.done && p.id !== 'intro' ? '<span class="tick" title="শেষ">✓</span>' : ''}</a>`).join('')}</div>`;
   function partNav(n, cur) {
-    // a map of the chapter (no arrows: moving on is done only with the bar at the bottom)
-    return `<details class="allparts"><summary>📑 ${MEDIUM === 'en' ? 'All parts of this chapter' : 'এই অধ্যায়ের সব অংশ'}</summary>${partsList(n, cur)}</details>`;
+    // bottom of a lesson page: the map of the chapter on the left, and "go to the next lesson" (with its number) on the right
+    const ps = chapterParts(n), i = ps.findIndex(p => p.id === cur), en = MEDIUM === 'en', X = (b, e) => en ? e : b;
+    const last = (window.CHAPTERS[K] || []).length, nx = i >= 0 ? ps[i + 1] : null;
+    const lbl = p => `${p.k ? L1(p.k) + ': ' : ''}${L1(p.t)}`;
+    const go = i < 0 ? '' : nx
+      ? `<a class="nextles" href="#${nx.href}"><small>${X(`পাঠ ${bn(i + 1)} শেষ`, `Lesson ${i + 1} done`)}</small><span>${X('পরের পাঠে যাও', 'Go to the next lesson')} →</span><em>${X(`পাঠ ${bn(i + 2)}`, `Lesson ${i + 2}`)} · ${esc(lbl(nx))}</em></a>`
+      : n < last ? `<a class="nextles" href="#${B}/${n + 1}"><small>${X(`অধ্যায় ${bn(n)} শেষ`, `Chapter ${n} done`)}</small><span>${X('পরের অধ্যায়ে যাও', 'Go to the next chapter')} →</span><em>${X(`অধ্যায় ${bn(n + 1)}`, `Chapter ${n + 1}`)} · ${esc(L1(ch(n + 1).title))}</em></a>`
+      : `<a class="nextles" href="#${B}/test"><small>${X('সব অধ্যায় শেষ', 'All chapters done')}</small><span>🏁 ${X('সমাপনী মূল্যায়নে যাও', 'Go to the final assessment')} →</span></a>`;
+    return `<div class="partfoot"><details class="allparts"><summary>📑 ${X('এই অধ্যায়ের সব অংশ', 'All parts of this chapter')}</summary>${partsList(n, cur)}</details>${go}</div>`;
   }
+
 
   const ribbonHTML = (n) => {
     const ps = chapterParts(n), d = ps.filter(p => p.done && p.id !== 'intro').length, t = ps.length - 1, Cn = (CLASSES.find(c => c.id === CLS) || CLASSES[0]).name;
