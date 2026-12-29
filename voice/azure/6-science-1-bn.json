@@ -379,5 +379,6 @@
  "gap": 0.2,
  "part_gap": 0.9,
  "rev": "sonia-hd-2",
- "who": "Sonia HD (Microsoft Azure)"
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
 }

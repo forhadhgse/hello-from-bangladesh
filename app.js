@@ -874,8 +874,8 @@
           <button type="button" class="btn ${lang === 'bn' ? 'btn-solid' : 'btn-quiet'}" data-ll="bn" role="radio" aria-checked="${lang === 'bn'}">বাংলায় শোনো</button>
           <button type="button" class="btn ${lang === 'en' ? 'btn-solid' : 'btn-quiet'}" data-ll="en" role="radio" aria-checked="${lang === 'en'}" lang="en">Listen in English</button></div>` : ''}
         ${srcs.length ? `<div class="books med-pick lis-lang" role="radiogroup" aria-label="কার কণ্ঠে শুনবে">
-          ${srcs.map(x => `<button type="button" class="btn ${pick && pick.id === x.id ? 'btn-solid' : 'btn-quiet'}" data-src="${x.id}" role="radio" aria-checked="${!!(pick && pick.id === x.id)}">${x.label} (${bn(x.v.mb)} MB)</button>`).join('')}
-          <button type="button" class="btn ${pick ? 'btn-quiet' : 'btn-solid'}" data-src="phone" role="radio" aria-checked="${!pick}">📱 ফোনের কণ্ঠ (ডেটা লাগে না)</button></div>` : ''}
+          ${srcs.map(x => `<button type="button" class="btn ${pick && pick.id === x.id ? 'btn-solid' : 'btn-quiet'}" data-src="${x.id}" role="radio" aria-checked="${!!(pick && pick.id === x.id)}">${x.label} (${lang === 'en' ? x.v.mb : bn(x.v.mb)} MB)</button>`).join('')}
+          <button type="button" class="btn ${pick ? 'btn-quiet' : 'btn-solid'}" data-src="phone" role="radio" aria-checked="${!pick}">📱 ${lang === 'en' ? 'Phone\'s voice (no data)' : 'ফোনের কণ্ঠ (ডেটা লাগে না)'}</button></div>` : ''}
         ${rec ? '' : !window.speechSynthesis ? `<div class="card lis-warn"><p>এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome দিয়ে খোলো।</p></div>`
           : !voice ? `<div class="card lis-warn"><p><b>${lang === 'bn' ? 'এই ফোনে বাংলা কণ্ঠ এখনো নামানো নেই।' : 'This phone has no English voice yet.'}</b></p>
             <p style="margin-top:.4rem">একবার নামিয়ে নিলে ইন্টারনেট ছাড়াই শোনা যাবে। Android ফোনে: <b>Settings → System → Languages &amp; input → Text-to-speech output → Google (Speech Recognition &amp; Synthesis) → ⚙ → Install voice data → ${lang === 'bn' ? 'বাংলা (বাংলাদেশ)' : 'English (United Kingdom)'}</b>। তারপর এই পাতাটি আবার খোলো।</p>
