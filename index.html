@@ -865,6 +865,38 @@
     .wq-opts { grid-template-columns: 1fr; }
     .topnav a[data-nav="shelf"] { display: none; }
   }
+
+  /* ---- tighter spacing: the same content, less empty space ---- */
+  body, body.gridbg { line-height: 1.6; }
+  h2.st { margin: 1.5rem 0 .55rem; }
+  .card { padding: 1.05rem 1.15rem; }
+  .tri .t-ar { line-height: 1.7; margin-top: .1rem; }
+  .guest-note { margin: .55rem 0; padding: .5rem .85rem; }
+  .ch-hero { padding: .9rem 0 .2rem; gap: 1.2rem; } .ch-hero h1 { margin: .35rem 0 .2rem; }
+  .ch-hero .why2 { margin-top: .6rem; } .ch-glance { padding: .9rem 1.1rem; } .ch-glance .row { padding: .28rem 0; }
+  .outc { gap: .6rem; } .outc div { padding: .65rem .85rem; line-height: 1.55; }
+  .rl { display: block; padding: .85rem 1.05rem; } .rl .ic { font-size: 1.3rem; margin-right: .35rem; } .rl .ic, .rl > b { display: inline; vertical-align: middle; } .rl > div { margin-top: .3rem; }
+  .lp-top { padding: .85rem 1rem; gap: .6rem; } .lp-ways { gap: .5rem; } .lp-ways > div { padding: .5rem .7rem; } .lp-ways span { line-height: 1.5; }
+  .lp-step { align-items: stretch; } .lp-cur { padding: .4rem .8rem; } .lp-arr { padding: 0 .75rem; }
+  .lpath, .bparts { gap: .45rem; } .lsum { padding: .6rem .85rem; } .lstep .bbody { padding: 0 .85rem .8rem; }
+  .bsum { margin: .45rem 0 .3rem; line-height: 1.62; } .bact { margin: .35rem 0 .55rem; padding: .45rem .7rem; }
+  .ppage .pp-h { margin: .7rem 0 .6rem; } .ppage h1 { margin: .3rem 0 .3rem; }
+  .pblock { padding: .8rem 1rem; margin-bottom: .65rem; } .pblock h2 { margin-bottom: .45rem; } .pp-sum { line-height: 1.65; }
+  .pq { padding: .7rem .85rem; margin-bottom: .5rem; } .pq-q { margin-bottom: .45rem; }
+  .qz-list { gap: .6rem; } .qz-opts { gap: .4rem; margin-top: .5rem; } .qz-q { margin-top: .35rem; } .opt { padding: .4rem .85rem; }
+  .fb { margin-top: .4rem; } .hint { margin-top: .45rem; padding: .55rem .8rem; }
+  .partfoot { margin: 1.2rem 0 .6rem; } .way { margin-top: .7rem; } .way-h { margin-bottom: .35rem; }
+  .lis-sec p { line-height: 1.75; }
+  .rp-tiles { margin: .7rem 0; gap: .55rem; } .rp-t { padding: .55rem .75rem; }
+  .hero3 .wrap { padding-top: 2.2rem; padding-bottom: 2.4rem; } .hero3 .stats { margin-top: 1.3rem; }
+  @media (max-width: 640px) {
+    h2.st { margin: 1.15rem 0 .45rem; } .card { padding: .85rem .9rem; }
+    .ch-hero { padding-top: .6rem; } .pblock { padding: .7rem .8rem; } .lp-top { padding: .7rem .75rem; }
+    .lsum { padding: .5rem .7rem; gap: .55rem; } .lno { min-width: 3.3rem; }
+    .qz-opts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  }
+  .langband { margin-top: 2.2rem; } .site-foot { margin-top: 2.2rem; } main { padding-bottom: 5.2rem; }
+  @media (max-width: 640px) { .hero3 .wrap { padding-top: 1.6rem; padding-bottom: 2rem; } }
 </style>
 </head>
 <body class="gridbg">
@@ -908,7 +940,7 @@
 <script src="pron.js?v=367b3b2c"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=d529ed45"></script>
+<script src="app.js?v=70115562"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

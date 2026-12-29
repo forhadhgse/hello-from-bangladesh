@@ -1611,7 +1611,7 @@
       <div class="outc">${c.outcomes.map(o => `<div>${L(o, true)}</div>`).join('')}</div>
 
       <h2 class="st"><span class="stn">৩</span> 📑 ${X('এই অধ্যায়ের সব পাঠ', 'All lessons of this chapter')}</h2>
-      <p class="muted" style="margin:-.4rem 0 .9rem">${bookPages(n) ? X('পাঠ্যবইয়ের প্রতিটি অংশ এখানে একটি করে পাঠ, বইয়ের ক্রমে; তারপর উদাহরণ, অনুশীলন, ভাবো, শোনো আর কুইজ। যেকোনো পাঠে চাপ দিলে তার মূল কথা দেখবে।', 'Each textbook part is one lesson here, in the order of the book; then examples, practice, think, listen and the quiz. Tap any lesson to see its key points.') : X('পাঠ্যবইয়ের প্রতিটি অংশ তার পাঠের ভেতরে রাখা আছে। যেকোনো পাঠে চাপ দিলে সেই পাঠের দরকারি কথাগুলো দেখবে।', 'Each textbook part sits inside its lesson. Tap any lesson to see what you need to learn from it.')}</p>
+      <p class="muted" style="margin:-.4rem 0 .9rem">${bookPages(n) ? X('পাঠ্যবইয়ের প্রতিটি অংশ এখানে একটি করে পাঠ, বইয়ের ক্রমে; তারপর উদাহরণ, অনুশীলন, ভাবো আর কুইজ। যেকোনো পাঠে চাপ দিলে তার মূল কথা দেখবে।', 'Each textbook part is one lesson here, in the order of the book; then examples, practice, think and the quiz. Tap any lesson to see its key points.') : X('পাঠ্যবইয়ের প্রতিটি অংশ তার পাঠের ভেতরে রাখা আছে। যেকোনো পাঠে চাপ দিলে সেই পাঠের দরকারি কথাগুলো দেখবে।', 'Each textbook part sits inside its lesson. Tap any lesson to see what you need to learn from it.')}</p>
       ${partsHTML}
 
       <h2 class="st"><span class="stn">৪</span> 🌐 ${LM(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', ''))}</h2>
