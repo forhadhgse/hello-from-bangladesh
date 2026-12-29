@@ -1506,7 +1506,7 @@
 
   const ribbonHTML = (n) => {
     const ps = chapterParts(n), d = ps.filter(p => p.done).length, t = ps.length, Cn = (CLASSES.find(c => c.id === CLS) || CLASSES[0]).name;
-    return `<div class="ribbon"><div class="wrap">${crumbs([['Aalonova', '/'], [MEDIUM === 'en' ? Cn.en : Cn.bn, '/shelf'], [L1(SUBJ().name), B], [`${MEDIUM === 'en' ? 'Chapter' : 'অধ্যায়'} ${NUM(n)}`, `${B}/${n}`]])}<span class="rb">✓ ${MEDIUM === 'en' ? `Learnt ${d} of ${t}` : `শেখা হয়েছে ${bn(t)}টির মধ্যে ${bn(d)}টি`}<span class="bar2" aria-hidden="true"><i style="width:${Math.round(100 * d / t)}%"></i></span></span></div></div>`;
+    return `<div class="ribbon"><div class="wrap">${crumbs([['Aalonova', '/'], [MEDIUM === 'en' ? Cn.en : Cn.bn, '/shelf'], [L1(SUBJ().name), B], [`${MEDIUM === 'en' ? 'Chapter' : 'অধ্যায়'} ${NUM(n)}`, `${B}/${n}`]])}</div></div>`;
   };
   const guestNote = () => me() ? '' : `<p class="guest-note">💾 ${MEDIUM === 'en' ? 'Your progress is being saved on this device. To keep it on every device and join a teacher\'s group,' : 'তোমার অগ্রগতি এই ডিভাইসে জমা হচ্ছে। সব ডিভাইসে রাখতে আর শিক্ষকের গ্রুপে যোগ দিতে'} <a href="#/signup/student">${MEDIUM === 'en' ? 'create a free account' : 'বিনামূল্যে অ্যাকাউন্ট খোলো'}</a>।</p>`;
 
@@ -1746,6 +1746,7 @@
       box.after(fb); if (SND && SND.chime) SND.chime(ok ? 'right' : 'wrong');
       const PQd = LS.get('aal.pq', {}), key = `${K}-${n}-${i}`, got = app.querySelectorAll('.pq .qz-opts[data-done]').length;
       if (got > (PQd[key] || 0)) { PQd[key] = got; LS.set('aal.pq', PQd); }
+      if (got >= Q.length) { const OK = LS.get('aal.pqok', {}); OK[key] = app.querySelectorAll('.pq .opt.sel.right').length; LS.set('aal.pqok', OK); }
       if (got >= Q.length) { const rb = app.querySelector('.ribbon'); if (rb) rb.outerHTML = ribbonHTML(n); const side = app.querySelector('.lside .parts'); if (side) side.outerHTML = partsList(n, `part/${i}`); }
     }));
     const nx = ps[li + 1];
@@ -2006,7 +2007,9 @@
     if (n) {
       const c = ch(n), a = asmt(n); if (!c || !a) return pageChapters();
       WHERE = `অধ্যায় ${bn(n)} · কুইজ`;
-      return runQuiz({ qid: `${K}-q${n}`, crumbs: chapterCrumbs(n, 'কুইজ'), title: T(`অধ্যায় ${bn(n)}-এর কুইজ`, `Chapter ${n} quiz`, `اختبار الفصل ${digits(n, 'ar')}`), sub: c.title, items: chapterQuiz(n), done: n < (window.CHAPTERS[K] || []).length ? { href: `${B}/${n + 1}`, label: 'পরের অধ্যায়' } : { href: `${B}/test`, label: 'সমাপনী মূল্যায়ন' } });
+      const r = runQuiz({ qid: `${K}-q${n}`, crumbs: chapterCrumbs(n, 'কুইজ'), title: T(`অধ্যায় ${bn(n)}-এর কুইজ`, `Chapter ${n} quiz`, `اختبار الفصل ${digits(n, 'ar')}`), sub: c.title, items: chapterQuiz(n), done: n < (window.CHAPTERS[K] || []).length ? { href: `${B}/${n + 1}`, label: 'পরের অধ্যায়' } : { href: `${B}/test`, label: 'সমাপনী মূল্যায়ন' } });
+      const bar = app.querySelector('.qz-bar'); if (bar) bar.insertAdjacentHTML('beforebegin', chapterReport(n, false));
+      return r;
     }
     WHERE = `${SUBJ().name.bn} · সম্পূর্ণ মূল্যায়ন`;
     let set = null; try { set = JSON.parse(sessionStorage.getItem('aal.test.' + K) || 'null'); } catch (e) {}
@@ -2249,6 +2252,27 @@
     NEXT = o.done;
   }
 
+  // The chapter's learning and progress, shown in its assessment (before the quiz, folded; after it, open)
+  function chapterReport(n, open) {
+    const c = ch(n); if (!c) return '';
+    const en = MEDIUM === 'en', X = (b, e) => en ? e : b, ps = chapterParts(n), done = ps.filter(p => p.done).length, PX = bookPages(n);
+    const [s, m] = chStars(n), last = quizzes().filter(a => a.qid === `${K}-q${n}`)[0];
+    let qa = 0, qok = 0, qt = 0;
+    if (PX) { const A = LS.get('aal.pq', {}), OK = LS.get('aal.pqok', {}); PX.forEach((x, i) => { const k = `${K}-${n}-${i + 1}`; qt += x.q.length; if ((A[k] || 0) >= x.q.length) { qa += x.q.length; qok += OK[k] || 0; } }); }
+    const tile = (ic, lab, val, sub) => `<div class="rp-t"><span class="ic">${ic}</span><small>${lab}</small><b>${val}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+    const left = ps.map((p, i) => ({ p, i })).filter(x => !x.p.done);
+    return `<details class="card rp"${open ? ' open' : ''}><summary>📊 ${X(`অধ্যায় ${bn(n)}-এ তোমার শিখন ও অগ্রগতি`, `Your learning and progress in chapter ${n}`)}</summary>
+      <div class="rp-tiles">
+        ${tile('📚', X('পাঠ শেখা হয়েছে', 'Lessons learnt'), X(`${bn(done)}/${bn(ps.length)}`, `${done}/${ps.length}`), `<span class="meter"><i style="width:${Math.round(100 * done / ps.length)}%"></i></span>`)}
+        ${PX ? tile('✅', X('"বুঝেছ কি?" সঠিক', '"Did you get it?" right'), X(`${bn(qok)}/${bn(qa)}`, `${qok}/${qa}`), qa < qt ? X(`${bn(qt - qa)}টি প্রশ্ন বাকি`, `${qt - qa} questions left`) : '') : ''}
+        ${tile('🏆', X('অনুশীলনের তারা', 'Practice stars'), `★ ${X(`${bn(s)}/${bn(m)}`, `${s}/${m}`)}`, s === m && m ? X('🏅 অধ্যায়ের ব্যাজ পেয়েছ', '🏅 Chapter badge earned') : '')}
+        ${tile('🎯', X('অধ্যায়ের কুইজ', 'Chapter quiz'), last ? X(`${bn(last.score)}/${bn(last.total)}`, `${last.score}/${last.total}`) : X('এখনো দাওনি', 'Not taken yet'), last ? X(`${bn(pct(last.score, last.total))}%`, `${pct(last.score, last.total)}%`) : '')}
+      </div>
+      <div class="rp-list">${ps.map((p, i) => `<a href="#${p.href}" class="${p.done ? 'ok' : 'left'}"><span>${p.done ? '✓' : '○'}</span>${X(`পাঠ ${bn(i + 1)}`, `Lesson ${i + 1}`)} · ${esc(`${p.k ? L1(p.k) + ': ' : ''}${L1(p.t)}`)}</a>`).join('')}</div>
+      <p class="muted" style="margin:.7rem 0 0">${left.length ? X(`বাকি ${bn(left.length)}টি পাঠ (○) শেষ করলে অধ্যায়টি পুরো শেখা হবে। পাঠের নামে চাপ দিলে সেখানে যাবে।`, `Finish the ${left.length} lessons marked ○ to complete the chapter. Tap a lesson to go there.`) : X('দারুণ! এই অধ্যায়ের সব পাঠ শেখা হয়েছে।', 'Well done! Every lesson of this chapter is learnt.')}</p>
+    </details>`;
+  }
+
   // Shared report: score, Bloom-level profile, learning outcomes and a review of every question.
   function reportHTML(att) {
     const p = pct(att.score, att.total), [bc, bt] = band(p);
@@ -2269,6 +2293,7 @@
       <h1 class="pt">${p >= 80 ? '🏅' : p >= 50 ? '👍' : '🌱'} ${L(T('তোমার ফলাফল', 'Your result', 'نتيجتك'))}</h1>
       <p style="margin:.3rem 0 1rem">${L(msg)}</p>
       ${reportHTML(att)}
+      ${/-q\d+$/.test(o.qid) ? chapterReport(+o.qid.match(/-q(\d+)$/)[1], true) : ''}
       <h2 class="st">${L(T('প্রশ্ন ও ব্যাখ্যা', 'Questions and explanations', 'الأسئلة والشرح'))}</h2>
       <ol class="qz-list">${o.items.map((q, i) => { const ok = ans[i] === q.k; return `<li class="card qz ${ok ? 'good' : 'bad'}">
         <div class="qz-top"><span class="qz-n">${ok ? '✓' : '✗'}</span>${lvChip(q.lvl)}</div>
