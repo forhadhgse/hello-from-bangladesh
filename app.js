@@ -224,7 +224,7 @@
       else if (n0 > 1) { back.dataset.href = `${B}/${n0 - 1}`; backLbl = 'আগের অধ্যায়'; }
       else { back.dataset.href = B; backLbl = 'সূচিপত্র'; }
       back.disabled = false;
-      pageNo = MEDIUM === 'en' ? `Page ${i + 1}/${ps.length}` : `পৃষ্ঠা ${bn(i + 1)}/${bn(ps.length)}`;
+      pageNo = MEDIUM === 'en' ? `Lesson ${i + 1}/${ps.length}` : `পাঠ ${bn(i + 1)}/${bn(ps.length)}`;
     }
     const EN = { 'পেছনে': 'Back', 'আগের অধ্যায়': 'Previous chapter', 'সূচিপত্র': 'Contents', 'সামনে': 'Next', 'পরের অধ্যায়': 'Next chapter', 'সমাপনী মূল্যায়ন': 'Final assessment', 'কোর্স নির্বাচন': 'Choose a course' };
     if (MEDIUM === 'en') { backLbl = EN[backLbl] || backLbl; if (NEXT && EN[NEXT.label]) NEXT = { ...NEXT, label: EN[NEXT.label] }; }
@@ -1475,7 +1475,7 @@
     const SN = LS.get('aal.seen', {}), seen = id => !!SN[`${K}-${n}-${id}`];
     const out = [{ id: 'intro', href: `${B}/${n}`, t: T('ভূমিকা', 'Introduction', 'مقدّمة'), done: true }];
     const PX = bookPages(n);
-    if (PX) PX.forEach((x, i) => { const q = x.bp; out.push({ id: `part/${i + 1}`, href: `${B}/${n}/part/${i + 1}`, k: q.no ? T(`বইয়ের ${q.no}`, `Book ${q.no.replace('পাঠ', 'lesson').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d))}`, '') : T('বই', 'Book', ''), t: q.t, done: seen(`part/${i + 1}`) }); });
+    if (PX) PX.forEach((x, i) => { const q = x.bp; out.push({ id: `part/${i + 1}`, href: `${B}/${n}/part/${i + 1}`, k: q.no ? T(`বইয়ের ${q.no}`, `Book ${q.no.replace('পাঠ', 'lesson').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d))}`, '') : T('বই', 'Book', ''), t: q.t, done: (LS.get('aal.pq', {})[`${K}-${n}-${i + 1}`] || 0) >= x.q.length }); });
     else c.concepts.forEach((cp, i) => out.push({ id: `learn/${i + 1}`, href: `${B}/${n}/learn/${i + 1}`, k: T('শিখি', 'Learn', 'نتعلّم'), t: cp.title, done: learnDone || seen(`learn/${i + 1}`) }));
     out.push({ id: 'ex', href: `${B}/${n}/ex/1`, k: T('উদাহরণ', 'Examples', 'أمثلة'), t: T(`${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে`, `${c.examples.length} worked examples`, ''), done: exDone || seen('ex') });
     out.push({ id: 'practice', href: `${B}/${n}/practice`, k: T('অনুশীলন', 'Practice', 'تمارين'), t: T(`${bn(c.problems.length)}টি ${QW().bn} · ★ ${bn(s)}/${bn(m)}`, `${c.problems.length} questions · ★ ${s}/${m}`, ''), done: pr });
@@ -1506,7 +1506,7 @@
 
   const ribbonHTML = (n) => {
     const ps = chapterParts(n), d = ps.filter(p => p.done).length, t = ps.length, Cn = (CLASSES.find(c => c.id === CLS) || CLASSES[0]).name;
-    return `<div class="ribbon"><div class="wrap">${crumbs([['Aalonova', '/'], [MEDIUM === 'en' ? Cn.en : Cn.bn, '/shelf'], [L1(SUBJ().name), B], [`${MEDIUM === 'en' ? 'Chapter' : 'অধ্যায়'} ${NUM(n)}`, `${B}/${n}`]])}<span class="rb">${MEDIUM === 'en' ? 'Done' : 'শেষ'} ${NUM(d)}/${NUM(t)}<span class="bar2" aria-hidden="true"><i style="width:${Math.round(100 * d / t)}%"></i></span></span></div></div>`;
+    return `<div class="ribbon"><div class="wrap">${crumbs([['Aalonova', '/'], [MEDIUM === 'en' ? Cn.en : Cn.bn, '/shelf'], [L1(SUBJ().name), B], [`${MEDIUM === 'en' ? 'Chapter' : 'অধ্যায়'} ${NUM(n)}`, `${B}/${n}`]])}<span class="rb">✓ ${MEDIUM === 'en' ? `Learnt ${d} of ${t}` : `শেখা হয়েছে ${bn(t)}টির মধ্যে ${bn(d)}টি`}<span class="bar2" aria-hidden="true"><i style="width:${Math.round(100 * d / t)}%"></i></span></span></div></div>`;
   };
   const guestNote = () => me() ? '' : `<p class="guest-note">💾 ${MEDIUM === 'en' ? 'Your progress is being saved on this device. To keep it on every device and join a teacher\'s group,' : 'তোমার অগ্রগতি এই ডিভাইসে জমা হচ্ছে। সব ডিভাইসে রাখতে আর শিক্ষকের গ্রুপে যোগ দিতে'} <a href="#/signup/student">${MEDIUM === 'en' ? 'create a free account' : 'বিনামূল্যে অ্যাকাউন্ট খোলো'}</a>।</p>`;
 
@@ -1568,9 +1568,14 @@
       : `<a class="pill solid" href="#${ps[nextI].href}">▶ ${X(`যেখানে থেমেছিলে সেখান থেকে: পাঠ ${bn(nextI + 1)}`, `Continue from lesson ${nextI + 1}`)}</a>`;
     const partsHTML = `<div class="lpath">
       <div class="card lp-top">
-        <div class="lp-ways"><div><b>① ${X('পুরো অধ্যায় একটানা', 'The whole chapter in one go')}</b><span>${X('নিচের বোতাম চাপো। প্রতিটি পাঠের শেষে "পরের পাঠে যাও →" চাপলেই পরের পাঠ আসবে, এভাবে অধ্যায় শেষ হবে।', 'Press the button below. At the end of each lesson press "Next lesson →" and the next one opens, until the chapter is done.')}</span></div>
+        <div class="lp-ways"><div><b>① ${X('পুরো অধ্যায় একটানা', 'The whole chapter in one go')}</b><span>${X('নিচের "‹ আগের" আর "পরের ›" দিয়ে এখান থেকেই পাঠগুলো সামনে-পেছনে দেখো; নামে চাপ দিলে পাঠটি খুলবে। প্রতিটি পাঠের শেষে "পরের পাঠে যাও →" চাপলে পরের পাঠ আসবে।', 'Use "‹ Back" and "Next ›" below to move through the lessons from here; tap the name to open one. At the end of each lesson press "Next lesson →" for the next one.')}</span></div>
           <div><b>② ${X('একটা একটা পাঠ', 'One lesson at a time')}</b><span>${X('নিচের তালিকা থেকে যেকোনো পাঠ খোলো, সারাংশ পড়ো, তারপর সেই পাঠটি শেষ করো।', 'Open any lesson in the list below, read its summary, then finish that lesson.')}</span></div></div>
-        <div class="lp-bar"><span>${X(`শেষ ${bn(nDone)}/${bn(ps.length)}টি পাঠ`, `Done: ${nDone} of ${ps.length} lessons`)}</span><i><b style="width:${Math.round(100 * nDone / ps.length)}%"></b></i></div>
+        <div class="lp-bar"><span>✓ ${X(`শেখা হয়েছে ${bn(ps.length)}টির মধ্যে ${bn(nDone)}টি পাঠ`, `Learnt ${nDone} of ${ps.length} lessons`)}</span><i><b style="width:${Math.round(100 * nDone / ps.length)}%"></b></i></div>
+        <div class="lp-step" data-at="${nextI < 0 ? 1 : nextI}">
+          <button type="button" class="lp-arr" data-d="-1" aria-label="${X('আগের পাঠ', 'Previous lesson')}">‹ ${X('আগের', 'Back')}</button>
+          <a class="lp-cur" href="#"><small></small><b></b></a>
+          <button type="button" class="lp-arr" data-d="1" aria-label="${X('পরের পাঠ', 'Next lesson')}">${X('পরের', 'Next')} ›</button>
+        </div>
         <div class="cta" style="display:flex;flex-wrap:wrap;gap:.6rem">${startBtn}<a class="pill" href="#${B}/${n}/listen">🎧 ${X('পুরো অধ্যায় শোনো', 'Listen to the whole chapter')}</a></div>
       </div>
       <div class="lstep here"><div class="lsum"><span class="lno">${X('পাঠ ১', 'Lesson 1')}</span><span class="ltt">${L1(ps[0].t)} <small>· ${X('এই পাতা', 'this page')}</small></span><span class="ldone">✓</span></div></div>
@@ -1621,6 +1626,15 @@
       ${c.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(c.teacher)}</div>` : ''}
     </div>`;
     NEXT = { href: ps[1].href, label: "শিখি" };
+    const stp = app.querySelector('.lp-step');
+    if (stp) {
+      const show = j => { j = Math.max(0, Math.min(ps.length - 1, j)); stp.dataset.at = j; const p = ps[j], a = stp.querySelector('.lp-cur');
+        a.href = '#' + p.href; a.querySelector('small').textContent = `${X(`পাঠ ${bn(j + 1)}/${bn(ps.length)}`, `Lesson ${j + 1} of ${ps.length}`)}${p.done && j ? ' ✓' : ''}${j === nextI ? ' · ' + X('এখন এটি', 'up next') : ''}`;
+        a.querySelector('b').textContent = `${p.k ? L1(p.k) + ': ' : ''}${L1(p.t)} →`;
+        stp.querySelector('[data-d="-1"]').disabled = j === 0; stp.querySelector('[data-d="1"]').disabled = j === ps.length - 1; };
+      stp.querySelectorAll('.lp-arr').forEach(b => b.addEventListener('click', () => show(+stp.dataset.at + +b.dataset.d)));
+      show(+stp.dataset.at);
+    }
   }
 
 
@@ -1717,7 +1731,7 @@
       <section class="pblock"><h2>💡 ${X('মূল কথা', 'Key points')}</h2><div class="pp-sum">${L(q.sum)}</div></section>
       ${x.vid ? `<section class="pblock"><h2>🎬 ${X('ভিডিওতে দেখো', 'Watch it')}</h2>${videoCard(x.vid, x.seg)}<p class="muted" style="margin:.5rem 0 0;font-size:.93rem">${X('এখানে ভিডিও পাঠের শুধু এই অংশটুকু।', 'This is just the part of the video lesson for this topic.')} <a href="#${B}/${n}/learn/${vk}">${X('পুরো ভিডিও পাঠ দেখো', 'Watch the whole video lesson')} →</a></p></section>` : ''}
       ${q.act ? `<section class="pblock pp-act"><h2>🧪 ${X('নিজে করে দেখো', 'Try it yourself')}</h2><div>${L(q.act)}</div></section>` : ''}
-      <section class="pblock"><h2>✅ ${X('বুঝেছ কি?', 'Did you get it?')}</h2><p class="muted" style="margin:-.3rem 0 .7rem">${X('উত্তরে চাপ দাও: ঠিক হলে সবুজ, ভুল হলে লাল, আর সঠিক উত্তরটি সবুজ দেখাবে।', 'Tap an answer: green if right; if wrong it turns red and the right one shows green.')}</p>
+      <section class="pblock"><h2>✅ ${X('বুঝেছ কি?', 'Did you get it?')}</h2><p class="muted" style="margin:-.3rem 0 .7rem">${X('উত্তরে চাপ দাও: ঠিক হলে সবুজ, ভুল হলে লাল, আর সঠিক উত্তরটি সবুজ দেখাবে। দুটি প্রশ্নের উত্তর দিলে পাঠটিতে ✓ বসবে।', 'Tap an answer: green if right; if wrong it turns red and the right one shows green. Answer both to tick this lesson ✓.')}</p>
         ${Q.map((qq, j) => `<div class="card pq" id="pq${j}"><div class="pq-q"><span class="pq-n">${NUM(j + 1)}</span><div>${L(qq.q)}</div></div>
           <div class="qz-opts" role="radiogroup">${qq.o.map((o, k) => `<button type="button" class="opt" role="radio" aria-checked="false" data-pq="${j}" data-o="${k}">${L(o, true)}</button>`).join('')}</div></div>`).join('')}</section>
     </div>`;
@@ -1730,6 +1744,9 @@
       const fb = document.createElement('div'); fb.className = 'fb ' + (ok ? 'ok' : 'no');
       fb.innerHTML = (ok ? '✓ ' + X('ঠিক!', 'Right!') : '✗ ' + X('হয়নি। সঠিক উত্তরটি সবুজ রঙে দেখানো হলো।', 'Not quite. The right answer is shown in green.')) + `<div class="muted" style="margin-top:.3rem">💡 ${L(Q[j].e, true)}</div>`;
       box.after(fb); if (SND && SND.chime) SND.chime(ok ? 'right' : 'wrong');
+      const PQd = LS.get('aal.pq', {}), key = `${K}-${n}-${i}`, got = app.querySelectorAll('.pq .qz-opts[data-done]').length;
+      if (got > (PQd[key] || 0)) { PQd[key] = got; LS.set('aal.pq', PQd); }
+      if (got >= Q.length) { const rb = app.querySelector('.ribbon'); if (rb) rb.outerHTML = ribbonHTML(n); const side = app.querySelector('.lside .parts'); if (side) side.outerHTML = partsList(n, `part/${i}`); }
     }));
     const nx = ps[li + 1];
     NEXT = nx ? { href: nx.href, label: 'সামনে' } : { href: `${B}/${n}/quiz`, label: 'সামনে' };

@@ -735,6 +735,12 @@
   .qz-opts .opt.right::after, .opts .opt.right::after { content: " ✓"; font-weight: 800; color: var(--green); }
   .qz-opts .opt:disabled { opacity: 1; }
   .lpath { display: grid; gap: .6rem; }
+  .lp-step { display: flex; align-items: stretch; gap: .5rem; }
+  .lp-arr { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 0 .9rem; font-weight: 700; font-size: 1rem; color: var(--navy-2); cursor: pointer; }
+  .lp-arr:hover:not(:disabled) { border-color: var(--navy-2); background: #F3F6FC; } .lp-arr:disabled { opacity: .35; cursor: default; }
+  .lp-cur { flex: 1; display: grid; gap: .1rem; text-decoration: none; color: var(--ink); background: #F3F6FC; border: 1px solid #DCE4F5; border-radius: 12px; padding: .55rem .9rem; min-width: 0; }
+  .lp-cur small { color: var(--muted); font-size: .85rem; } .lp-cur b { color: var(--navy-2); overflow: hidden; text-overflow: ellipsis; }
+  .lp-cur:hover { border-color: var(--navy-2); }
   .lp-top { padding: 1.1rem 1.2rem; display: grid; gap: .85rem; }
   .lp-ways { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
   .lp-ways > div { background: #F3F6FC; border-radius: 12px; padding: .65rem .8rem; display: grid; gap: .2rem; }
@@ -891,7 +897,7 @@
 <script src="pron.js?v=367b3b2c"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=f7281044"></script>
+<script src="app.js?v=de275edc"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
