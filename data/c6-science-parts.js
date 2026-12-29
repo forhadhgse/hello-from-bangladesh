@@ -136,3 +136,89 @@ BOOKPARTS['6-science-14'] = [
   BP('পাঠ ৯–১০', 'পরিবেশ রক্ষার উপায়', 'Ways to protect the environment', 'গাছ লাগানো, পলিথিনের বদলে কাপড়ের ব্যাগ, ময়লা নির্দিষ্ট জায়গায় ফেলা, আর কম ব্যবহার, পুনর্ব্যবহার ও পুনঃপ্রক্রিয়াকরণ (৩R) পরিবেশ রক্ষা করে।', 'Planting trees, using cloth bags instead of polythene, putting rubbish in the right place, and the three Rs (reduce, reuse, recycle) protect the environment.', 'learn/2', 'শিক্ষকের সাহায্যে দল গঠন করে কাছের একটি দূষিত এলাকা দেখো এবং দূষণের কারণ ও প্রতিকারের উপায় লেখো।', 'Form groups with your teacher, visit a polluted area nearby and write down the causes and remedies.'),
   BQ(),
 ];
+
+// Chapter pages built one textbook part at a time (porashona-style, plus a video clip and a quick check on each page).
+// For each part, in the same order as BOOKPARTS: the film and its scenes [first, last] that show it, and 2 quick
+// questions (the first option is the right one; the page shuffles them). Written for Aalonova, not copied from the book.
+window.PARTX = window.PARTX || {};
+var PQ = (qb, qe, ob, oe, eb, ee) => ({ q: T(qb, qe), o: ob.map((b, i) => T(b, oe[i])), e: T(eb, ee) });
+PARTX['6-science-1'] = [
+  { vid: '6-science-1-1', seg: [8, 8], q: [
+    PQ('বিজ্ঞান বলতে কী বোঝায়?', 'What is science?',
+      ['পর্যবেক্ষণ ও পরীক্ষণ থেকে পাওয়া প্রকৃতি সম্পর্কে জ্ঞান', 'বইয়ে লেখা তথ্য মুখস্থ করা', 'শুধু গবেষণাগারে যন্ত্র চালানো', 'প্রমাণ ছাড়া যেকোনো কথা বলা'],
+      ['Knowledge about nature from observation and experiment', 'Memorising facts written in books', 'Only using machines in a laboratory', 'Saying anything without proof'],
+      'বিজ্ঞান হলো দেখে, পরীক্ষা করে আর যাচাই করে পাওয়া জ্ঞান; জানার এই পথটাও বিজ্ঞান।', 'Science is knowledge gained by observing, testing and checking; this way of finding out is science too.'),
+    PQ('কোনটি বৈজ্ঞানিক মনোভাবের লক্ষণ?', 'Which shows a scientific attitude?',
+      ['প্রমাণ পেলে নিজের ভুল মেনে নেওয়া', 'অন্যের মত একেবারে না শোনা', 'প্রমাণ ছাড়াই কথা বিশ্বাস করা', 'কখনো প্রশ্ন না করা'],
+      ['Accepting your mistake when there is evidence', 'Never listening to others', 'Believing things without evidence', 'Never asking questions'],
+      'যুক্তি দিয়ে ভাবা, অন্যের মত শোনা আর ভুল মেনে নেওয়াই বৈজ্ঞানিক মনোভাব।', 'Thinking logically, listening to others and admitting mistakes make a scientific attitude.')] },
+  { vid: '6-science-1-1', seg: [0, 2], q: [
+    PQ('বৈজ্ঞানিক প্রক্রিয়ার প্রথম ধাপ কোনটি?', 'What is the first step of the scientific process?',
+      ['প্রশ্ন বা সমস্যা নির্বাচন', 'ফল প্রকাশ', 'উপাত্ত বিশ্লেষণ', 'সিদ্ধান্ত নেওয়া'],
+      ['Choosing a question or problem', 'Sharing the result', 'Analysing the data', 'Drawing a conclusion'],
+      'তানিয়ার মতো সব বিজ্ঞানী শুরু করেন একটি প্রশ্ন দিয়ে।', 'Like Tania, every scientist begins with a question.'),
+    PQ('পরীক্ষার আগে সম্ভাব্য উত্তরটি আন্দাজ করে লেখাকে কী বলে?', 'What do we call writing a likely answer before testing?',
+      ['অনুমান (হাইপোথিসিস)', 'পর্যবেক্ষণ', 'উপাত্ত', 'সিদ্ধান্ত'],
+      ['A hypothesis', 'Observation', 'Data', 'Conclusion'],
+      '"গাছ হয়তো আলোর দিকে বাড়ে": তানিয়ার এই আন্দাজই অনুমান, পরীক্ষা করে যা যাচাই করা হয়।', '"Maybe plants grow towards light": Tania\'s guess is a hypothesis, which an experiment then tests.')] },
+  { vid: '6-science-1-1', seg: [3, 7], q: [
+    PQ('তানিয়া একটি চারা আলোতে, আরেকটি অন্ধকারে রাখল। পরীক্ষায় কোন বিষয়টি বদলানো হলো?', 'Tania kept one seedling in light and one in the dark. What was changed in the experiment?',
+      ['আলো', 'পানি', 'মাটি', 'টব'], ['Light', 'Water', 'Soil', 'Pot'],
+      'পানি, মাটি আর টব একই ছিল; শুধু আলো আলাদা। তাই ফলের পার্থক্যের কারণ আলো।', 'Water, soil and pot stayed the same; only light differed. So light caused the difference.'),
+    PQ('একটি ভালো পরীক্ষণে একবারে কয়টি বিষয় বদলানো উচিত?', 'In a fair experiment, how many things should change at a time?',
+      ['একটি', 'দুটি', 'সব কটি', 'কোনোটিই না'], ['One', 'Two', 'All of them', 'None'],
+      'একবারে একটি বিষয় বদলালে বোঝা যায় ফলটা ঠিক কিসের জন্য হলো।', 'Changing one thing at a time shows exactly what caused the result.')] },
+  { vid: '6-science-1-2', seg: [0, 3], q: [
+    PQ('রাফি আর তার বাবা বিঘত দিয়ে একই টেবিল মেপে আলাদা মাপ পেল কেন?', 'Why did Rafi and his father get different measurements of the same table with hand spans?',
+      ['সবার হাত সমান নয়', 'টেবিলটা বদলে গিয়েছিল', 'তারা ভুল টেবিল মেপেছিল', 'বিঘত খুব নিখুঁত একক'],
+      ['Hands are not all the same size', 'The table had changed', 'They measured the wrong table', 'A hand span is a very exact unit'],
+      'বিঘত মানুষভেদে আলাদা, তাই মাপও আলাদা হয়।', 'Hand spans differ from person to person, so the measurements differ too.'),
+    PQ('সবাই যেন একই মাপ পায়, সে জন্য কী দরকার?', 'What do we need so that everyone gets the same measurement?',
+      ['সবার জন্য একই মানের একক', 'আরও বড় হাত', 'আন্দাজে মাপা', 'বারবার বিঘত দিয়ে মাপা'],
+      ['A unit that is the same for everyone', 'Bigger hands', 'Measuring by guessing', 'Measuring with hand spans again and again'],
+      'মিটারের মতো একই একক ব্যবহার করায় রাফি আর বাবা দুজনেই ১.২ মিটার পেল।', 'Using the same unit, the metre, both Rafi and his father got 1.2 metres.')] },
+  { vid: '6-science-1-2', seg: [2, 2], q: [
+    PQ('নিচের কোনটি মৌলিক রাশি?', 'Which of these is a fundamental quantity?',
+      ['দৈর্ঘ্য', 'ক্ষেত্রফল', 'আয়তন', 'দ্রুতি'], ['Length', 'Area', 'Volume', 'Speed'],
+      'দৈর্ঘ্য সাতটি মৌলিক রাশির একটি; বাকিগুলো দৈর্ঘ্য বা সময় মিলিয়ে তৈরি।', 'Length is one of the seven fundamental quantities; the others are built from length or time.'),
+    PQ('ক্ষেত্রফলের একক বর্গমিটার কোন ধরনের একক?', 'What kind of unit is the square metre, the unit of area?',
+      ['যৌগিক একক', 'মৌলিক একক', 'সময়ের একক', 'ভরের একক'], ['A derived unit', 'A fundamental unit', 'A unit of time', 'A unit of mass'],
+      'বর্গমিটার = মিটার × মিটার; মৌলিক একক মিলিয়ে তৈরি বলে এটি যৌগিক।', 'Square metre = metre × metre; it is built from a fundamental unit, so it is derived.')] },
+  { vid: '6-science-1-2', seg: [4, 4], q: [
+    PQ('১ কিলোগ্রাম সমান কত গ্রাম?', 'One kilogram equals how many grams?',
+      ['১০০০ গ্রাম', '১০০ গ্রাম', '১০ গ্রাম', '১০০০০ গ্রাম'], ['1000 grams', '100 grams', '10 grams', '10000 grams'],
+      '"কিলো" মানে হাজার, তাই ১ কিলোগ্রাম = ১০০০ গ্রাম।', '"Kilo" means a thousand, so 1 kilogram = 1000 grams.'),
+    PQ('আন্তর্জাতিক (SI) পদ্ধতিতে সময়ের একক কী?', 'What is the SI unit of time?',
+      ['সেকেন্ড', 'মিনিট', 'ঘণ্টা', 'দিন'], ['Second', 'Minute', 'Hour', 'Day'],
+      'সময়ের SI একক সেকেন্ড; মিনিট ও ঘণ্টা সেকেন্ড থেকেই হিসাব করা হয়।', 'The SI unit of time is the second; minutes and hours are counted from it.')] },
+  { vid: '6-science-1-2', seg: [5, 6], q: [
+    PQ('কোনো বস্তুর ভর মাপা হয় কী দিয়ে?', 'What do we use to measure mass?',
+      ['নিক্তি বা তুলাযন্ত্র', 'স্কেল', 'থার্মোমিটার', 'ঘড়ি'], ['A balance', 'A ruler', 'A thermometer', 'A clock'],
+      'দোকানি নিক্তিতে চাল মাপেন; স্কেলে দৈর্ঘ্য, ঘড়িতে সময় মাপা হয়।', 'A shopkeeper weighs rice on a balance; a ruler measures length and a clock measures time.'),
+    PQ('স্কেলে মাপ পড়ার সময় চোখ কোথায় রাখবে?', 'Where should your eye be when reading a ruler?',
+      ['দাগের ঠিক সোজাসুজি', 'বাঁ দিক থেকে কোনাকুনি', 'ডান দিক থেকে কোনাকুনি', 'স্কেলের অনেক ওপরে'],
+      ['Straight in line with the mark', 'At a slant from the left', 'At a slant from the right', 'High above the ruler'],
+      'কোনাকুনি দেখলে মাপ ভুল আসে; চোখ দাগের সোজাসুজি রাখতে হয়।', 'Looking at a slant gives a wrong reading; keep your eye straight in line with the mark.')] },
+  { vid: null, q: [
+    PQ('একটি টেবিলের দৈর্ঘ্য ২ মিটার, প্রস্থ ১ মিটার। এর ক্ষেত্রফল কত?', 'A table is 2 metres long and 1 metre wide. What is its area?',
+      ['২ বর্গমিটার', '৩ বর্গমিটার', '২ মিটার', '৩ মিটার'], ['2 square metres', '3 square metres', '2 metres', '3 metres'],
+      'ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ২ × ১ = ২ বর্গমিটার। যোগ নয়, গুণ।', 'Area = length × breadth = 2 × 1 = 2 square metres. Multiply, do not add.'),
+    PQ('কোনটি ক্ষেত্রফলের একক?', 'Which is a unit of area?',
+      ['বর্গসেন্টিমিটার', 'সেন্টিমিটার', 'ঘনসেন্টিমিটার', 'কিলোগ্রাম'], ['Square centimetre', 'Centimetre', 'Cubic centimetre', 'Kilogram'],
+      'ক্ষেত্রফল একটি তল, তাই এর একক "বর্গ": বর্গসেন্টিমিটার বা বর্গমিটার।', 'Area is a surface, so its unit is "square": square centimetre or square metre.')] },
+  { vid: null, q: [
+    PQ('একটি বাক্সের দৈর্ঘ্য ৩ সেমি, প্রস্থ ২ সেমি, উচ্চতা ২ সেমি। এর আয়তন কত?', 'A box is 3 cm long, 2 cm wide and 2 cm high. What is its volume?',
+      ['১২ ঘনসেন্টিমিটার', '৭ ঘনসেন্টিমিটার', '১২ বর্গসেন্টিমিটার', '৬ ঘনসেন্টিমিটার'], ['12 cubic centimetres', '7 cubic centimetres', '12 square centimetres', '6 cubic centimetres'],
+      'আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা = ৩ × ২ × ২ = ১২ ঘনসেন্টিমিটার।', 'Volume = length × breadth × height = 3 × 2 × 2 = 12 cubic centimetres.'),
+    PQ('একটি পাথরের মতো অসমান বস্তুর আয়তন কীভাবে মাপা যায়?', 'How can we find the volume of an irregular object like a stone?',
+      ['পানিভরা মাপনি চোঙে ডুবিয়ে পানি কতটা ওঠে তা দেখে', 'স্কেল দিয়ে দৈর্ঘ্য মেপে', 'নিক্তিতে ওজন করে', 'থার্মোমিটার দিয়ে'],
+      ['By dipping it in a measuring cylinder of water and seeing how much the water rises', 'By measuring its length with a ruler', 'By weighing it on a balance', 'With a thermometer'],
+      'বস্তুটি যতটা জায়গা নেয়, পানি ঠিক ততটা ওপরে ওঠে; ওই বাড়তি পানিই বস্তুর আয়তন।', 'The water rises by exactly the space the object takes up; that extra volume is the object\'s volume.')] },
+  { vid: '6-science-1-2', seg: [5, 5], q: [
+    PQ('তরলের আয়তন মাপতে কী ব্যবহার করা হয়?', 'What do we use to measure the volume of a liquid?',
+      ['দাগ কাটা মাপনি চোঙ', 'স্কেল', 'নিক্তি', 'ঘড়ি'], ['A marked measuring cylinder', 'A ruler', 'A balance', 'A clock'],
+      'মাপনি চোঙের গায়ের দাগ দেখে লিটার বা মিলিলিটারে তরল মাপা হয়।', 'The marks on a measuring cylinder show liquid in litres or millilitres.'),
+    PQ('আন্তর্জাতিক (SI) পদ্ধতিতে তাপমাত্রার একক কী?', 'What is the SI unit of temperature?',
+      ['কেলভিন', 'সেলসিয়াস', 'মিটার', 'লিটার'], ['Kelvin', 'Celsius', 'Metre', 'Litre'],
+      'SI একক কেলভিন; দৈনন্দিন জীবনে আমরা বেশি ব্যবহার করি ডিগ্রি সেলসিয়াস।', 'The SI unit is the kelvin; in daily life we mostly use degrees Celsius.')] },
+];

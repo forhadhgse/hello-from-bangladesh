@@ -178,6 +178,9 @@
     let starts = [], total = 0;
     if (A && A.t && A.t.length === lines.length) { starts = A.t.slice(); total = A.dur; }
     else { let t = 0.6; lines.forEach((l, i) => { if (i && lines[i - 1].si !== l.si) t += 0.6; starts.push(t); t += Math.max(2.4, txt(l.t, lang).length * (lang === 'en' ? 0.068 : 0.085)) + 0.35; }); total = t + 1; }
+    // a clip: only scenes seg[0]..seg[1] of the film
+    const seg = opt.seg, fi = seg ? lines.findIndex(l => l.si >= seg[0]) : 0, li = seg ? lines.findIndex(l => l.si > seg[1]) : -1;
+    const T0 = seg && fi > 0 ? Math.max(0, starts[fi] - .4) : 0, T1 = seg && li >= 0 ? starts[li] - .1 : total;
     const box = document.createElement('div'); box.className = 'vmodal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', txt(V.title, lang));
     const en = lang === 'en';
     box.innerHTML = `<button class="vclose" type="button" aria-label="${en ? 'Close' : 'বন্ধ করো'}">✕</button>
@@ -207,27 +210,27 @@
     const tick = now => {
       if (!alive) return;
       if (playing) {
-        if (au) { clock = au.currentTime; if (au.ended) end(); }
+        if (au) { clock = au.currentTime; if (au.ended || clock >= T1) end(); }
         else {
           const dt = Math.min(.25, (now - last) / 1000) * speed; last = now;
           const i = lineAt(clock), nextStart = starts[i + 1] != null ? starts[i + 1] : total;
           if (!muted && i >= 0 && spokeLine !== i && SND && SND.say) { spokeLine = i; waitTTS = true; SND.say(sayTxt(lines[i].t, lang), () => { waitTTS = false; }, lang); }
           if (!(waitTTS && clock + dt >= nextStart - .05)) clock += dt;   // hold until the device voice finishes the line
-          if (clock >= total) end();
+          if (clock >= T1) end();
         }
         draw(clock);
       }
       raf = requestAnimationFrame(tick);
     };
-    const play = () => { if (pl.classList.contains('ended')) { seek(0); pl.classList.remove('ended'); } playing = true; pl.classList.add('playing'); $('.vplay').textContent = '⏸'; last = performance.now(); if (au) { au.playbackRate = speed; au.muted = muted; au.play().catch(() => {}); } };
+    const play = () => { if (pl.classList.contains('ended')) { seek(T0); pl.classList.remove('ended'); } playing = true; pl.classList.add('playing'); $('.vplay').textContent = '⏸'; last = performance.now(); if (au) { au.playbackRate = speed; au.muted = muted; au.play().catch(() => {}); } };
     const pause = () => { playing = false; pl.classList.remove('playing'); $('.vplay').textContent = '▶'; if (au) au.pause(); if (SND && SND.hush) SND.hush(); waitTTS = false; spokeLine = -1; };
-    const end = () => { pause(); clock = total; pl.classList.add('ended'); if (opt.onEnd) opt.onEnd(); };
+    const end = () => { pause(); clock = T1; pl.classList.add('ended'); if (opt.onEnd) opt.onEnd(); };
     const seek = t => { clock = Math.max(0, Math.min(total, t)); if (au) au.currentTime = clock; if (SND && SND.hush) SND.hush(); waitTTS = false; spokeLine = -1; curScene = -1; curLine = -1; draw(clock); };
     const close = () => { alive = false; pause(); cancelAnimationFrame(raf); if (au) { au.src = ''; } box.remove(); document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); document.removeEventListener('keydown', key); };
     const key = e => { if (e.key === 'Escape') close(); else if (e.key === ' ' || e.key === 'k') { e.preventDefault(); playing ? pause() : play(); } else if (e.key === 'ArrowRight') seek(clock + 5); else if (e.key === 'ArrowLeft') seek(clock - 5); };
     document.addEventListener('keydown', key);
     $('.vbig').onclick = play; $('.vplay').onclick = () => (playing ? pause() : play());
-    $('.vagain').onclick = () => { pl.classList.remove('ended'); seek(0); play(); };
+    $('.vagain').onclick = () => { pl.classList.remove('ended'); seek(T0); play(); };
     $('.vclose').onclick = close; box.addEventListener('click', e => { if (e.target === box) close(); });
     scn.addEventListener('click', () => (playing ? pause() : play()));
     rng.oninput = () => seek(+rng.value);
@@ -236,11 +239,18 @@
     $('.vspeed').onclick = () => { speed = SP[(SP.indexOf(speed) + 1) % SP.length]; $('.vspeed').textContent = (en ? speed : String(speed).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d])) + '×'; if (au) au.playbackRate = speed; };
     $('.vcc').onclick = () => { pl.classList.toggle('nocc'); $('.vcc').classList.toggle('on', !pl.classList.contains('nocc')); };
     $('.vfs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (pl.requestFullscreen) pl.requestFullscreen().catch(() => {}); };
-    draw(0); raf = requestAnimationFrame(tick); pl.focus();
+    if (T0) seek(T0); else draw(0);
+    raf = requestAnimationFrame(tick); pl.focus();
     return { close, play, pause, seek, total };
   }
   // a still picture of the film's first scene, for the video card
-  function poster(V, lang) { const sc = V.scenes[0]; return sceneSVG(sc, 99, lang); }
+  function poster(V, lang, si) { const sc = V.scenes[si || 0] || V.scenes[0]; return sceneSVG(sc, 99, lang); }
+  // length of a clip (scenes seg[0]..seg[1]), from the recording's line times when there is one
+  function clipLen(V, lang, A, seg) {
+    const lines = build(V, lang), fi = lines.findIndex(l => l.si >= seg[0]), li = lines.findIndex(l => l.si > seg[1]);
+    if (A && A.t && A.t.length === lines.length) return (li >= 0 ? A.t[li] : A.dur) - A.t[Math.max(0, fi)];
+    let t = 0; lines.forEach((l, i) => { if (l.si >= seg[0] && l.si <= seg[1]) t += Math.max(2.4, txt(l.t, lang).length * (lang === 'en' ? 0.068 : 0.085)) + .35; }); return t;
+  }
   const duration = (V, lang, A) => { if (A && A.dur) return A.dur; let t = 1.6; V.scenes.forEach(s => { t += .6; s.lines.forEach(l => { t += Math.max(2.4, txt(l, lang).length * (lang === 'en' ? 0.068 : 0.085)) + .35; }); }); return t; };
-  window.AalVideo = { open, poster, duration, fmt, props: P, backgrounds: BG };
+  window.AalVideo = { open, poster, duration, clipLen, fmt, props: P, backgrounds: BG };
 })();

@@ -219,7 +219,7 @@
     const back = $('nav-back'); delete back.dataset.href;
     let backLbl = 'পেছনে', pageNo = '';
     if (cm && typeof ch === 'function' && K === `${cm[1]}-${cm[2]}` && ch(+cm[3])) {
-      const n0 = +cm[3], ps = chapterParts(n0), i = Math.max(0, ps.findIndex(x => x.id === partId(path().split('/').filter(Boolean).slice(4))));
+      const n0 = +cm[3], ps = chapterParts(n0), i = Math.max(0, ps.findIndex(x => x.id === pathId(n0, path().split('/').filter(Boolean).slice(4))));
       if (i > 0) { back.dataset.href = ps[i - 1].href; backLbl = 'পেছনে'; }
       else if (n0 > 1) { back.dataset.href = `${B}/${n0 - 1}`; backLbl = 'আগের অধ্যায়'; }
       else { back.dataset.href = B; backLbl = 'সূচিপত্র'; }
@@ -255,7 +255,7 @@
   function render(keepScroll) {
     const p = path();
     const parts = p.split('/').filter(Boolean);
-    NEXT = null; WHERE = '';
+    NEXT = null; WHERE = ''; app.classList.remove('withside');
     stopAnims(); stopListen();
     const open = ['', 'signup', 'signin', 'privacy', 'shelf', 'how', 'teachers', 'languages', 'c', 'subject', 'soon', 'home'];   // learning is open to everyone; an account keeps progress on every device
     if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/signin'); return render(); }
@@ -287,8 +287,9 @@
         if (parts[3] === 'test') pageFinal();
         else if (parts[3] === 'results') pageResults();
         else if (!n) pageChapters();
-        else if (!parts[4]) pageChapter(n);
+        else if (!parts[4]) { pageChapter(n); lessonSide(n, 'intro'); }
         else if (parts[4] === 'learn') pageConcept(n, +parts[5] || 1);
+        else if (parts[4] === 'part') pagePart(n, +parts[5] || 1);
         else if (parts[4] === 'ex') pageExample(n, +parts[5] || 1);
         else if (parts[4] === 'practice') pagePractice(n);
         else if (parts[4] === 'p') pageProblem(n, +parts[5] || 1);
@@ -299,7 +300,8 @@
         const n2 = +parts[3];
         if (n2 && parts[4] && ch(n2)) {
           const SN = LS.get('aal.seen', {}); SN[`${K}-${n2}-${partId(parts.slice(4))}`] = 1; LS.set('aal.seen', SN);
-          const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', partNav(n2, partId(parts.slice(4))));
+          const w = app.querySelector('.wrap'); if (w) w.insertAdjacentHTML('beforeend', partNav(n2, pathId(n2, parts.slice(4))));
+          lessonSide(n2, pathId(n2, parts.slice(4)));
           if (!app.querySelector('.ribbon')) app.insertAdjacentHTML('afterbegin', ribbonHTML(n2));
         }
         LS.set('aal.last', { cls: CLS, sid: SID, href: p, label: WHERE });
@@ -1472,7 +1474,9 @@
     const pr = c.problems.every((_, i) => P[`${K}-${n}-p${i + 1}`]);
     const SN = LS.get('aal.seen', {}), seen = id => !!SN[`${K}-${n}-${id}`];
     const out = [{ id: 'intro', href: `${B}/${n}`, t: T('ভূমিকা', 'Introduction', 'مقدّمة'), done: true }];
-    c.concepts.forEach((cp, i) => out.push({ id: `learn/${i + 1}`, href: `${B}/${n}/learn/${i + 1}`, k: T('শিখি', 'Learn', 'نتعلّم'), t: cp.title, done: learnDone || seen(`learn/${i + 1}`) }));
+    const PX = bookPages(n);
+    if (PX) PX.forEach((x, i) => { const q = x.bp; out.push({ id: `part/${i + 1}`, href: `${B}/${n}/part/${i + 1}`, k: q.no ? T(`বইয়ের ${q.no}`, `Book ${q.no.replace('পাঠ', 'lesson').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d))}`, '') : T('বই', 'Book', ''), t: q.t, done: seen(`part/${i + 1}`) }); });
+    else c.concepts.forEach((cp, i) => out.push({ id: `learn/${i + 1}`, href: `${B}/${n}/learn/${i + 1}`, k: T('শিখি', 'Learn', 'نتعلّم'), t: cp.title, done: learnDone || seen(`learn/${i + 1}`) }));
     out.push({ id: 'ex', href: `${B}/${n}/ex/1`, k: T('উদাহরণ', 'Examples', 'أمثلة'), t: T(`${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে`, `${c.examples.length} worked examples`, ''), done: exDone || seen('ex') });
     out.push({ id: 'practice', href: `${B}/${n}/practice`, k: T('অনুশীলন', 'Practice', 'تمارين'), t: T(`${bn(c.problems.length)}টি ${QW().bn} · ★ ${bn(s)}/${bn(m)}`, `${c.problems.length} questions · ★ ${s}/${m}`, ''), done: pr });
     out.push({ id: 'bloom', href: `${B}/${n}/bloom`, k: T('ভাবো', 'Think', 'فكّر'), t: T('চিন্তার ছয় ধাপের প্রশ্ন', 'Questions on six levels of thinking', ''), done: seen('bloom') });
@@ -1480,7 +1484,11 @@
     out.push({ id: 'quiz', href: `${B}/${n}/quiz`, k: T('কুইজ', 'Quiz', 'اختبار'), t: T('ধারাবাহিক মূল্যায়ন: শিখনফল যাচাই', 'Formative check of the learning outcomes', ''), done: quizDone });
     return out;
   }
-  const partId = rest => { const [a, b] = rest; if (!a) return 'intro'; if (a === 'learn') return `learn/${+b || 1}`; if (a === 'ex') return 'ex'; if (a === 'practice' || a === 'p') return 'practice'; return a; };
+  // a chapter laid out one textbook part per page (window.PARTX): [{bp, vid, seg, q}], or null
+  const bookPages = n => { const X = (window.PARTX || {})[`${K}-${n}`], BP = (window.BOOKPARTS || {})[`${K}-${n}`]; return X && BP ? X.map((x, i) => ({ ...x, bp: BP[i] })) : null; };
+  // where a page sits on the lesson path; a whole video lesson in a part-by-part chapter sits with its first part
+  const pathId = (n, rest) => { const id = partId(rest), PX = id.startsWith('learn/') && bookPages(n); if (!PX) return id; const j = PX.findIndex(x => x.vid && +x.vid.split('-').pop() === +id.slice(6)); return j >= 0 ? `part/${j + 1}` : id; };
+  const partId = rest => { const [a, b] = rest; if (!a) return 'intro'; if (a === 'part') return `part/${+b || 1}`; if (a === 'learn') return `learn/${+b || 1}`; if (a === 'ex') return 'ex'; if (a === 'practice' || a === 'p') return 'practice'; return a; };
   const NUM = x => MEDIUM === 'en' ? String(x) : bn(x);
   const partsList = (n, cur) => `<div class="parts">${chapterParts(n).map((p, i) => `<a href="#${p.href}"${p.id === cur ? ' class="cur" aria-current="page"' : ''}><span class="pno">${MEDIUM === 'en' ? 'Lesson ' + (i + 1) : 'পাঠ ' + bn(i + 1)}</span>${p.k ? `<span class="k">${esc(L1(p.k))}</span>` : ''}<span class="pt2">${esc(L1(p.t))}</span>${p.done ? '<span class="tick" title="✓">✓</span>' : ''}</a>`).join('')}</div>`;
   function partNav(n, cur) {
@@ -1551,8 +1559,8 @@
     // One list: the chapter's lessons in order (the same numbers as "পাঠ x শেষ" and "পৃষ্ঠা x/y"), each holding the textbook parts it covers.
     const ps = chapterParts(n), isDone = p => p.done;
     const nDone = ps.filter(isDone).length, nextI = ps.findIndex((p, i) => i > 0 && !isDone(p));
-    const bpFor = id => (BPs || []).filter(p => { const g = p.go || ''; return (g.startsWith('learn') ? `learn/${+g.split('/')[1] || 1}` : g.startsWith('ex') ? 'ex' : g) === id; });
-    const openLbl = id => id.startsWith('learn') ? X('▶ এই পাঠটি শুরু করো', '▶ Start this lesson') : id === 'ex' ? X('🧩 উদাহরণগুলো দেখো', '🧩 See the examples') : id === 'practice' ? X('🏆 অনুশীলন করো', '🏆 Practise') : id === 'bloom' ? X('🪜 নিজে উত্তর লেখো', '🪜 Write your answers') : id === 'listen' ? X('🎧 অধ্যায়টি শোনো', '🎧 Listen to the chapter') : X('🎯 কুইজ দাও', '🎯 Take the quiz');
+    const bpFor = id => id.startsWith('part/') ? [BPs[+id.slice(5) - 1]].filter(Boolean) : (BPs || []).filter(p => { const g = p.go || ''; return (g.startsWith('learn') ? `learn/${+g.split('/')[1] || 1}` : g.startsWith('ex') ? 'ex' : g) === id; });
+    const openLbl = id => id.startsWith('part/') ? X('▶ এই অংশটি শেখো', '▶ Learn this part') : id.startsWith('learn') ? X('▶ এই পাঠটি শুরু করো', '▶ Start this lesson') : id === 'ex' ? X('🧩 উদাহরণগুলো দেখো', '🧩 See the examples') : id === 'practice' ? X('🏆 অনুশীলন করো', '🏆 Practise') : id === 'bloom' ? X('🪜 নিজে উত্তর লেখো', '🪜 Write your answers') : id === 'listen' ? X('🎧 অধ্যায়টি শোনো', '🎧 Listen to the chapter') : X('🎯 কুইজ দাও', '🎯 Take the quiz');
     const plbl = p => `${p.k ? `<span class="lk">${L1(p.k)}</span> ` : ''}${L1(p.t)}`;
     const bpHTML = list => list.length ? `<p class="lbp-h">📖 ${X('পাঠ্যবইয়ের যে অংশগুলো এই পাঠে আছে', 'Textbook parts in this lesson')}</p>${list.map(q => `<div class="lbp"><div class="lbp-t"><span class="bno">${q.no ? esc(X(q.no.replace('পাঠ', 'বইয়ের পাঠ'), q.no.replace('পাঠ', 'Book'))) : X('বই', 'Book')}</span> ${LM(q.t)}</div><p class="bsum">💡 ${L(q.sum, true)}</p>${q.act ? `<p class="bact">🧪 <b>${X('কাজ', 'Activity')}:</b> ${L(q.act, true)}</p>` : ''}</div>`).join('')}` : '';
     const startBtn = nextI < 0 ? `<a class="pill solid" href="#${ps[1].href}">↺ ${X('আবার শুরু থেকে শেখো', 'Learn it again from the start')}</a>`
@@ -1567,7 +1575,7 @@
       </div>
       <div class="lstep here"><div class="lsum"><span class="lno">${X('পাঠ ১', 'Lesson 1')}</span><span class="ltt">${L1(ps[0].t)} <small>· ${X('এই পাতা', 'this page')}</small></span><span class="ldone">✓</span></div></div>
       ${ps.slice(1).map((p, j) => { const i = j + 1, d = isDone(p), nx = i === nextI; return `<details class="lstep${d ? ' done' : ''}${nx ? ' next' : ''}"${nx && BPs ? ' open' : ''}><summary class="lsum"><span class="lno">${X(`পাঠ ${bn(i + 1)}`, `Lesson ${i + 1}`)}</span><span class="ltt">${plbl(p)}${nx ? ` <small class="lnext">${X('এখন এটি', 'up next')}</small>` : ''}</span>${d ? `<span class="ldone" title="${X('শেষ', 'Done')}">✓</span>` : ''}<span class="chev" aria-hidden="true">▾</span></summary>
-        <div class="bbody">${bpHTML(bpFor(p.id))}${p.id === 'listen' ? `<p class="bsum">${X('পড়তে অসুবিধা হলে পুরো অধ্যায়টি অডিওবুকের মতো শুনে নাও।', 'If reading is hard, listen to the whole chapter like an audiobook.')}</p>` : ''}${p.id === 'quiz' ? `<p class="bsum">${X('অধ্যায়ের শিখনফল যাচাইয়ের কুইজ। প্রতিটি উত্তর দেওয়ার সঙ্গে সঙ্গে ঠিক বা ভুল দেখাবে।', 'A quiz on the chapter\'s learning outcomes. Each answer shows right or wrong at once.')}</p>` : ''}<a class="pill sm navy" href="#${p.href}">${openLbl(p.id)} →</a></div></details>`; }).join('')}
+        <div class="bbody">${p.id.startsWith('part/') ? bpFor(p.id).map(q => `<p class="bsum">💡 ${L(q.sum, true)}</p>${q.act ? `<p class="bact">🧪 <b>${X('কাজ', 'Activity')}:</b> ${L(q.act, true)}</p>` : ''}`).join('') : bpHTML(bpFor(p.id))}${p.id === 'listen' ? `<p class="bsum">${X('পড়তে অসুবিধা হলে পুরো অধ্যায়টি অডিওবুকের মতো শুনে নাও।', 'If reading is hard, listen to the whole chapter like an audiobook.')}</p>` : ''}${p.id === 'quiz' ? `<p class="bsum">${X('অধ্যায়ের শিখনফল যাচাইয়ের কুইজ। প্রতিটি উত্তর দেওয়ার সঙ্গে সঙ্গে ঠিক বা ভুল দেখাবে।', 'A quiz on the chapter\'s learning outcomes. Each answer shows right or wrong at once.')}</p>` : ''}<a class="pill sm navy" href="#${p.href}">${openLbl(p.id)} →</a></div></details>`; }).join('')}
     </div>`;
     app.innerHTML = `${ribbonHTML(n)}<div class="wrap">
       ${guestNote()}
@@ -1595,7 +1603,7 @@
       <div class="outc">${c.outcomes.map(o => `<div>${L(o, true)}</div>`).join('')}</div>
 
       <h2 class="st"><span class="stn">৩</span> 📑 ${X('এই অধ্যায়ের সব পাঠ', 'All lessons of this chapter')}</h2>
-      <p class="muted" style="margin:-.4rem 0 .9rem">${X('পাঠ্যবইয়ের প্রতিটি অংশ তার পাঠের ভেতরে রাখা আছে। যেকোনো পাঠে চাপ দিলে সেই পাঠের দরকারি কথাগুলো দেখবে।', 'Each textbook part sits inside its lesson. Tap any lesson to see what you need to learn from it.')}</p>
+      <p class="muted" style="margin:-.4rem 0 .9rem">${bookPages(n) ? X('পাঠ্যবইয়ের প্রতিটি অংশ এখানে একটি করে পাঠ, বইয়ের ক্রমে; তারপর উদাহরণ, অনুশীলন, ভাবো, শোনো আর কুইজ। যেকোনো পাঠে চাপ দিলে তার মূল কথা দেখবে।', 'Each textbook part is one lesson here, in the order of the book; then examples, practice, think, listen and the quiz. Tap any lesson to see its key points.') : X('পাঠ্যবইয়ের প্রতিটি অংশ তার পাঠের ভেতরে রাখা আছে। যেকোনো পাঠে চাপ দিলে সেই পাঠের দরকারি কথাগুলো দেখবে।', 'Each textbook part sits inside its lesson. Tap any lesson to see what you need to learn from it.')}</p>
       ${partsHTML}
 
       <h2 class="st"><span class="stn">৪</span> 🌐 ${LM(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', ''))}</h2>
@@ -1612,7 +1620,7 @@
       <p class="muted" style="margin-top:.7rem;font-size:.95rem">${X('সব অধ্যায়ের কুইজ শেষ হলে বইয়ের শেষে খুলবে "সমাপনী মূল্যায়ন"।', 'When every chapter quiz is done, the course-end "Final assessment" opens.')}</p>
       ${c.teacher ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> ${esc(c.teacher)}</div>` : ''}
     </div>`;
-    NEXT = { href: `${B}/${n}/learn/1`, label: 'শিখি' };
+    NEXT = { href: ps[1].href, label: "শিখি" };
   }
 
 
@@ -1673,21 +1681,67 @@
 
   // ---------- video lessons (video.js draws them; downloaded only when a lesson has one) ----------
   const vidAudio = id => { const lang = MEDIUM === 'en' ? 'en' : 'bn'; return (window.VIDAUDIO || {})[`${id}-${lang}`] || null; };
-  function videoCard(id) {
-    const V = window.VIDEOS[id], lang = MEDIUM === 'en' ? 'en' : 'bn', A = vidAudio(id), en = lang === 'en';
+  function videoCard(id, seg) {
+    const V = (window.VIDEOS || {})[id] || { title: T('ভিডিও পাঠ', 'Video lesson') }, lang = MEDIUM === 'en' ? 'en' : 'bn', A = vidAudio(id), en = lang === 'en';
     const watched = !!prog()[`${id}-vid`];
-    return `<button class="vcard" type="button" data-vid="${id}"><span class="vposter" aria-hidden="true"></span><span class="vplay-ic" aria-hidden="true">▶</span>
+    return `<button class="vcard" type="button" data-vid="${id}"${seg ? ` data-seg="${seg.join(',')}"` : ''}><span class="vposter" aria-hidden="true"></span><span class="vplay-ic" aria-hidden="true">▶</span>
       <span class="vmeta"><b>${esc(en ? V.title.en : V.title.bn)}</b><span>🎬 ${en ? 'Video lesson' : 'ভিডিও পাঠ'} · <span class="vdur"></span><span class="vsrc"></span>${watched ? ` · ✓ ${en ? 'watched' : 'দেখা হয়েছে'}` : ''}</span></span></button>`;
   }
   function mountVideos() {
     const cards = app.querySelectorAll('.vcard'); if (!cards.length) return;
     loadSubj('_video').then(() => cards.forEach(c => {
       const id = c.dataset.vid, V = (window.VIDEOS || {})[id], lang = MEDIUM === 'en' ? 'en' : 'bn'; if (!V || !window.AalVideo) return;
-      c.querySelector('.vposter').innerHTML = AalVideo.poster(V, lang);
-      c.querySelector('.vdur').textContent = AalVideo.fmt(AalVideo.duration(V, lang, vidAudio(id)), lang);
+      const seg = c.dataset.seg ? c.dataset.seg.split(',').map(Number) : null;
+      c.querySelector('.vposter').innerHTML = AalVideo.poster(V, lang, seg ? seg[0] : 0);
+      c.querySelector('.vdur').textContent = AalVideo.fmt(seg ? AalVideo.clipLen(V, lang, vidAudio(id), seg) : AalVideo.duration(V, lang, vidAudio(id)), lang);
+      if (seg) c.querySelector('.vmeta b').textContent = (lang === 'en' ? 'Clip: ' : 'অংশ: ') + (lang === 'en' ? V.title.en : V.title.bn);
       if (!vidAudio(id)) c.querySelector('.vsrc').textContent = lang === 'en' ? ' · device voice' : ' · ফোনের কণ্ঠ';
-      c.onclick = () => AalVideo.open(V, { lang, audio: vidAudio(id), onEnd: () => { if (me() && me().role === 'teacher') return; setStars(`${id}-vid`, 1); } });
+      c.onclick = () => AalVideo.open(V, { lang, audio: vidAudio(id), seg, onEnd: seg ? null : () => { if (me() && me().role === 'teacher') return; setStars(`${id}-vid`, 1); } });
     })).catch(() => {});
+  }
+
+  // one textbook part: its key points, the matching clip of the video lesson, the activity, and a quick check
+  function pagePart(n, i) {
+    const c = ch(n), PX = bookPages(n); if (!c || !PX) return pageChapter(n);
+    const x = PX[i - 1]; if (!x) return go(`${B}/${n}`, true);
+    const en = MEDIUM === 'en', X = (b, e) => en ? e : b, q = x.bp, ps = chapterParts(n), li = ps.findIndex(p => p.id === `part/${i}`);
+    WHERE = `অধ্যায় ${bn(n)} · ${q.t.bn}`;
+    const lang = en && SUBJ().ev && SUBJ().ev !== SUBJ().bv ? 'en' : 'bn', pdf = chPdf(n, lang);
+    const vk = x.vid ? +x.vid.split('-').pop() : 0;
+    const Q = x.q.map((qq, j) => { const r = (i * 2 + j) % qq.o.length; return { ...qq, o: qq.o.slice(r).concat(qq.o.slice(0, r)), k: (qq.o.length - r) % qq.o.length }; });
+    app.innerHTML = `<div class="wrap ppage">
+      ${guestNote()}
+      <section class="pp-h"><span class="ch-tag">${X(`অধ্যায় ${bn(n)} · পাঠ ${bn(li + 1)}/${bn(ps.length)}`, `Chapter ${n} · Lesson ${li + 1} of ${ps.length}`)}</span>
+        <h1><span class="pp-no">${esc(L1(ps[li].k))}</span> ${L(q.t)}</h1>
+        ${pdf ? `<a class="pp-pdf" href="${pdf}" target="_blank" rel="noopener">📖 ${X(`পাঠ্যবইয়ে এই অংশটি পড়ো (অধ্যায় ${bn(n)})`, `Read this part in the textbook (chapter ${n})`)}</a>` : ''}</section>
+      <section class="pblock"><h2>💡 ${X('মূল কথা', 'Key points')}</h2><div class="pp-sum">${L(q.sum)}</div></section>
+      ${x.vid ? `<section class="pblock"><h2>🎬 ${X('ভিডিওতে দেখো', 'Watch it')}</h2>${videoCard(x.vid, x.seg)}<p class="muted" style="margin:.5rem 0 0;font-size:.93rem">${X('এখানে ভিডিও পাঠের শুধু এই অংশটুকু।', 'This is just the part of the video lesson for this topic.')} <a href="#${B}/${n}/learn/${vk}">${X('পুরো ভিডিও পাঠ দেখো', 'Watch the whole video lesson')} →</a></p></section>` : ''}
+      ${q.act ? `<section class="pblock pp-act"><h2>🧪 ${X('নিজে করে দেখো', 'Try it yourself')}</h2><div>${L(q.act)}</div></section>` : ''}
+      <section class="pblock"><h2>✅ ${X('বুঝেছ কি?', 'Did you get it?')}</h2><p class="muted" style="margin:-.3rem 0 .7rem">${X('উত্তরে চাপ দাও: ঠিক হলে সবুজ, ভুল হলে লাল, আর সঠিক উত্তরটি সবুজ দেখাবে।', 'Tap an answer: green if right; if wrong it turns red and the right one shows green.')}</p>
+        ${Q.map((qq, j) => `<div class="card pq" id="pq${j}"><div class="pq-q"><span class="pq-n">${NUM(j + 1)}</span><div>${L(qq.q)}</div></div>
+          <div class="qz-opts" role="radiogroup">${qq.o.map((o, k) => `<button type="button" class="opt" role="radio" aria-checked="false" data-pq="${j}" data-o="${k}">${L(o, true)}</button>`).join('')}</div></div>`).join('')}</section>
+    </div>`;
+    const SND = window.AalSound; if (SND && SND.wire) SND.wire(app);
+    app.querySelectorAll('[data-pq]').forEach(b => b.addEventListener('click', () => {
+      const j = +b.dataset.pq, box = b.parentNode; if (box.dataset.done) return; box.dataset.done = 1;
+      const ok = +b.dataset.o === Q[j].k;
+      box.querySelectorAll('.opt').forEach(o => { o.disabled = true; o.setAttribute('aria-checked', o === b); });
+      b.classList.add('sel', ok ? 'right' : 'wrong'); if (!ok) box.querySelector(`[data-o="${Q[j].k}"]`).classList.add('right');
+      const fb = document.createElement('div'); fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = (ok ? '✓ ' + X('ঠিক!', 'Right!') : '✗ ' + X('হয়নি। সঠিক উত্তরটি সবুজ রঙে দেখানো হলো।', 'Not quite. The right answer is shown in green.')) + `<div class="muted" style="margin-top:.3rem">💡 ${L(Q[j].e, true)}</div>`;
+      box.after(fb); if (SND && SND.chime) SND.chime(ok ? 'right' : 'wrong');
+    }));
+    const nx = ps[li + 1];
+    NEXT = nx ? { href: nx.href, label: 'সামনে' } : { href: `${B}/${n}/quiz`, label: 'সামনে' };
+    mountVideos();
+  }
+
+  // wide screens: the chapter's lessons stay in view on the left (the same list as at the bottom of each page)
+  function lessonSide(n, cur) {
+    app.classList.add('withside');
+    const c = ch(n); if (!c) return;
+    app.insertAdjacentHTML('beforeend', `<aside class="lside" aria-label="${MEDIUM === 'en' ? 'Lessons of this chapter' : 'এই অধ্যায়ের পাঠ'}"><p class="lside-h">${MEDIUM === 'en' ? `Chapter ${n}` : `অধ্যায় ${bn(n)}`} · ${esc(L1(c.title))}</p>${partsList(n, cur)}</aside>`);
+    const a = app.querySelector('.lside a.cur'); if (a) a.scrollIntoView({ block: 'nearest' });
   }
 
   function pageConcept(n, k) {

@@ -24,7 +24,7 @@ window.MANIFEST = {
 "data/c6-bangla2-1.js?v=9dd14088",
 "data/c6-bangla2-2.js?v=a45180ba",
 "data/c6-bangla2-3.js?v=0f51abe5",
-"pron/6-bangla2.js?v=df509c06"
+"pron/6-bangla2.js?v=c1f3d68e"
 ],
 "6-bgs": [
 "data/c6-bgs-1.js?v=9d99d0ab",
@@ -51,7 +51,7 @@ window.MANIFEST = {
 "6-english2": [
 "data/c6-english2-1.js?v=0c612f9c",
 "data/c6-english2-2.js?v=91dbcfd1",
-"pron/6-english2.js?v=087ea89f"
+"pron/6-english2.js?v=2130babe"
 ],
 "6-english": [
 "data/c6-english-1.js?v=cfaa5743",
@@ -121,7 +121,7 @@ window.MANIFEST = {
 "data/c6-science-2.js?v=6046fefc",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
-"data/c6-science-parts.js?v=df88bf56",
+"data/c6-science-parts.js?v=21c9bd40",
 "data/c6-science-video.js?v=d9d9e101",
 "pron/6-science.js?v=07fd3739"
 ],
@@ -131,7 +131,7 @@ window.MANIFEST = {
 ],
 "_video": [
 "data/vidaudio.js?v=86bb154e",
-"video.js?v=9b17a52b"
+"video.js?v=d8eb2e43"
 ]
 };
 // [chapters, concepts, worked examples + practice questions] per subject, for the bookshelf
