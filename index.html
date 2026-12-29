@@ -736,6 +736,8 @@
   .qz-opts .opt.right::after, .opts .opt.right::after { content: " ✓"; font-weight: 800; color: var(--green); }
   .qz-opts .opt:disabled { opacity: 1; }
   .lpath { display: grid; gap: .6rem; }
+  .rl2 { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; } .rl { padding: 1rem 1.2rem; display: grid; gap: .35rem; align-content: start; } .rl .ic { font-size: 1.6rem; } .rl b { font-size: 1.15rem; color: var(--navy-2); } .rl a { font-weight: 700; font-size: 1.05rem; }
+  @media (max-width: 700px) { .rl2 { grid-template-columns: 1fr; } }
   .rp { padding: .9rem 1.1rem; margin: 1rem 0; } .rp summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; color: var(--navy-2); }
   .rp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .7rem; margin: .9rem 0; }
   .rp-t { background: #F3F6FC; border-radius: 14px; padding: .7rem .85rem; display: grid; gap: .15rem; }
@@ -906,7 +908,7 @@
 <script src="pron.js?v=367b3b2c"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=3fc3741a"></script>
-<script src="app.js?v=79156d74"></script>
+<script src="app.js?v=1d657f1c"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

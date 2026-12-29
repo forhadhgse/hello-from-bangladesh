@@ -1481,7 +1481,6 @@
     out.push({ id: 'ex', href: `${B}/${n}/ex/1`, k: T('উদাহরণ', 'Examples', 'أمثلة'), t: T(`${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে`, `${c.examples.length} worked examples`, ''), done: exDone || seen('ex') });
     out.push({ id: 'practice', href: `${B}/${n}/practice`, k: T('অনুশীলন', 'Practice', 'تمارين'), t: T(`${bn(c.problems.length)}টি ${QW().bn} · ★ ${bn(s)}/${bn(m)}`, `${c.problems.length} questions · ★ ${s}/${m}`, ''), done: pr });
     out.push({ id: 'bloom', href: `${B}/${n}/bloom`, k: T('ভাবো', 'Think', 'فكّر'), t: T('চিন্তার ছয় ধাপের প্রশ্ন', 'Questions on six levels of thinking', ''), done: seen('bloom') });
-    if (!PX) out.push({ id: 'listen', href: `${B}/${n}/listen`, k: T('শোনো', 'Listen', 'استمع'), t: T('পুরো অধ্যায়টি অডিওবুকের মতো', 'The whole chapter as an audiobook', ''), done: !!P[`${K}-${n}-listen`] || seen('listen') });
     out.push({ id: 'quiz', href: `${B}/${n}/quiz`, k: T('কুইজ', 'Quiz', 'اختبار'), t: T('ধারাবাহিক মূল্যায়ন: শিখনফল যাচাই', 'Formative check of the learning outcomes', ''), done: quizDone });
     return out;
   }
@@ -1577,7 +1576,7 @@
           <a class="lp-cur" href="#"><small></small><b></b></a>
           <button type="button" class="lp-arr" data-d="1" aria-label="${X('পরের পাঠ', 'Next lesson')}">${X('পরের', 'Next')} ›</button>
         </div>
-        <div class="cta" style="display:flex;flex-wrap:wrap;gap:.6rem">${startBtn}<a class="pill" href="#${B}/${n}/listen">🎧 ${X('পুরো অধ্যায় শোনো', 'Listen to the whole chapter')}</a></div>
+        <div class="cta" style="display:flex;flex-wrap:wrap;gap:.6rem">${startBtn}</div>
       </div>
       <div class="lstep here"><div class="lsum"><span class="lno">${X('পাঠ ১', 'Lesson 1')}</span><span class="ltt">${L1(ps[0].t)} <small>· ${X('এই পাতা', 'this page')}</small></span><span class="ldone">✓</span></div></div>
       ${ps.slice(1).map((p, j) => { const i = j + 1, d = isDone(p), nx = i === nextI; return `<details class="lstep${d ? ' done' : ''}${nx ? ' next' : ''}"${nx && BPs ? ' open' : ''}><summary class="lsum"><span class="lno">${X(`পাঠ ${bn(i + 1)}`, `Lesson ${i + 1}`)}</span><span class="ltt">${plbl(p)}${nx ? ` <small class="lnext">${X('এখন এটি', 'up next')}</small>` : ''}</span>${d ? `<span class="ldone" title="${X('শেষ', 'Done')}">✓</span>` : ''}<span class="chev" aria-hidden="true">▾</span></summary>
@@ -1602,8 +1601,12 @@
         </div>
       </section>
 
-      <h2 class="st"><span class="stn">১</span> 📖 ${X('এই অধ্যায়টি পাঠ্যবইয়ে পড়ো', 'Read this chapter in the textbook')}</h2>
-      <div class="card ch-book">${bookLinks(n)}${bookAudio(n)}</div>
+      <h2 class="st"><span class="stn">১</span> 📖 ${X('অধ্যায়টি পড়ো বা শোনো', 'Read or listen to the chapter')}</h2>
+      <p class="muted" style="margin:-.4rem 0 .8rem">${X('যার ইচ্ছা পাঠ্যবইয়ে পড়বে, যার ইচ্ছা শুনবে।', 'Read it in the textbook, or listen to it: your choice.')}</p>
+      <div class="rl2">
+        <div class="card rl"><span class="ic">📖</span><b>${X('পড়ো', 'Read')}</b><div>${bookLinks(n)}</div></div>
+        <div class="card rl"><span class="ic">🎧</span><b>${X('শোনো', 'Listen')}</b><div><a href="#${B}/${n}/listen">${X('অধ্যায়টি অডিওবুকের মতো শোনো', 'Listen to the chapter like an audiobook')} →</a> <span class="muted">${X('· শিক্ষকের কণ্ঠ বা ফোনের কণ্ঠ, বাংলা বা ইংরেজিতে', '· a teacher\'s or the phone\'s voice, in Bangla or English')}</span></div>${bookAudio(n)}</div>
+      </div>
 
       <h2 class="st"><span class="stn">২</span> 🎯 ${LM(T('এই অধ্যায়ে আমরা যা শিখব', 'In this chapter we will learn to', ''))}</h2>
       <div class="outc">${c.outcomes.map(o => `<div>${L(o, true)}</div>`).join('')}</div>
@@ -1682,7 +1685,7 @@
     const b = chPdf(n, en ? 'en' : 'bn');
     if (!b) return `<a href="${bookUrl(en ? SUBJ().ev : SUBJ().bv)}" target="_blank" rel="noopener">${en ? '📗 <span lang="en">Open the textbook (English version)</span>' : '📘 বই খোলো (বাংলা ভার্সন)'}</a> ${en ? '' : pageNote(n)}`;
     return en ? `<a href="${b}" target="_blank" rel="noopener" lang="en">📗 Read this chapter in the textbook (English version)</a>`
-      : `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি পাঠ্যবইয়ে পড়ো (বাংলা ভার্সন)</a> ${pageNote(n)}`;
+      : `<a href="${b}" target="_blank" rel="noopener">📘 এই অধ্যায়টি পাঠ্যবইয়ে পড়ো (বাংলা ভার্সন)</a>`;
   };
   // a recorded reading of the textbook chapter itself (window.BOOKAUDIO, in data/voices.js), in the chosen version
   const bookAudio = n => {
@@ -1728,7 +1731,7 @@
       ${guestNote()}
       <section class="pp-h"><span class="ch-tag">${X(`অধ্যায় ${bn(n)} · পাঠ ${bn(li + 1)}/${bn(ps.length)}`, `Chapter ${n} · Lesson ${li + 1} of ${ps.length}`)}</span>
         <h1><span class="pp-no">${esc(L1(ps[li].k))}</span> ${L(q.t)}</h1>
-        <div class="pp-tools"><button type="button" class="pill pp-say" aria-pressed="false">🔊 ${X('এই পাতাটি শোনো', 'Listen to this page')}</button>${pdf ? `<a class="pp-pdf" href="${pdf}" target="_blank" rel="noopener">📖 ${X(`পাঠ্যবইয়ে এই অংশটি পড়ো (অধ্যায় ${bn(n)})`, `Read this part in the textbook (chapter ${n})`)}</a>` : ''}</div></section>
+</section>
       <section class="pblock"><h2>💡 ${X('মূল কথা', 'Key points')}</h2><div class="pp-sum">${L(q.sum)}</div></section>
       ${x.vid ? `<section class="pblock"><h2>🎬 ${X('ভিডিওতে দেখো', 'Watch it')}</h2>${videoCard(x.vid, x.seg)}<p class="muted" style="margin:.5rem 0 0;font-size:.93rem">${X('এখানে ভিডিও পাঠের শুধু এই অংশটুকু।', 'This is just the part of the video lesson for this topic.')} <a href="#${B}/${n}/learn/${vk}">${X('পুরো ভিডিও পাঠ দেখো', 'Watch the whole video lesson')} →</a></p></section>` : ''}
       ${q.act ? `<section class="pblock pp-act"><h2>🧪 ${X('নিজে করে দেখো', 'Try it yourself')}</h2><div>${L(q.act)}</div></section>` : ''}
