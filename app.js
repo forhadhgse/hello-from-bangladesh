@@ -862,7 +862,6 @@
       const V = window.VOICES || {}, fits = v => v && v.t.length === flat.length ? v : null;
       const srcs = [
         { id: 'ai', v: fits(V[`${K}-${n}-${lang}-ai`]), label: lang === 'en' ? '🎙️ AI voice' : '🎙️ AI কণ্ঠ' },
-        { id: 'rec', v: fits(V[`${K}-${n}-${lang}`]), label: lang === 'en' ? '👨‍🏫 Teacher\'s voice' : '👨‍🏫 শিক্ষকের কণ্ঠ' },
       ].filter(x => x.v);
       const want = LS.get('aal.listen.src', srcs[0] ? srcs[0].id : 'phone');
       const pick = want === 'phone' ? null : (srcs.find(x => x.id === want) || srcs[0] || null);
