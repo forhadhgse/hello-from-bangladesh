@@ -135,7 +135,11 @@
   }
   // Quiz attempts: kept on the device, uploaded when online, merged by their client id.
   const quizKey = () => 'aal.quiz.' + (me() ? me().id : 'x');
-  const quizzes = () => LS.get(quizKey(), []);
+  // chapter 1 of Class 6 science moved from 3 to the textbook's 8 outcomes (29 Dec 2026): old 0→1, 1→3, 2→4
+  const OUTMIG = { '6-science': { ch: 1, before: '2026-12-29T09:00:00Z', map: { 0: 1, 1: 3, 2: 4 } } };
+  const migOut = a => { const m = a && OUTMIG[String(a.qid).split('-').slice(0, 2).join('-')]; if (!m || !a.out || a.at >= m.before || a.outMig) return a;
+    const out = {}; Object.entries(a.out).forEach(([k, v]) => { const [n, oi] = k.split('-').map(Number); const nk = n === m.ch && m.map[oi] != null ? `${n}-${m.map[oi]}` : k; out[nk] = out[nk] ? [out[nk][0] + v[0], out[nk][1] + v[1]] : v; }); return { ...a, out, outMig: 1 }; };
+  const quizzes = () => LS.get(quizKey(), []).map(migOut);
   const mergeQuiz = (a, b) => { const m = {}; [...(a || []), ...(b || [])].forEach(x => { if (x && x.cid) m[x.cid] = x; }); return Object.values(m).sort((x, y) => (y.at > x.at ? 1 : -1)).slice(0, 200); };
   const saveAttempt = att => {
     LS.set(quizKey(), mergeQuiz(quizzes(), [att]));
@@ -1988,19 +1992,19 @@
       const others = gl.filter(x => x !== g);
       const e = T(`${g[0]} = ${g[1]}${g[2] ? ' = ' + g[2] : ''}`, '', '');
       const kind = i % 3;
-      if (kind === 0) mk(T(`"${g[0]}" শব্দটির ইংরেজি কোনটি?`, `Which is the English for "${g[0]}"?`, `ما الكلمة الإنجليزية لـ "${g[0]}"؟`), { bn: g[1] }, others.map(x => ({ bn: x[1] })), 'remember', 0, e);
-      else if (kind === 1 || !g[2]) mk(T(`"${g[1]}" শব্দটির বাংলা কোনটি?`, `Which is the Bangla for "${g[1]}"?`, `ما الكلمة البنغالية لـ "${g[1]}"؟`), { bn: g[0] }, others.map(x => ({ bn: x[0] })), 'remember', 0, e);
-      else { const oa = others.filter(x => x[2]); if (oa.length >= 3) mk(T(`"${g[0]}" শব্দটির আরবি কোনটি?`, `Which is the Arabic for "${g[0]}" (${g[1]})?`, `ما الكلمة العربية لـ "${g[1]}"؟`), { bn: g[2] }, oa.map(x => ({ bn: x[2] })), 'remember', 0, e); }
+      if (kind === 0) mk(T(`"${g[0]}" শব্দটির ইংরেজি কোনটি?`, `Which is the English for "${g[0]}"?`, `ما الكلمة الإنجليزية لـ "${g[0]}"؟`), { bn: g[1] }, others.map(x => ({ bn: x[1] })), 'remember', c.glossOut ? c.glossOut[gl.indexOf(g)] || 0 : 0, e);
+      else if (kind === 1 || !g[2]) mk(T(`"${g[1]}" শব্দটির বাংলা কোনটি?`, `Which is the Bangla for "${g[1]}"?`, `ما الكلمة البنغالية لـ "${g[1]}"؟`), { bn: g[0] }, others.map(x => ({ bn: x[0] })), 'remember', c.glossOut ? c.glossOut[gl.indexOf(g)] || 0 : 0, e);
+      else { const oa = others.filter(x => x[2]); if (oa.length >= 3) mk(T(`"${g[0]}" শব্দটির আরবি কোনটি?`, `Which is the Arabic for "${g[0]}" (${g[1]})?`, `ما الكلمة العربية لـ "${g[1]}"؟`), { bn: g[2] }, oa.map(x => ({ bn: x[2] })), 'remember', c.glossOut ? c.glossOut[gl.indexOf(g)] || 0 : 0, e); }
     });
     // 2. key points of every idea (subject lessons): match a scene's heading to its description
     const caps = [];
     c.concepts.forEach((cp, ci) => (cp.scenes || []).forEach(sc => { const h = sc.e.replace(EMO, '').replace(/\s+/g, ' ').trim(); caps.push({ h, t: sc.t, ci, title: cp.title }); }));
     const heads = caps.filter(x => x.h.length >= 2 && !/^[\d\s+×=:−\-.,/০-৯]+$/.test(x.h) && caps.filter(y => y.h === x.h).length === 1);
-    heads.forEach(x => mk(T(`"${x.title.bn}" অংশে "${x.h}" বলতে কী বোঝায়?`, `In "${x.title.en}", what does "${enLabel(x.h)}" refer to?`, `في "${x.title.ar || ''}"، ماذا يعني "${x.h}"؟`), x.t, [...shuf(caps.filter(y => y !== x && y.ci === x.ci && y.t.bn !== x.t.bn), r), ...shuf(caps.filter(y => y.ci !== x.ci && y.t.bn !== x.t.bn), r)].map(y => y.t), 'understand', x.ci, x.t, true));
+    heads.forEach(x => mk(T(`"${x.title.bn}" অংশে "${x.h}" বলতে কী বোঝায়?`, `In "${x.title.en}", what does "${enLabel(x.h)}" refer to?`, `في "${x.title.ar || ''}"، ماذا يعني "${x.h}"؟`), x.t, [...shuf(caps.filter(y => y !== x && y.ci === x.ci && y.t.bn !== x.t.bn), r), ...shuf(caps.filter(y => y.ci !== x.ci && y.t.bn !== x.t.bn), r)].map(y => y.t), 'understand', c.capOut ? c.capOut[x.ci] : x.ci, x.t, true));
     // 3. the written quiz questions
     ((a && a.quiz) || []).forEach(q => items.push({ ...q, ch: n }));
     // 4. practice questions with choices
-    (c.problems || []).forEach(pr => { if (pr.a && pr.a.c && pr.a.k != null) { const st = pr.steps || []; const e = (st[st.length - 1] || {}).e || T('ধাপে ধাপে সমাধান অনুশীলন পাতায় দেখো।', 'See the step-by-step solution on the practice page.', 'انظر الحل خطوة بخطوة في صفحة التمرين.'); items.push({ q: pr.q, o: pr.a.c, k: pr.a.k, lvl: 'apply', out: Math.min(1, maxOut), e, ch: n }); } });
+    (c.problems || []).forEach((pr, pi) => { if (pr.a && pr.a.c && pr.a.k != null) { const st = pr.steps || []; const e = (st[st.length - 1] || {}).e || T('ধাপে ধাপে সমাধান অনুশীলন পাতায় দেখো।', 'See the step-by-step solution on the practice page.', 'انظر الحل خطوة بخطوة في صفحة التمرين.'); items.push({ q: pr.q, o: pr.a.c, k: pr.a.k, lvl: 'apply', out: c.probOut ? c.probOut[pi] : Math.min(1, maxOut), e, ch: n }); } });
     // 5. worked examples (when a chapter has at least four)
     const exs = (c.examples || []).filter(x => x.ans && x.ans.bn);
     if (exs.length >= 4) exs.forEach(x => mk(x.q, x.ans, exs.filter(y => y !== x && y.ans.bn !== x.ans.bn).map(y => y.ans), 'apply', Math.min(2, maxOut), x.ans));

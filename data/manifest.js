@@ -3,7 +3,7 @@ window.MANIFEST = {
 "6-agri": [
 "data/c6-agri-1.js?v=f2e1dbe3",
 "data/c6-agri-2.js?v=3d73170a",
-"pron/6-agri.js?v=115457b6"
+"pron/6-agri.js?v=274ee6e5"
 ],
 "6-anandapath": [
 "data/c6-anandapath-1.js?v=7de37a13",
@@ -18,13 +18,13 @@ window.MANIFEST = {
 "6-arts": [
 "data/c6-arts-1.js?v=2a6f1d20",
 "data/c6-arts-2.js?v=7d7dd8c0",
-"pron/6-arts.js?v=64711912"
+"pron/6-arts.js?v=f64e7cb5"
 ],
 "6-bangla2": [
 "data/c6-bangla2-1.js?v=9dd14088",
 "data/c6-bangla2-2.js?v=a45180ba",
 "data/c6-bangla2-3.js?v=0f51abe5",
-"pron/6-bangla2.js?v=88eeb4ad"
+"pron/6-bangla2.js?v=0ea7e04f"
 ],
 "6-bgs": [
 "data/c6-bgs-1.js?v=9d99d0ab",
@@ -60,7 +60,7 @@ window.MANIFEST = {
 "data/c6-english-4.js?v=22897e80",
 "data/c6-english-5.js?v=bb315715",
 "data/c6-english-6.js?v=d3293d8d",
-"pron/6-english.js?v=07daf22c"
+"pron/6-english.js?v=712736cd"
 ],
 "6-health": [
 "data/c6-health.js?v=328c5551",
@@ -97,11 +97,11 @@ window.MANIFEST = {
 "data/c6-math-assess-a.js?v=dc4ddac2",
 "data/c6-math-assess-b.js?v=fa85ea0e",
 "anims.js?v=25eb09b0",
-"pron/6-math.js?v=30ff2313"
+"pron/6-math.js?v=c242586a"
 ],
 "6-music": [
 "data/c6-music.js?v=a264743c",
-"pron/6-music.js?v=b475ef58"
+"pron/6-music.js?v=2ecbdcd8"
 ],
 "6-pali": [
 "data/c6-pali-1.js?v=27cbe1f8",
@@ -117,14 +117,14 @@ window.MANIFEST = {
 "pron/6-sanskrit.js?v=c8ddb07b"
 ],
 "6-science": [
-"data/c6-science-1.js?v=c6845089",
+"data/c6-science-1.js?v=874268aa",
 "data/c6-science-2.js?v=6046fefc",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
 "data/c6-science-parts.js?v=e8035f7d",
 "data/c6-science-terms.js?v=92526ab2",
 "data/c6-science-video.js?v=79902a24",
-"pron/6-science.js?v=57a200a1"
+"pron/6-science.js?v=c0887eec"
 ],
 "6-work": [
 "data/c6-work.js?v=c9966374",

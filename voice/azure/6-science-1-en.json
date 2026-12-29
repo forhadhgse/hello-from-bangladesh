@@ -71,20 +71,50 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. State the steps of the scientific process in order.",
-   "text": "One. State the steps of the scientific process in order.",
+   "say": "One. Explain the scientific process and experiments.",
+   "text": "One. Explain the scientific process and experiments.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Name the international (SI) units of length, mass and time.",
-   "text": "Two. Name the international (SI) units of length, mass and time.",
+   "say": "Two. Explain the steps of the scientific process.",
+   "text": "Two. Explain the steps of the scientific process.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Choose the right instrument and measure accurately.",
-   "text": "Three. Choose the right instrument and measure accurately.",
+   "say": "Three. Explain why we measure and why units matter.",
+   "text": "Three. Explain why we measure and why units matter.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Four. Explain fundamental and derived units.",
+   "text": "Four. Explain fundamental and derived units.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five. Measure length, mass and time.",
+   "text": "Five. Measure length, mass and time.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Six. Measure the volume of solid objects of different shapes.",
+   "text": "Six. Measure the volume of solid objects of different shapes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Seven. Measure the volume of liquids.",
+   "text": "Seven. Measure the volume of liquids.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Eight. Measure temperature.",
+   "text": "Eight. Measure temperature.",
    "new_part": false
   },
   {
@@ -392,5 +422,5 @@
  "part_gap": 0.9,
  "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "rev": "sonia-hd-ch1-r3-en"
+ "rev": "sonia-hd-ch1-r4-en"
 }
