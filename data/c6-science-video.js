@@ -23,10 +23,10 @@ VIDEOS['6-science-1-1'] = {
         T('এবার পরীক্ষা। সে একই রকম দুটি চারা নিল।', 'Now the experiment. She took two similar seedlings.'),
         T('একটি রাখল জানালার পাশে আলোতে, অন্যটি ঘরের অন্ধকার কোণে।', 'She kept one by the window in the light, and the other in a dark corner of the room.'),
         T('পানি, মাটি আর টব একই রাখল; বদলাল শুধু আলো।', 'Water, soil and pot stayed the same; only the light was different.')],
-      items: [['label', 540, 20, 1, 0, 'pop', { t: T('ধাপ ৪: পরীক্ষা', 'Step 4: experiment'), w: 300, bg: '#F5A623', fg: '#13254F' }],
+      items: [['label', 540, 20, 1, 0, 'pop', { t: T('ধাপ ৪: পরীক্ষা', 'Step 4: experiment'), w: 340, bg: '#F5A623', fg: '#13254F' }],
         ['plant', 200, 360, 1.3, 1, 'pop', { h: .55 }], ['plant', 860, 360, 1.3, 1, 'pop', { h: .55 }],
         ['label', 160, 260, .9, 1, 'pop', { t: T('আলো', 'Light'), bg: '#F5A623', fg: '#13254F' }], ['label', 820, 260, .9, 1, 'pop', { t: T('অন্ধকার', 'Dark'), bg: '#13254F' }],
-        ['label', 540, 600, 1, 2, 'pop', { t: T('বদলাল শুধু একটি জিনিস: আলো', 'Only one thing changed: light'), w: 520, bg: '#0E9F87' }]] },
+        ['label', 540, 130, 1, 2, 'pop', { t: T('বদলাল শুধু একটি জিনিস: আলো', 'Only one thing changed: light'), w: 520, bg: '#0E9F87' }]] },
     { bg: 'plain', lines: [
         T('এক সপ্তাহ ধরে প্রতিদিন সে চারা দুটি দেখল আর খাতায় লিখে রাখল। একে বলে পর্যবেক্ষণ।', 'For a week she looked at both seedlings every day and wrote it down. This is called observation.')],
       items: [['label', 540, 30, 1, 0, 'pop', { t: T('পর্যবেক্ষণ', 'Observation'), bg: '#F5A623', fg: '#13254F' }], ['calendar', 180, 230, 1.4, 0, 'pop', { t: T('৭ দিন', '7 days'), n: 7 }],
@@ -73,7 +73,7 @@ VIDEOS['6-science-1-2'] = {
         T('একই টেবিল, অথচ দুই রকম মাপ। কেন এমন হলো?', 'The same table, yet two different measurements. Why?'),
         T('কারণ সবার হাত সমান নয়। বাবার হাত বড়, রাফির হাত ছোট।', 'Because hands are not all the same size. Father\'s hand is big; Rafi\'s is small.')],
       items: [['question', 540, 40, 1.1, 0, 'pulse'], ['hand', 250, 300, 1.2, 1, 'pop'], ['hand', 760, 250, 1.45, 1, 'pop', { big: 1, c: '#C98B63' }],
-        ['label', 250, 540, .9, 1, 'pop', { t: T('রাফির হাত', 'Rafi\'s hand'), bg: '#3B82F6' }], ['label', 800, 540, .9, 1, 'pop', { t: T('বাবার হাত', 'Father\'s hand'), bg: '#0E9F87' }]] },
+        ['label', 250, 470, .9, 1, 'pop', { t: T('রাফির হাত', 'Rafi\'s hand'), bg: '#3B82F6' }], ['label', 800, 470, .9, 1, 'pop', { t: T('বাবার হাত', 'Father\'s hand'), bg: '#0E9F87' }]] },
     { bg: 'plain', lines: [
         T('তাই পৃথিবীর সবাই মিলে ঠিক করেছে একই মাপের একক।', 'So people all over the world agreed on the same units.'),
         { ...T('দৈর্ঘ্যের একক মিটার, ভরের একক কিলোগ্রাম, আর সময়ের একক সেকেন্ড। এদের বলে SI একক।', 'The unit of length is the metre, of mass the kilogram, and of time the second. These are called SI units.'), bnSay: 'দৈর্ঘ্যের একক মিটার, ভরের একক কিলোগ্রাম, আর সময়ের একক সেকেন্ড। এদের বলে এস আই একক।' }],
@@ -125,7 +125,7 @@ VIDEOS['6-science-2-1'] = { title: T('জীব চেনার উপায়'
     items: [VE('🐔', 120, 230, 1), VA(330, 290, 0), VE('🥚', 470, 250, .8), VA(640, 290, 0), VE('🐣', 780, 230, 1), VE('🌿', 380, 40, .8, 1, { t: T('লজ্জাবতী', 'Touch-me-not'), tfs: 22 }), ['hand', 600, 60, .6, 1, 'pop']] },
   { bg: 'board', lines: [T('মনে রাখো: খাদ্য গ্রহণ, শ্বসন, বৃদ্ধি, চলন বা সাড়া, প্রজনন আর বর্জ্য ত্যাগ জীবের বৈশিষ্ট্য।', 'Remember: feeding, breathing, growth, movement or response, reproduction and getting rid of waste are features of living things.'),
       T('জড় বস্তুর এসব বৈশিষ্ট্য থাকে না।', 'Non-living things do not have these features.')],
-    items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['🍚', T('খাদ্য', 'Food')], ['🫁', T('শ্বসন', 'Breathing')], ['🌱', T('বৃদ্ধি', 'Growth')], ['🌼', T('সাড়া', 'Response')], ['🐣', T('প্রজনন', 'Young')], ['🚽', T('বর্জ্য', 'Waste')]].map(([e, t], i) => VE(e, 170 + (i % 3) * 330, 150 + Math.floor(i / 3) * 190, .75, 0, { t, tfs: 24, d: i * .35 })), VE('🚗', 1050, 470, .55, 1, { t: T('জড়', 'Non-living'), tfs: 26 })] },
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['🍚', T('খাদ্য', 'Food')], ['🫁', T('শ্বসন', 'Breathing')], ['🌱', T('বৃদ্ধি', 'Growth')], ['🌼', T('সাড়া', 'Response')], ['🐣', T('প্রজনন', 'Young')], ['🚽', T('বর্জ্য', 'Waste')]].map(([e, t], i) => VE(e, 170 + (i % 3) * 330, 165 + Math.floor(i / 3) * 185, .75, 0, { t, tfs: 30, d: i * .35 })), VE('🚗', 1030, 245, .55, 1, { t: T('জড়', 'Non-living'), tfs: 34 })] },
 ] };
 VIDEOS['6-science-2-2'] = { title: T('শ্রেণিবিন্যাস: জীবকে দলে সাজানো', 'Classification: sorting living things'), scenes: [
   { bg: 'market', lines: [T('মাছের বাজারে ইলিশ, রুই, চিংড়ি আর কাঁকড়া। রাফি বলল, সবই মাছ!', 'At the fish market there were hilsa, rui, prawns and crabs. Rafi said, they are all fish!'),
@@ -135,8 +135,8 @@ VIDEOS['6-science-2-2'] = { title: T('শ্রেণিবিন্যাস: �
       T('মেরুদণ্ড আছে এমন প্রাণী মেরুদণ্ডী: মাছ, ব্যাঙ, সাপ, পাখি, মানুষ।', 'Animals with a backbone are vertebrates: fish, frogs, snakes, birds and people.'),
       T('মেরুদণ্ড নেই এমন প্রাণী অমেরুদণ্ডী: চিংড়ি, শামুক, প্রজাপতি, কেঁচো।', 'Animals without a backbone are invertebrates: prawns, snails, butterflies and earthworms.')],
     items: [VH(T('শ্রেণিবিন্যাস', 'Classification')), VL(T('মেরুদণ্ডী', 'Vertebrates'), 220, 120, 1, { bg: '#1F3C88' }), VL(T('অমেরুদণ্ডী', 'Invertebrates'), 860, 120, 2, { bg: '#0E9F87' }),
-      ...['🐟', '🐸', '🐍', '🐦', '🧒'].map((e, i) => VE(e, 60 + (i % 3) * 150, 230 + Math.floor(i / 3) * 170, .65, 1, { d: i * .3 })),
-      ...['🦐', '🐌', '🦋', '🪱'].map((e, i) => VE(e, 720 + (i % 2) * 170, 230 + Math.floor(i / 2) * 170, .65, 2, { d: i * .3 }))] },
+      ...['🐟', '🐸', '🐍', '🐦', '🧒'].map((e, i) => VE(e, 60 + (i % 3) * 150, 248 + Math.floor(i / 3) * 170, .65, 1, { d: i * .3 })),
+      ...['🦐', '🐌', '🦋', '🪱'].map((e, i) => VE(e, 720 + (i % 2) * 170, 248 + Math.floor(i / 2) * 170, .65, 2, { d: i * .3 }))] },
   { bg: 'garden', lines: [T('উদ্ভিদও দুই দলে ভাগ হয়: সপুষ্পক, যেমন আম আর ধান; আর অপুষ্পক, যেমন ফার্ন আর শৈবাল।', 'Plants form two groups too: flowering plants like mango and rice, and non-flowering plants like ferns and algae.'),
       T('আর কিছু জীব এত ছোট যে অণুবীক্ষণ যন্ত্র ছাড়া দেখা যায় না। এরা অণুজীব।', 'And some living things are so small that we cannot see them without a microscope. They are microorganisms.')],
     items: [VE('🥭', 120, 230, .8, 0, { t: T('সপুষ্পক', 'Flowering'), tfs: 24 }), VE('🌾', 340, 230, .8), VE('🌿', 620, 230, .8, 0, { t: T('অপুষ্পক', 'Non-flowering'), tfs: 24 }), VE('🔬', 880, 120, .8, 1), VE('🦠', 1060, 260, .7, 1, { t: T('অণুজীব', 'Microbes'), tfs: 24 })] },
@@ -377,7 +377,7 @@ VIDEOS['6-science-12-1'] = { title: T('পৃথিবী কীভাবে হ
     items: [['swirl', 440, 140, 2, 0, 'pop'], VE('✨', 120, 100, .5, 0, { plain: 1 }), VE('✨', 1000, 380, .5, 0, { plain: 1 })] },
   { bg: 'dark', lines: [T('মাঝখানটা জমাট বেঁধে হলো সূর্য, আর চারপাশের ধূলি-পাথর জুড়ে হলো গ্রহগুলো, পৃথিবীও।', 'The centre clumped into the Sun, and the dust and rock around it stuck together to form the planets, including Earth.'),
       T('পৃথিবী সূর্য থেকে তৃতীয় গ্রহ।', 'Earth is the third planet from the Sun.')],
-    items: [['planets', 240, 120, 3.6, 0, 'pop'], VL(T('পৃথিবী', 'Earth'), 790, 470, 1, { bg: '#3B82F6' })] },
+    items: [['planets', 240, -20, 3.6, 0, 'pop'], VL(T('পৃথিবী', 'Earth'), 780, 350, 1, { bg: '#3B82F6' })] },
   { bg: 'plain', lines: [T('শুরুতে পৃথিবী ছিল জ্বলন্ত গলিত গোলা। ধীরে ধীরে বাইরেটা ঠান্ডা হয়ে শক্ত ভূত্বক হলো।', 'At first Earth was a burning molten ball. Slowly the outside cooled and hardened into a crust.'),
       T('বাষ্প ঘনীভূত হয়ে সাগর হলো, পরে এলো প্রাণ।', 'Vapour condensed into oceans, and later life appeared.')],
     items: [VE('🔥', 120, 240, .9), VA(330, 290, 0), VE('🌍', 480, 240, .9, 0, { d: 1 }), VA(690, 290, 1), VE('🌊', 840, 160, .7, 1), VE('🌱', 840, 370, .7, 1, { d: .8 })] },
@@ -405,7 +405,7 @@ VIDEOS['6-science-13-1'] = { title: T('খাদ্যের ছয় উপা
       T('তেল, ঘি আর বাদামে আছে স্নেহ: শক্তি আর তাপ দেয়।', 'Oil, ghee and nuts have fats: they give energy and warmth.'), T('শাকসবজি আর ফলে ভিটামিন ও খনিজ: রোগ প্রতিরোধ করে। আর পানি দেহের সব কাজে লাগে।', 'Greens and fruit give vitamins and minerals, which fight illness. And water is needed for every process in the body.')],
     items: [VE('🍚', 100, 180, .8, 0, { t: T('শর্করা', 'Carbs'), tfs: 24 }), VE('🐟', 380, 180, .8, 1, { t: T('আমিষ', 'Proteins'), tfs: 24 }), VE('🥜', 660, 180, .8, 2, { t: T('স্নেহ', 'Fats'), tfs: 24 }), VE('🥬', 940, 180, .8, 3, { t: T('ভিটামিন, খনিজ', 'Vitamins'), tfs: 22 }), VE('💧', 520, 420, .55, 3)] },
   { bg: 'board', lines: [T('মনে রাখো: খাদ্যের ছয় উপাদান হলো শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ আর পানি।', 'Remember: the six nutrients are carbohydrates, proteins, fats, vitamins, minerals and water.')],
-    items: [VH(T('মনে রাখো', 'Remember'), 260), ...['🍚', '🐟', '🥜', '🍊', '🧂', '💧'].map((e, i) => VE(e, 150 + (i % 3) * 330, 140 + Math.floor(i / 3) * 190, .7, 0, { d: i * .35 }))] },
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...['🍚', '🐟', '🥜', '🍊', '🧂', '💧'].map((e, i) => VE(e, 150 + (i % 3) * 330, 172 + Math.floor(i / 3) * 190, .7, 0, { d: i * .35 }))] },
 ] };
 VIDEOS['6-science-13-2'] = { title: T('সুষম খাদ্য', 'A balanced diet'), scenes: [
   { bg: 'room', lines: [T('মিনার ভাই প্রতিদিন শুধু চিপস আর কোমল পানীয় খেতে চায়।', 'Mina\'s brother wants only crisps and soft drinks every day.'), T('মা বললেন, এতে পেট ভরে, কিন্তু শরীর যা দরকার, তা পায় না।', 'Mother said, they fill you up, but your body does not get what it needs.')],
@@ -425,7 +425,7 @@ VIDEOS['6-science-14-1'] = { title: T('পরিবেশ ও খাদ্যশ
     items: [VE('🍄', 200, 250, .9, 0, { t: T('বিয়োজক', 'Decomposers'), tfs: 22 }), VE('🦠', 420, 250, .7), VE('♻️', 720, 230, 1.1, 1)] },
   { bg: 'board', lines: [T('মনে রাখো: পরিবেশ মানে জীব, অর্থাৎ উৎপাদক, খাদক ও বিয়োজক, আর জড় অংশ: পানি, বাতাস, মাটি ও আলো।', 'Remember: the environment is living things, that is producers, consumers and decomposers, plus non-living parts: water, air, soil and light.'),
       T('খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু; এক কড়ি ক্ষতি হলে পুরো শৃঙ্খলে প্রভাব পড়ে।', 'A food chain always starts with a producer; harming one link affects the whole chain.')],
-    items: [VH(T('মনে রাখো', 'Remember'), 260), ...['💧', '🌬️', '🪨', '☀️'].map((e, i) => VE(e, 150 + i * 250, 130, .55, 0, { d: i * .3 })), ['chain', 370, 190, 1.8, 1, 'pop', { items: ['🌿', '🦗', '🐟', '🦢'] }]] },
+    items: [VH(T('মনে রাখো', 'Remember'), 260), ...['💧', '🌬️', '🪨', '☀️'].map((e, i) => VE(e, 150 + i * 250, 180, .55, 0, { d: i * .3 })), ['chain', 370, 262, 1.8, 1, 'pop', { items: ['🌿', '🦗', '🐟', '🦢'] }]] },
 ] };
 VIDEOS['6-science-14-2'] = { title: T('দূষণ ও আমাদের দায়িত্ব', 'Pollution and our responsibility'), scenes: [
   { bg: 'market', lines: [T('রিনার পাড়ার লোকেরা খালে পলিথিন আর ময়লা ফেলত।', 'People in Rina\'s neighbourhood dumped polythene and rubbish in the canal.'), T('বর্ষায় খাল আটকে রাস্তায় পানি উঠল, মশা বাড়ল, দুর্গন্ধ ছড়াল।', 'In the rains the canal blocked, water flooded the road, mosquitoes multiplied and it stank.')],

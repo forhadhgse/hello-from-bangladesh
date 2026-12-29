@@ -122,7 +122,7 @@ window.MANIFEST = {
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
 "data/c6-science-parts.js?v=21c9bd40",
-"data/c6-science-video.js?v=d9d9e101",
+"data/c6-science-video.js?v=6565b255",
 "pron/6-science.js?v=07fd3739"
 ],
 "6-work": [
