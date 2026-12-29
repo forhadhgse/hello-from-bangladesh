@@ -131,7 +131,7 @@ window.MANIFEST = {
 ],
 "_video": [
 "data/vidaudio.js?v=86bb154e",
-"video.js?v=d8eb2e43"
+"video.js?v=3ea2d514"
 ]
 };
 // [chapters, concepts, worked examples + practice questions] per subject, for the bookshelf

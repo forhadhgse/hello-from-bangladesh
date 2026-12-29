@@ -180,7 +180,7 @@
     else { let t = 0.6; lines.forEach((l, i) => { if (i && lines[i - 1].si !== l.si) t += 0.6; starts.push(t); t += Math.max(2.4, txt(l.t, lang).length * (lang === 'en' ? 0.068 : 0.085)) + 0.35; }); total = t + 1; }
     // a clip: only scenes seg[0]..seg[1] of the film
     const seg = opt.seg, fi = seg ? lines.findIndex(l => l.si >= seg[0]) : 0, li = seg ? lines.findIndex(l => l.si > seg[1]) : -1;
-    const T0 = seg && fi > 0 ? Math.max(0, starts[fi] - .4) : 0, T1 = seg && li >= 0 ? starts[li] - .1 : total;
+    let T0 = seg && fi > 0 ? Math.max(0, starts[fi] - .4) : 0, T1 = seg && li >= 0 ? starts[li] - .1 : total, clip = !!seg;
     const box = document.createElement('div'); box.className = 'vmodal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', txt(V.title, lang));
     const en = lang === 'en';
     box.innerHTML = `<button class="vclose" type="button" aria-label="${en ? 'Close' : 'বন্ধ করো'}">✕</button>
@@ -188,10 +188,10 @@
         <div class="vtop"><b>${esc(txt(V.title, lang))}</b><span class="vbrand">✦ Aalonova</span></div>
         <div class="vsub" aria-live="polite"></div>
         <button class="vbig" type="button" aria-label="${en ? 'Play' : 'চালাও'}">▶</button>
-        <div class="vend"><div>${en ? 'Well done! You watched the whole lesson.' : 'দারুণ! পুরো পাঠটি দেখা হলো।'}<br><button type="button" class="vagain">↻ ${en ? 'Watch again' : 'আবার দেখো'}</button></div></div>
-        <div class="vbar"><input type="range" min="0" max="${total.toFixed(1)}" step="0.1" value="0" aria-label="${en ? 'Seek' : 'সময়'}">
+        <div class="vend"><div><span class="vendt">${seg ? (en ? 'That was the part of the video for this topic.' : 'এই বিষয়ের অংশটুকু দেখা হলো।') : (en ? 'Well done! You watched the whole lesson.' : 'দারুণ! পুরো পাঠটি দেখা হলো।')}</span><br><button type="button" class="vagain">↻ ${en ? 'Watch again' : 'আবার দেখো'}</button>${seg ? ` <button type="button" class="vfull">▶ ${en ? 'Watch the whole video' : 'পুরো ভিডিওটি দেখো'}</button>` : ''}</div></div>
+        <div class="vbar"><input type="range" min="${T0.toFixed(1)}" max="${T1.toFixed(1)}" step="0.1" value="${T0.toFixed(1)}" aria-label="${en ? 'Seek' : 'সময়'}">
           <button type="button" class="vplay" aria-label="${en ? 'Play' : 'চালাও'}">▶</button><button type="button" class="vmute" aria-label="${en ? 'Sound' : 'শব্দ'}">🔊</button>
-          <span class="vtime">${fmt(0, lang)} / ${fmt(total, lang)}</span><span class="grow"></span>
+          <span class="vtime">${fmt(0, lang)} / ${fmt(T1 - T0, lang)}</span><span class="grow"></span>
           <button type="button" class="vspeed" aria-label="${en ? 'Speed' : 'গতি'}">${en ? '1×' : '১×'}</button><button type="button" class="vcc on" aria-label="${en ? 'Subtitles' : 'সাবটাইটেল'}">CC</button><button type="button" class="vfs" aria-label="${en ? 'Full screen' : 'পূর্ণ পর্দা'}">⛶</button></div>
       </div>`;
     document.body.appendChild(box); document.body.style.overflow = 'hidden';
@@ -205,7 +205,7 @@
       if (L.si !== curScene) { curScene = L.si; scn.innerHTML = sceneSVG(V.scenes[L.si], L.li, lang); }
       scn.querySelectorAll('.vi').forEach(g => g.classList.toggle('on', +g.dataset.at <= L.li));
       if (i !== curLine) { curLine = i; sub.textContent = t >= starts[0] - .2 ? txt(L.t, lang) : ''; }
-      rng.value = t.toFixed(1); $('.vtime').textContent = `${fmt(t, lang)} / ${fmt(total, lang)}`;
+      rng.value = t.toFixed(1); $('.vtime').textContent = `${fmt(Math.max(0, t - T0), lang)} / ${fmt(T1 - T0, lang)}`;
     };
     const tick = now => {
       if (!alive) return;
@@ -225,12 +225,14 @@
     const play = () => { if (pl.classList.contains('ended')) { seek(T0); pl.classList.remove('ended'); } playing = true; pl.classList.add('playing'); $('.vplay').textContent = '⏸'; last = performance.now(); if (au) { au.playbackRate = speed; au.muted = muted; au.play().catch(() => {}); } };
     const pause = () => { playing = false; pl.classList.remove('playing'); $('.vplay').textContent = '▶'; if (au) au.pause(); if (SND && SND.hush) SND.hush(); waitTTS = false; spokeLine = -1; };
     const end = () => { pause(); clock = T1; pl.classList.add('ended'); if (opt.onEnd) opt.onEnd(); };
-    const seek = t => { clock = Math.max(0, Math.min(total, t)); if (au) au.currentTime = clock; if (SND && SND.hush) SND.hush(); waitTTS = false; spokeLine = -1; curScene = -1; curLine = -1; draw(clock); };
+    const seek = t => { clock = Math.max(T0, Math.min(T1, t)); if (au) au.currentTime = clock; if (SND && SND.hush) SND.hush(); waitTTS = false; spokeLine = -1; curScene = -1; curLine = -1; draw(clock); };
     const close = () => { alive = false; pause(); cancelAnimationFrame(raf); if (au) { au.src = ''; } box.remove(); document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); document.removeEventListener('keydown', key); };
     const key = e => { if (e.key === 'Escape') close(); else if (e.key === ' ' || e.key === 'k') { e.preventDefault(); playing ? pause() : play(); } else if (e.key === 'ArrowRight') seek(clock + 5); else if (e.key === 'ArrowLeft') seek(clock - 5); };
     document.addEventListener('keydown', key);
     $('.vbig').onclick = play; $('.vplay').onclick = () => (playing ? pause() : play());
     $('.vagain').onclick = () => { pl.classList.remove('ended'); seek(T0); play(); };
+    // after a clip: carry on with the whole film from its start
+    if ($('.vfull')) $('.vfull').onclick = () => { clip = false; T0 = 0; T1 = total; rng.min = 0; rng.max = total.toFixed(1); $('.vendt').textContent = en ? 'Well done! You watched the whole lesson.' : 'দারুণ! পুরো পাঠটি দেখা হলো।'; $('.vfull').remove(); pl.classList.remove('ended'); seek(0); play(); };
     $('.vclose').onclick = close; box.addEventListener('click', e => { if (e.target === box) close(); });
     scn.addEventListener('click', () => (playing ? pause() : play()));
     rng.oninput = () => seek(+rng.value);
@@ -248,7 +250,7 @@
   // length of a clip (scenes seg[0]..seg[1]), from the recording's line times when there is one
   function clipLen(V, lang, A, seg) {
     const lines = build(V, lang), fi = lines.findIndex(l => l.si >= seg[0]), li = lines.findIndex(l => l.si > seg[1]);
-    if (A && A.t && A.t.length === lines.length) return (li >= 0 ? A.t[li] : A.dur) - A.t[Math.max(0, fi)];
+    if (A && A.t && A.t.length === lines.length) return (li >= 0 ? A.t[li] - .1 : A.dur) - Math.max(0, A.t[Math.max(0, fi)] - .4);
     let t = 0; lines.forEach((l, i) => { if (l.si >= seg[0] && l.si <= seg[1]) t += Math.max(2.4, txt(l.t, lang).length * (lang === 'en' ? 0.068 : 0.085)) + .35; }); return t;
   }
   const duration = (V, lang, A) => { if (A && A.dur) return A.dur; let t = 1.6; V.scenes.forEach(s => { t += .6; s.lines.forEach(l => { t += Math.max(2.4, txt(l, lang).length * (lang === 'en' ? 0.068 : 0.085)) + .35; }); }); return t; };
