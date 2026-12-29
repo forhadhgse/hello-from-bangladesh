@@ -1,0 +1,372 @@
+{
+ "key": "6-science-8-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch08-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 8. Mixture.",
+   "text": "Chapter 8. Mixture.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life we use many kinds of things; some are pure and some are mixtures.",
+   "text": "In daily life we use many kinds of things; some are pure and some are mixtures.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Among mixtures, some are solutions, some suspensions and some colloids.",
+   "text": "Among mixtures, some are solutions, some suspensions and some colloids.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Sherbet and salt water are solutions; muddy river water and a shaken medicine are suspensions; milk and fog are colloids.",
+   "text": "Sherbet and salt water are solutions; muddy river water and a shaken medicine are suspensions; milk and fog are colloids.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Picking stones out of rice, straining tea or drying sea water to get salt are ways of separating mixtures.",
+   "text": "Picking stones out of rice, straining tea or drying sea water to get salt are ways of separating mixtures.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn to recognise and make mixtures and solutions.",
+   "text": "In this chapter we learn to recognise and make mixtures and solutions.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Explain what a mixture is and the properties of its parts.",
+   "text": "One. Explain what a mixture is and the properties of its parts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Identify a solution, solvent and solute.",
+   "text": "Two. Identify a solution, solvent and solute.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Choose methods to separate mixtures: filtering, settling, evaporation, distillation and others.",
+   "text": "Three. Choose methods to separate mixtures: filtering, settling, evaporation, distillation and others.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: Mixtures and solutions.",
+   "text": "Idea 1: Mixtures and solutions.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mother mixed rice and lentils for khichuri.",
+   "text": "Mother mixed rice and lentils for khichuri.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rice stayed rice, lentils stayed lentils: each kept its properties and could be picked apart.",
+   "text": "Rice stayed rice, lentils stayed lentils: each kept its properties and could be picked apart.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "That is a mixture.",
+   "text": "That is a mixture.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi stirred sugar and lemon into water for a drink.",
+   "text": "Rafi stirred sugar and lemon into water for a drink.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The sugar can't be seen, but the sweet taste shows it is there.",
+   "text": "The sugar can't be seen, but the sweet taste shows it is there.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A mixture blended evenly like this is a solution.",
+   "text": "A mixture blended evenly like this is a solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In a mixture each part keeps its properties.",
+   "text": "In a mixture each part keeps its properties.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Sugar (solute) dissolves in water (solvent) to make a solution.",
+   "text": "Sugar (solute) dissolves in water (solvent) to make a solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Sand does not dissolve; it settles at the bottom.",
+   "text": "Sand does not dissolve; it settles at the bottom.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mixture: two or more substances mixed in any ratio, each keeping its properties, separable by physical means.",
+   "text": "Mixture: two or more substances mixed in any ratio, each keeping its properties, separable by physical means.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution equals solute plus solvent; an even (homogeneous) mixture.",
+   "text": "Solution = solute + solvent; an even (homogeneous) mixture.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water is the most common solvent.",
+   "text": "Water is the most common solvent.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Seawater is a salt solution; air is a mixture of gases; medicine syrups and ORS are solutions.",
+   "text": "Seawater is a salt solution; air is a mixture of gases; medicine syrups and ORS are solutions.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Ways to separate mixtures.",
+   "text": "Idea 2: Ways to separate mixtures.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After the flood the village tube-well was broken and pond water was muddy.",
+   "text": "After the flood the village tube-well was broken and pond water was muddy.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Grandma let water stand in a pitcher: dirt settled.",
+   "text": "Grandma let water stand in a pitcher: dirt settled.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Then she filtered it through clean cloth, and finally boiled it to kill germs.",
+   "text": "Then she filtered it through clean cloth, and finally boiled it to kill germs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Salt farmers dry seawater in the sun to get salt.",
+   "text": "Salt farmers dry seawater in the sun to get salt.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Settling: heavy dirt sinks to the bottom.",
+   "text": "Settling: heavy dirt sinks to the bottom.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Filtration: cloth or filter paper traps undissolved bits.",
+   "text": "Filtration: cloth or filter paper traps undissolved bits.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Evaporation: water leaves and salt remains.",
+   "text": "Evaporation: water leaves and salt remains.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Magnet: pulls iron filings out.",
+   "text": "Magnet: pulls iron filings out.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Choosing a method: look at which property differs.",
+   "text": "Choosing a method: look at which property differs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Size, then sieve/filter; heavy-light, then settling/winnowing; dissolved, then evaporation/distillation; magnetic, then magnet.",
+   "text": "Size → sieve/filter; heavy-light → settling/winnowing; dissolved → evaporation/distillation; magnetic → magnet.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Winnowing husk from rice with a kula, sifting flour, a tea strainer: all everyday separation methods.",
+   "text": "Winnowing husk from rice with a kula, sifting flour, a tea strainer: all everyday separation methods.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Filtered water can still have germs, so boil it before drinking.",
+   "text": "Filtered water can still have germs, so boil it before drinking.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "How would you separate a mixture of sand, salt and iron filings?",
+   "text": "How would you separate a mixture of sand, salt and iron filings?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remove the iron filings with a magnet.",
+   "text": "Remove the iron filings with a magnet.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Stir the rest in water and filter: sand stays behind, salt water passes through.",
+   "text": "Stir the rest in water and filter: sand stays behind, salt water passes through.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Evaporate the salt water to get salt.",
+   "text": "Evaporate the salt water to get salt.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: Magnet, then filtration, then evaporation",
+   "text": "Answer: Magnet → filtration → evaporation",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mixture: two or more substances mixed in any ratio, each keeping its properties, separable by physical means.",
+   "text": "Mixture: two or more substances mixed in any ratio, each keeping its properties, separable by physical means.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution equals solute plus solvent; an even (homogeneous) mixture.",
+   "text": "Solution = solute + solvent; an even (homogeneous) mixture.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water is the most common solvent.",
+   "text": "Water is the most common solvent.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Choosing a method: look at which property differs.",
+   "text": "Choosing a method: look at which property differs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Size, then sieve/filter; heavy-light, then settling/winnowing; dissolved, then evaporation/distillation; magnetic, then magnet.",
+   "text": "Size → sieve/filter; heavy-light → settling/winnowing; dissolved → evaporation/distillation; magnetic → magnet.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: mixture, solution, solvent, solute, filtration, settling (sedimentation), evaporation, magnet.",
+   "text": "Key words of this chapter: mixture, solution, solvent, solute, filtration, settling (sedimentation), evaporation, magnet.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

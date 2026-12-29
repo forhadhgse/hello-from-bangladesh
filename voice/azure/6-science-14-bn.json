@@ -1,0 +1,336 @@
+{
+ "key": "6-science-14-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch14-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ১৪। পরিবেশের ভারসাম্য এবং আমাদের জীবন।",
+   "text": "অধ্যায় ১৪। পরিবেশের ভারসাম্য এবং আমাদের জীবন।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আমাদের চারপাশের সবকিছু নিয়েই পরিবেশ, একটি স্থানের সব জড় ও জীব মিলে সেখানকার পরিবেশ গড়ে ওঠে।",
+   "text": "আমাদের চারপাশের সবকিছু নিয়েই পরিবেশ; একটি স্থানের সব জড় ও জীব মিলে সেখানকার পরিবেশ গড়ে ওঠে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পৃথিবীর বিভিন্ন অঞ্চলে বিভিন্ন পরিবেশ, তাই সেখানকার উদ্ভিদ ও প্রাণীও ভিন্ন, সুন্দরবনের গাছ আর পাহাড়ের গাছ এক নয়।",
+   "text": "পৃথিবীর বিভিন্ন অঞ্চলে বিভিন্ন পরিবেশ, তাই সেখানকার উদ্ভিদ ও প্রাণীও ভিন্ন; সুন্দরবনের গাছ আর পাহাড়ের গাছ এক নয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পরিবেশের উপাদানগুলো মানুষসহ সব জীবকে প্রভাবিত করে, গাছ কাটলে গরম বাড়ে, নদীতে প্লাস্টিক ফেললে মাছ মরে, আর পুকুরের পানি দূষিত হলে আমরাও অসুস্থ হই।",
+   "text": "পরিবেশের উপাদানগুলো মানুষসহ সব জীবকে প্রভাবিত করে: গাছ কাটলে গরম বাড়ে, নদীতে প্লাস্টিক ফেললে মাছ মরে, আর পুকুরের পানি দূষিত হলে আমরাও অসুস্থ হই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে পরিবেশের উপাদান, তাদের পারস্পরিক সম্পর্ক ও ভারসাম্য রক্ষার উপায় জানবো।",
+   "text": "এ অধ্যায়ে পরিবেশের উপাদান, তাদের পারস্পরিক সম্পর্ক ও ভারসাম্য রক্ষার উপায় জানব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। পরিবেশের জীব ও জড় উপাদান এবং খাদ্যশৃঙ্খল ব্যাখ্যা করতে পারবে।",
+   "text": "এক. পরিবেশের জীব ও জড় উপাদান এবং খাদ্যশৃঙ্খল ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। পরিবেশ দূষণের কারণ ও প্রভাব বলতে পারবে।",
+   "text": "দুই. পরিবেশ দূষণের কারণ ও প্রভাব বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। পরিবেশ রক্ষায় নিজের ভূমিকা পরিকল্পনা করতে পারবে।",
+   "text": "তিন. পরিবেশ রক্ষায় নিজের ভূমিকা পরিকল্পনা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, পরিবেশ ও খাদ্যশৃঙ্খল।",
+   "text": "ধারণা ১: পরিবেশ ও খাদ্যশৃঙ্খল.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গ্রামের পুকুরে শ্যাওলা সূর্যের আলোয় খাবার তৈরি করে।",
+   "text": "গ্রামের পুকুরে শ্যাওলা সূর্যের আলোয় খাবার তৈরি করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ছোট পোকা শ্যাওলা খায়, পুঁটি মাছ পোকা খায়, বক পুঁটি ধরে খায়।",
+   "text": "ছোট পোকা শ্যাওলা খায়, পুঁটি মাছ পোকা খায়, বক পুঁটি ধরে খায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বক মারা গেলে ব্যাকটেরিয়া ও ছত্রাক তাকে পচিয়ে মাটি পানিতে খনিজ ফিরিয়ে দেয়, যা আবার শ্যাওলা কাজে লাগায়।",
+   "text": "বক মারা গেলে ব্যাকটেরিয়া ও ছত্রাক তাকে পচিয়ে মাটি-পানিতে খনিজ ফিরিয়ে দেয়, যা আবার শ্যাওলা কাজে লাগায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক চক্র, সবাই জড়িত!",
+   "text": "এক চক্র, সবাই জড়িত!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উৎপাদক, শ্যাওলা ও সবুজ উদ্ভিদ।",
+   "text": "উৎপাদক: শ্যাওলা ও সবুজ উদ্ভিদ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যশৃঙ্খল, শ্যাওলা, তারপর পোকা, তারপর মাছ, তারপর বক।",
+   "text": "খাদ্যশৃঙ্খল: শ্যাওলা → পোকা → মাছ → বক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিয়োজক, মৃতদেহ পচিয়ে খনিজ মাটিতে ফেরায়।",
+   "text": "বিয়োজক: মৃতদেহ পচিয়ে খনিজ মাটিতে ফেরায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জড় উপাদান, পানি, বাতাস, মাটি, আলো।",
+   "text": "জড় উপাদান: পানি, বাতাস, মাটি, আলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পরিবেশ সমান জীব, উৎপাদক, খাদক, বিয়োজক, যোগ জড় উপাদান, পানি, বাতাস, মাটি, আলো।",
+   "text": "পরিবেশ = জীব (উৎপাদক, খাদক, বিয়োজক) + জড় উপাদান (পানি, বাতাস, মাটি, আলো)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু হয়, একটি অংশ নষ্ট হলে পুরো শৃঙ্খলে প্রভাব পড়ে।",
+   "text": "খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু হয়; একটি অংশ নষ্ট হলে পুরো শৃঙ্খলে প্রভাব পড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ক্ষেতে কীটনাশক বেশি দিলে পোকা মরে, তার সাথে পোকা খাওয়া ব্যাঙ ও পাখিও কমে যায়, পরে আবার পোকার উপদ্রব বাড়ে।",
+   "text": "ক্ষেতে কীটনাশক বেশি দিলে পোকা মরে, তার সাথে পোকা খাওয়া ব্যাঙ ও পাখিও কমে যায়, পরে আবার পোকার উপদ্রব বাড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সুন্দরবনে বাঘ কমলে হরিণ বেড়ে গাছপালার ক্ষতি করতে পারে।",
+   "text": "সুন্দরবনে বাঘ কমলে হরিণ বেড়ে গাছপালার ক্ষতি করতে পারে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, দূষণ ও আমাদের দায়িত্ব।",
+   "text": "ধারণা ২: দূষণ ও আমাদের দায়িত্ব.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনাদের পাড়ার খালে লোকজন পলিথিন আর ময়লা ফেলত।",
+   "text": "রিনাদের পাড়ার খালে লোকজন পলিথিন আর ময়লা ফেলত।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বর্ষায় খাল আটকে রাস্তায় পানি জমলো, মশা বাড়ল, দুর্গন্ধ ছড়াল।",
+   "text": "বর্ষায় খাল আটকে রাস্তায় পানি জমল, মশা বাড়ল, দুর্গন্ধ ছড়াল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনার শ্রেণির শিক্ষার্থীরা মিলে খাল বাঁচাও অভিযান করলো, পলিথিনের বদলে কাপড়ের ব্যাগ, ময়লা নির্দিষ্ট জায়গায়, আর খালের পাড়ে গাছ লাগানো।",
+   "text": "রিনার শ্রেণির শিক্ষার্থীরা মিলে \"খাল বাঁচাও\" অভিযান করল: পলিথিনের বদলে কাপড়ের ব্যাগ, ময়লা নির্দিষ্ট জায়গায়, আর খালের পাড়ে গাছ লাগানো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বায়ুদূষণ, কারখানা, ইটভাটা ও গাড়ির ধোঁয়া।",
+   "text": "বায়ুদূষণ: কারখানা, ইটভাটা ও গাড়ির ধোঁয়া।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানিদূষণ, পলিথিন, ময়লা ও রাসায়নিক নদী খালে।",
+   "text": "পানিদূষণ: পলিথিন, ময়লা ও রাসায়নিক নদী-খালে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শব্দদূষণ, অযথা হর্ন ও উচ্চ শব্দ।",
+   "text": "শব্দদূষণ: অযথা হর্ন ও উচ্চ শব্দ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান, কমাও, পুনর্ব্যবহার করো, পুনঃপ্রক্রিয়াজাত করো, গাছ লাগাও।",
+   "text": "সমাধান: কমাও, পুনর্ব্যবহার করো, পুনঃপ্রক্রিয়াজাত করো; গাছ লাগাও।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দূষণ, বাতাস, পানি, মাটি বা শব্দে ক্ষতিকর পদার্থ বা শক্তি যোগ হওয়া।",
+   "text": "দূষণ: বাতাস, পানি, মাটি বা শব্দে ক্ষতিকর পদার্থ বা শক্তি যোগ হওয়া।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "৩R নীতি, কমাও, Reduce, আবার ব্যবহার করো, Reuse, পুনঃপ্রক্রিয়াজাত করো, Recycle।",
+   "text": "3R নীতি: কমাও (Reduce), আবার ব্যবহার করো (Reuse), পুনঃপ্রক্রিয়াজাত করো (Recycle)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানির বোতল আবার ব্যবহার, কাগজের দুই পিঠে লেখা, পচনশীল ময়লা দিয়ে জৈবসার বানানো, অপ্রয়োজনে বাতি পাখা বন্ধ, ছোট কাজেই বড় পরিবর্তন।",
+   "text": "পানির বোতল আবার ব্যবহার, কাগজের দুই পিঠে লেখা, পচনশীল ময়লা দিয়ে জৈবসার বানানো, অপ্রয়োজনে বাতি-পাখা বন্ধ: ছোট কাজেই বড় পরিবর্তন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘাস, তারপর ফড়িং, তারপর ব্যাঙ, তারপর সাপ শৃঙ্খলে ব্যাঙ কমে গেলে কী হবে?",
+   "text": "ঘাস → ফড়িং → ব্যাঙ → সাপ শৃঙ্খলে ব্যাঙ কমে গেলে কী হবে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ফড়িং খাওয়ার কেউ কম থাকবে, তাই ফড়িং বেড়ে যাবে।",
+   "text": "ফড়িং খাওয়ার কেউ কম থাকবে, তাই ফড়িং বেড়ে যাবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বেশি ফড়িং ঘাস বেশি খাবে, সাপের খাবার কমবে।",
+   "text": "বেশি ফড়িং ঘাস বেশি খাবে; সাপের খাবার কমবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, ফড়িং বাড়বে, ঘাস কমবে, সাপ কমবে, ভারসাম্য নষ্ট।",
+   "text": "উত্তর: ফড়িং বাড়বে, ঘাস কমবে, সাপ কমবে: ভারসাম্য নষ্ট।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পরিবেশ সমান জীব, উৎপাদক, খাদক, বিয়োজক, যোগ জড় উপাদান, পানি, বাতাস, মাটি, আলো।",
+   "text": "পরিবেশ = জীব (উৎপাদক, খাদক, বিয়োজক) + জড় উপাদান (পানি, বাতাস, মাটি, আলো)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু হয়, একটি অংশ নষ্ট হলে পুরো শৃঙ্খলে প্রভাব পড়ে।",
+   "text": "খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু হয়; একটি অংশ নষ্ট হলে পুরো শৃঙ্খলে প্রভাব পড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দূষণ, বাতাস, পানি, মাটি বা শব্দে ক্ষতিকর পদার্থ বা শক্তি যোগ হওয়া।",
+   "text": "দূষণ: বাতাস, পানি, মাটি বা শব্দে ক্ষতিকর পদার্থ বা শক্তি যোগ হওয়া।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "৩R নীতি, কমাও, Reduce, আবার ব্যবহার করো, Reuse, পুনঃপ্রক্রিয়াজাত করো, Recycle।",
+   "text": "3R নীতি: কমাও (Reduce), আবার ব্যবহার করো (Reuse), পুনঃপ্রক্রিয়াজাত করো (Recycle)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, পরিবেশ, বাস্তুতন্ত্র, খাদ্যশৃঙ্খল, উৎপাদক, খাদক, বিয়োজক, দূষণ, পুনর্ব্যবহার।",
+   "text": "এই অধ্যায়ের মূল শব্দ: পরিবেশ, বাস্তুতন্ত্র, খাদ্যশৃঙ্খল, উৎপাদক, খাদক, বিয়োজক, দূষণ, পুনর্ব্যবহার.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

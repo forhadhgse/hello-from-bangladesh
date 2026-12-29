@@ -1,0 +1,384 @@
+{
+ "key": "6-science-3-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch03-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 3. Cellular Organization of Plants and Animals.",
+   "text": "Chapter 3. Cellular Organization of Plants and Animals.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "All living things around us, even microbes we cannot see with the naked eye, are made of cells.",
+   "text": "All living things around us, even microbes we cannot see with the naked eye, are made of cells.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The cell is the structural unit of a living body, and all the biochemical work needed to stay alive happens inside it.",
+   "text": "The cell is the structural unit of a living body, and all the biochemical work needed to stay alive happens inside it.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "As a building is made of bricks, leaves, roots, bones and skin are made of cells.",
+   "text": "As a building is made of bricks, leaves, roots, bones and skin are made of cells.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A thin onion peel under a microscope shows cells like tiny boxes; when your hand is cut, new cells form and heal the wound.",
+   "text": "A thin onion peel under a microscope shows cells like tiny boxes; when your hand is cut, new cells form and heal the wound.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we get a basic idea of plant and animal cells.",
+   "text": "In this chapter we get a basic idea of plant and animal cells.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Explain the cell as the unit of structure and function of living bodies.",
+   "text": "One. Explain the cell as the unit of structure and function of living bodies.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Name the main parts of a cell and their jobs.",
+   "text": "Two. Name the main parts of a cell and their jobs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Distinguish plant cells from animal cells.",
+   "text": "Three. Distinguish plant cells from animal cells.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: The cell: the brick of life.",
+   "text": "Idea 1: The cell: the brick of life.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina saw her mother cutting onions.",
+   "text": "Rina saw her mother cutting onions.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "She took the thin clear onion skin to school.",
+   "text": "She took the thin clear onion skin to school.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Under the microscope she was amazed: tiny brick-like rooms in rows!",
+   "text": "Under the microscope she was amazed: tiny brick-like rooms in rows!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The teacher said, \"These are cells.",
+   "text": "The teacher said, \"These are cells.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Your body has trillions of them too.\"",
+   "text": "Your body has trillions of them too.\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Onion skin under a microscope.",
+   "text": "Onion skin under a microscope.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cells in rows like bricks.",
+   "text": "Cells in rows like bricks.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cells, then tissue, then organ, then body.",
+   "text": "Cells → tissue → organ → body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The cell is the unit of structure and function of living bodies.",
+   "text": "The cell is the unit of structure and function of living bodies.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Similar cells form tissues, tissues form organs, organs form systems and the body.",
+   "text": "Similar cells form tissues, tissues form organs, organs form systems and the body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Most cells cannot be seen with the naked eye.",
+   "text": "Most cells cannot be seen with the naked eye.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When cut, new cells form and the wound heals; children grow because cells divide and multiply.",
+   "text": "When cut, new cells form and the wound heals; children grow because cells divide and multiply.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Plant cell versus animal cell.",
+   "text": "Idea 2: Plant cell versus animal cell.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Think of a cell as a factory.",
+   "text": "Think of a cell as a factory.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The nucleus is the manager's office, giving all instructions.",
+   "text": "The nucleus is the manager's office, giving all instructions.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The cytoplasm is the factory floor where work happens.",
+   "text": "The cytoplasm is the factory floor where work happens.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The membrane is the gatekeeper, deciding what goes in and out.",
+   "text": "The membrane is the gatekeeper, deciding what goes in and out.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Plant cells also have a strong wall (cell wall) and green kitchens (chloroplasts) where food is made.",
+   "text": "Plant cells also have a strong wall (cell wall) and green kitchens (chloroplasts) where food is made.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Nucleus: controls all the cell's work.",
+   "text": "Nucleus: controls all the cell's work.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Membrane: controls what passes in and out.",
+   "text": "Membrane: controls what passes in and out.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Only plant cells: cell wall and chloroplasts.",
+   "text": "Only plant cells: cell wall and chloroplasts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animal cells are usually round, with no wall.",
+   "text": "Animal cells are usually round, with no wall.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Both cells: membrane, cytoplasm, nucleus.",
+   "text": "Both cells: membrane, cytoplasm, nucleus.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Only plant cells: cell wall, chloroplasts, a large vacuole.",
+   "text": "Only plant cells: cell wall, chloroplasts, a large vacuole.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animal cells have no cell wall or chloroplasts.",
+   "text": "Animal cells have no cell wall or chloroplasts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cell walls make stems strong, giving us wood and paper.",
+   "text": "Cell walls make stems strong, giving us wood and paper.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chloroplasts make leaves green.",
+   "text": "Chloroplasts make leaves green.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A cell has a cell wall and chloroplasts.",
+   "text": "A cell has a cell wall and chloroplasts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "What kind of cell is it?",
+   "text": "What kind of cell is it?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cell walls are only in plant cells.",
+   "text": "Cell walls are only in plant cells.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chloroplasts are also only in plants, for making food.",
+   "text": "Chloroplasts are also only in plants, for making food.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: A plant cell",
+   "text": "Answer: A plant cell",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The cell is the unit of structure and function of living bodies.",
+   "text": "The cell is the unit of structure and function of living bodies.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Similar cells form tissues, tissues form organs, organs form systems and the body.",
+   "text": "Similar cells form tissues, tissues form organs, organs form systems and the body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Most cells cannot be seen with the naked eye.",
+   "text": "Most cells cannot be seen with the naked eye.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Both cells: membrane, cytoplasm, nucleus.",
+   "text": "Both cells: membrane, cytoplasm, nucleus.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Only plant cells: cell wall, chloroplasts, a large vacuole.",
+   "text": "Only plant cells: cell wall, chloroplasts, a large vacuole.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animal cells have no cell wall or chloroplasts.",
+   "text": "Animal cells have no cell wall or chloroplasts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: cell, nucleus, cytoplasm, cell membrane, cell wall, chloroplast, tissue, microscope.",
+   "text": "Key words of this chapter: cell, nucleus, cytoplasm, cell membrane, cell wall, chloroplast, tissue, microscope.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

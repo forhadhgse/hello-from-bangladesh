@@ -1,0 +1,360 @@
+{
+ "key": "6-science-2-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch02-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 2. Living World.",
+   "text": "Chapter 2. Living World.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Our Earth is full of variety.",
+   "text": "Our Earth is full of variety.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Looking around, we see that some things are alive and some are not: a chair, table, pen and glass are non-living; people, cows, trees, fish, mosquitoes and ants are living things.",
+   "text": "Looking around, we see that some things are alive and some are not: a chair, table, pen and glass are non-living; people, cows, trees, fish, mosquitoes and ants are living things.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Some living things cannot be seen with the naked eye, such as bacteria and amoeba.",
+   "text": "Some living things cannot be seen with the naked eye, such as bacteria and amoeba.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "From the hens in the yard to the moss in the pond, from the microbes that set yoghurt to the butterflies in the garden: living things of land, water and air, big and small, make up the living world.",
+   "text": "From the hens in the yard to the moss in the pond, from the microbes that set yoghurt to the butterflies in the garden: living things of land, water and air, big and small, make up the living world.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we get to know it and learn to classify it.",
+   "text": "In this chapter we get to know it and learn to classify it.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Tell the difference between living and non-living things.",
+   "text": "One. Tell the difference between living and non-living things.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Explain why living things are classified.",
+   "text": "Two. Explain why living things are classified.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Group plants and animals by features such as backbones and flowers.",
+   "text": "Three. Group plants and animals by features such as backbones and flowers.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: How to recognise a living thing.",
+   "text": "Idea 1: How to recognise a living thing.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mina asked her little brother, \"A toy and a kitten: which is alive?\" He said, \"Both move!\" Mina laughed: \"The toy doesn't eat, grow or have babies.",
+   "text": "Mina asked her little brother, \"A toy and a kitten: which is alive?\" He said, \"Both move!\" Mina laughed: \"The toy doesn't eat, grow or have babies.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The kitten eats, breathes, grows, and one day will have kittens too.\"",
+   "text": "The kitten eats, breathes, grows, and one day will have kittens too.\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things take food and breathe.",
+   "text": "Living things take food and breathe.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things grow.",
+   "text": "Living things grow.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things produce young of their own kind (reproduction).",
+   "text": "Living things produce young of their own kind (reproduction).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Living things respond: touch-me-not leaves fold when touched.",
+   "text": "Living things respond: touch-me-not leaves fold when touched.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Features of living things: feeding, respiration, growth, movement or response, reproduction, getting rid of waste.",
+   "text": "Features of living things: feeding, respiration, growth, movement or response, reproduction, getting rid of waste.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Non-living things lack these.",
+   "text": "Non-living things lack these.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A farmer knows if a seed is alive: soaked in water, a living seed sprouts.",
+   "text": "A farmer knows if a seed is alive: soaked in water, a living seed sprouts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A dead seed does not.",
+   "text": "A dead seed does not.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Classification: sorting living things into groups.",
+   "text": "Idea 2: Classification: sorting living things into groups.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "At the fish market: hilsa, rui, prawns, crabs.",
+   "text": "At the fish market: hilsa, rui, prawns, crabs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi said, \"All fish!\" Father said, \"Hilsa and rui have a backbone inside.",
+   "text": "Rafi said, \"All fish!\" Father said, \"Hilsa and rui have a backbone inside.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Prawns and crabs have no backbone, just a hard shell.",
+   "text": "Prawns and crabs have no backbone, just a hard shell.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So in science a prawn is not a fish!\"",
+   "text": "So in science a prawn is not a fish!\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Vertebrates have a backbone: fish, frogs, snakes, birds, people.",
+   "text": "Vertebrates have a backbone: fish, frogs, snakes, birds, people.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Invertebrates have no backbone: prawns, snails, butterflies, earthworms.",
+   "text": "Invertebrates have no backbone: prawns, snails, butterflies, earthworms.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Plants: flowering (mango, rice) and non-flowering (fern, algae).",
+   "text": "Plants: flowering (mango, rice) and non-flowering (fern, algae).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Microorganisms are too small to see without a microscope.",
+   "text": "Microorganisms are too small to see without a microscope.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Classification equals grouping living things by similarities and differences.",
+   "text": "Classification = grouping living things by similarities and differences.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animals, then vertebrates and invertebrates.",
+   "text": "Animals → vertebrates and invertebrates.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Plants, then flowering and non-flowering.",
+   "text": "Plants → flowering and non-flowering.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Benefit: many living things can be known and remembered quickly.",
+   "text": "Benefit: many living things can be known and remembered quickly.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Doctors choose medicine by knowing the microbe's group; agriculture officers control pests by their group; zoos keep animals by groups.",
+   "text": "Doctors choose medicine by knowing the microbe's group; agriculture officers control pests by their group; zoos keep animals by groups.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Earthworm, lizard, frog, butterfly: which are vertebrates?",
+   "text": "Earthworm, lizard, frog, butterfly: which are vertebrates?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Check whether there is a bony backbone inside.",
+   "text": "Check whether there is a bony backbone inside.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The lizard and frog have one; the earthworm and butterfly do not.",
+   "text": "The lizard and frog have one; the earthworm and butterfly do not.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: The lizard and the frog",
+   "text": "Answer: The lizard and the frog",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Features of living things: feeding, respiration, growth, movement or response, reproduction, getting rid of waste.",
+   "text": "Features of living things: feeding, respiration, growth, movement or response, reproduction, getting rid of waste.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Non-living things lack these.",
+   "text": "Non-living things lack these.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Classification equals grouping living things by similarities and differences.",
+   "text": "Classification = grouping living things by similarities and differences.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Animals, then vertebrates and invertebrates.",
+   "text": "Animals → vertebrates and invertebrates.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Plants, then flowering and non-flowering.",
+   "text": "Plants → flowering and non-flowering.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Benefit: many living things can be known and remembered quickly.",
+   "text": "Benefit: many living things can be known and remembered quickly.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: living thing, non-living thing, classification, vertebrate, invertebrate, flowering plant, microorganism, species.",
+   "text": "Key words of this chapter: living thing, non-living thing, classification, vertebrate, invertebrate, flowering plant, microorganism, species.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

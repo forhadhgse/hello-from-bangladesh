@@ -1,0 +1,366 @@
+{
+ "key": "6-science-7-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch07-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ৭। পদার্থের বৈশিষ্ট্য এবং বাহ্যিক প্রভাব।",
+   "text": "অধ্যায় ৭। পদার্থের বৈশিষ্ট্য এবং বাহ্যিক প্রভাব।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "লোহা, তামা, রবার, কাঠের মতো হাজারো পদার্থ আমাদের প্রতিদিনের জীবনের সাথে জড়িয়ে আছে।",
+   "text": "লোহা, তামা, রবার, কাঠের মতো হাজারো পদার্থ আমাদের প্রতিদিনের জীবনের সাথে জড়িয়ে আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভিন্ন ভিন্ন পদার্থের বৈশিষ্ট্য ভিন্ন বলেই একেকটি একেক কাজে লাগে, বিদ্যুতের তার তামার, তার ওপরের আবরণ রবার বা প্লাস্টিকের, রান্নার হাঁড়ি ধাতুর, কিন্তু তার হাতল কাঠ বা প্লাস্টিকের।",
+   "text": "ভিন্ন ভিন্ন পদার্থের বৈশিষ্ট্য ভিন্ন বলেই একেকটি একেক কাজে লাগে: বিদ্যুতের তার তামার, তার ওপরের আবরণ রবার বা প্লাস্টিকের; রান্নার হাঁড়ি ধাতুর, কিন্তু তার হাতল কাঠ বা প্লাস্টিকের।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আবার তাপ দিলে মোম গলে, পানি বাষ্প হয়, বরফ গলে পানি হয়, বাইরের প্রভাবে পদার্থ বদলায়ও।",
+   "text": "আবার তাপ দিলে মোম গলে, পানি বাষ্প হয়, বরফ গলে পানি হয়: বাইরের প্রভাবে পদার্থ বদলায়ও।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে পদার্থের বৈশিষ্ট্য, শ্রেণিবিন্যাস ও তাপের প্রভাব জানবো।",
+   "text": "এ অধ্যায়ে পদার্থের বৈশিষ্ট্য, শ্রেণিবিন্যাস ও তাপের প্রভাব জানব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। পদার্থের তিন অবস্থা, কঠিন, তরল, বায়বীয়, ও তাদের বৈশিষ্ট্য বলতে পারবে।",
+   "text": "এক. পদার্থের তিন অবস্থা (কঠিন, তরল, বায়বীয়) ও তাদের বৈশিষ্ট্য বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। তাপ দিলে বা সরালে অবস্থার পরিবর্তন, গলন, স্ফুটন, ঘনীভবন, হিমায়ন, ব্যাখ্যা করতে পারবে।",
+   "text": "দুই. তাপ দিলে বা সরালে অবস্থার পরিবর্তন (গলন, স্ফুটন, ঘনীভবন, হিমায়ন) ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। ভৌত ও রাসায়নিক পরিবর্তনের পার্থক্য করতে পারবে।",
+   "text": "তিন. ভৌত ও রাসায়নিক পরিবর্তনের পার্থক্য করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, পদার্থের তিন অবস্থা।",
+   "text": "ধারণা ১: পদার্থের তিন অবস্থা.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক গ্লাস পানিতে বরফ দিলাম।",
+   "text": "এক গ্লাস পানিতে বরফ দিলাম।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বরফের নিজস্ব আকার আছে, কঠিন।",
+   "text": "বরফের নিজস্ব আকার আছে: কঠিন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি যে পাত্রে রাখি, সেই আকার নেয়, তরল।",
+   "text": "পানি যে পাত্রে রাখি, সেই আকার নেয়: তরল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চুলায় ফুটন্ত পানির বাষ্প পুরো ঘরে ছড়িয়ে যায়, বায়বীয়।",
+   "text": "চুলায় ফুটন্ত পানির বাষ্প পুরো ঘরে ছড়িয়ে যায়: বায়বীয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একই পদার্থ, তিন চেহারা!",
+   "text": "একই পদার্থ, তিন চেহারা!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পার্থক্য শুধু কণাগুলো কতটা কাছাকাছি আর কতটা নড়াচড়া করে।",
+   "text": "পার্থক্য শুধু কণাগুলো কতটা কাছাকাছি আর কতটা নড়াচড়া করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কঠিন, কণা খুব কাছাকাছি, নির্দিষ্ট আকার ও আয়তন।",
+   "text": "কঠিন: কণা খুব কাছাকাছি, নির্দিষ্ট আকার ও আয়তন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তরল, কণা একটু দূরে, পাত্রের আকার নেয়, আয়তন নির্দিষ্ট।",
+   "text": "তরল: কণা একটু দূরে, পাত্রের আকার নেয়, আয়তন নির্দিষ্ট।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বায়বীয়, কণা অনেক দূরে, ছড়িয়ে পড়ে, আকার আয়তন নেই।",
+   "text": "বায়বীয়: কণা অনেক দূরে, ছড়িয়ে পড়ে, আকার-আয়তন নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কঠিন, নির্দিষ্ট আকার ও আয়তন।",
+   "text": "কঠিন: নির্দিষ্ট আকার ও আয়তন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তরল, নির্দিষ্ট আয়তন, আকার নেই।",
+   "text": "তরল: নির্দিষ্ট আয়তন, আকার নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বায়বীয়, আকার ও আয়তন কোনোটিই নেই।",
+   "text": "বায়বীয়: আকার ও আয়তন কোনোটিই নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কণার দূরত্ব ও গতি, কঠিন < তরল < বায়বীয়।",
+   "text": "কণার দূরত্ব ও গতি: কঠিন < তরল < বায়বীয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গ্যাস সিলিন্ডারে অনেক গ্যাস চাপ দিয়ে ছোট জায়গায় রাখা যায়, তরল দুধ যেকোনো বোতলে ঢালা যায়, কঠিন ইট দিয়ে দালান হয়।",
+   "text": "গ্যাস সিলিন্ডারে অনেক গ্যাস চাপ দিয়ে ছোট জায়গায় রাখা যায়; তরল দুধ যেকোনো বোতলে ঢালা যায়; কঠিন ইট দিয়ে দালান হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, তাপের প্রভাব ও পরিবর্তন।",
+   "text": "ধারণা ২: তাপের প্রভাব ও পরিবর্তন.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শীতের সকালে খেজুরের রস জ্বাল দিয়ে মা গুড় বানালেন।",
+   "text": "শীতের সকালে খেজুরের রস জ্বাল দিয়ে মা গুড় বানালেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফি দেখলো, ঢাকনার নিচে পানির ফোঁটা জমছে।",
+   "text": "রাফি দেখল, ঢাকনার নিচে পানির ফোঁটা জমছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আবার চুলার পাশে রাখা মোম গলে গেলো, ঠান্ডা হলে আবার জমলো, মোম মোমই রইলো।",
+   "text": "আবার চুলার পাশে রাখা মোম গলে গেল, ঠান্ডা হলে আবার জমল: মোম মোমই রইল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কিন্তু দেয়াশলাইয়ের কাঠি জ্বলে ছাই হলো, ছাই থেকে আর কাঠি পাওয়া যাবে না।",
+   "text": "কিন্তু দেয়াশলাইয়ের কাঠি জ্বলে ছাই হলো, ছাই থেকে আর কাঠি পাওয়া যাবে না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গলন, তাপ দিলে কঠিন তরল হয়।",
+   "text": "গলন: তাপ দিলে কঠিন তরল হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "স্ফুটন/বাষ্পীভবন, তরল বাষ্প হয়।",
+   "text": "স্ফুটন/বাষ্পীভবন: তরল বাষ্প হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘনীভবন, ঠান্ডায় বাষ্প আবার পানি হয়, ঢাকনার ফোঁটা।",
+   "text": "ঘনীভবন: ঠান্ডায় বাষ্প আবার পানি হয় (ঢাকনার ফোঁটা)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাসায়নিক পরিবর্তন, কাঠ পুড়ে ছাই, নতুন পদার্থ, ফেরানো যায় না।",
+   "text": "রাসায়নিক পরিবর্তন: কাঠ পুড়ে ছাই, নতুন পদার্থ; ফেরানো যায় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভৌত পরিবর্তন, শুধু অবস্থা বা আকার বদলায়, নতুন পদার্থ হয় না, সাধারণত ফেরানো যায়, বরফ গলা, মোম গলা।",
+   "text": "ভৌত পরিবর্তন: শুধু অবস্থা বা আকার বদলায়, নতুন পদার্থ হয় না, সাধারণত ফেরানো যায় (বরফ গলা, মোম গলা)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাসায়নিক পরিবর্তন, নতুন পদার্থ তৈরি হয়, সহজে ফেরানো যায় না, পোড়া, মরিচা, রান্না।",
+   "text": "রাসায়নিক পরিবর্তন: নতুন পদার্থ তৈরি হয়, সহজে ফেরানো যায় না (পোড়া, মরিচা, রান্না)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভেজা কাপড় রোদে শুকায়, বাষ্পীভবন, ঠান্ডা গ্লাসের গায়ে পানি জমে, ঘনীভবন, লোহায় মরিচা ও ভাত রান্না রাসায়নিক পরিবর্তন।",
+   "text": "ভেজা কাপড় রোদে শুকায় (বাষ্পীভবন); ঠান্ডা গ্লাসের গায়ে পানি জমে (ঘনীভবন); লোহায় মরিচা ও ভাত রান্না রাসায়নিক পরিবর্তন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বরফ গলা ভৌত না রাসায়নিক পরিবর্তন?",
+   "text": "বরফ গলা ভৌত না রাসায়নিক পরিবর্তন?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গলার পর পানি তৈরি হয়, যা একই পদার্থ, পানি।",
+   "text": "গলার পর পানি তৈরি হয়, যা একই পদার্থ (পানি)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ফ্রিজে রাখলে আবার বরফ হয়, ফেরানো যায়।",
+   "text": "ফ্রিজে রাখলে আবার বরফ হয়, ফেরানো যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, ভৌত পরিবর্তন",
+   "text": "উত্তর: ভৌত পরিবর্তন",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কঠিন, নির্দিষ্ট আকার ও আয়তন।",
+   "text": "কঠিন: নির্দিষ্ট আকার ও আয়তন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তরল, নির্দিষ্ট আয়তন, আকার নেই।",
+   "text": "তরল: নির্দিষ্ট আয়তন, আকার নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বায়বীয়, আকার ও আয়তন কোনোটিই নেই।",
+   "text": "বায়বীয়: আকার ও আয়তন কোনোটিই নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কণার দূরত্ব ও গতি, কঠিন < তরল < বায়বীয়।",
+   "text": "কণার দূরত্ব ও গতি: কঠিন < তরল < বায়বীয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভৌত পরিবর্তন, শুধু অবস্থা বা আকার বদলায়, নতুন পদার্থ হয় না, সাধারণত ফেরানো যায়, বরফ গলা, মোম গলা।",
+   "text": "ভৌত পরিবর্তন: শুধু অবস্থা বা আকার বদলায়, নতুন পদার্থ হয় না, সাধারণত ফেরানো যায় (বরফ গলা, মোম গলা)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাসায়নিক পরিবর্তন, নতুন পদার্থ তৈরি হয়, সহজে ফেরানো যায় না, পোড়া, মরিচা, রান্না।",
+   "text": "রাসায়নিক পরিবর্তন: নতুন পদার্থ তৈরি হয়, সহজে ফেরানো যায় না (পোড়া, মরিচা, রান্না)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, পদার্থ, কঠিন, তরল, বায়বীয়, গলন, স্ফুটন, ঘনীভবন, রাসায়নিক পরিবর্তন।",
+   "text": "এই অধ্যায়ের মূল শব্দ: পদার্থ, কঠিন, তরল, বায়বীয়, গলন, স্ফুটন, ঘনীভবন, রাসায়নিক পরিবর্তন.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

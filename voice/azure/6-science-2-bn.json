@@ -1,0 +1,360 @@
+{
+ "key": "6-science-2-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch02-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ২। জীবজগৎ।",
+   "text": "অধ্যায় ২। জীবজগৎ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আমাদের পৃথিবী ভীষণ বৈচিত্র্যময়।",
+   "text": "আমাদের পৃথিবী ভীষণ বৈচিত্র্যময়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চারপাশে তাকালে দেখি কিছু জিনিসের জীবন আছে, কিছুর নেই, চেয়ার, টেবিল, কলম, গ্লাস জড়বস্তু, আর মানুষ, গরু, গাছ, মাছ, মশা, পিঁপড়া জীব।",
+   "text": "চারপাশে তাকালে দেখি কিছু জিনিসের জীবন আছে, কিছুর নেই: চেয়ার, টেবিল, কলম, গ্লাস জড়বস্তু; আর মানুষ, গরু, গাছ, মাছ, মশা, পিঁপড়া জীব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এমন জীবও আছে যাদের খালি চোখে দেখা যায় না, যেমন ব্যাকটেরিয়া ও অ্যামিবা।",
+   "text": "এমন জীবও আছে যাদের খালি চোখে দেখা যায় না, যেমন ব্যাকটেরিয়া ও অ্যামিবা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাড়ির আঙিনার মুরগি থেকে পুকুরের শ্যাওলা, দই পাতার জীবাণু থেকে বাগানের প্রজাপতি, ছোট বড়, মাটি পানি বাতাসের নানা জীব নিয়েই জীবজগৎ।",
+   "text": "বাড়ির আঙিনার মুরগি থেকে পুকুরের শ্যাওলা, দই পাতার জীবাণু থেকে বাগানের প্রজাপতি: ছোট-বড়, মাটি-পানি-বাতাসের নানা জীব নিয়েই জীবজগৎ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে আমরা জীবজগৎ চিনবো ও শ্রেণিবিন্যাস করতে শিখবো।",
+   "text": "এ অধ্যায়ে আমরা জীবজগৎ চিনব ও শ্রেণিবিন্যাস করতে শিখব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। জীব ও জড়ের বৈশিষ্ট্যের পার্থক্য বলতে পারবে।",
+   "text": "এক. জীব ও জড়ের বৈশিষ্ট্যের পার্থক্য বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। জীবজগৎকে শ্রেণিবিন্যাসের প্রয়োজনীয়তা ব্যাখ্যা করতে পারবে।",
+   "text": "দুই. জীবজগৎকে শ্রেণিবিন্যাসের প্রয়োজনীয়তা ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। উদ্ভিদ ও প্রাণীকে মেরুদণ্ড, ফুল ইত্যাদি বৈশিষ্ট্য দেখে দলে ভাগ করতে পারবে।",
+   "text": "তিন. উদ্ভিদ ও প্রাণীকে মেরুদণ্ড, ফুল ইত্যাদি বৈশিষ্ট্য দেখে দলে ভাগ করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, জীব চেনার উপায়।",
+   "text": "ধারণা ১: জীব চেনার উপায়.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিনা তার ছোট ভাইকে জিজ্ঞেস করলো, পুতুল আর বিড়ালছানা, কোনটি জীব? ভাই বললো, দুটোই নড়ে! মিনা হেসে বললো, পুতুল নিজে খায় না, বড় হয় না, বাচ্চা দেয় না।",
+   "text": "মিনা তার ছোট ভাইকে জিজ্ঞেস করল, \"পুতুল আর বিড়ালছানা, কোনটি জীব?\" ভাই বলল, \"দুটোই নড়ে!\" মিনা হেসে বলল, \"পুতুল নিজে খায় না, বড় হয় না, বাচ্চা দেয় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিড়ালছানা খায়, শ্বাস নেয়, বড় হয়, একদিন তারও বাচ্চা হবে।",
+   "text": "বিড়ালছানা খায়, শ্বাস নেয়, বড় হয়, একদিন তারও বাচ্চা হবে।\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জীব খাদ্য গ্রহণ করে ও শ্বাস নেয়।",
+   "text": "জীব খাদ্য গ্রহণ করে ও শ্বাস নেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জীব বৃদ্ধি পায়।",
+   "text": "জীব বৃদ্ধি পায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জীব নিজের মতো নতুন জীবের জন্ম দেয়, প্রজনন।",
+   "text": "জীব নিজের মতো নতুন জীবের জন্ম দেয় (প্রজনন)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জীব উদ্দীপনায় সাড়া দেয়, লজ্জাবতী ছুঁলে পাতা গুটায়।",
+   "text": "জীব উদ্দীপনায় সাড়া দেয়: লজ্জাবতী ছুঁলে পাতা গুটায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জীবের বৈশিষ্ট্য, খাদ্য গ্রহণ, শ্বসন, বৃদ্ধি, চলন বা সাড়া দেওয়া, প্রজনন, বর্জ্য ত্যাগ।",
+   "text": "জীবের বৈশিষ্ট্য: খাদ্য গ্রহণ, শ্বসন, বৃদ্ধি, চলন বা সাড়া দেওয়া, প্রজনন, বর্জ্য ত্যাগ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জড়ের এই বৈশিষ্ট্যগুলো নেই।",
+   "text": "জড়ের এই বৈশিষ্ট্যগুলো নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কৃষক বোঝেন বীজ জীবিত কি না, পানিতে ভেজালে জীবিত বীজ গজায়।",
+   "text": "কৃষক বোঝেন বীজ জীবিত কি না: পানিতে ভেজালে জীবিত বীজ গজায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পচা বীজ গজায় না।",
+   "text": "পচা বীজ গজায় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, শ্রেণিবিন্যাস, জীবকে দলে সাজানো।",
+   "text": "ধারণা ২: শ্রেণিবিন্যাস: জীবকে দলে সাজানো.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাজারে মাছের দোকানে ইলিশ, রুই, চিংড়ি, কাঁকড়া।",
+   "text": "বাজারে মাছের দোকানে ইলিশ, রুই, চিংড়ি, কাঁকড়া।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফি বললো, সবই মাছ! বাবা বললেন, ইলিশ আর রুইয়ের ভেতরে কাঁটা, মানে মেরুদণ্ড আছে।",
+   "text": "রাফি বলল, \"সবই মাছ!\" বাবা বললেন, \"ইলিশ আর রুইয়ের ভেতরে কাঁটা, মানে মেরুদণ্ড আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চিংড়ি আর কাঁকড়ার মেরুদণ্ড নেই, তাদের শক্ত খোলস।",
+   "text": "চিংড়ি আর কাঁকড়ার মেরুদণ্ড নেই, তাদের শক্ত খোলস।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তাই বিজ্ঞানে চিংড়ি মাছ নয়!",
+   "text": "তাই বিজ্ঞানে চিংড়ি মাছ নয়!\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মেরুদণ্ডী, যাদের মেরুদণ্ড আছে, মাছ, ব্যাঙ, সাপ, পাখি, মানুষ।",
+   "text": "মেরুদণ্ডী: যাদের মেরুদণ্ড আছে: মাছ, ব্যাঙ, সাপ, পাখি, মানুষ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অমেরুদণ্ডী, মেরুদণ্ড নেই, চিংড়ি, শামুক, প্রজাপতি, কেঁচো।",
+   "text": "অমেরুদণ্ডী: মেরুদণ্ড নেই: চিংড়ি, শামুক, প্রজাপতি, কেঁচো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদ্ভিদ, সপুষ্পক, আম, ধান, ও অপুষ্পক, ফার্ন, শৈবাল।",
+   "text": "উদ্ভিদ: সপুষ্পক (আম, ধান) ও অপুষ্পক (ফার্ন, শৈবাল)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অণুজীব, খালি চোখে দেখা যায় না, অণুবীক্ষণ যন্ত্র লাগে।",
+   "text": "অণুজীব: খালি চোখে দেখা যায় না, অণুবীক্ষণ যন্ত্র লাগে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শ্রেণিবিন্যাস সমান মিল ও অমিল দেখে জীবকে দলে ভাগ করা।",
+   "text": "শ্রেণিবিন্যাস = মিল ও অমিল দেখে জীবকে দলে ভাগ করা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রাণী, তারপর মেরুদণ্ডী ও অমেরুদণ্ডী।",
+   "text": "প্রাণী → মেরুদণ্ডী ও অমেরুদণ্ডী।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদ্ভিদ, তারপর সপুষ্পক ও অপুষ্পক।",
+   "text": "উদ্ভিদ → সপুষ্পক ও অপুষ্পক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সুবিধা, অল্প সময়ে অনেক জীবকে চেনা ও মনে রাখা যায়।",
+   "text": "সুবিধা: অল্প সময়ে অনেক জীবকে চেনা ও মনে রাখা যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ডাক্তার জীবাণুর দল জেনে ওষুধ ঠিক করেন, কৃষি কর্মকর্তা পোকার দল জেনে দমন করেন, চিড়িয়াখানায় প্রাণী দল অনুযায়ী রাখা হয়।",
+   "text": "ডাক্তার জীবাণুর দল জেনে ওষুধ ঠিক করেন; কৃষি কর্মকর্তা পোকার দল জেনে দমন করেন; চিড়িয়াখানায় প্রাণী দল অনুযায়ী রাখা হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেঁচো, টিকটিকি, ব্যাঙ ও প্রজাপতির মধ্যে কোনগুলো মেরুদণ্ডী?",
+   "text": "কেঁচো, টিকটিকি, ব্যাঙ ও প্রজাপতির মধ্যে কোনগুলো মেরুদণ্ডী?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শরীরের ভেতরে হাড়ের মেরুদণ্ড আছে কি না দেখি।",
+   "text": "শরীরের ভেতরে হাড়ের মেরুদণ্ড আছে কি না দেখি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "টিকটিকি ও ব্যাঙের আছে, কেঁচো ও প্রজাপতির নেই।",
+   "text": "টিকটিকি ও ব্যাঙের আছে; কেঁচো ও প্রজাপতির নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, টিকটিকি ও ব্যাঙ",
+   "text": "উত্তর: টিকটিকি ও ব্যাঙ",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জীবের বৈশিষ্ট্য, খাদ্য গ্রহণ, শ্বসন, বৃদ্ধি, চলন বা সাড়া দেওয়া, প্রজনন, বর্জ্য ত্যাগ।",
+   "text": "জীবের বৈশিষ্ট্য: খাদ্য গ্রহণ, শ্বসন, বৃদ্ধি, চলন বা সাড়া দেওয়া, প্রজনন, বর্জ্য ত্যাগ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জড়ের এই বৈশিষ্ট্যগুলো নেই।",
+   "text": "জড়ের এই বৈশিষ্ট্যগুলো নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শ্রেণিবিন্যাস সমান মিল ও অমিল দেখে জীবকে দলে ভাগ করা।",
+   "text": "শ্রেণিবিন্যাস = মিল ও অমিল দেখে জীবকে দলে ভাগ করা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রাণী, তারপর মেরুদণ্ডী ও অমেরুদণ্ডী।",
+   "text": "প্রাণী → মেরুদণ্ডী ও অমেরুদণ্ডী।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদ্ভিদ, তারপর সপুষ্পক ও অপুষ্পক।",
+   "text": "উদ্ভিদ → সপুষ্পক ও অপুষ্পক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সুবিধা, অল্প সময়ে অনেক জীবকে চেনা ও মনে রাখা যায়।",
+   "text": "সুবিধা: অল্প সময়ে অনেক জীবকে চেনা ও মনে রাখা যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, জীব, জড়, শ্রেণিবিন্যাস, মেরুদণ্ডী, অমেরুদণ্ডী, সপুষ্পক, অণুজীব, প্রজাতি।",
+   "text": "এই অধ্যায়ের মূল শব্দ: জীব, জড়, শ্রেণিবিন্যাস, মেরুদণ্ডী, অমেরুদণ্ডী, সপুষ্পক, অণুজীব, প্রজাতি.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

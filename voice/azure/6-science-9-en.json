@@ -1,0 +1,366 @@
+{
+ "key": "6-science-9-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch09-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 9. Phenomenon of Light.",
+   "text": "Chapter 9. Phenomenon of Light.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Without light we cannot see anything; without light plants would not grow and animals would not find food.",
+   "text": "Without light we cannot see anything; without light plants would not grow and animals would not find food.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light is a form of energy and it travels very fast: about 300,000 kilometres per second.",
+   "text": "Light is a form of energy and it travels very fast: about 300,000 kilometres per second.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The original source of all light is the Sun.",
+   "text": "The original source of all light is the Sun.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Long shadows in the morning and short ones at noon, our image in a mirror, a spoon looking bent in water and a rainbow after rain are all phenomena of light.",
+   "text": "Long shadows in the morning and short ones at noon, our image in a mirror, a spoon looking bent in water and a rainbow after rain are all phenomena of light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn how light travels, reflects and refracts.",
+   "text": "In this chapter we learn how light travels, reflects and refracts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Explain light sources (natural and artificial) and that light travels in straight lines.",
+   "text": "One. Explain light sources (natural and artificial) and that light travels in straight lines.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Explain transparent, translucent and opaque objects and how shadows form.",
+   "text": "Two. Explain transparent, translucent and opaque objects and how shadows form.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Give everyday examples of reflection and refraction of light.",
+   "text": "Three. Give everyday examples of reflection and refraction of light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: Light travels straight, so shadows form.",
+   "text": "Idea 1: Light travels straight, so shadows form.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When the power went out Mina lit a candle.",
+   "text": "When the power went out Mina lit a candle.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A huge shadow of her hand fell on the wall, and she made a rabbit!",
+   "text": "A huge shadow of her hand fell on the wall, and she made a rabbit!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her brother asked, \"Why do shadows form?\" Mina said, \"Light always travels straight.",
+   "text": "Her brother asked, \"Why do shadows form?\" Mina said, \"Light always travels straight.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When my hand blocks it, light can't reach behind; that dark area is the shadow.\"",
+   "text": "When my hand blocks it, light can't reach behind; that dark area is the shadow.\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light sources: the sun (natural), torch and candle (artificial).",
+   "text": "Light sources: the sun (natural), torch and candle (artificial).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light travels in straight lines.",
+   "text": "Light travels in straight lines.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "An opaque object blocks light and casts a shadow behind it.",
+   "text": "An opaque object blocks light and casts a shadow behind it.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Transparent (glass), translucent (oiled paper), opaque (wood).",
+   "text": "Transparent (glass), translucent (oiled paper), opaque (wood).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "An object that gives out its own light is a light source.",
+   "text": "An object that gives out its own light is a light source.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light travels straight; an opaque object in its path makes a shadow.",
+   "text": "Light travels straight; an opaque object in its path makes a shadow.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Transparent: all light passes; translucent: some passes; opaque: none passes.",
+   "text": "Transparent: all light passes; translucent: some passes; opaque: none passes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Shadows are short at noon and long in the morning and evening; people once told time by shadows (sundials).",
+   "text": "Shadows are short at noon and long in the morning and evening; people once told time by shadows (sundials).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Clear glass lets light in; frosted glass gives privacy.",
+   "text": "Clear glass lets light in; frosted glass gives privacy.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Reflection and refraction.",
+   "text": "Idea 2: Reflection and refraction.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the morning Rafi combed his hair in a mirror.",
+   "text": "In the morning Rafi combed his hair in a mirror.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light hits the smooth mirror and bounces back, so he sees himself: reflection.",
+   "text": "Light hits the smooth mirror and bounces back, so he sees himself: reflection.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "At noon, fishing in the pond, he saw a bamboo stick dipped in water looked broken at the surface!",
+   "text": "At noon, fishing in the pond, he saw a bamboo stick dipped in water looked broken at the surface!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light changes direction going from water to air: refraction.",
+   "text": "Light changes direction going from water to air: refraction.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Reflection: light bounces off a smooth surface.",
+   "text": "Reflection: light bounces off a smooth surface.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In a mirror image, left and right are swapped.",
+   "text": "In a mirror image, left and right are swapped.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Refraction: a pencil in water looks bent.",
+   "text": "Refraction: a pencil in water looks bent.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Refraction in raindrops makes a rainbow.",
+   "text": "Refraction in raindrops makes a rainbow.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Reflection: light hits a surface and bounces back (mirror, still water).",
+   "text": "Reflection: light hits a surface and bounces back (mirror, still water).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Refraction: light changes direction passing from one medium to another (air ↔ water).",
+   "text": "Refraction: light changes direction passing from one medium to another (air ↔ water).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Car rear-view mirrors use reflection; spectacles and camera lenses use refraction.",
+   "text": "Car rear-view mirrors use reflection; spectacles and camera lenses use refraction.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A pond looks shallower than it really is, so be careful if you can't swim.",
+   "text": "A pond looks shallower than it really is, so be careful if you can't swim.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why is your shadow shortest at 12 noon?",
+   "text": "Why is your shadow shortest at 12 noon?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "At noon the sun is almost overhead.",
+   "text": "At noon the sun is almost overhead.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light coming straight down is blocked over only a small area under you.",
+   "text": "Light coming straight down is blocked over only a small area under you.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: The shadow is short because the sun is overhead.",
+   "text": "Answer: The shadow is short because the sun is overhead.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "An object that gives out its own light is a light source.",
+   "text": "An object that gives out its own light is a light source.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light travels straight; an opaque object in its path makes a shadow.",
+   "text": "Light travels straight; an opaque object in its path makes a shadow.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Transparent: all light passes; translucent: some passes; opaque: none passes.",
+   "text": "Transparent: all light passes; translucent: some passes; opaque: none passes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Reflection: light hits a surface and bounces back (mirror, still water).",
+   "text": "Reflection: light hits a surface and bounces back (mirror, still water).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Refraction: light changes direction passing from one medium to another (air ↔ water).",
+   "text": "Refraction: light changes direction passing from one medium to another (air ↔ water).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: light, source, shadow, transparent, opaque, reflection, refraction, mirror.",
+   "text": "Key words of this chapter: light, source, shadow, transparent, opaque, reflection, refraction, mirror.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

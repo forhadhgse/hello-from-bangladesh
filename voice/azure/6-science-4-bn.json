@@ -1,0 +1,360 @@
+{
+ "key": "6-science-4-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch04-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ৪। উদ্ভিদের বাহ্যিক বৈশিষ্ট্য।",
+   "text": "অধ্যায় ৪। উদ্ভিদের বাহ্যিক বৈশিষ্ট্য।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আগের শ্রেণিতে আমরা জেনেছি, উন্নত উদ্ভিদ দুই ধরনের, নগ্নবীজী ও আবৃতবীজী।",
+   "text": "আগের শ্রেণিতে আমরা জেনেছি, উন্নত উদ্ভিদ দুই ধরনের: নগ্নবীজী ও আবৃতবীজী।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে একটি আবৃতবীজী সপুষ্পক উদ্ভিদকে আদর্শ ধরে তার বাহ্যিক বৈশিষ্ট্য জানবো, মূল, কাণ্ড, পাতা, ফুল ও ফল কোথায় থাকে, কত রকমের হয় আর কী কাজ করে।",
+   "text": "এ অধ্যায়ে একটি আবৃতবীজী সপুষ্পক উদ্ভিদকে আদর্শ ধরে তার বাহ্যিক বৈশিষ্ট্য জানব: মূল, কাণ্ড, পাতা, ফুল ও ফল কোথায় থাকে, কত রকমের হয় আর কী কাজ করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মানুষের জীবনে এসব অঙ্গের অবদানও দেখবো, মুলা ও গাজর আসলে মূল, আলু রূপান্তরিত কাণ্ড, পুঁইশাক ও লালশাক পাতা, আর ধান, আম ও কলা ফল।",
+   "text": "মানুষের জীবনে এসব অঙ্গের অবদানও দেখব: মুলা ও গাজর আসলে মূল, আলু রূপান্তরিত কাণ্ড, পুঁইশাক ও লালশাক পাতা, আর ধান, আম ও কলা ফল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাড়ির টবের গাছ বা স্কুলের মাঠের ঘাসেও এগুলো খুঁজে পাবে।",
+   "text": "বাড়ির টবের গাছ বা স্কুলের মাঠের ঘাসেও এগুলো খুঁজে পাবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। সপুষ্পক উদ্ভিদের প্রধান অংশ, মূল, কাণ্ড, পাতা, ফুল, ফল, চিনতে পারবে।",
+   "text": "এক. সপুষ্পক উদ্ভিদের প্রধান অংশ (মূল, কাণ্ড, পাতা, ফুল, ফল) চিনতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। প্রতিটি অংশের কাজ ব্যাখ্যা করতে পারবে।",
+   "text": "দুই. প্রতিটি অংশের কাজ ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। মূল ও পাতার ধরন, গুচ্ছমূল প্রধানমূল, জালিকা সমান্তরাল শিরা, চিনতে পারবে।",
+   "text": "তিন. মূল ও পাতার ধরন (গুচ্ছমূল-প্রধানমূল, জালিকা-সমান্তরাল শিরা) চিনতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, গাছের অংশ ও কাজ।",
+   "text": "ধারণা ১: গাছের অংশ ও কাজ.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঝড়ে উঠানের পেঁপে গাছ হেলে গেলো, কিন্তু পড়লো না।",
+   "text": "ঝড়ে উঠানের পেঁপে গাছ হেলে গেল, কিন্তু পড়ল না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দাদু বললেন, মাটির নিচে শিকড় শক্ত করে ধরে আছে। পরদিন তিনি গোড়ায় পানি দিলেন।",
+   "text": "দাদু বললেন, \"মাটির নিচে শিকড় শক্ত করে ধরে আছে।\" পরদিন তিনি গোড়ায় পানি দিলেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফি জিজ্ঞেস করলো, পাতায় না দিয়ে গোড়ায় কেন? দাদু হাসলেন, মূল পানি টানে, কাণ্ড তা ওপরে পাতায় পৌঁছে দেয়।",
+   "text": "রাফি জিজ্ঞেস করল, \"পাতায় না দিয়ে গোড়ায় কেন?\" দাদু হাসলেন, \"মূল পানি টানে, কাণ্ড তা ওপরে পাতায় পৌঁছে দেয়।\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল, গাছকে মাটিতে আটকে রাখে, পানি ও খনিজ শোষণ করে।",
+   "text": "মূল: গাছকে মাটিতে আটকে রাখে, পানি ও খনিজ শোষণ করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কাণ্ড, শাখা পাতা ধরে রাখে, পানি ও খাদ্য পরিবহন করে।",
+   "text": "কাণ্ড: শাখা-পাতা ধরে রাখে, পানি ও খাদ্য পরিবহন করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাতা, সূর্যের আলোয় খাদ্য তৈরি করে।",
+   "text": "পাতা: সূর্যের আলোয় খাদ্য তৈরি করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ফুল থেকে ফল, ফলের ভেতরে বীজ, বীজ থেকে নতুন গাছ।",
+   "text": "ফুল থেকে ফল, ফলের ভেতরে বীজ; বীজ থেকে নতুন গাছ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল, আটকে রাখা যোগ শোষণ।",
+   "text": "মূল: আটকে রাখা + শোষণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কাণ্ড, ধারণ যোগ পরিবহন।",
+   "text": "কাণ্ড: ধারণ + পরিবহন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাতা, খাদ্য তৈরি যোগ প্রস্বেদন।",
+   "text": "পাতা: খাদ্য তৈরি + প্রস্বেদন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ফুল, প্রজনন অঙ্গ, ফুল থেকে ফল ও বীজ।",
+   "text": "ফুল: প্রজনন অঙ্গ; ফুল থেকে ফল ও বীজ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধান, গম আমরা বীজ হিসেবে খাই, আলু আদা মাটির নিচের কাণ্ড, গাজর মুলা মূল।",
+   "text": "ধান, গম আমরা বীজ হিসেবে খাই; আলু-আদা মাটির নিচের কাণ্ড; গাজর-মুলা মূল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চাষের সময় বীজ বা কাণ্ড দিয়ে নতুন গাছ লাগানো হয়।",
+   "text": "চাষের সময় বীজ বা কাণ্ড দিয়ে নতুন গাছ লাগানো হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, মূল ও পাতার রকমফের।",
+   "text": "ধারণা ২: মূল ও পাতার রকমফের.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিনা একটি সরিষার চারা আর একটি দূর্বা ঘাস তুললো।",
+   "text": "মিনা একটি সরিষার চারা আর একটি দূর্বা ঘাস তুলল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সরিষার একটি মোটা মূল সোজা নিচে গেছে, পাশে সরু শাখা।",
+   "text": "সরিষার একটি মোটা মূল সোজা নিচে গেছে, পাশে সরু শাখা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘাসের অনেকগুলো সমান সরু মূল গুচ্ছ হয়ে আছে।",
+   "text": "ঘাসের অনেকগুলো সমান সরু মূল গুচ্ছ হয়ে আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাতাও আলাদা, আমপাতায় শিরা জালের মতো ছড়ানো, ধান ঘাসের পাতায় শিরা পাশাপাশি সমান্তরাল।",
+   "text": "পাতাও আলাদা: আমপাতায় শিরা জালের মতো ছড়ানো, ধান-ঘাসের পাতায় শিরা পাশাপাশি সমান্তরাল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রধানমূল, একটি মোটা মূল, তা থেকে শাখা, সরিষা, আম, মুলা।",
+   "text": "প্রধানমূল: একটি মোটা মূল, তা থেকে শাখা (সরিষা, আম, মুলা)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গুচ্ছমূল, অনেকগুলো সমান সরু মূল, ধান, ঘাস, নারকেল।",
+   "text": "গুচ্ছমূল: অনেকগুলো সমান সরু মূল (ধান, ঘাস, নারকেল)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "জালিকা শিরা, আম, জবা, কাঁঠাল পাতা।",
+   "text": "জালিকা শিরা: আম, জবা, কাঁঠাল পাতা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমান্তরাল শিরা, ধান, বাঁশ, কলা পাতা।",
+   "text": "সমান্তরাল শিরা: ধান, বাঁশ, কলা পাতা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সাধারণত প্রধানমূল থাকে জালিকা শিরার পাতার গাছে, দ্বিবীজপত্রী।",
+   "text": "সাধারণত প্রধানমূল থাকে জালিকা শিরার পাতার গাছে (দ্বিবীজপত্রী)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গুচ্ছমূল থাকে সমান্তরাল শিরার পাতার গাছে, একবীজপত্রী।",
+   "text": "গুচ্ছমূল থাকে সমান্তরাল শিরার পাতার গাছে (একবীজপত্রী)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গুচ্ছমূলের ঘাস মাটি আঁকড়ে রাখে, তাই নদীর বাঁধে ঘাস লাগানো হয় যেন ভাঙন কমে।",
+   "text": "গুচ্ছমূলের ঘাস মাটি আঁকড়ে রাখে, তাই নদীর বাঁধে ঘাস লাগানো হয় যেন ভাঙন কমে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলু মাটির নিচে হয়, তবু একে কাণ্ড বলা হয় কেন?",
+   "text": "আলু মাটির নিচে হয়, তবু একে কাণ্ড বলা হয় কেন?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলুর গায়ে চোখ বা কুঁড়ি থাকে।",
+   "text": "আলুর গায়ে \"চোখ\" বা কুঁড়ি থাকে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কুঁড়ি থাকে কাণ্ডে, মূলে নয়, চোখ থেকে নতুন গাছ গজায়।",
+   "text": "কুঁড়ি থাকে কাণ্ডে, মূলে নয়; চোখ থেকে নতুন গাছ গজায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, কুঁড়ি, চোখ, থাকায় আলু রূপান্তরিত কাণ্ড।",
+   "text": "উত্তর: কুঁড়ি (চোখ) থাকায় আলু রূপান্তরিত কাণ্ড।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল, আটকে রাখা যোগ শোষণ।",
+   "text": "মূল: আটকে রাখা + শোষণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কাণ্ড, ধারণ যোগ পরিবহন।",
+   "text": "কাণ্ড: ধারণ + পরিবহন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাতা, খাদ্য তৈরি যোগ প্রস্বেদন।",
+   "text": "পাতা: খাদ্য তৈরি + প্রস্বেদন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ফুল, প্রজনন অঙ্গ, ফুল থেকে ফল ও বীজ।",
+   "text": "ফুল: প্রজনন অঙ্গ; ফুল থেকে ফল ও বীজ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সাধারণত প্রধানমূল থাকে জালিকা শিরার পাতার গাছে, দ্বিবীজপত্রী।",
+   "text": "সাধারণত প্রধানমূল থাকে জালিকা শিরার পাতার গাছে (দ্বিবীজপত্রী)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গুচ্ছমূল থাকে সমান্তরাল শিরার পাতার গাছে, একবীজপত্রী।",
+   "text": "গুচ্ছমূল থাকে সমান্তরাল শিরার পাতার গাছে (একবীজপত্রী)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, মূল, কাণ্ড, পাতা, ফুল, ফল, বীজ, শিরা, প্রধানমূল।",
+   "text": "এই অধ্যায়ের মূল শব্দ: মূল, কাণ্ড, পাতা, ফুল, ফল, বীজ, শিরা, প্রধানমূল.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

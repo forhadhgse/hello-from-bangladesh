@@ -1,0 +1,366 @@
+{
+ "key": "6-science-10-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch10-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ১০। গতি।",
+   "text": "অধ্যায় ১০। গতি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "স্থিতি ও গতি আমাদের প্রতিদিনের অভিজ্ঞতা।",
+   "text": "স্থিতি ও গতি আমাদের প্রতিদিনের অভিজ্ঞতা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাড়িঘর, রাস্তার ল্যাম্পপোস্ট আর রাস্তার পাশের গাছ স্থির, আর চলন্ত বাস, রিকশা, ট্রেন, এমনকি আমাদের হাঁটাচলাও গতির উদাহরণ।",
+   "text": "বাড়িঘর, রাস্তার ল্যাম্পপোস্ট আর রাস্তার পাশের গাছ স্থির; আর চলন্ত বাস, রিকশা, ট্রেন, এমনকি আমাদের হাঁটাচলাও গতির উদাহরণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কতটা দূরে গেলাম, কত সময়ে গেলাম আর কত জোরে গেলাম, এগুলো মাপতে জানলে স্কুলে পৌঁছানোর সময় হিসাব করা যায়।",
+   "text": "কতটা দূরে গেলাম, কত সময়ে গেলাম আর কত জোরে গেলাম: এগুলো মাপতে জানলে স্কুলে পৌঁছানোর সময় হিসাব করা যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আবার অতিরিক্ত গতি কেন দুর্ঘটনা ঘটায় আর রাস্তা পার হওয়ার নিরাপদ নিয়ম কী, তাও বোঝা যায়।",
+   "text": "আবার অতিরিক্ত গতি কেন দুর্ঘটনা ঘটায় আর রাস্তা পার হওয়ার নিরাপদ নিয়ম কী, তাও বোঝা যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে স্থিতি, গতি, দূরত্ব ও দ্রুতি নিয়ে আলোচনা করবো।",
+   "text": "এ অধ্যায়ে স্থিতি, গতি, দূরত্ব ও দ্রুতি নিয়ে আলোচনা করব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। স্থিতি ও গতির পার্থক্য এবং গতির আপেক্ষিকতা ব্যাখ্যা করতে পারবে।",
+   "text": "এক. স্থিতি ও গতির পার্থক্য এবং গতির আপেক্ষিকতা ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। বিভিন্ন ধরনের গতি, সরল, ঘূর্ণন, পর্যায়বৃত্ত, চিনতে পারবে।",
+   "text": "দুই. বিভিন্ন ধরনের গতি (সরল, ঘূর্ণন, পর্যায়বৃত্ত) চিনতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। দ্রুতি সমান দূরত্ব ভাগ সময় সূত্র দিয়ে হিসাব করতে পারবে।",
+   "text": "তিন. দ্রুতি = দূরত্ব ÷ সময় সূত্র দিয়ে হিসাব করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, স্থিতি, গতি ও তার ধরন।",
+   "text": "ধারণা ১: স্থিতি, গতি ও তার ধরন.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ট্রেনে বসে রিনা জানালা দিয়ে দেখলো, গাছ পেছনে ছুটছে!",
+   "text": "ট্রেনে বসে রিনা জানালা দিয়ে দেখল, গাছ পেছনে ছুটছে!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাশের সিটে মা চুপচাপ বসে।",
+   "text": "পাশের সিটে মা চুপচাপ বসে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনা ভাবলো, মা কি স্থির? ট্রেনের ভেতরের দিক থেকে মা স্থির, কিন্তু প্ল্যাটফর্মে দাঁড়ানো মানুষের চোখে মা ও ট্রেনের সাথে চলছেন।",
+   "text": "রিনা ভাবল, \"মা কি স্থির?\" ট্রেনের ভেতরের দিক থেকে মা স্থির, কিন্তু প্ল্যাটফর্মে দাঁড়ানো মানুষের চোখে মা-ও ট্রেনের সাথে চলছেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গতি তাই নির্ভর করে কার সাপেক্ষে দেখছি তার ওপর।",
+   "text": "গতি তাই নির্ভর করে কার সাপেক্ষে দেখছি তার ওপর।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রসঙ্গ বস্তুর সাপেক্ষে অবস্থান বদলালে গতি, না বদলালে স্থিতি।",
+   "text": "প্রসঙ্গ বস্তুর সাপেক্ষে অবস্থান বদলালে গতি, না বদলালে স্থিতি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সরলরৈখিক গতি, সোজা রাস্তায় গাড়ি।",
+   "text": "সরলরৈখিক গতি: সোজা রাস্তায় গাড়ি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘূর্ণন গতি, নাগরদোলা, পাখা।",
+   "text": "ঘূর্ণন গতি: নাগরদোলা, পাখা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পর্যায়বৃত্ত গতি, নির্দিষ্ট সময় পরপর একই গতি, যেমন দোলক।",
+   "text": "পর্যায়বৃত্ত গতি: নির্দিষ্ট সময় পরপর একই গতি, যেমন দোলক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গতি ও স্থিতি আপেক্ষিক, প্রসঙ্গ বস্তুর ওপর নির্ভর করে।",
+   "text": "গতি ও স্থিতি আপেক্ষিক: প্রসঙ্গ বস্তুর ওপর নির্ভর করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গতির ধরন, সরলরৈখিক, ঘূর্ণন, পর্যায়বৃত্ত, দোলন।",
+   "text": "গতির ধরন: সরলরৈখিক, ঘূর্ণন, পর্যায়বৃত্ত (দোলন)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘড়ির কাঁটা ঘূর্ণন গতি, দোলনা পর্যায়বৃত্ত গতি, লিফট সরলরৈখিক গতি।",
+   "text": "ঘড়ির কাঁটা ঘূর্ণন গতি, দোলনা পর্যায়বৃত্ত গতি, লিফট সরলরৈখিক গতি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পৃথিবী ঘোরে, তাই দিন রাত হয়, যদিও আমরা তা টের পাই না।",
+   "text": "পৃথিবী ঘোরে, তাই দিন-রাত হয়, যদিও আমরা তা টের পাই না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, দ্রুতি, কত তাড়াতাড়ি।",
+   "text": "ধারণা ২: দ্রুতি: কত তাড়াতাড়ি.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিদ্যালয়ের দৌড় প্রতিযোগিতায় ১০০ মিটার দৌড়াতে তানিয়ার লাগলো ২০ সেকেন্ড, মিনার ২৫ সেকেন্ড।",
+   "text": "বিদ্যালয়ের দৌড় প্রতিযোগিতায় 100 মিটার দৌড়াতে তানিয়ার লাগল 20 সেকেন্ড, মিনার 25 সেকেন্ড।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কে বেশি দ্রুত?",
+   "text": "কে বেশি দ্রুত?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতি সেকেন্ডে তানিয়া গেলো ১০০ ভাগ ২০ সমান ৫ মিটার, মিনা ১০০ ভাগ ২৫ সমান ৪ মিটার।",
+   "text": "প্রতি সেকেন্ডে তানিয়া গেল 100 ÷ 20 = 5 মিটার, মিনা 100 ÷ 25 = 4 মিটার।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তানিয়ার দ্রুতি বেশি।",
+   "text": "তানিয়ার দ্রুতি বেশি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দূরত্ব, কতটা পথ গেলো।",
+   "text": "দূরত্ব: কতটা পথ গেল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সময়, কতক্ষণ লাগলো।",
+   "text": "সময়: কতক্ষণ লাগল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দ্রুতি সমান ১০০ ভাগ ২০ সমান ৫ মিটার/সেকেন্ড।",
+   "text": "দ্রুতি = 100 ÷ 20 = 5 মিটার/সেকেন্ড।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দ্রুতি সমান অতিক্রান্ত দূরত্ব ভাগ সময়।",
+   "text": "দ্রুতি = অতিক্রান্ত দূরত্ব ÷ সময়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একক, মিটার/সেকেন্ড বা কিলোমিটার/ঘণ্টা।",
+   "text": "একক: মিটার/সেকেন্ড (m/s) বা কিলোমিটার/ঘণ্টা (km/h)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দূরত্ব সমান দ্রুতি গুণ সময়, সময় সমান দূরত্ব ভাগ দ্রুতি।",
+   "text": "দূরত্ব = দ্রুতি × সময়; সময় = দূরত্ব ÷ দ্রুতি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাসের স্পিডোমিটার দ্রুতি দেখায়, কিমি/ঘণ্টা।",
+   "text": "বাসের স্পিডোমিটার দ্রুতি দেখায় (কিমি/ঘণ্টা)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাস্তায় গতিসীমার সাইনবোর্ড আমাদের নিরাপদ রাখে, বেশি দ্রুতিতে দুর্ঘটনার ঝুঁকি বাড়ে।",
+   "text": "রাস্তায় গতিসীমার সাইনবোর্ড আমাদের নিরাপদ রাখে; বেশি দ্রুতিতে দুর্ঘটনার ঝুঁকি বাড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একটি বাস ৩ ঘণ্টায় ১৫০ কিমি যায়।",
+   "text": "একটি বাস 3 ঘণ্টায় 150 কিমি যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এর দ্রুতি কত?",
+   "text": "এর দ্রুতি কত?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দ্রুতি সমান দূরত্ব ভাগ সময়।",
+   "text": "দ্রুতি = দূরত্ব ÷ সময়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "১৫০ ভাগ ৩ সমান ৫০।",
+   "text": "150 ÷ 3 = 50।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, ৫০ কিমি/ঘণ্টা",
+   "text": "উত্তর: 50 কিমি/ঘণ্টা",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গতি ও স্থিতি আপেক্ষিক, প্রসঙ্গ বস্তুর ওপর নির্ভর করে।",
+   "text": "গতি ও স্থিতি আপেক্ষিক: প্রসঙ্গ বস্তুর ওপর নির্ভর করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গতির ধরন, সরলরৈখিক, ঘূর্ণন, পর্যায়বৃত্ত, দোলন।",
+   "text": "গতির ধরন: সরলরৈখিক, ঘূর্ণন, পর্যায়বৃত্ত (দোলন)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দ্রুতি সমান অতিক্রান্ত দূরত্ব ভাগ সময়।",
+   "text": "দ্রুতি = অতিক্রান্ত দূরত্ব ÷ সময়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একক, মিটার/সেকেন্ড বা কিলোমিটার/ঘণ্টা।",
+   "text": "একক: মিটার/সেকেন্ড (m/s) বা কিলোমিটার/ঘণ্টা (km/h)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দূরত্ব সমান দ্রুতি গুণ সময়, সময় সমান দূরত্ব ভাগ দ্রুতি।",
+   "text": "দূরত্ব = দ্রুতি × সময়; সময় = দূরত্ব ÷ দ্রুতি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, গতি, স্থিতি, দ্রুতি, দূরত্ব, সময়, ঘূর্ণন, পর্যায়বৃত্ত, প্রসঙ্গ।",
+   "text": "এই অধ্যায়ের মূল শব্দ: গতি, স্থিতি, দ্রুতি, দূরত্ব, সময়, ঘূর্ণন, পর্যায়বৃত্ত, প্রসঙ্গ.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

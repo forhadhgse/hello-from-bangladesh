@@ -1,0 +1,366 @@
+{
+ "key": "6-science-7-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch07-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 7. Properties of Matter and External Effect.",
+   "text": "Chapter 7. Properties of Matter and External Effect.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Thousands of materials such as iron, copper, rubber and wood are part of our daily life.",
+   "text": "Thousands of materials such as iron, copper, rubber and wood are part of our daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Because different materials have different properties, each is used for a different job: an electric wire is copper, its cover is rubber or plastic; a cooking pot is metal, but its handle is wood or plastic.",
+   "text": "Because different materials have different properties, each is used for a different job: an electric wire is copper, its cover is rubber or plastic; a cooking pot is metal, but its handle is wood or plastic.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Materials also change under outside effects: wax melts, water turns to steam and ice melts when heated.",
+   "text": "Materials also change under outside effects: wax melts, water turns to steam and ice melts when heated.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn the properties of matter, how to classify it and the effect of heat.",
+   "text": "In this chapter we learn the properties of matter, how to classify it and the effect of heat.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Describe the three states of matter (solid, liquid, gas) and their properties.",
+   "text": "One. Describe the three states of matter (solid, liquid, gas) and their properties.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Explain changes of state when heat is added or removed (melting, boiling, condensation, freezing).",
+   "text": "Two. Explain changes of state when heat is added or removed (melting, boiling, condensation, freezing).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Distinguish physical from chemical changes.",
+   "text": "Three. Distinguish physical from chemical changes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: Three states of matter.",
+   "text": "Idea 1: Three states of matter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We put ice in a glass of water.",
+   "text": "We put ice in a glass of water.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Ice has its own shape: solid.",
+   "text": "Ice has its own shape: solid.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water takes the shape of its container: liquid.",
+   "text": "Water takes the shape of its container: liquid.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Steam from boiling water spreads through the room: gas.",
+   "text": "Steam from boiling water spreads through the room: gas.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One substance, three forms!",
+   "text": "One substance, three forms!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The difference is how close the particles are and how much they move.",
+   "text": "The difference is how close the particles are and how much they move.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solid: particles packed tight; fixed shape and volume.",
+   "text": "Solid: particles packed tight; fixed shape and volume.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Liquid: particles a bit apart; takes the container's shape; fixed volume.",
+   "text": "Liquid: particles a bit apart; takes the container's shape; fixed volume.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Gas: particles far apart, spreading out; no fixed shape or volume.",
+   "text": "Gas: particles far apart, spreading out; no fixed shape or volume.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solid: fixed shape and volume.",
+   "text": "Solid: fixed shape and volume.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Liquid: fixed volume, no fixed shape.",
+   "text": "Liquid: fixed volume, no fixed shape.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Gas: neither.",
+   "text": "Gas: neither.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Particle spacing and motion: solid < liquid < gas.",
+   "text": "Particle spacing and motion: solid < liquid < gas.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Lots of gas can be squeezed into a cylinder; liquid milk can be poured into any bottle; solid bricks build houses.",
+   "text": "Lots of gas can be squeezed into a cylinder; liquid milk can be poured into any bottle; solid bricks build houses.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Effects of heat and kinds of change.",
+   "text": "Idea 2: Effects of heat and kinds of change.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On a winter morning Mother boiled date juice into jaggery.",
+   "text": "On a winter morning Mother boiled date juice into jaggery.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi saw water drops forming under the lid.",
+   "text": "Rafi saw water drops forming under the lid.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Wax near the stove melted and set again when cool: still wax.",
+   "text": "Wax near the stove melted and set again when cool: still wax.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "But a matchstick burned to ash, and ash can never become a matchstick again.",
+   "text": "But a matchstick burned to ash, and ash can never become a matchstick again.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Melting: heat turns a solid into a liquid.",
+   "text": "Melting: heat turns a solid into a liquid.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Boiling/evaporation: liquid becomes vapour.",
+   "text": "Boiling/evaporation: liquid becomes vapour.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Condensation: cooling turns vapour back to water (drops on the lid).",
+   "text": "Condensation: cooling turns vapour back to water (drops on the lid).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chemical change: wood burns to ash, a new substance; it cannot be reversed.",
+   "text": "Chemical change: wood burns to ash, a new substance; it cannot be reversed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
+   "text": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
+   "text": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Wet clothes dry in the sun (evaporation); water forms on a cold glass (condensation); rusting iron and cooking rice are chemical changes.",
+   "text": "Wet clothes dry in the sun (evaporation); water forms on a cold glass (condensation); rusting iron and cooking rice are chemical changes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Is melting ice a physical or chemical change?",
+   "text": "Is melting ice a physical or chemical change?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Melting gives water, which is the same substance.",
+   "text": "Melting gives water, which is the same substance.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the freezer it becomes ice again: reversible.",
+   "text": "In the freezer it becomes ice again: reversible.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: A physical change",
+   "text": "Answer: A physical change",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solid: fixed shape and volume.",
+   "text": "Solid: fixed shape and volume.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Liquid: fixed volume, no fixed shape.",
+   "text": "Liquid: fixed volume, no fixed shape.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Gas: neither.",
+   "text": "Gas: neither.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Particle spacing and motion: solid < liquid < gas.",
+   "text": "Particle spacing and motion: solid < liquid < gas.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
+   "text": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
+   "text": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: matter, solid, liquid, gas, melting, boiling, condensation, chemical change.",
+   "text": "Key words of this chapter: matter, solid, liquid, gas, melting, boiling, condensation, chemical change.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

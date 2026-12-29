@@ -1,0 +1,360 @@
+{
+ "key": "6-science-5-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch05-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ৫। সালোকসংশ্লেষণ।",
+   "text": "অধ্যায় ৫। সালোকসংশ্লেষণ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পৃথিবীর প্রতিটি জীবের বেঁচে থাকার জন্য খাদ্য লাগে।",
+   "text": "পৃথিবীর প্রতিটি জীবের বেঁচে থাকার জন্য খাদ্য লাগে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই খাদ্য আসে কোথা থেকে?",
+   "text": "এই খাদ্য আসে কোথা থেকে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সাধারণত সবুজ উদ্ভিদ নিজেই খাদ্য তৈরি করে, সবুজ শৈবাল আর কিছু ব্যাকটেরিয়াও তা পারে।",
+   "text": "সাধারণত সবুজ উদ্ভিদ নিজেই খাদ্য তৈরি করে; সবুজ শৈবাল আর কিছু ব্যাকটেরিয়াও তা পারে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সূর্যের আলো, পানি আর বাতাসের কার্বন ডাইঅক্সাইড দিয়ে পাতায় শর্করা তৈরি হওয়াকে সালোকসংশ্লেষণ বলে।",
+   "text": "সূর্যের আলো, পানি আর বাতাসের কার্বন ডাইঅক্সাইড দিয়ে পাতায় শর্করা তৈরি হওয়াকে সালোকসংশ্লেষণ বলে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আমরা যে ভাত, ডাল, ফল খাই কিংবা গরু যে ঘাস খায়, সবকিছুর শুরু এখানেই, ঘরের অন্ধকার কোণে রাখা চারা যে হলুদ হয়ে যায়, তার কারণও এটি।",
+   "text": "আমরা যে ভাত, ডাল, ফল খাই কিংবা গরু যে ঘাস খায়, সবকিছুর শুরু এখানেই; ঘরের অন্ধকার কোণে রাখা চারা যে হলুদ হয়ে যায়, তার কারণও এটি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে জানবো উদ্ভিদ কীভাবে খাদ্য তৈরি করে।",
+   "text": "এ অধ্যায়ে জানব উদ্ভিদ কীভাবে খাদ্য তৈরি করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। সালোকসংশ্লেষণে কী কী লাগে ও কী তৈরি হয় বলতে পারবে।",
+   "text": "এক. সালোকসংশ্লেষণে কী কী লাগে ও কী তৈরি হয় বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। পাতা ও ক্লোরোফিলের ভূমিকা ব্যাখ্যা করতে পারবে।",
+   "text": "দুই. পাতা ও ক্লোরোফিলের ভূমিকা ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। জীবজগতে সালোকসংশ্লেষণের গুরুত্ব বিশ্লেষণ করতে পারবে।",
+   "text": "তিন. জীবজগতে সালোকসংশ্লেষণের গুরুত্ব বিশ্লেষণ করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, পাতার রান্নাঘর।",
+   "text": "ধারণা ১: পাতার রান্নাঘর.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মা রান্না করতে চুলা, চাল আর পানি নেন।",
+   "text": "মা রান্না করতে চুলা, চাল আর পানি নেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গাছও রান্না করে!",
+   "text": "গাছও রান্না করে!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তার চুলা হলো সূর্যের আলো, উপকরণ হলো মাটি থেকে টানা পানি আর বাতাসের কার্বন ডাইঅক্সাইড, রান্নাঘর হলো সবুজ পাতা।",
+   "text": "তার চুলা হলো সূর্যের আলো, উপকরণ হলো মাটি থেকে টানা পানি আর বাতাসের কার্বন ডাইঅক্সাইড, রান্নাঘর হলো সবুজ পাতা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রান্না শেষে তৈরি হয় শর্করা, খাবার, আর ধোঁয়ার বদলে বের হয় অক্সিজেন, যা আমরা শ্বাসে নিই।",
+   "text": "রান্না শেষে তৈরি হয় শর্করা (খাবার), আর \"ধোঁয়ার\" বদলে বের হয় অক্সিজেন, যা আমরা শ্বাসে নিই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সূর্যের আলো পাতায় পড়ে, ক্লোরোফিল আলো শোষণ করে।",
+   "text": "সূর্যের আলো পাতায় পড়ে; ক্লোরোফিল আলো শোষণ করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল দিয়ে পানি পাতায় পৌঁছায়।",
+   "text": "মূল দিয়ে পানি পাতায় পৌঁছায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাতার ছোট ছিদ্র, পত্ররন্ধ্র, দিয়ে কার্বন ডাইঅক্সাইড ঢোকে।",
+   "text": "পাতার ছোট ছিদ্র (পত্ররন্ধ্র) দিয়ে কার্বন ডাইঅক্সাইড ঢোকে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তৈরি হয় শর্করা, আর বের হয় অক্সিজেন।",
+   "text": "তৈরি হয় শর্করা, আর বের হয় অক্সিজেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি যোগ কার্বন ডাইঅক্সাইড —, সূর্যালোক, ক্লোরোফিল,, তারপর শর্করা যোগ অক্সিজেন।",
+   "text": "পানি + কার্বন ডাইঅক্সাইড —(সূর্যালোক, ক্লোরোফিল)→ শর্করা + অক্সিজেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সালোকসংশ্লেষণ হয় দিনের আলোতে, প্রধানত পাতার ক্লোরোপ্লাস্টে।",
+   "text": "সালোকসংশ্লেষণ হয় দিনের আলোতে, প্রধানত পাতার ক্লোরোপ্লাস্টে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কৃষক ধানক্ষেতে আগাছা পরিষ্কার করেন যেন ধানগাছ পুরো রোদ পায়।",
+   "text": "কৃষক ধানক্ষেতে আগাছা পরিষ্কার করেন যেন ধানগাছ পুরো রোদ পায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘরের গাছ জানালার পাশে রাখা হয়।",
+   "text": "ঘরের গাছ জানালার পাশে রাখা হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, কেন সালোকসংশ্লেষণ এত জরুরি।",
+   "text": "ধারণা ২: কেন সালোকসংশ্লেষণ এত জরুরি.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘাস খায় গরু, গরুর দুধ খাই আমরা।",
+   "text": "ঘাস খায় গরু, গরুর দুধ খাই আমরা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘাস খাবার পেলো কোথা থেকে?",
+   "text": "ঘাস খাবার পেল কোথা থেকে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সূর্যের আলো থেকে, সালোকসংশ্লেষণে!",
+   "text": "সূর্যের আলো থেকে, সালোকসংশ্লেষণে!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তাই খাদ্যশৃঙ্খলের শুরুতে সবসময় সবুজ উদ্ভিদ।",
+   "text": "তাই খাদ্যশৃঙ্খলের শুরুতে সবসময় সবুজ উদ্ভিদ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর বন কেটে ফেললে বাতাসে কার্বন ডাইঅক্সাইড বাড়ে, অক্সিজেন কমে।",
+   "text": "আর বন কেটে ফেললে বাতাসে কার্বন ডাইঅক্সাইড বাড়ে, অক্সিজেন কমে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সবুজ উদ্ভিদ নিজের খাবার নিজে তৈরি করে, উৎপাদক।",
+   "text": "সবুজ উদ্ভিদ নিজের খাবার নিজে তৈরি করে (উৎপাদক)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যশৃঙ্খল, ঘাস, তারপর গরু, তারপর মানুষ।",
+   "text": "খাদ্যশৃঙ্খল: ঘাস → গরু → মানুষ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গাছের অক্সিজেন আমরা শ্বাসে নিই।",
+   "text": "গাছের অক্সিজেন আমরা শ্বাসে নিই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বন উজাড়ে বাতাসে কার্বন ডাইঅক্সাইড বাড়ে।",
+   "text": "বন উজাড়ে বাতাসে কার্বন ডাইঅক্সাইড বাড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সবুজ উদ্ভিদ উৎপাদক, প্রাণীরা সরাসরি বা পরোক্ষভাবে উদ্ভিদের খাবারের ওপর নির্ভরশীল।",
+   "text": "সবুজ উদ্ভিদ উৎপাদক; প্রাণীরা সরাসরি বা পরোক্ষভাবে উদ্ভিদের খাবারের ওপর নির্ভরশীল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সালোকসংশ্লেষণ বাতাসে অক্সিজেন ও কার্বন ডাইঅক্সাইডের ভারসাম্য রাখে।",
+   "text": "সালোকসংশ্লেষণ বাতাসে অক্সিজেন ও কার্বন ডাইঅক্সাইডের ভারসাম্য রাখে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বৃক্ষরোপণ অভিযান, শহরে সবুজ পার্ক, ছাদবাগান, সবই বাতাস পরিষ্কার রাখতে ও খাদ্য পেতে সাহায্য করে।",
+   "text": "বৃক্ষরোপণ অভিযান, শহরে সবুজ পার্ক, ছাদবাগান: সবই বাতাস পরিষ্কার রাখতে ও খাদ্য পেতে সাহায্য করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কালো কাগজে ঢাকা পাতার অংশ কয়েক দিনে হলদে হয়ে গেলো কেন?",
+   "text": "কালো কাগজে ঢাকা পাতার অংশ কয়েক দিনে হলদে হয়ে গেল কেন?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কালো কাগজ আলো আটকায়।",
+   "text": "কালো কাগজ আলো আটকায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো ছাড়া সালোকসংশ্লেষণ হয় না, খাবার তৈরি হয় না, সবুজ রং কমে যায়।",
+   "text": "আলো ছাড়া সালোকসংশ্লেষণ হয় না, খাবার তৈরি হয় না, সবুজ রং কমে যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, আলো না পাওয়ায় খাদ্য তৈরি বন্ধ ছিলো।",
+   "text": "উত্তর: আলো না পাওয়ায় খাদ্য তৈরি বন্ধ ছিল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি যোগ কার্বন ডাইঅক্সাইড —, সূর্যালোক, ক্লোরোফিল,, তারপর শর্করা যোগ অক্সিজেন।",
+   "text": "পানি + কার্বন ডাইঅক্সাইড —(সূর্যালোক, ক্লোরোফিল)→ শর্করা + অক্সিজেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সালোকসংশ্লেষণ হয় দিনের আলোতে, প্রধানত পাতার ক্লোরোপ্লাস্টে।",
+   "text": "সালোকসংশ্লেষণ হয় দিনের আলোতে, প্রধানত পাতার ক্লোরোপ্লাস্টে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সবুজ উদ্ভিদ উৎপাদক, প্রাণীরা সরাসরি বা পরোক্ষভাবে উদ্ভিদের খাবারের ওপর নির্ভরশীল।",
+   "text": "সবুজ উদ্ভিদ উৎপাদক; প্রাণীরা সরাসরি বা পরোক্ষভাবে উদ্ভিদের খাবারের ওপর নির্ভরশীল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সালোকসংশ্লেষণ বাতাসে অক্সিজেন ও কার্বন ডাইঅক্সাইডের ভারসাম্য রাখে।",
+   "text": "সালোকসংশ্লেষণ বাতাসে অক্সিজেন ও কার্বন ডাইঅক্সাইডের ভারসাম্য রাখে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, সালোকসংশ্লেষণ, সূর্যালোক, কার্বন ডাইঅক্সাইড, অক্সিজেন, শর্করা, ক্লোরোফিল, পত্ররন্ধ্র, শ্বসন।",
+   "text": "এই অধ্যায়ের মূল শব্দ: সালোকসংশ্লেষণ, সূর্যালোক, কার্বন ডাইঅক্সাইড, অক্সিজেন, শর্করা, ক্লোরোফিল, পত্ররন্ধ্র, শ্বসন.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

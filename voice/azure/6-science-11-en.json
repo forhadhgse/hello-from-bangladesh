@@ -1,0 +1,372 @@
+{
+ "key": "6-science-11-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch11-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 11. Force and Simple Machines.",
+   "text": "Chapter 11. Force and Simple Machines.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The influence that must be applied to change the state of motion of an object is called force.",
+   "text": "The influence that must be applied to change the state of motion of an object is called force.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "With force a still object starts to move, and a moving object speeds up, slows down or stops.",
+   "text": "With force a still object starts to move, and a moving object speeds up, slows down or stops.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Pressing the tap handle after waking up, pulling a chair to sit, opening a door, kicking a football: we apply force all day.",
+   "text": "Pressing the tap handle after waking up, pulling a chair to sit, opening a door, kicking a football: we apply force all day.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And devices that make work easier with less force are machines: scissors, a crowbar, a dheki, a tube-well handle and a pulley.",
+   "text": "And devices that make work easier with less force are machines: scissors, a crowbar, a dheki, a tube-well handle and a pulley.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn about force and simple machines.",
+   "text": "In this chapter we learn about force and simple machines.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Explain force and its effects (starting, stopping, changing direction or shape).",
+   "text": "One. Explain force and its effects (starting, stopping, changing direction or shape).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Give examples of friction and gravity.",
+   "text": "Two. Give examples of friction and gravity.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Identify simple machines (lever, pulley, inclined plane) and their advantages.",
+   "text": "Three. Identify simple machines (lever, pulley, inclined plane) and their advantages.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: Force: a push or a pull.",
+   "text": "Idea 1: Force: a push or a pull.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On the football field Rafi kicked a still ball and it shot off (started moving).",
+   "text": "On the football field Rafi kicked a still ball and it shot off (started moving).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The goalkeeper stopped it with his hands (stopped).",
+   "text": "The goalkeeper stopped it with his hands (stopped).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mina headed it in a new direction.",
+   "text": "Mina headed it in a new direction.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A lump of clay flattens when pressed (shape changes).",
+   "text": "A lump of clay flattens when pressed (shape changes).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Behind all of these is force: a push or a pull.",
+   "text": "Behind all of these is force: a push or a pull.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A force makes a still object start moving.",
+   "text": "A force makes a still object start moving.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A force stops a moving object or changes its direction.",
+   "text": "A force stops a moving object or changes its direction.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Gravity: the Earth pulls everything downwards.",
+   "text": "Gravity: the Earth pulls everything downwards.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Friction: rubbing surfaces resist motion; brakes work this way.",
+   "text": "Friction: rubbing surfaces resist motion; brakes work this way.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Force equals a push or pull; it can start or stop motion, change speed or direction, and change shape.",
+   "text": "Force = a push or pull; it can start or stop motion, change speed or direction, and change shape.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Friction acts against motion; gravity pulls objects towards the Earth.",
+   "text": "Friction acts against motion; gravity pulls objects towards the Earth.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Grooves on shoe soles increase friction and stop slipping; mud is slippery in the rains because friction is low.",
+   "text": "Grooves on shoe soles increase friction and stop slipping; mud is slippery in the rains because friction is low.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Ripe mangoes fall because of gravity.",
+   "text": "Ripe mangoes fall because of gravity.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Simple machines: more work with less force.",
+   "text": "Idea 2: Simple machines: more work with less force.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "To move a heavy stone Grandpa put a long bamboo under it with a brick in the middle, then pressed the far end.",
+   "text": "To move a heavy stone Grandpa put a long bamboo under it with a brick in the middle, then pressed the far end.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The stone lifted easily!",
+   "text": "The stone lifted easily!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "That is a lever.",
+   "text": "That is a lever.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A wheel-and-rope pulley lifts water from a well, and a sloping plank (inclined plane) is used to load rice onto a van.",
+   "text": "A wheel-and-rope pulley lifts water from a well, and a sloping plank (inclined plane) is used to load rice onto a van.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Lever: a bar on a pivot (fulcrum); lifts heavy loads with less force.",
+   "text": "Lever: a bar on a pivot (fulcrum); lifts heavy loads with less force.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scissors, tongs and a hand pump are all levers.",
+   "text": "Scissors, tongs and a hand pump are all levers.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Pulley: pull down to lift up, making work easier.",
+   "text": "Pulley: pull down to lift up, making work easier.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Inclined plane: pushing up a slope is easier than lifting straight up.",
+   "text": "Inclined plane: pushing up a slope is easier than lifting straight up.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Simple machines: lever, pulley, inclined plane, wheel and axle, screw, wedge.",
+   "text": "Simple machines: lever, pulley, inclined plane, wheel and axle, screw, wedge.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Benefits: less force, change direction of force, safer and faster work.",
+   "text": "Benefits: less force, change direction of force, safer and faster work.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On a lever, the farther from the fulcrum you push, the less force you need.",
+   "text": "On a lever, the farther from the fulcrum you push, the less force you need.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Stairs and ramps are inclined planes; wheelchair ramps help disabled people move around.",
+   "text": "Stairs and ramps are inclined planes; wheelchair ramps help disabled people move around.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A farmer's plough and spade also work on simple-machine principles.",
+   "text": "A farmer's plough and spade also work on simple-machine principles.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why does pressing on the long side of a bamboo lever need less force?",
+   "text": "Why does pressing on the long side of a bamboo lever need less force?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The farther the force from the fulcrum, the greater its turning effect.",
+   "text": "The farther the force from the fulcrum, the greater its turning effect.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So a small force lifts a heavy load.",
+   "text": "So a small force lifts a heavy load.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: Less force is needed because it acts farther away.",
+   "text": "Answer: Less force is needed because it acts farther away.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Force equals a push or pull; it can start or stop motion, change speed or direction, and change shape.",
+   "text": "Force = a push or pull; it can start or stop motion, change speed or direction, and change shape.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Friction acts against motion; gravity pulls objects towards the Earth.",
+   "text": "Friction acts against motion; gravity pulls objects towards the Earth.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Simple machines: lever, pulley, inclined plane, wheel and axle, screw, wedge.",
+   "text": "Simple machines: lever, pulley, inclined plane, wheel and axle, screw, wedge.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Benefits: less force, change direction of force, safer and faster work.",
+   "text": "Benefits: less force, change direction of force, safer and faster work.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On a lever, the farther from the fulcrum you push, the less force you need.",
+   "text": "On a lever, the farther from the fulcrum you push, the less force you need.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: force, push, pull, friction, gravity, lever, pulley, inclined plane.",
+   "text": "Key words of this chapter: force, push, pull, friction, gravity, lever, pulley, inclined plane.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

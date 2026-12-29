@@ -1,0 +1,384 @@
+{
+ "key": "6-science-3-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch03-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ৩। উদ্ভিদ ও প্রাণীর কোষীয় সংগঠন।",
+   "text": "অধ্যায় ৩। উদ্ভিদ ও প্রাণীর কোষীয় সংগঠন।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চারপাশের সব জীব, এমনকি খালি চোখে দেখা যায় না এমন অণুজীবও, কোষ দিয়ে গঠিত।",
+   "text": "চারপাশের সব জীব, এমনকি খালি চোখে দেখা যায় না এমন অণুজীবও, কোষ দিয়ে গঠিত।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষ হলো জীবদেহের গাঠনিক একক, আর কোষের ভেতরেই বেঁচে থাকার সব জৈব রাসায়নিক কাজ চলে।",
+   "text": "কোষ হলো জীবদেহের গাঠনিক একক, আর কোষের ভেতরেই বেঁচে থাকার সব জৈব-রাসায়নিক কাজ চলে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যেমন ইট দিয়ে দালান তৈরি হয়, তেমনি কোষ দিয়ে তৈরি হয় পাতা, শিকড়, হাড় ও চামড়া।",
+   "text": "যেমন ইট দিয়ে দালান তৈরি হয়, তেমনি কোষ দিয়ে তৈরি হয় পাতা, শিকড়, হাড় ও চামড়া।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পেঁয়াজের পাতলা খোসা অণুবীক্ষণে দেখলে ছোট ছোট খোপের মতো কোষ দেখা যায়, হাত কেটে গেলে নতুন কোষ তৈরি হয়েই ক্ষত সারে।",
+   "text": "পেঁয়াজের পাতলা খোসা অণুবীক্ষণে দেখলে ছোট ছোট খোপের মতো কোষ দেখা যায়; হাত কেটে গেলে নতুন কোষ তৈরি হয়েই ক্ষত সারে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে আমরা উদ্ভিদ ও প্রাণীর কোষ সম্পর্কে প্রাথমিক ধারণা নেবো।",
+   "text": "এ অধ্যায়ে আমরা উদ্ভিদ ও প্রাণীর কোষ সম্পর্কে প্রাথমিক ধারণা নেব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। কোষকে জীবদেহের গঠন ও কাজের একক হিসেবে ব্যাখ্যা করতে পারবে।",
+   "text": "এক. কোষকে জীবদেহের গঠন ও কাজের একক হিসেবে ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। কোষের প্রধান অংশগুলোর নাম ও কাজ বলতে পারবে।",
+   "text": "দুই. কোষের প্রধান অংশগুলোর নাম ও কাজ বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। উদ্ভিদ কোষ ও প্রাণী কোষের পার্থক্য করতে পারবে।",
+   "text": "তিন. উদ্ভিদ কোষ ও প্রাণী কোষের পার্থক্য করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, কোষ, জীবনের ইট।",
+   "text": "ধারণা ১: কোষ: জীবনের ইট.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রিনা মা কে দেখলো পেঁয়াজ কাটছেন।",
+   "text": "রিনা মা-কে দেখল পেঁয়াজ কাটছেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পেঁয়াজের ভেতরের পাতলা স্বচ্ছ খোসা সে বিদ্যালয়ে নিয়ে গেলো।",
+   "text": "পেঁয়াজের ভেতরের পাতলা স্বচ্ছ খোসা সে বিদ্যালয়ে নিয়ে গেল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অণুবীক্ষণ যন্ত্রে দেখে সে অবাক, ছোট ছোট ইটের মতো ঘর সাজানো!",
+   "text": "অণুবীক্ষণ যন্ত্রে দেখে সে অবাক: ছোট ছোট ইটের মতো ঘর সাজানো!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শিক্ষক বললেন, এগুলোই কোষ।",
+   "text": "শিক্ষক বললেন, \"এগুলোই কোষ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তোমার শরীরেও এমন লক্ষ কোটি কোষ।",
+   "text": "তোমার শরীরেও এমন লক্ষ কোটি কোষ।\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পেঁয়াজের খোসা অণুবীক্ষণ যন্ত্রে।",
+   "text": "পেঁয়াজের খোসা অণুবীক্ষণ যন্ত্রে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ইটের মতো সারি সারি কোষ।",
+   "text": "ইটের মতো সারি সারি কোষ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষ, তারপর টিস্যু, তারপর অঙ্গ, তারপর জীবদেহ।",
+   "text": "কোষ → টিস্যু → অঙ্গ → জীবদেহ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষ জীবদেহের গঠন ও কাজের একক।",
+   "text": "কোষ জীবদেহের গঠন ও কাজের একক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একই রকম কোষ মিলে টিস্যু, টিস্যু মিলে অঙ্গ, অঙ্গ মিলে অঙ্গতন্ত্র ও জীবদেহ।",
+   "text": "একই রকম কোষ মিলে টিস্যু, টিস্যু মিলে অঙ্গ, অঙ্গ মিলে অঙ্গতন্ত্র ও জীবদেহ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বেশিরভাগ কোষ খালি চোখে দেখা যায় না।",
+   "text": "বেশিরভাগ কোষ খালি চোখে দেখা যায় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেটে গেলে নতুন কোষ তৈরি হয়ে ক্ষত জোড়া লাগে, শিশু বড় হয় কারণ কোষ বিভাজিত হয়ে সংখ্যায় বাড়ে।",
+   "text": "কেটে গেলে নতুন কোষ তৈরি হয়ে ক্ষত জোড়া লাগে; শিশু বড় হয় কারণ কোষ বিভাজিত হয়ে সংখ্যায় বাড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, উদ্ভিদ কোষ বনাম প্রাণী কোষ।",
+   "text": "ধারণা ২: উদ্ভিদ কোষ বনাম প্রাণী কোষ.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষকে একটি কারখানা ভাবো।",
+   "text": "কোষকে একটি কারখানা ভাবো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিউক্লিয়াস ম্যানেজারের অফিস, সব কাজের নির্দেশ দেয়।",
+   "text": "নিউক্লিয়াস ম্যানেজারের অফিস, সব কাজের নির্দেশ দেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সাইটোপ্লাজম কারখানার মেঝে, যেখানে কাজ চলে।",
+   "text": "সাইটোপ্লাজম কারখানার মেঝে, যেখানে কাজ চলে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষঝিল্লি গেটের দারোয়ান, কী ঢুকবে বেরোবে ঠিক করে।",
+   "text": "কোষঝিল্লি গেটের দারোয়ান, কী ঢুকবে-বেরোবে ঠিক করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদ্ভিদ কোষে বাড়তি আছে শক্ত দেয়াল, কোষপ্রাচীর, আর সবুজ রান্নাঘর, ক্লোরোপ্লাস্ট, যেখানে খাবার তৈরি হয়।",
+   "text": "উদ্ভিদ কোষে বাড়তি আছে শক্ত দেয়াল (কোষপ্রাচীর) আর সবুজ রান্নাঘর (ক্লোরোপ্লাস্ট), যেখানে খাবার তৈরি হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিউক্লিয়াস, কোষের সব কাজ নিয়ন্ত্রণ করে।",
+   "text": "নিউক্লিয়াস: কোষের সব কাজ নিয়ন্ত্রণ করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষঝিল্লি, পদার্থের যাওয়া আসা নিয়ন্ত্রণ করে।",
+   "text": "কোষঝিল্লি: পদার্থের যাওয়া-আসা নিয়ন্ত্রণ করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শুধু উদ্ভিদ কোষে, কোষপ্রাচীর ও ক্লোরোপ্লাস্ট।",
+   "text": "শুধু উদ্ভিদ কোষে: কোষপ্রাচীর ও ক্লোরোপ্লাস্ট।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রাণী কোষ সাধারণত গোলাকার, প্রাচীর নেই।",
+   "text": "প্রাণী কোষ সাধারণত গোলাকার, প্রাচীর নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উভয় কোষে, কোষঝিল্লি, সাইটোপ্লাজম, নিউক্লিয়াস।",
+   "text": "উভয় কোষে: কোষঝিল্লি, সাইটোপ্লাজম, নিউক্লিয়াস।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শুধু উদ্ভিদ কোষে, কোষপ্রাচীর, ক্লোরোপ্লাস্ট, বড় কোষগহ্বর।",
+   "text": "শুধু উদ্ভিদ কোষে: কোষপ্রাচীর, ক্লোরোপ্লাস্ট, বড় কোষগহ্বর।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রাণী কোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট নেই।",
+   "text": "প্রাণী কোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষপ্রাচীরের জন্য গাছের কাণ্ড শক্ত হয় আর তা দিয়ে কাঠ ও কাগজ হয়।",
+   "text": "কোষপ্রাচীরের জন্য গাছের কাণ্ড শক্ত হয় আর তা দিয়ে কাঠ ও কাগজ হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ক্লোরোপ্লাস্টের জন্য পাতা সবুজ।",
+   "text": "ক্লোরোপ্লাস্টের জন্য পাতা সবুজ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একটি কোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট আছে।",
+   "text": "একটি কোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এটি কোন কোষ?",
+   "text": "এটি কোন কোষ?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষপ্রাচীর শুধু উদ্ভিদ কোষে থাকে।",
+   "text": "কোষপ্রাচীর শুধু উদ্ভিদ কোষে থাকে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ক্লোরোপ্লাস্টও শুধু উদ্ভিদে, খাদ্য তৈরির জন্য।",
+   "text": "ক্লোরোপ্লাস্টও শুধু উদ্ভিদে, খাদ্য তৈরির জন্য।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, উদ্ভিদ কোষ",
+   "text": "উত্তর: উদ্ভিদ কোষ",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোষ জীবদেহের গঠন ও কাজের একক।",
+   "text": "কোষ জীবদেহের গঠন ও কাজের একক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "একই রকম কোষ মিলে টিস্যু, টিস্যু মিলে অঙ্গ, অঙ্গ মিলে অঙ্গতন্ত্র ও জীবদেহ।",
+   "text": "একই রকম কোষ মিলে টিস্যু, টিস্যু মিলে অঙ্গ, অঙ্গ মিলে অঙ্গতন্ত্র ও জীবদেহ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বেশিরভাগ কোষ খালি চোখে দেখা যায় না।",
+   "text": "বেশিরভাগ কোষ খালি চোখে দেখা যায় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উভয় কোষে, কোষঝিল্লি, সাইটোপ্লাজম, নিউক্লিয়াস।",
+   "text": "উভয় কোষে: কোষঝিল্লি, সাইটোপ্লাজম, নিউক্লিয়াস।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শুধু উদ্ভিদ কোষে, কোষপ্রাচীর, ক্লোরোপ্লাস্ট, বড় কোষগহ্বর।",
+   "text": "শুধু উদ্ভিদ কোষে: কোষপ্রাচীর, ক্লোরোপ্লাস্ট, বড় কোষগহ্বর।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রাণী কোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট নেই।",
+   "text": "প্রাণী কোষে কোষপ্রাচীর ও ক্লোরোপ্লাস্ট নেই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, কোষ, নিউক্লিয়াস, সাইটোপ্লাজম, কোষঝিল্লি, কোষপ্রাচীর, ক্লোরোপ্লাস্ট, টিস্যু, অণুবীক্ষণ যন্ত্র।",
+   "text": "এই অধ্যায়ের মূল শব্দ: কোষ, নিউক্লিয়াস, সাইটোপ্লাজম, কোষঝিল্লি, কোষপ্রাচীর, ক্লোরোপ্লাস্ট, টিস্যু, অণুবীক্ষণ যন্ত্র.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

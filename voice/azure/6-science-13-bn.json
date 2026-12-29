@@ -1,0 +1,360 @@
+{
+ "key": "6-science-13-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch13-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ১৩। খাদ্য ও পুষ্টি।",
+   "text": "অধ্যায় ১৩। খাদ্য ও পুষ্টি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পৃথিবীতে আমরা নানা রকম খাদ্যবস্তু দেখি, এদের প্রধানত দুই ভাগ, অজৈব ও জৈব।",
+   "text": "পৃথিবীতে আমরা নানা রকম খাদ্যবস্তু দেখি; এদের প্রধানত দুই ভাগ: অজৈব ও জৈব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শর্করা, আমিষ, প্রোটিন, চর্বি বা স্নেহ আমরা জীব থেকে পাই, তাই এগুলো জৈব বস্তু।",
+   "text": "শর্করা, আমিষ (প্রোটিন), চর্বি বা স্নেহ আমরা জীব থেকে পাই, তাই এগুলো জৈব বস্তু।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পুষ্টি হলো প্রতিদিনের একটি প্রক্রিয়া, যাতে জটিল খাদ্য ভেঙে সরল উপাদানে পরিণত হয়ে দেহের কাজে লাগে।",
+   "text": "পুষ্টি হলো প্রতিদিনের একটি প্রক্রিয়া, যাতে জটিল খাদ্য ভেঙে সরল উপাদানে পরিণত হয়ে দেহের কাজে লাগে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "টিফিনে চিপস না ফল, ভাতের সাথে ডাল ও শাকসবজি কেন, আর ভেজাল ও বাসি খাবার কেন বিপজ্জনক, এসব বুঝতে এ অধ্যায় কাজে লাগবে।",
+   "text": "টিফিনে চিপস না ফল, ভাতের সাথে ডাল ও শাকসবজি কেন, আর ভেজাল ও বাসি খাবার কেন বিপজ্জনক: এসব বুঝতে এ অধ্যায় কাজে লাগবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এখানে খাদ্য ও পুষ্টি সম্পর্কে বিস্তারিত জানবো।",
+   "text": "এখানে খাদ্য ও পুষ্টি সম্পর্কে বিস্তারিত জানব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। খাদ্যের ছয়টি উপাদান ও প্রতিটির প্রধান কাজ বলতে পারবে।",
+   "text": "এক. খাদ্যের ছয়টি উপাদান ও প্রতিটির প্রধান কাজ বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। প্রতিটি উপাদানের দেশি খাদ্য উৎস চিনতে পারবে।",
+   "text": "দুই. প্রতিটি উপাদানের দেশি খাদ্য-উৎস চিনতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। সুষম খাদ্যের ধারণা দিয়ে একটি দিনের খাবার পরিকল্পনা মূল্যায়ন করতে পারবে।",
+   "text": "তিন. সুষম খাদ্যের ধারণা দিয়ে একটি দিনের খাবার পরিকল্পনা মূল্যায়ন করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, খাদ্যের ছয় উপাদান।",
+   "text": "ধারণা ১: খাদ্যের ছয় উপাদান.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাফির দুপুরের থালায় ছিলো ভাত, ডাল, মাছ, লালশাক, এক টুকরা পেয়ারা আর এক গ্লাস পানি।",
+   "text": "রাফির দুপুরের থালায় ছিল ভাত, ডাল, মাছ, লালশাক, এক টুকরা পেয়ারা আর এক গ্লাস পানি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শিক্ষক বললেন, তোমার থালাটা একটা দল!",
+   "text": "শিক্ষক বললেন, \"তোমার থালাটা একটা দল!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভাত দেয় শক্তি, ডাল মাছ শরীর গড়ে, রান্নার তেল দেয় শক্তি ও উষ্ণতা, শাক পেয়ারা দেয় ভিটামিন ও খনিজ যা অসুখ ঠেকায়, আর পানি সবকিছু চালু রাখে।",
+   "text": "ভাত দেয় শক্তি, ডাল-মাছ শরীর গড়ে, রান্নার তেল দেয় শক্তি ও উষ্ণতা, শাক-পেয়ারা দেয় ভিটামিন ও খনিজ যা অসুখ ঠেকায়, আর পানি সবকিছু চালু রাখে।\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শর্করা, শক্তি দেয়, ভাত, রুটি, আলু।",
+   "text": "শর্করা: শক্তি দেয় (ভাত, রুটি, আলু)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আমিষ, শরীর গঠন ও ক্ষয়পূরণ, মাছ, ডিম, ডাল।",
+   "text": "আমিষ: শরীর গঠন ও ক্ষয়পূরণ (মাছ, ডিম, ডাল)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "স্নেহ, শক্তি ও উষ্ণতা, তেল, ঘি, বাদাম।",
+   "text": "স্নেহ: শক্তি ও উষ্ণতা (তেল, ঘি, বাদাম)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভিটামিন ও খনিজ, রোগ প্রতিরোধ, শাক, ফল, পানি, সব কাজে লাগে।",
+   "text": "ভিটামিন ও খনিজ: রোগ প্রতিরোধ (শাক, ফল); পানি: সব কাজে লাগে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যের ছয় উপাদান, শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ, পানি।",
+   "text": "খাদ্যের ছয় উপাদান: শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ, পানি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শক্তিদায়ক, শর্করা, স্নেহ।",
+   "text": "শক্তিদায়ক: শর্করা, স্নেহ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শরীরগঠক, আমিষ।",
+   "text": "শরীরগঠক: আমিষ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রোগপ্রতিরোধক, ভিটামিন, খনিজ।",
+   "text": "রোগপ্রতিরোধক: ভিটামিন, খনিজ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পেয়ারা ও আমলকীতে প্রচুর ভিটামিন সি, ছোট মাছ, মলা ঢেলা, কাঁটাসহ খেলে ক্যালসিয়াম মেলে, গাঢ় সবুজ শাকে আয়রন।",
+   "text": "পেয়ারা ও আমলকীতে প্রচুর ভিটামিন সি; ছোট মাছ (মলা-ঢেলা) কাঁটাসহ খেলে ক্যালসিয়াম মেলে; গাঢ় সবুজ শাকে আয়রন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দেশি মৌসুমি খাবার সস্তা ও পুষ্টিকর।",
+   "text": "দেশি মৌসুমি খাবার সস্তা ও পুষ্টিকর।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, সুষম খাদ্য।",
+   "text": "ধারণা ২: সুষম খাদ্য.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিনার ভাই প্রতিদিন শুধু চিপস আর কোমল পানীয় খেতে চায়।",
+   "text": "মিনার ভাই প্রতিদিন শুধু চিপস আর কোমল পানীয় খেতে চায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মা বললেন, এতে পেট ভরে, কিন্তু শরীর দরকারি উপাদান পায় না। সুষম খাদ্য মানে সব উপাদান সঠিক অনুপাতে।",
+   "text": "মা বললেন, \"এতে পেট ভরে, কিন্তু শরীর দরকারি উপাদান পায় না।\" সুষম খাদ্য মানে সব উপাদান সঠিক অনুপাতে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খুব বেশি চিনি তেল লবণ বা প্যাকেটের খাবার নিয়মিত খেলে দাঁতের ক্ষয় ও নানা অসুখের ঝুঁকি বাড়ে।",
+   "text": "খুব বেশি চিনি-তেল-লবণ বা প্যাকেটের খাবার নিয়মিত খেলে দাঁতের ক্ষয় ও নানা অসুখের ঝুঁকি বাড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সুষম থালা, অর্ধেক শাকসবজি ফল, এক চতুর্থাংশ ভাত রুটি, এক চতুর্থাংশ মাছ ডাল ডিম।",
+   "text": "সুষম থালা: অর্ধেক শাকসবজি-ফল, এক-চতুর্থাংশ ভাত-রুটি, এক-চতুর্থাংশ মাছ-ডাল-ডিম।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বেশি চিনি তেল লবণ, পরিমিত খাওয়া উচিত।",
+   "text": "বেশি চিনি-তেল-লবণ: পরিমিত খাওয়া উচিত।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাওয়ার আগে হাত ধোয়া, বিশুদ্ধ পানি পান।",
+   "text": "খাওয়ার আগে হাত ধোয়া, বিশুদ্ধ পানি পান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সুষম খাদ্য, বয়স ও কাজ অনুযায়ী সব উপাদান সঠিক অনুপাতে।",
+   "text": "সুষম খাদ্য: বয়স ও কাজ অনুযায়ী সব উপাদান সঠিক অনুপাতে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বৈচিত্র্যময় দেশি খাবার, পরিমিত চিনি তেল লবণ, পর্যাপ্ত পানি।",
+   "text": "বৈচিত্র্যময় দেশি খাবার, পরিমিত চিনি-তেল-লবণ, পর্যাপ্ত পানি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "টিফিনে বাড়ির তৈরি রুটি ডিম বা খিচুড়ি আর একটি মৌসুমি ফল প্যাকেটের খাবারের চেয়ে পুষ্টিকর ও সাশ্রয়ী।",
+   "text": "টিফিনে বাড়ির তৈরি রুটি-ডিম বা খিচুড়ি আর একটি মৌসুমি ফল প্যাকেটের খাবারের চেয়ে পুষ্টিকর ও সাশ্রয়ী।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভাত, ডাল ও লালশাকের থালায় কোন উপাদান কোন খাবার থেকে আসে?",
+   "text": "ভাত, ডাল ও লালশাকের থালায় কোন উপাদান কোন খাবার থেকে আসে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভাত, তারপর শর্করা, শক্তি।",
+   "text": "ভাত → শর্করা (শক্তি)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ডাল, তারপর আমিষ, শরীর গঠন।",
+   "text": "ডাল → আমিষ (শরীর গঠন)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "লালশাক, তারপর ভিটামিন ও খনিজ, রোগ প্রতিরোধ।",
+   "text": "লালশাক → ভিটামিন ও খনিজ (রোগ প্রতিরোধ)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, শর্করা, আমিষ, ভিটামিন খনিজ, তিন দলই আছে।",
+   "text": "উত্তর: শর্করা, আমিষ, ভিটামিন-খনিজ: তিন দলই আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাদ্যের ছয় উপাদান, শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ, পানি।",
+   "text": "খাদ্যের ছয় উপাদান: শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ, পানি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শক্তিদায়ক, শর্করা, স্নেহ।",
+   "text": "শক্তিদায়ক: শর্করা, স্নেহ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শরীরগঠক, আমিষ।",
+   "text": "শরীরগঠক: আমিষ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রোগপ্রতিরোধক, ভিটামিন, খনিজ।",
+   "text": "রোগপ্রতিরোধক: ভিটামিন, খনিজ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সুষম খাদ্য, বয়স ও কাজ অনুযায়ী সব উপাদান সঠিক অনুপাতে।",
+   "text": "সুষম খাদ্য: বয়স ও কাজ অনুযায়ী সব উপাদান সঠিক অনুপাতে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বৈচিত্র্যময় দেশি খাবার, পরিমিত চিনি তেল লবণ, পর্যাপ্ত পানি।",
+   "text": "বৈচিত্র্যময় দেশি খাবার, পরিমিত চিনি-তেল-লবণ, পর্যাপ্ত পানি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, খাদ্য, পুষ্টি, শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ, সুষম খাদ্য।",
+   "text": "এই অধ্যায়ের মূল শব্দ: খাদ্য, পুষ্টি, শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ, সুষম খাদ্য.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

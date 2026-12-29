@@ -1,0 +1,336 @@
+{
+ "key": "6-science-12-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch12-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 12. Origin and Formation of the Earth.",
+   "text": "Chapter 12. Origin and Formation of the Earth.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "For thousands of years people have wondered how the Earth and the universe were created, and different societies have their own stories.",
+   "text": "For thousands of years people have wondered how the Earth and the universe were created, and different societies have their own stories.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Based on evidence, most scientists now think the universe began with a great explosion (the Big Bang), and the Earth is one of its planets.",
+   "text": "Based on evidence, most scientists now think the universe began with a great explosion (the Big Bang), and the Earth is one of its planets.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We see the outside of the Earth, but earthquakes and volcanic eruptions help us understand its inner structure.",
+   "text": "We see the outside of the Earth, but earthquakes and volcanic eruptions help us understand its inner structure.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This chapter answers the questions that come to mind when we hear about an earthquake on the news or look at the Moon and stars at night.",
+   "text": "This chapter answers the questions that come to mind when we hear about an earthquake on the news or look at the Moon and stars at night.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Describe scientists' main idea of how the solar system and Earth formed.",
+   "text": "One. Describe scientists' main idea of how the solar system and Earth formed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Identify and describe the Earth's layers (crust, mantle, core).",
+   "text": "Two. Identify and describe the Earth's layers (crust, mantle, core).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. State how to stay safe during an earthquake.",
+   "text": "Three. State how to stay safe during an earthquake.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: How the Earth formed.",
+   "text": "Idea 1: How the Earth formed.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scientists think that about 4.6 billion years ago a huge cloud of gas and dust was spinning in space.",
+   "text": "Scientists think that about 4.6 billion years ago a huge cloud of gas and dust was spinning in space.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The centre clumped into the Sun, and the dust and rock around it stuck together to form the planets, including Earth.",
+   "text": "The centre clumped into the Sun, and the dust and rock around it stuck together to form the planets, including Earth.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "At first Earth was a burning molten ball; slowly its outer part cooled and hardened.",
+   "text": "At first Earth was a burning molten ball; slowly its outer part cooled and hardened.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A spinning cloud of gas and dust.",
+   "text": "A spinning cloud of gas and dust.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The Sun formed in the middle, planets around it.",
+   "text": "The Sun formed in the middle, planets around it.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Molten Earth cooled and formed a solid crust.",
+   "text": "Molten Earth cooled and formed a solid crust.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Vapour condensed into oceans; later life appeared.",
+   "text": "Vapour condensed into oceans; later life appeared.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
+   "text": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Earth is the third planet; molten at first, it cooled to form a crust.",
+   "text": "Earth is the third planet; molten at first, it cooled to form a crust.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Earth is the third planet from the Sun and the only one known to have life, because it has water, air and a suitable temperature.",
+   "text": "Earth is the third planet from the Sun and the only one known to have life, because it has water, air and a suitable temperature.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Layers inside the Earth.",
+   "text": "Idea 2: Layers inside the Earth.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mother cut a boiled egg in half.",
+   "text": "Mother cut a boiled egg in half.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina saw: a thin shell, then thick white, and a yellow yolk in the middle.",
+   "text": "Rina saw: a thin shell, then thick white, and a yellow yolk in the middle.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her teacher said the Earth is like this: a thin crust, a thick hot mantle beneath, and a very hot core in the middle.",
+   "text": "Her teacher said the Earth is like this: a thin crust, a thick hot mantle beneath, and a very hot core in the middle.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We live on the thin top \"shell\"!",
+   "text": "We live on the thin top \"shell\"!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Like an egg, the Earth has layers.",
+   "text": "Like an egg, the Earth has layers.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Crust: the thin solid top layer; soil, rock, the ocean floor.",
+   "text": "Crust: the thin solid top layer; soil, rock, the ocean floor.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mantle: a thick, hot layer of partly molten rock.",
+   "text": "Mantle: a thick, hot layer of partly molten rock.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Core: mostly iron and nickel, the hottest part.",
+   "text": "Core: mostly iron and nickel, the hottest part.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
+   "text": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Temperature and pressure rise with depth.",
+   "text": "Temperature and pressure rise with depth.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When huge pieces of crust (plates) move, earthquakes happen; molten rock escaping through cracks makes volcanoes.",
+   "text": "When huge pieces of crust (plates) move, earthquakes happen; molten rock escaping through cracks makes volcanoes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In an earthquake: drop under a table, cover your head, hold on; don't use lifts.",
+   "text": "In an earthquake: drop under a table, cover your head, hold on; don't use lifts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Which is the Earth's thinnest layer, and where do we live?",
+   "text": "Which is the Earth's thinnest layer, and where do we live?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the egg model the thinnest part is the shell.",
+   "text": "In the egg model the thinnest part is the shell.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The Earth's \"shell\" is the crust, which we live on.",
+   "text": "The Earth's \"shell\" is the crust, which we live on.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: The crust; we live on the crust.",
+   "text": "Answer: The crust; we live on the crust.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
+   "text": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Earth is the third planet; molten at first, it cooled to form a crust.",
+   "text": "Earth is the third planet; molten at first, it cooled to form a crust.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
+   "text": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Temperature and pressure rise with depth.",
+   "text": "Temperature and pressure rise with depth.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: the Earth, solar system, crust, mantle, core, earthquake, volcano, rock.",
+   "text": "Key words of this chapter: the Earth, solar system, crust, mantle, core, earthquake, volcano, rock.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

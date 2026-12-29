@@ -1,0 +1,372 @@
+{
+ "key": "6-science-8-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch08-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ৮। মিশ্রণ।",
+   "text": "অধ্যায় ৮। মিশ্রণ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে আমরা নানা রকম জিনিস ব্যবহার করি, এর কোনোটি বিশুদ্ধ আর কোনোটি মিশ্রণ।",
+   "text": "দৈনন্দিন জীবনে আমরা নানা রকম জিনিস ব্যবহার করি; এর কোনোটি বিশুদ্ধ আর কোনোটি মিশ্রণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিশ্রণের মধ্যে আবার কোনোটি দ্রবণ, কোনোটি সাসপেনশন আর কোনোটি কলয়েড।",
+   "text": "মিশ্রণের মধ্যে আবার কোনোটি দ্রবণ, কোনোটি সাসপেনশন আর কোনোটি কলয়েড।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শরবত ও লবণ পানি দ্রবণ, ঘোলা নদীর পানি বা ঝাঁকানো ওষুধ সাসপেনশন, দুধ ও কুয়াশা কলয়েড।",
+   "text": "শরবত ও লবণ-পানি দ্রবণ; ঘোলা নদীর পানি বা ঝাঁকানো ওষুধ সাসপেনশন; দুধ ও কুয়াশা কলয়েড।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আবার চাল থেকে কাঁকর বাছা, চা ছাঁকা কিংবা সমুদ্রের পানি শুকিয়ে লবণ তৈরি, এগুলো মিশ্রণের উপাদান আলাদা করার উপায়।",
+   "text": "আবার চাল থেকে কাঁকর বাছা, চা ছাঁকা কিংবা সমুদ্রের পানি শুকিয়ে লবণ তৈরি: এগুলো মিশ্রণের উপাদান আলাদা করার উপায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে মিশ্রণ ও দ্রবণ চিনতে ও তৈরি করতে শিখবো।",
+   "text": "এ অধ্যায়ে মিশ্রণ ও দ্রবণ চিনতে ও তৈরি করতে শিখব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। মিশ্রণ কী এবং এর উপাদানের বৈশিষ্ট্য বলতে পারবে।",
+   "text": "এক. মিশ্রণ কী এবং এর উপাদানের বৈশিষ্ট্য বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। দ্রবণ, দ্রাবক ও দ্রাব চিনতে পারবে।",
+   "text": "দুই. দ্রবণ, দ্রাবক ও দ্রাব চিনতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। ছাঁকন, থিতানো, বাষ্পীভবন, পাতন ইত্যাদি পদ্ধতিতে মিশ্রণ আলাদা করার উপায় বাছাই করতে পারবে।",
+   "text": "তিন. ছাঁকন, থিতানো, বাষ্পীভবন, পাতন ইত্যাদি পদ্ধতিতে মিশ্রণ আলাদা করার উপায় বাছাই করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, মিশ্রণ ও দ্রবণ।",
+   "text": "ধারণা ১: মিশ্রণ ও দ্রবণ.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মা খিচুড়ির জন্য চাল আর ডাল মেশালেন।",
+   "text": "মা খিচুড়ির জন্য চাল আর ডাল মেশালেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চাল চালই থাকলো, ডাল ডালই, যার যার গুণ ঠিক আছে, চাইলে বেছে আলাদাও করা যায়।",
+   "text": "চাল চালই থাকল, ডাল ডালই: যার যার গুণ ঠিক আছে, চাইলে বেছে আলাদাও করা যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এটাই মিশ্রণ।",
+   "text": "এটাই মিশ্রণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আবার রাফি পানিতে লেবু চিনি মিশিয়ে শরবত বানালো।",
+   "text": "আবার রাফি পানিতে লেবু-চিনি মিশিয়ে শরবত বানাল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চিনি আর দেখা যায় না, কিন্তু মিষ্টি স্বাদ বলে দেয় চিনি আছে।",
+   "text": "চিনি আর দেখা যায় না, কিন্তু মিষ্টি স্বাদ বলে দেয় চিনি আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এমন সমানভাবে মেশা মিশ্রণকে দ্রবণ বলে।",
+   "text": "এমন সমানভাবে মেশা মিশ্রণকে দ্রবণ বলে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিশ্রণে উপাদানের নিজস্ব গুণ থাকে।",
+   "text": "মিশ্রণে উপাদানের নিজস্ব গুণ থাকে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চিনি, দ্রাব, পানিতে, দ্রাবক, গলে দ্রবণ হয়।",
+   "text": "চিনি (দ্রাব) পানিতে (দ্রাবক) গলে দ্রবণ হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বালি পানিতে গলে না, নিচে থিতিয়ে পড়ে।",
+   "text": "বালি পানিতে গলে না; নিচে থিতিয়ে পড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিশ্রণ, দুই বা ততোধিক পদার্থ যেকোনো অনুপাতে মেশে, প্রত্যেকে নিজের গুণ রাখে, ভৌত উপায়ে আলাদা করা যায়।",
+   "text": "মিশ্রণ: দুই বা ততোধিক পদার্থ যেকোনো অনুপাতে মেশে, প্রত্যেকে নিজের গুণ রাখে, ভৌত উপায়ে আলাদা করা যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দ্রবণ সমান দ্রাব যোগ দ্রাবক, সমসত্ত্ব মিশ্রণ।",
+   "text": "দ্রবণ = দ্রাব + দ্রাবক; সমসত্ত্ব মিশ্রণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি সবচেয়ে প্রচলিত দ্রাবক।",
+   "text": "পানি সবচেয়ে প্রচলিত দ্রাবক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমুদ্রের পানি লবণের দ্রবণ, বাতাস গ্যাসের মিশ্রণ, ওষুধের সিরাপ ও ওআরএস দ্রবণ।",
+   "text": "সমুদ্রের পানি লবণের দ্রবণ; বাতাস গ্যাসের মিশ্রণ; ওষুধের সিরাপ ও ওআরএস দ্রবণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, মিশ্রণ আলাদা করার কৌশল।",
+   "text": "ধারণা ২: মিশ্রণ আলাদা করার কৌশল.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বন্যার পর গ্রামের নলকূপ নষ্ট, পুকুরের পানি ঘোলা।",
+   "text": "বন্যার পর গ্রামের নলকূপ নষ্ট, পুকুরের পানি ঘোলা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দাদি কলসিতে পানি নিয়ে কিছুক্ষণ রেখে দিলেন, ময়লা নিচে থিতিয়ে গেলো।",
+   "text": "দাদি কলসিতে পানি নিয়ে কিছুক্ষণ রেখে দিলেন: ময়লা নিচে থিতিয়ে গেল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তারপর পরিষ্কার কাপড় দিয়ে ছাঁকলেন, শেষে ফুটিয়ে জীবাণু মারলেন।",
+   "text": "তারপর পরিষ্কার কাপড় দিয়ে ছাঁকলেন, শেষে ফুটিয়ে জীবাণু মারলেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "লবণচাষিরা আবার সমুদ্রের পানি রোদে শুকিয়ে লবণ বের করেন।",
+   "text": "লবণচাষিরা আবার সমুদ্রের পানি রোদে শুকিয়ে লবণ বের করেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "থিতানো, ভারী ময়লা নিচে জমে।",
+   "text": "থিতানো: ভারী ময়লা নিচে জমে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ছাঁকন, কাপড় বা ফিল্টার কাগজে অদ্রবণীয় কণা আটকে যায়।",
+   "text": "ছাঁকন: কাপড় বা ফিল্টার কাগজে অদ্রবণীয় কণা আটকে যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাষ্পীভবন, পানি উড়ে গেলে লবণ পড়ে থাকে।",
+   "text": "বাষ্পীভবন: পানি উড়ে গেলে লবণ পড়ে থাকে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চুম্বক, লোহার গুঁড়া টেনে আলাদা করে।",
+   "text": "চুম্বক: লোহার গুঁড়া টেনে আলাদা করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পদ্ধতি বাছাইয়ের নিয়ম, উপাদানের কোন গুণ আলাদা তা দেখো।",
+   "text": "পদ্ধতি বাছাইয়ের নিয়ম: উপাদানের কোন গুণ আলাদা তা দেখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আকার, তারপর চালনি/ছাঁকন, ভারী হালকা, তারপর থিতানো/ঝাড়াই, দ্রবণীয়, তারপর বাষ্পীভবন/পাতন, চুম্বকীয়, তারপর চুম্বক।",
+   "text": "আকার → চালনি/ছাঁকন; ভারী-হালকা → থিতানো/ঝাড়াই; দ্রবণীয় → বাষ্পীভবন/পাতন; চুম্বকীয় → চুম্বক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কুলা দিয়ে চাল থেকে তুষ ঝাড়া, ঝাড়াই, চালনি দিয়ে আটা চালা, চা ছাঁকনি, সবই মিশ্রণ আলাদা করার দৈনন্দিন কৌশল।",
+   "text": "কুলা দিয়ে চাল থেকে তুষ ঝাড়া (ঝাড়াই), চালনি দিয়ে আটা চালা, চা ছাঁকনি: সবই মিশ্রণ আলাদা করার দৈনন্দিন কৌশল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ছাঁকা পানিতে জীবাণু থাকতে পারে, তাই ফুটিয়ে পান করতে হয়।",
+   "text": "ছাঁকা পানিতে জীবাণু থাকতে পারে, তাই ফুটিয়ে পান করতে হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বালি, লবণ ও লোহার গুঁড়ার মিশ্রণ কীভাবে আলাদা করবে?",
+   "text": "বালি, লবণ ও লোহার গুঁড়ার মিশ্রণ কীভাবে আলাদা করবে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চুম্বক দিয়ে লোহার গুঁড়া তুলে নিই।",
+   "text": "চুম্বক দিয়ে লোহার গুঁড়া তুলে নিই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাকিটা পানিতে গুলে ছাঁকি, বালি আটকে যায়, লবণ পানি নিচে নামে।",
+   "text": "বাকিটা পানিতে গুলে ছাঁকি: বালি আটকে যায়, লবণ-পানি নিচে নামে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "লবণ পানি বাষ্প করলে লবণ পাই।",
+   "text": "লবণ-পানি বাষ্প করলে লবণ পাই।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, চুম্বক, তারপর ছাঁকন, তারপর বাষ্পীভবন",
+   "text": "উত্তর: চুম্বক → ছাঁকন → বাষ্পীভবন",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মিশ্রণ, দুই বা ততোধিক পদার্থ যেকোনো অনুপাতে মেশে, প্রত্যেকে নিজের গুণ রাখে, ভৌত উপায়ে আলাদা করা যায়।",
+   "text": "মিশ্রণ: দুই বা ততোধিক পদার্থ যেকোনো অনুপাতে মেশে, প্রত্যেকে নিজের গুণ রাখে, ভৌত উপায়ে আলাদা করা যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দ্রবণ সমান দ্রাব যোগ দ্রাবক, সমসত্ত্ব মিশ্রণ।",
+   "text": "দ্রবণ = দ্রাব + দ্রাবক; সমসত্ত্ব মিশ্রণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি সবচেয়ে প্রচলিত দ্রাবক।",
+   "text": "পানি সবচেয়ে প্রচলিত দ্রাবক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পদ্ধতি বাছাইয়ের নিয়ম, উপাদানের কোন গুণ আলাদা তা দেখো।",
+   "text": "পদ্ধতি বাছাইয়ের নিয়ম: উপাদানের কোন গুণ আলাদা তা দেখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আকার, তারপর চালনি/ছাঁকন, ভারী হালকা, তারপর থিতানো/ঝাড়াই, দ্রবণীয়, তারপর বাষ্পীভবন/পাতন, চুম্বকীয়, তারপর চুম্বক।",
+   "text": "আকার → চালনি/ছাঁকন; ভারী-হালকা → থিতানো/ঝাড়াই; দ্রবণীয় → বাষ্পীভবন/পাতন; চুম্বকীয় → চুম্বক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, মিশ্রণ, দ্রবণ, দ্রাবক, দ্রাব, ছাঁকন, থিতানো, বাষ্পীভবন, চুম্বক।",
+   "text": "এই অধ্যায়ের মূল শব্দ: মিশ্রণ, দ্রবণ, দ্রাবক, দ্রাব, ছাঁকন, থিতানো, বাষ্পীভবন, চুম্বক.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

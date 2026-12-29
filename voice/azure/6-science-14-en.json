@@ -1,0 +1,336 @@
+{
+ "key": "6-science-14-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch14-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 14. Environmental Balance and Our Life.",
+   "text": "Chapter 14. Environmental Balance and Our Life.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The environment is everything around us; all the non-living and living things of a place together make up its environment.",
+   "text": "The environment is everything around us; all the non-living and living things of a place together make up its environment.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Different regions of the world have different environments, so their plants and animals differ too; the trees of the Sundarbans are not like the trees of the hills.",
+   "text": "Different regions of the world have different environments, so their plants and animals differ too; the trees of the Sundarbans are not like the trees of the hills.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The parts of the environment affect all living things, including people: cutting trees makes it hotter, plastic thrown in rivers kills fish, and polluted pond water makes us ill.",
+   "text": "The parts of the environment affect all living things, including people: cutting trees makes it hotter, plastic thrown in rivers kills fish, and polluted pond water makes us ill.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn the parts of the environment, how they depend on each other and how to keep the balance.",
+   "text": "In this chapter we learn the parts of the environment, how they depend on each other and how to keep the balance.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Explain the living and non-living parts of the environment and food chains.",
+   "text": "One. Explain the living and non-living parts of the environment and food chains.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Describe causes and effects of pollution.",
+   "text": "Two. Describe causes and effects of pollution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Plan their own role in protecting the environment.",
+   "text": "Three. Plan their own role in protecting the environment.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: The environment and food chains.",
+   "text": "Idea 1: The environment and food chains.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the village pond algae make food in sunlight.",
+   "text": "In the village pond algae make food in sunlight.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tiny insects eat algae, puti fish eat the insects, and herons catch the fish.",
+   "text": "Tiny insects eat algae, puti fish eat the insects, and herons catch the fish.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When a heron dies, bacteria and fungi decompose it and return minerals to soil and water, which the algae use again.",
+   "text": "When a heron dies, bacteria and fungi decompose it and return minerals to soil and water, which the algae use again.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One cycle, everyone connected!",
+   "text": "One cycle, everyone connected!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Producers: algae and green plants.",
+   "text": "Producers: algae and green plants.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Food chain: algae, then insect, then fish, then heron.",
+   "text": "Food chain: algae → insect → fish → heron.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Decomposers: break down dead things and return minerals to the soil.",
+   "text": "Decomposers: break down dead things and return minerals to the soil.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Non-living parts: water, air, soil, light.",
+   "text": "Non-living parts: water, air, soil, light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Environment equals living things (producers, consumers, decomposers) plus non-living parts (water, air, soil, light).",
+   "text": "Environment = living things (producers, consumers, decomposers) + non-living parts (water, air, soil, light).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A food chain always starts with a producer; damaging one link affects the whole chain.",
+   "text": "A food chain always starts with a producer; damaging one link affects the whole chain.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Too much pesticide kills insects, and frogs and birds that eat them decline too, later letting pests return.",
+   "text": "Too much pesticide kills insects, and frogs and birds that eat them decline too, later letting pests return.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the Sundarbans, fewer tigers could mean too many deer damaging plants.",
+   "text": "In the Sundarbans, fewer tigers could mean too many deer damaging plants.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Pollution and our responsibility.",
+   "text": "Idea 2: Pollution and our responsibility.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "People in Rina's neighbourhood dumped polythene and rubbish in the canal.",
+   "text": "People in Rina's neighbourhood dumped polythene and rubbish in the canal.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the rains it blocked, water flooded the road, mosquitoes multiplied and it stank.",
+   "text": "In the rains it blocked, water flooded the road, mosquitoes multiplied and it stank.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina's class ran a \"Save the Canal\" campaign: cloth bags instead of polythene, rubbish in the right place, and trees along the banks.",
+   "text": "Rina's class ran a \"Save the Canal\" campaign: cloth bags instead of polythene, rubbish in the right place, and trees along the banks.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Air pollution: smoke from factories, brick kilns and vehicles.",
+   "text": "Air pollution: smoke from factories, brick kilns and vehicles.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water pollution: polythene, rubbish and chemicals in rivers and canals.",
+   "text": "Water pollution: polythene, rubbish and chemicals in rivers and canals.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Noise pollution: unnecessary horns and loud sound.",
+   "text": "Noise pollution: unnecessary horns and loud sound.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solutions: reduce, reuse, recycle; plant trees.",
+   "text": "Solutions: reduce, reuse, recycle; plant trees.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Pollution: harmful substances or energy added to air, water, soil or sound.",
+   "text": "Pollution: harmful substances or energy added to air, water, soil or sound.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The 3R rule: Reduce, Reuse, Recycle.",
+   "text": "The 3R rule: Reduce, Reuse, Recycle.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Reusing water bottles, writing on both sides of paper, making compost from food waste, switching off lights and fans when not needed: small actions make a big difference.",
+   "text": "Reusing water bottles, writing on both sides of paper, making compost from food waste, switching off lights and fans when not needed: small actions make a big difference.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the chain grass, then grasshopper, then frog, then snake, what happens if frogs decline?",
+   "text": "In the chain grass → grasshopper → frog → snake, what happens if frogs decline?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Fewer animals eat grasshoppers, so grasshoppers increase.",
+   "text": "Fewer animals eat grasshoppers, so grasshoppers increase.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "More grasshoppers eat more grass; snakes have less food.",
+   "text": "More grasshoppers eat more grass; snakes have less food.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: Grasshoppers rise, grass falls, snakes fall: the balance is upset.",
+   "text": "Answer: Grasshoppers rise, grass falls, snakes fall: the balance is upset.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Environment equals living things (producers, consumers, decomposers) plus non-living parts (water, air, soil, light).",
+   "text": "Environment = living things (producers, consumers, decomposers) + non-living parts (water, air, soil, light).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A food chain always starts with a producer; damaging one link affects the whole chain.",
+   "text": "A food chain always starts with a producer; damaging one link affects the whole chain.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Pollution: harmful substances or energy added to air, water, soil or sound.",
+   "text": "Pollution: harmful substances or energy added to air, water, soil or sound.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The 3R rule: Reduce, Reuse, Recycle.",
+   "text": "The 3R rule: Reduce, Reuse, Recycle.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: environment, ecosystem, food chain, producer, consumer, decomposer, pollution, recycling.",
+   "text": "Key words of this chapter: environment, ecosystem, food chain, producer, consumer, decomposer, pollution, recycling.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

@@ -1,0 +1,366 @@
+{
+ "key": "6-science-10-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch10-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 10. Motion.",
+   "text": "Chapter 10. Motion.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rest and motion are part of our everyday experience.",
+   "text": "Rest and motion are part of our everyday experience.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Houses, street lamp posts and roadside trees are at rest; a moving bus, rickshaw and train, and even our own walking, are examples of motion.",
+   "text": "Houses, street lamp posts and roadside trees are at rest; a moving bus, rickshaw and train, and even our own walking, are examples of motion.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Knowing how to measure how far we went, in how much time and how fast lets us work out the time to reach school.",
+   "text": "Knowing how to measure how far we went, in how much time and how fast lets us work out the time to reach school.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "It also helps us understand why too much speed causes accidents and what the safe rules for crossing the road are.",
+   "text": "It also helps us understand why too much speed causes accidents and what the safe rules for crossing the road are.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we discuss rest, motion, distance and speed.",
+   "text": "In this chapter we discuss rest, motion, distance and speed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Explain rest and motion and that motion is relative.",
+   "text": "One. Explain rest and motion and that motion is relative.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Identify kinds of motion (straight-line, rotation, periodic).",
+   "text": "Two. Identify kinds of motion (straight-line, rotation, periodic).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Calculate speed equals distance divided by time.",
+   "text": "Three. Calculate speed = distance ÷ time.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: Rest, motion and its kinds.",
+   "text": "Idea 1: Rest, motion and its kinds.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "On a train Rina saw trees rushing backwards!",
+   "text": "On a train Rina saw trees rushing backwards!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her mother sat still beside her.",
+   "text": "Her mother sat still beside her.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina wondered, \"Is Mother at rest?\" Compared with the train, yes; but to someone on the platform, Mother is moving with the train.",
+   "text": "Rina wondered, \"Is Mother at rest?\" Compared with the train, yes; but to someone on the platform, Mother is moving with the train.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So motion depends on what we compare it with.",
+   "text": "So motion depends on what we compare it with.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "If position changes relative to a reference, it is motion; if not, rest.",
+   "text": "If position changes relative to a reference, it is motion; if not, rest.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Straight-line motion: a car on a straight road.",
+   "text": "Straight-line motion: a car on a straight road.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rotation: a Ferris wheel, a fan.",
+   "text": "Rotation: a Ferris wheel, a fan.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Periodic motion: repeats at regular intervals, like a pendulum.",
+   "text": "Periodic motion: repeats at regular intervals, like a pendulum.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Motion and rest are relative: they depend on the reference object.",
+   "text": "Motion and rest are relative: they depend on the reference object.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
+   "text": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Clock hands rotate, a swing is periodic, a lift moves in a straight line.",
+   "text": "Clock hands rotate, a swing is periodic, a lift moves in a straight line.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The Earth spins, giving day and night, though we don't feel it.",
+   "text": "The Earth spins, giving day and night, though we don't feel it.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Speed: how fast.",
+   "text": "Idea 2: Speed: how fast.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the school race Tania ran 100 metres in 20 seconds, Mina in 25 seconds.",
+   "text": "In the school race Tania ran 100 metres in 20 seconds, Mina in 25 seconds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Who is faster?",
+   "text": "Who is faster?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Each second Tania covered 100 divided by 20 equals 5 metres, Mina 100 divided by 25 equals 4 metres.",
+   "text": "Each second Tania covered 100 ÷ 20 = 5 metres, Mina 100 ÷ 25 = 4 metres.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tania's speed is greater.",
+   "text": "Tania's speed is greater.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Distance: how far it went.",
+   "text": "Distance: how far it went.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Time: how long it took.",
+   "text": "Time: how long it took.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Speed equals 100 divided by 20 equals 5 metres per second.",
+   "text": "Speed = 100 ÷ 20 = 5 metres per second.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Speed equals distance covered divided by time.",
+   "text": "Speed = distance covered ÷ time.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Units: metres per second (m/s) or kilometres per hour (km/h).",
+   "text": "Units: metres per second (m/s) or kilometres per hour (km/h).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Distance equals speed times time; time equals distance divided by speed.",
+   "text": "Distance = speed × time; time = distance ÷ speed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A bus speedometer shows speed (km/h).",
+   "text": "A bus speedometer shows speed (km/h).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Speed-limit signs keep us safe; higher speed raises accident risk.",
+   "text": "Speed-limit signs keep us safe; higher speed raises accident risk.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A bus travels 150 kilometres in 3 hours.",
+   "text": "A bus travels 150 km in 3 hours.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "What is its speed?",
+   "text": "What is its speed?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Speed equals distance divided by time.",
+   "text": "Speed = distance ÷ time.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "150 divided by 3 equals 50.",
+   "text": "150 ÷ 3 = 50.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: 50 kilometres/h",
+   "text": "Answer: 50 km/h",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Motion and rest are relative: they depend on the reference object.",
+   "text": "Motion and rest are relative: they depend on the reference object.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
+   "text": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Speed equals distance covered divided by time.",
+   "text": "Speed = distance covered ÷ time.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Units: metres per second (m/s) or kilometres per hour (km/h).",
+   "text": "Units: metres per second (m/s) or kilometres per hour (km/h).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Distance equals speed times time; time equals distance divided by speed.",
+   "text": "Distance = speed × time; time = distance ÷ speed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: motion, rest, speed, distance, time, rotation, periodic, reference point.",
+   "text": "Key words of this chapter: motion, rest, speed, distance, time, rotation, periodic, reference point.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

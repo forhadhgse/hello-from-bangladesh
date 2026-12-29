@@ -1,0 +1,348 @@
+{
+ "key": "6-science-6-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch06-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ৬। সংবেদী অঙ্গ।",
+   "text": "অধ্যায় ৬। সংবেদী অঙ্গ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আমাদের দেহ একটি আজব যন্ত্র, যার প্রতিটি অংশ মাপে মাপে তৈরি আর নিজের কাজ নিজেই করে।",
+   "text": "আমাদের দেহ একটি আজব যন্ত্র, যার প্রতিটি অংশ মাপে মাপে তৈরি আর নিজের কাজ নিজেই করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখের দিকে হঠাৎ মাছি উড়ে এলে পাতা আপনা থেকেই বন্ধ হয়, গরম চুলায় হাত পড়লে সঙ্গে সঙ্গে হাত সরে যায়, পায়ে কাঁটা ফুটলে 'উহ্' বলে উঠি।",
+   "text": "চোখের দিকে হঠাৎ মাছি উড়ে এলে পাতা আপনা থেকেই বন্ধ হয়; গরম চুলায় হাত পড়লে সঙ্গে সঙ্গে হাত সরে যায়; পায়ে কাঁটা ফুটলে 'উহ্' বলে উঠি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এসব আমরা টের পাই পাঁচটি ইন্দ্রিয়ের সাহায্যে, চোখ, কান, নাক, জিহ্বা ও ত্বক।",
+   "text": "এসব আমরা টের পাই পাঁচটি ইন্দ্রিয়ের সাহায্যে: চোখ, কান, নাক, জিহ্বা ও ত্বক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রাস্তা পার হতে গাড়ির হর্ন শোনা, পচা খাবারের গন্ধ চেনা কিংবা মোবাইলের আলো কমিয়ে চোখের যত্ন নেওয়াও এর অংশ।",
+   "text": "রাস্তা পার হতে গাড়ির হর্ন শোনা, পচা খাবারের গন্ধ চেনা কিংবা মোবাইলের আলো কমিয়ে চোখের যত্ন নেওয়াও এর অংশ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে সংবেদী অঙ্গগুলোর কাজ ও যত্ন শিখবো।",
+   "text": "এ অধ্যায়ে সংবেদী অঙ্গগুলোর কাজ ও যত্ন শিখব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। পাঁচটি সংবেদী অঙ্গ ও তাদের কাজ বলতে পারবে।",
+   "text": "এক. পাঁচটি সংবেদী অঙ্গ ও তাদের কাজ বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। চোখ ও কানের প্রধান অংশ এবং দেখা শোনার ধাপ ব্যাখ্যা করতে পারবে।",
+   "text": "দুই. চোখ ও কানের প্রধান অংশ এবং দেখা-শোনার ধাপ ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। সংবেদী অঙ্গের যত্ন নেওয়ার উপায় বলতে পারবে।",
+   "text": "তিন. সংবেদী অঙ্গের যত্ন নেওয়ার উপায় বলতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, পাঁচ ইন্দ্রিয়, এক মস্তিষ্ক।",
+   "text": "ধারণা ১: পাঁচ ইন্দ্রিয়, এক মস্তিষ্ক.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পিঠা উৎসবে রিনা গেলো।",
+   "text": "পিঠা উৎসবে রিনা গেল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখে দেখলো রঙিন পিঠা, নাকে এলো গুড়ের সুবাস, কানে বাজল পিঠা ভাজার ছ্যাঁৎ শব্দ, হাতে নিলো গরম পুলিপিঠা, জিভে পেলো মিষ্টি স্বাদ।",
+   "text": "চোখে দেখল রঙিন পিঠা, নাকে এল গুড়ের সুবাস, কানে বাজল পিঠা ভাজার ছ্যাঁৎ শব্দ, হাতে নিল গরম পুলিপিঠা, জিভে পেল মিষ্টি স্বাদ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাঁচটি অঙ্গ খবর পাঠাল মস্তিষ্কে, আর মস্তিষ্ক বললো, দারুণ!",
+   "text": "পাঁচটি অঙ্গ খবর পাঠাল মস্তিষ্কে, আর মস্তিষ্ক বলল: \"দারুণ!\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাঁচটি সংবেদী অঙ্গ, চোখ, কান, নাক, জিহ্বা, ত্বক।",
+   "text": "পাঁচটি সংবেদী অঙ্গ: চোখ, কান, নাক, জিহ্বা, ত্বক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গরম জিনিস ছুঁলে ত্বক স্নায়ুর মাধ্যমে মস্তিষ্কে খবর পাঠায়।",
+   "text": "গরম জিনিস ছুঁলে ত্বক স্নায়ুর মাধ্যমে মস্তিষ্কে খবর পাঠায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মস্তিষ্ক নির্দেশ দেয়, হাত সরাও!",
+   "text": "মস্তিষ্ক নির্দেশ দেয়: হাত সরাও!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখ দর্শন, কান শ্রবণ, নাক ঘ্রাণ, জিহ্বা স্বাদ, ত্বক স্পর্শ।",
+   "text": "চোখ-দর্শন, কান-শ্রবণ, নাক-ঘ্রাণ, জিহ্বা-স্বাদ, ত্বক-স্পর্শ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সংবেদী অঙ্গ উদ্দীপনা গ্রহণ করে, তারপর স্নায়ু খবর নেয়, তারপর মস্তিষ্ক বোঝে ও নির্দেশ দেয়।",
+   "text": "সংবেদী অঙ্গ উদ্দীপনা গ্রহণ করে → স্নায়ু খবর নেয় → মস্তিষ্ক বোঝে ও নির্দেশ দেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গ্যাসের লাইন লিক হলে গন্ধ পেয়ে আমরা সতর্ক হই, বধির মানুষ চোখ ও স্পর্শ দিয়ে, দৃষ্টিহীন মানুষ কান ও আঙুল, ব্রেইল, দিয়ে পড়েন।",
+   "text": "গ্যাসের লাইন লিক হলে গন্ধ পেয়ে আমরা সতর্ক হই; বধির মানুষ চোখ ও স্পর্শ দিয়ে, দৃষ্টিহীন মানুষ কান ও আঙুল (ব্রেইল) দিয়ে পড়েন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, আমরা কীভাবে দেখি ও শুনি।",
+   "text": "ধারণা ২: আমরা কীভাবে দেখি ও শুনি.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখ একটি ক্যামেরার মতো।",
+   "text": "চোখ একটি ক্যামেরার মতো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো কর্নিয়া পেরিয়ে চোখের মণির ছিদ্র, পিউপিল, দিয়ে ঢোকে, লেন্স ছবিকে ফোকাস করে চোখের পেছনের পর্দা রেটিনায় ফেলে, সেখান থেকে স্নায়ু ছবি পাঠায় মস্তিষ্কে।",
+   "text": "আলো কর্নিয়া পেরিয়ে চোখের মণির ছিদ্র (পিউপিল) দিয়ে ঢোকে, লেন্স ছবিকে ফোকাস করে চোখের পেছনের পর্দা রেটিনায় ফেলে; সেখান থেকে স্নায়ু ছবি পাঠায় মস্তিষ্কে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর কান?",
+   "text": "আর কান?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঢোলে বাড়ি দিলে বাতাস কাঁপে, সেই কম্পন কানের পর্দায় লাগে, পর্দাও কাঁপে, খবর যায় মস্তিষ্কে।",
+   "text": "ঢোলে বাড়ি দিলে বাতাস কাঁপে, সেই কম্পন কানের পর্দায় লাগে, পর্দাও কাঁপে, খবর যায় মস্তিষ্কে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো পিউপিল দিয়ে চোখে ঢোকে।",
+   "text": "আলো পিউপিল দিয়ে চোখে ঢোকে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "লেন্স ছবিকে রেটিনায় ফোকাস করে।",
+   "text": "লেন্স ছবিকে রেটিনায় ফোকাস করে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঢোলের শব্দ বাতাসে কম্পন হয়ে কানে আসে।",
+   "text": "ঢোলের শব্দ বাতাসে কম্পন হয়ে কানে আসে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কানের পর্দা কাঁপে, স্নায়ু খবর নেয় মস্তিষ্কে।",
+   "text": "কানের পর্দা কাঁপে; স্নায়ু খবর নেয় মস্তিষ্কে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখের অংশ, কর্নিয়া, আইরিস, পিউপিল, লেন্স, রেটিনা।",
+   "text": "চোখের অংশ: কর্নিয়া, আইরিস, পিউপিল, লেন্স, রেটিনা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কানের অংশ, বহিঃকর্ণ, কানের পর্দা, মধ্যকর্ণ, অন্তঃকর্ণ।",
+   "text": "কানের অংশ: বহিঃকর্ণ, কানের পর্দা, মধ্যকর্ণ, অন্তঃকর্ণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যত্ন, পর্যাপ্ত আলোতে পড়া, চোখ না ঘষা, জোরালো শব্দ এড়ানো।",
+   "text": "যত্ন: পর্যাপ্ত আলোতে পড়া, চোখ না ঘষা, জোরালো শব্দ এড়ানো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কম আলোতে বা খুব কাছ থেকে মোবাইল দেখলে চোখ ক্লান্ত হয়, খুব জোরে গান শুনলে কানের পর্দার ক্ষতি হতে পারে।",
+   "text": "কম আলোতে বা খুব কাছ থেকে মোবাইল দেখলে চোখ ক্লান্ত হয়; খুব জোরে গান শুনলে কানের পর্দার ক্ষতি হতে পারে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কানে কাঠি বা পিন ঢোকানো বিপজ্জনক।",
+   "text": "কানে কাঠি বা পিন ঢোকানো বিপজ্জনক।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অন্ধকার ঘর থেকে রোদে এলে চোখের মণি ছোট হয়ে যায় কেন?",
+   "text": "অন্ধকার ঘর থেকে রোদে এলে চোখের মণি ছোট হয়ে যায় কেন?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বেশি আলো রেটিনার ক্ষতি করতে পারে।",
+   "text": "বেশি আলো রেটিনার ক্ষতি করতে পারে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আইরিস পিউপিলকে ছোট করে কম আলো ঢুকতে দেয়।",
+   "text": "আইরিস পিউপিলকে ছোট করে কম আলো ঢুকতে দেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, চোখকে বেশি আলো থেকে রক্ষা করতে।",
+   "text": "উত্তর: চোখকে বেশি আলো থেকে রক্ষা করতে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখ দর্শন, কান শ্রবণ, নাক ঘ্রাণ, জিহ্বা স্বাদ, ত্বক স্পর্শ।",
+   "text": "চোখ-দর্শন, কান-শ্রবণ, নাক-ঘ্রাণ, জিহ্বা-স্বাদ, ত্বক-স্পর্শ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সংবেদী অঙ্গ উদ্দীপনা গ্রহণ করে, তারপর স্নায়ু খবর নেয়, তারপর মস্তিষ্ক বোঝে ও নির্দেশ দেয়।",
+   "text": "সংবেদী অঙ্গ উদ্দীপনা গ্রহণ করে → স্নায়ু খবর নেয় → মস্তিষ্ক বোঝে ও নির্দেশ দেয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোখের অংশ, কর্নিয়া, আইরিস, পিউপিল, লেন্স, রেটিনা।",
+   "text": "চোখের অংশ: কর্নিয়া, আইরিস, পিউপিল, লেন্স, রেটিনা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কানের অংশ, বহিঃকর্ণ, কানের পর্দা, মধ্যকর্ণ, অন্তঃকর্ণ।",
+   "text": "কানের অংশ: বহিঃকর্ণ, কানের পর্দা, মধ্যকর্ণ, অন্তঃকর্ণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যত্ন, পর্যাপ্ত আলোতে পড়া, চোখ না ঘষা, জোরালো শব্দ এড়ানো।",
+   "text": "যত্ন: পর্যাপ্ত আলোতে পড়া, চোখ না ঘষা, জোরালো শব্দ এড়ানো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, চোখ, কান, নাক, জিহ্বা, ত্বক, মস্তিষ্ক, স্নায়ু, লেন্স।",
+   "text": "এই অধ্যায়ের মূল শব্দ: চোখ, কান, নাক, জিহ্বা, ত্বক, মস্তিষ্ক, স্নায়ু, লেন্স.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

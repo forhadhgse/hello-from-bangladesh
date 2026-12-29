@@ -1,0 +1,360 @@
+{
+ "key": "6-science-4-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch04-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 4. Morphology of Plants.",
+   "text": "Chapter 4. Morphology of Plants.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Earlier we learned that higher plants are of two kinds: gymnosperms and angiosperms.",
+   "text": "Earlier we learned that higher plants are of two kinds: gymnosperms and angiosperms.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we take a flowering angiosperm as a model and learn its external features: where the root, stem, leaf, flower and fruit are, their types and their work.",
+   "text": "In this chapter we take a flowering angiosperm as a model and learn its external features: where the root, stem, leaf, flower and fruit are, their types and their work.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We also see what these parts give to people: radish and carrot are roots, a potato is a modified stem, spinach is leaves, and rice, mango and banana are fruits.",
+   "text": "We also see what these parts give to people: radish and carrot are roots, a potato is a modified stem, spinach is leaves, and rice, mango and banana are fruits.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "You can find these parts in a pot plant at home or in the grass of the school field.",
+   "text": "You can find these parts in a pot plant at home or in the grass of the school field.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Identify the main parts of a flowering plant (root, stem, leaf, flower, fruit).",
+   "text": "One. Identify the main parts of a flowering plant (root, stem, leaf, flower, fruit).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Explain the job of each part.",
+   "text": "Two. Explain the job of each part.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Recognise types of roots (tap, fibrous) and leaf veins (net, parallel).",
+   "text": "Three. Recognise types of roots (tap, fibrous) and leaf veins (net, parallel).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: Plant parts and their jobs.",
+   "text": "Idea 1: Plant parts and their jobs.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In the storm the papaya tree leaned but didn't fall.",
+   "text": "In the storm the papaya tree leaned but didn't fall.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Grandpa said, \"The roots hold it firmly underground.\" Next day he watered the base.",
+   "text": "Grandpa said, \"The roots hold it firmly underground.\" Next day he watered the base.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rafi asked, \"Why not the leaves?\" Grandpa smiled: \"Roots draw water; the stem carries it up to the leaves.\"",
+   "text": "Rafi asked, \"Why not the leaves?\" Grandpa smiled: \"Roots draw water; the stem carries it up to the leaves.\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Root: anchors the plant, absorbs water and minerals.",
+   "text": "Root: anchors the plant, absorbs water and minerals.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Stem: holds branches and leaves, carries water and food.",
+   "text": "Stem: holds branches and leaves, carries water and food.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Leaf: makes food using sunlight.",
+   "text": "Leaf: makes food using sunlight.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Flowers become fruits with seeds inside; seeds grow new plants.",
+   "text": "Flowers become fruits with seeds inside; seeds grow new plants.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Root: anchor plus absorb.",
+   "text": "Root: anchor + absorb.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Stem: support plus transport.",
+   "text": "Stem: support + transport.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Leaf: make food plus transpiration.",
+   "text": "Leaf: make food + transpiration.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Flower: reproductive organ; it forms fruit and seeds.",
+   "text": "Flower: reproductive organ; it forms fruit and seeds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We eat rice and wheat as seeds; potato and ginger are underground stems; carrot and radish are roots.",
+   "text": "We eat rice and wheat as seeds; potato and ginger are underground stems; carrot and radish are roots.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Farmers plant seeds or stem pieces for new plants.",
+   "text": "Farmers plant seeds or stem pieces for new plants.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Kinds of roots and leaves.",
+   "text": "Idea 2: Kinds of roots and leaves.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mina pulled up a mustard seedling and some durba grass.",
+   "text": "Mina pulled up a mustard seedling and some durba grass.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mustard had one thick root going straight down, with thin side branches.",
+   "text": "Mustard had one thick root going straight down, with thin side branches.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Grass had many equal thin roots in a bunch.",
+   "text": "Grass had many equal thin roots in a bunch.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Leaves differ too: mango leaves have net-like veins; rice and grass leaves have parallel veins.",
+   "text": "Leaves differ too: mango leaves have net-like veins; rice and grass leaves have parallel veins.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tap root: one thick main root with branches (mustard, mango, radish).",
+   "text": "Tap root: one thick main root with branches (mustard, mango, radish).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Fibrous roots: many equal thin roots (rice, grass, coconut).",
+   "text": "Fibrous roots: many equal thin roots (rice, grass, coconut).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Net veins: mango, hibiscus, jackfruit leaves.",
+   "text": "Net veins: mango, hibiscus, jackfruit leaves.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Parallel veins: rice, bamboo, banana leaves.",
+   "text": "Parallel veins: rice, bamboo, banana leaves.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Usually tap roots go with net-veined leaves (dicots).",
+   "text": "Usually tap roots go with net-veined leaves (dicots).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Fibrous roots go with parallel-veined leaves (monocots).",
+   "text": "Fibrous roots go with parallel-veined leaves (monocots).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Fibrous-rooted grass grips soil, so grass is planted on river embankments to reduce erosion.",
+   "text": "Fibrous-rooted grass grips soil, so grass is planted on river embankments to reduce erosion.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A potato grows underground, so why is it called a stem?",
+   "text": "A potato grows underground, so why is it called a stem?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A potato has \"eyes\", which are buds.",
+   "text": "A potato has \"eyes\", which are buds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Buds grow on stems, not roots; new plants sprout from the eyes.",
+   "text": "Buds grow on stems, not roots; new plants sprout from the eyes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: Because it has buds (eyes), the potato is a modified stem.",
+   "text": "Answer: Because it has buds (eyes), the potato is a modified stem.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Root: anchor plus absorb.",
+   "text": "Root: anchor + absorb.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Stem: support plus transport.",
+   "text": "Stem: support + transport.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Leaf: make food plus transpiration.",
+   "text": "Leaf: make food + transpiration.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Flower: reproductive organ; it forms fruit and seeds.",
+   "text": "Flower: reproductive organ; it forms fruit and seeds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Usually tap roots go with net-veined leaves (dicots).",
+   "text": "Usually tap roots go with net-veined leaves (dicots).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Fibrous roots go with parallel-veined leaves (monocots).",
+   "text": "Fibrous roots go with parallel-veined leaves (monocots).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: root, stem, leaf, flower, fruit, seed, vein, tap root.",
+   "text": "Key words of this chapter: root, stem, leaf, flower, fruit, seed, vein, tap root.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

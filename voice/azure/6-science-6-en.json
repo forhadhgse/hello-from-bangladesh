@@ -1,0 +1,348 @@
+{
+ "key": "6-science-6-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch06-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 6. Sensory Organs.",
+   "text": "Chapter 6. Sensory Organs.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Our body is an amazing machine whose every part is made to the right size and does its own job.",
+   "text": "Our body is an amazing machine whose every part is made to the right size and does its own job.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When a fly suddenly comes towards the eye, the eyelid closes by itself; when a hand touches a hot stove, it pulls away at once; when a thorn pricks the foot, we cry out.",
+   "text": "When a fly suddenly comes towards the eye, the eyelid closes by itself; when a hand touches a hot stove, it pulls away at once; when a thorn pricks the foot, we cry out.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We sense all this with five senses: eyes, ears, nose, tongue and skin.",
+   "text": "We sense all this with five senses: eyes, ears, nose, tongue and skin.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Hearing a car horn while crossing the road, smelling spoiled food or lowering the phone's brightness to care for our eyes are part of it too.",
+   "text": "Hearing a car horn while crossing the road, smelling spoiled food or lowering the phone's brightness to care for our eyes are part of it too.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn the work and care of the sense organs.",
+   "text": "In this chapter we learn the work and care of the sense organs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. Name the five sense organs and their jobs.",
+   "text": "One. Name the five sense organs and their jobs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Explain the main parts of the eye and ear and how we see and hear.",
+   "text": "Two. Explain the main parts of the eye and ear and how we see and hear.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Describe how to care for the sense organs.",
+   "text": "Three. Describe how to care for the sense organs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: Five senses, one brain.",
+   "text": "Idea 1: Five senses, one brain.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Rina went to a pitha festival.",
+   "text": "Rina went to a pitha festival.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Her eyes saw colourful cakes, her nose smelled jaggery, her ears heard frying sizzle, her hands held a warm puli pitha, and her tongue tasted sweetness.",
+   "text": "Her eyes saw colourful cakes, her nose smelled jaggery, her ears heard frying sizzle, her hands held a warm puli pitha, and her tongue tasted sweetness.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five organs sent messages to her brain, and the brain said: \"Wonderful!\"",
+   "text": "Five organs sent messages to her brain, and the brain said: \"Wonderful!\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five sense organs: eye, ear, nose, tongue, skin.",
+   "text": "Five sense organs: eye, ear, nose, tongue, skin.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Touching something hot, the skin sends a message to the brain through nerves.",
+   "text": "Touching something hot, the skin sends a message to the brain through nerves.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The brain orders: pull your hand away!",
+   "text": "The brain orders: pull your hand away!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Eye-sight, ear-hearing, nose-smell, tongue-taste, skin-touch.",
+   "text": "Eye-sight, ear-hearing, nose-smell, tongue-taste, skin-touch.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Sense organ receives the stimulus, then nerves carry it, then brain understands and responds.",
+   "text": "Sense organ receives the stimulus → nerves carry it → brain understands and responds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A gas leak smell warns us; deaf people use eyes and touch, and blind people read with ears and fingers (Braille).",
+   "text": "A gas leak smell warns us; deaf people use eyes and touch, and blind people read with ears and fingers (Braille).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: How we see and hear.",
+   "text": "Idea 2: How we see and hear.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The eye is like a camera.",
+   "text": "The eye is like a camera.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light passes the cornea, enters through the pupil, the lens focuses the image onto the retina at the back, and a nerve sends it to the brain.",
+   "text": "Light passes the cornea, enters through the pupil, the lens focuses the image onto the retina at the back, and a nerve sends it to the brain.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The ear?",
+   "text": "The ear?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Beating a drum makes air vibrate; the vibration hits the eardrum, which vibrates too, and the message goes to the brain.",
+   "text": "Beating a drum makes air vibrate; the vibration hits the eardrum, which vibrates too, and the message goes to the brain.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Light enters the eye through the pupil.",
+   "text": "Light enters the eye through the pupil.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The lens focuses the image on the retina.",
+   "text": "The lens focuses the image on the retina.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Drum sound travels as vibrations in air to the ear.",
+   "text": "Drum sound travels as vibrations in air to the ear.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The eardrum vibrates; a nerve carries the message to the brain.",
+   "text": "The eardrum vibrates; a nerve carries the message to the brain.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Eye parts: cornea, iris, pupil, lens, retina.",
+   "text": "Eye parts: cornea, iris, pupil, lens, retina.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Ear parts: outer ear, eardrum, middle ear, inner ear.",
+   "text": "Ear parts: outer ear, eardrum, middle ear, inner ear.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Care: read in good light, don't rub eyes, avoid loud noise.",
+   "text": "Care: read in good light, don't rub eyes, avoid loud noise.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Reading phones in dim light or too close tires eyes; very loud music can damage the eardrum.",
+   "text": "Reading phones in dim light or too close tires eyes; very loud music can damage the eardrum.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Putting sticks or pins in ears is dangerous.",
+   "text": "Putting sticks or pins in ears is dangerous.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why does the pupil get smaller when you come from a dark room into sunlight?",
+   "text": "Why does the pupil get smaller when you come from a dark room into sunlight?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Too much light can harm the retina.",
+   "text": "Too much light can harm the retina.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The iris shrinks the pupil to let in less light.",
+   "text": "The iris shrinks the pupil to let in less light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: To protect the eye from too much light.",
+   "text": "Answer: To protect the eye from too much light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Eye-sight, ear-hearing, nose-smell, tongue-taste, skin-touch.",
+   "text": "Eye-sight, ear-hearing, nose-smell, tongue-taste, skin-touch.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Sense organ receives the stimulus, then nerves carry it, then brain understands and responds.",
+   "text": "Sense organ receives the stimulus → nerves carry it → brain understands and responds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Eye parts: cornea, iris, pupil, lens, retina.",
+   "text": "Eye parts: cornea, iris, pupil, lens, retina.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Ear parts: outer ear, eardrum, middle ear, inner ear.",
+   "text": "Ear parts: outer ear, eardrum, middle ear, inner ear.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Care: read in good light, don't rub eyes, avoid loud noise.",
+   "text": "Care: read in good light, don't rub eyes, avoid loud noise.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: eye, ear, nose, tongue, skin, brain, nerve, lens.",
+   "text": "Key words of this chapter: eye, ear, nose, tongue, skin, brain, nerve, lens.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

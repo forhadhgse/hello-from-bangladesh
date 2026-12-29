@@ -1,0 +1,360 @@
+{
+ "key": "6-science-5-en",
+ "lang": "en",
+ "out": "audio/6-science/en/ch05-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Chapter 5. Photosynthesis.",
+   "text": "Chapter 5. Photosynthesis.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why learn this?",
+   "text": "Why learn this?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Every living thing on Earth needs food to survive.",
+   "text": "Every living thing on Earth needs food to survive.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Where does this food come from?",
+   "text": "Where does this food come from?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Usually green plants make their own food; green algae and some bacteria can too.",
+   "text": "Usually green plants make their own food; green algae and some bacteria can too.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Making sugar in the leaves from sunlight, water and carbon dioxide from the air is called photosynthesis.",
+   "text": "Making sugar in the leaves from sunlight, water and carbon dioxide from the air is called photosynthesis.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The rice, lentils and fruit we eat and the grass a cow eats all begin here; it also explains why a seedling kept in a dark corner turns yellow.",
+   "text": "The rice, lentils and fruit we eat and the grass a cow eats all begin here; it also explains why a seedling kept in a dark corner turns yellow.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn how plants make food.",
+   "text": "In this chapter we learn how plants make food.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "After studying this chapter properly, you will be able to:",
+   "text": "After studying this chapter properly, you will be able to:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One. State what photosynthesis needs and what it makes.",
+   "text": "One. State what photosynthesis needs and what it makes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Two. Explain the role of leaves and chlorophyll.",
+   "text": "Two. Explain the role of leaves and chlorophyll.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Three. Analyse the importance of photosynthesis for living things.",
+   "text": "Three. Analyse the importance of photosynthesis for living things.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: The leaf's kitchen.",
+   "text": "Idea 1: The leaf's kitchen.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Mother cooks with a stove, rice and water.",
+   "text": "Mother cooks with a stove, rice and water.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Plants cook too!",
+   "text": "Plants cook too!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Their stove is sunlight, the ingredients are water from the soil and carbon dioxide from the air, and the kitchen is the green leaf.",
+   "text": "Their stove is sunlight, the ingredients are water from the soil and carbon dioxide from the air, and the kitchen is the green leaf.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The meal is sugar (food), and instead of \"smoke\" out comes oxygen, which we breathe.",
+   "text": "The meal is sugar (food), and instead of \"smoke\" out comes oxygen, which we breathe.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Sunlight falls on the leaf; chlorophyll absorbs the light.",
+   "text": "Sunlight falls on the leaf; chlorophyll absorbs the light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water reaches the leaf through the roots.",
+   "text": "Water reaches the leaf through the roots.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Carbon dioxide enters through tiny leaf pores (stomata).",
+   "text": "Carbon dioxide enters through tiny leaf pores (stomata).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Sugar is made and oxygen is released.",
+   "text": "Sugar is made and oxygen is released.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water plus carbon dioxide —(sunlight, chlorophyll), then sugar plus oxygen.",
+   "text": "Water + carbon dioxide —(sunlight, chlorophyll)→ sugar + oxygen.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Photosynthesis happens in daylight, mainly in leaf chloroplasts.",
+   "text": "Photosynthesis happens in daylight, mainly in leaf chloroplasts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Farmers weed rice fields so the rice gets full sunlight.",
+   "text": "Farmers weed rice fields so the rice gets full sunlight.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "House plants are kept by windows.",
+   "text": "House plants are kept by windows.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 2: Why photosynthesis matters so much.",
+   "text": "Idea 2: Why photosynthesis matters so much.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cows eat grass and we drink the milk.",
+   "text": "Cows eat grass and we drink the milk.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Where did the grass get its food?",
+   "text": "Where did the grass get its food?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "From sunlight, through photosynthesis!",
+   "text": "From sunlight, through photosynthesis!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So green plants are always at the start of the food chain.",
+   "text": "So green plants are always at the start of the food chain.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Cutting forests raises carbon dioxide in the air and lowers oxygen.",
+   "text": "Cutting forests raises carbon dioxide in the air and lowers oxygen.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key points.",
+   "text": "The key points.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Green plants make their own food (producers).",
+   "text": "Green plants make their own food (producers).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Food chain: grass, then cow, then person.",
+   "text": "Food chain: grass → cow → person.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We breathe the oxygen trees release.",
+   "text": "We breathe the oxygen trees release.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Deforestation increases carbon dioxide in the air.",
+   "text": "Deforestation increases carbon dioxide in the air.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember the rule.",
+   "text": "Remember the rule.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Green plants are producers; animals depend on plant food directly or indirectly.",
+   "text": "Green plants are producers; animals depend on plant food directly or indirectly.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Photosynthesis keeps oxygen and carbon dioxide balanced in the air.",
+   "text": "Photosynthesis keeps oxygen and carbon dioxide balanced in the air.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In daily life.",
+   "text": "In daily life.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Tree-planting drives, green city parks and rooftop gardens all help keep the air clean and give food.",
+   "text": "Tree-planting drives, green city parks and rooftop gardens all help keep the air clean and give food.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Worked example 1.",
+   "text": "Worked example 1.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Why did the part of a leaf covered with black paper turn yellowish after a few days?",
+   "text": "Why did the part of a leaf covered with black paper turn yellowish after a few days?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Solution.",
+   "text": "Solution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Black paper blocks light.",
+   "text": "Black paper blocks light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Without light no photosynthesis and no food; the green fades.",
+   "text": "Without light no photosynthesis and no food; the green fades.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: Food-making stopped because there was no light.",
+   "text": "Answer: Food-making stopped because there was no light.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Let us remember what we learned in this chapter.",
+   "text": "Let us remember what we learned in this chapter.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water plus carbon dioxide —(sunlight, chlorophyll), then sugar plus oxygen.",
+   "text": "Water + carbon dioxide —(sunlight, chlorophyll)→ sugar + oxygen.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Photosynthesis happens in daylight, mainly in leaf chloroplasts.",
+   "text": "Photosynthesis happens in daylight, mainly in leaf chloroplasts.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Green plants are producers; animals depend on plant food directly or indirectly.",
+   "text": "Green plants are producers; animals depend on plant food directly or indirectly.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Photosynthesis keeps oxygen and carbon dioxide balanced in the air.",
+   "text": "Photosynthesis keeps oxygen and carbon dioxide balanced in the air.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: photosynthesis, sunlight, carbon dioxide, oxygen, sugar (glucose), chlorophyll, stoma, respiration.",
+   "text": "Key words of this chapter: photosynthesis, sunlight, carbon dioxide, oxygen, sugar (glucose), chlorophyll, stoma, respiration.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "text": "This is the end of the chapter. Now try the practice questions and the quiz.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}

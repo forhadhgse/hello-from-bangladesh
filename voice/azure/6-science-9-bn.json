@@ -1,0 +1,366 @@
+{
+ "key": "6-science-9-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/ch09-ai.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায় ৯। আলোর ঘটনা।",
+   "text": "অধ্যায় ৯। আলোর ঘটনা।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কেন শিখবো?",
+   "text": "কেন শিখব?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো ছাড়া আমরা কিছুই দেখতে পাই না, আলো না থাকলে গাছপালা জন্মাত না, প্রাণীরাও খাবার পেতো না।",
+   "text": "আলো ছাড়া আমরা কিছুই দেখতে পাই না; আলো না থাকলে গাছপালা জন্মাত না, প্রাণীরাও খাবার পেত না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো এক ধরনের শক্তি, আর এটি অত্যন্ত দ্রুত চলে, সেকেন্ডে প্রায় ৩ লক্ষ কিলোমিটার।",
+   "text": "আলো এক ধরনের শক্তি, আর এটি অত্যন্ত দ্রুত চলে: সেকেন্ডে প্রায় ৩ লক্ষ কিলোমিটার।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সব আলোর মূল উৎস সূর্য।",
+   "text": "সব আলোর মূল উৎস সূর্য।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সকালে লম্বা ছায়া আর দুপুরে ছোট ছায়া, আয়নায় নিজের প্রতিবিম্ব, পানিতে ডোবানো চামচ বাঁকা দেখানো কিংবা বৃষ্টির পর রংধনু, সবই আলোর ঘটনা।",
+   "text": "সকালে লম্বা ছায়া আর দুপুরে ছোট ছায়া, আয়নায় নিজের প্রতিবিম্ব, পানিতে ডোবানো চামচ বাঁকা দেখানো কিংবা বৃষ্টির পর রংধনু: সবই আলোর ঘটনা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এ অধ্যায়ে আলোর চলা, প্রতিফলন ও প্রতিসরণ জানবো।",
+   "text": "এ অধ্যায়ে আলোর চলা, প্রতিফলন ও প্রতিসরণ জানব।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে",
+   "text": "এই অধ্যায় যথাযথভাবে অধ্যয়ন শেষে তুমি যা পারবে:",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক। আলোর উৎস, প্রাকৃতিক ও কৃত্রিম, এবং আলো সরলরেখায় চলে তা ব্যাখ্যা করতে পারবে।",
+   "text": "এক. আলোর উৎস (প্রাকৃতিক ও কৃত্রিম) এবং আলো সরলরেখায় চলে তা ব্যাখ্যা করতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই। স্বচ্ছ, ঈষৎস্বচ্ছ ও অস্বচ্ছ বস্তু এবং ছায়া গঠন বোঝাতে পারবে।",
+   "text": "দুই. স্বচ্ছ, ঈষৎস্বচ্ছ ও অস্বচ্ছ বস্তু এবং ছায়া গঠন বোঝাতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তিন। আলোর প্রতিফলন ও প্রতিসরণের দৈনন্দিন উদাহরণ দিতে পারবে।",
+   "text": "তিন. আলোর প্রতিফলন ও প্রতিসরণের দৈনন্দিন উদাহরণ দিতে পারবে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ১, আলো সোজা পথে চলে, তাই ছায়া হয়।",
+   "text": "ধারণা ১: আলো সোজা পথে চলে, তাই ছায়া হয়.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিদ্যুৎ চলে গেলে মিনা মোমবাতি জ্বালাল।",
+   "text": "বিদ্যুৎ চলে গেলে মিনা মোমবাতি জ্বালাল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দেয়ালে তার হাতের বিশাল ছায়া পড়লো, সে হাত দিয়ে খরগোশ বানালো!",
+   "text": "দেয়ালে তার হাতের বিশাল ছায়া পড়ল, সে হাত দিয়ে খরগোশ বানাল!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ভাই জানতে চাইলো, ছায়া হয় কেন? মিনা বললো, আলো সবসময় সোজা পথে চলে।",
+   "text": "ভাই জানতে চাইল, \"ছায়া হয় কেন?\" মিনা বলল, \"আলো সবসময় সোজা পথে চলে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "হাত আলো আটকে দিলে পেছনে আলো পৌঁছাতে পারে না, সেই অন্ধকার জায়গাটাই ছায়া।",
+   "text": "হাত আলো আটকে দিলে পেছনে আলো পৌঁছাতে পারে না, সেই অন্ধকার জায়গাটাই ছায়া।\"",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলোর উৎস, সূর্য, প্রাকৃতিক, টর্চ ও মোমবাতি, কৃত্রিম।",
+   "text": "আলোর উৎস: সূর্য (প্রাকৃতিক), টর্চ ও মোমবাতি (কৃত্রিম)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো সরলরেখায় চলে।",
+   "text": "আলো সরলরেখায় চলে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অস্বচ্ছ বস্তু আলো আটকালে পেছনে ছায়া পড়ে।",
+   "text": "অস্বচ্ছ বস্তু আলো আটকালে পেছনে ছায়া পড়ে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "স্বচ্ছ, কাচ, ঈষৎস্বচ্ছ, তেলমাখা কাগজ, অস্বচ্ছ, কাঠ।",
+   "text": "স্বচ্ছ (কাচ), ঈষৎস্বচ্ছ (তেলমাখা কাগজ), অস্বচ্ছ (কাঠ)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যে বস্তু নিজে আলো দেয় সেটি আলোর উৎস।",
+   "text": "যে বস্তু নিজে আলো দেয় সেটি আলোর উৎস।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো সরলরেখায় চলে, অস্বচ্ছ বস্তু আলোর পথে থাকলে ছায়া তৈরি হয়।",
+   "text": "আলো সরলরেখায় চলে; অস্বচ্ছ বস্তু আলোর পথে থাকলে ছায়া তৈরি হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "স্বচ্ছ, আলো সব যায়, ঈষৎস্বচ্ছ, কিছু যায়, অস্বচ্ছ, যায় না।",
+   "text": "স্বচ্ছ: আলো সব যায়; ঈষৎস্বচ্ছ: কিছু যায়; অস্বচ্ছ: যায় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুপুরে ছায়া ছোট, সকাল বিকেলে লম্বা হয়, আগে মানুষ ছায়া দেখে সময় বুঝতো, সূর্যঘড়ি।",
+   "text": "দুপুরে ছায়া ছোট, সকাল-বিকেলে লম্বা হয়; আগে মানুষ ছায়া দেখে সময় বুঝত (সূর্যঘড়ি)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ঘরের জানালায় স্বচ্ছ কাচ আলো ঢোকায়, ঘোলা কাচ আড়াল রাখে।",
+   "text": "ঘরের জানালায় স্বচ্ছ কাচ আলো ঢোকায়, ঘোলা কাচ আড়াল রাখে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ধারণা ২, প্রতিফলন ও প্রতিসরণ।",
+   "text": "ধারণা ২: প্রতিফলন ও প্রতিসরণ.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সকালে রাফি আয়নায় চুল আঁচড়াল।",
+   "text": "সকালে রাফি আয়নায় চুল আঁচড়াল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আয়নার মসৃণ গায়ে আলো লেগে ফিরে আসে, তাই সে নিজেকে দেখে, এটা প্রতিফলন।",
+   "text": "আয়নার মসৃণ গায়ে আলো লেগে ফিরে আসে, তাই সে নিজেকে দেখে: এটা প্রতিফলন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুপুরে পুকুরে মাছ ধরতে গিয়ে সে দেখলো, পানিতে ডোবানো বাঁশের কঞ্চি পানির কিনারায় ভাঙা বাঁকা মনে হচ্ছে!",
+   "text": "দুপুরে পুকুরে মাছ ধরতে গিয়ে সে দেখল, পানিতে ডোবানো বাঁশের কঞ্চি পানির কিনারায় ভাঙা-বাঁকা মনে হচ্ছে!",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো পানি থেকে বাতাসে আসার সময় দিক বদলায়, এটা প্রতিসরণ।",
+   "text": "আলো পানি থেকে বাতাসে আসার সময় দিক বদলায়: এটা প্রতিসরণ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মূল কথাগুলো।",
+   "text": "মূল কথাগুলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতিফলন, মসৃণ তলে আলো ফিরে আসে।",
+   "text": "প্রতিফলন: মসৃণ তলে আলো ফিরে আসে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আয়নার প্রতিবিম্বে ডান বাম উল্টে যায়।",
+   "text": "আয়নার প্রতিবিম্বে ডান-বাম উল্টে যায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতিসরণ, পানিতে পেন্সিল ভাঙা বাঁকা দেখায়।",
+   "text": "প্রতিসরণ: পানিতে পেন্সিল ভাঙা-বাঁকা দেখায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বৃষ্টির ফোঁটায় আলোর প্রতিসরণে রংধনু হয়।",
+   "text": "বৃষ্টির ফোঁটায় আলোর প্রতিসরণে রংধনু হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "নিয়মটি মনে রাখো।",
+   "text": "নিয়মটি মনে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতিফলন, আলো কোনো তলে বাধা পেয়ে ফিরে আসে, আয়না, স্থির পানি।",
+   "text": "প্রতিফলন: আলো কোনো তলে বাধা পেয়ে ফিরে আসে (আয়না, স্থির পানি)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতিসরণ, এক মাধ্যম থেকে অন্য মাধ্যমে, বাতাস ↔ পানি, যাওয়ার সময় আলোর দিক বদলায়।",
+   "text": "প্রতিসরণ: এক মাধ্যম থেকে অন্য মাধ্যমে (বাতাস ↔ পানি) যাওয়ার সময় আলোর দিক বদলায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দৈনন্দিন জীবনে।",
+   "text": "দৈনন্দিন জীবনে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "গাড়ির পেছন দেখার আয়না প্রতিফলন কাজে লাগায়, চশমা ও ক্যামেরার লেন্স প্রতিসরণ কাজে লাগায়।",
+   "text": "গাড়ির পেছন দেখার আয়না প্রতিফলন কাজে লাগায়; চশমা ও ক্যামেরার লেন্স প্রতিসরণ কাজে লাগায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পুকুর আসলে যত গভীর, দেখতে তার চেয়ে কম গভীর লাগে, তাই সাঁতার না জানলে সাবধান।",
+   "text": "পুকুর আসলে যত গভীর, দেখতে তার চেয়ে কম গভীর লাগে, তাই সাঁতার না জানলে সাবধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উদাহরণ ১।",
+   "text": "উদাহরণ ১.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুপুর ১২টায় ছায়া সবচেয়ে ছোট হয় কেন?",
+   "text": "দুপুর ১২টায় ছায়া সবচেয়ে ছোট হয় কেন?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সমাধান।",
+   "text": "সমাধান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুপুরে সূর্য প্রায় মাথার ওপরে থাকে।",
+   "text": "দুপুরে সূর্য প্রায় মাথার ওপরে থাকে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ওপর থেকে সোজা আসা আলো শরীরের ঠিক নিচে অল্প জায়গা আটকায়।",
+   "text": "ওপর থেকে সোজা আসা আলো শরীরের ঠিক নিচে অল্প জায়গা আটকায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "উত্তর, সূর্য মাথার ওপরে থাকায় ছায়া ছোট।",
+   "text": "উত্তর: সূর্য মাথার ওপরে থাকায় ছায়া ছোট।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "text": "চলো, এই অধ্যায়ে যা শিখলাম তা মনে করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যে বস্তু নিজে আলো দেয় সেটি আলোর উৎস।",
+   "text": "যে বস্তু নিজে আলো দেয় সেটি আলোর উৎস।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আলো সরলরেখায় চলে, অস্বচ্ছ বস্তু আলোর পথে থাকলে ছায়া তৈরি হয়।",
+   "text": "আলো সরলরেখায় চলে; অস্বচ্ছ বস্তু আলোর পথে থাকলে ছায়া তৈরি হয়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "স্বচ্ছ, আলো সব যায়, ঈষৎস্বচ্ছ, কিছু যায়, অস্বচ্ছ, যায় না।",
+   "text": "স্বচ্ছ: আলো সব যায়; ঈষৎস্বচ্ছ: কিছু যায়; অস্বচ্ছ: যায় না।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতিফলন, আলো কোনো তলে বাধা পেয়ে ফিরে আসে, আয়না, স্থির পানি।",
+   "text": "প্রতিফলন: আলো কোনো তলে বাধা পেয়ে ফিরে আসে (আয়না, স্থির পানি)।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রতিসরণ, এক মাধ্যম থেকে অন্য মাধ্যমে, বাতাস ↔ পানি, যাওয়ার সময় আলোর দিক বদলায়।",
+   "text": "প্রতিসরণ: এক মাধ্যম থেকে অন্য মাধ্যমে (বাতাস ↔ পানি) যাওয়ার সময় আলোর দিক বদলায়।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এই অধ্যায়ের মূল শব্দ, আলো, উৎস, ছায়া, স্বচ্ছ, অস্বচ্ছ, প্রতিফলন, প্রতিসরণ, আয়না।",
+   "text": "এই অধ্যায়ের মূল শব্দ: আলো, উৎস, ছায়া, স্বচ্ছ, অস্বচ্ছ, প্রতিফলন, প্রতিসরণ, আয়না.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "text": "অধ্যায়টি এখানে শেষ। এবার অনুশীলনের প্রশ্ন আর কুইজ করে দেখো।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-6%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.2,
+ "part_gap": 0.9,
+ "rev": "sonia-hd-1",
+ "who": "Sonia HD (Microsoft Azure)",
+ "approved": true
+}
