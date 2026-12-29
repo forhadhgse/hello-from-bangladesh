@@ -1,0 +1,77 @@
+{
+ "key": "6-science-1-4-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-1-4.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Roni wondered, does a plant grow faster with fertiliser?",
+   "text": "Roni wondered: does a plant grow faster with fertiliser?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "That is his hypothesis. Now it is time to test it.",
+   "text": "That is his hypothesis. Now it is time to test it.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "He took two similar seedlings, one got fertiliser, the other did not.",
+   "text": "He took two similar seedlings: one got fertiliser, the other did not.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Water, light and soil stayed the same for both.",
+   "text": "Water, light and soil stayed the same for both.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The key rule of an experiment, change only one thing at a time and keep everything else the same.",
+   "text": "The key rule of an experiment: change only one thing at a time and keep everything else the same.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Then we know the difference in the result came only from the fertiliser.",
+   "text": "Then we know the difference in the result came only from the fertiliser.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "For two weeks he measured both seedlings every day and wrote it down.",
+   "text": "For two weeks he measured both seedlings every day and wrote it down.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The seedling with fertiliser grew taller. His hypothesis was right.",
+   "text": "The seedling with fertiliser grew taller. His hypothesis was right.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, an experiment checks whether a hypothesis is right or wrong.",
+   "text": "Remember: an experiment checks whether a hypothesis is right or wrong.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A wrong hypothesis is fine too; then we make a new one and test again.",
+   "text": "A wrong hypothesis is fine too; then we make a new one and test again.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-f61acef4"
+}

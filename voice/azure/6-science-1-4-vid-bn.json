@@ -1,0 +1,77 @@
+{
+ "key": "6-science-1-4-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-1-4.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "রনি ভাবলো, সার দিলে কি গাছ তাড়াতাড়ি বাড়ে?",
+   "text": "রনি ভাবল, সার দিলে কি গাছ তাড়াতাড়ি বাড়ে?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এটা তার অনুমান। এবার পরীক্ষা করে দেখার পালা।",
+   "text": "এটা তার অনুমান। এবার পরীক্ষা করে দেখার পালা।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সে একই রকম দুটি চারা নিলো, একটিতে সার দিলো, অন্যটিতে দিলো না।",
+   "text": "সে একই রকম দুটি চারা নিল: একটিতে সার দিল, অন্যটিতে দিল না।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি, আলো আর মাটি দুটোতেই একই রাখলো।",
+   "text": "পানি, আলো আর মাটি দুটোতেই একই রাখল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পরীক্ষণের মূল নিয়ম, একবারে শুধু একটি বিষয় বদলাও, বাকি সব একই রাখো।",
+   "text": "পরীক্ষণের মূল নিয়ম: একবারে শুধু একটি বিষয় বদলাও, বাকি সব একই রাখো।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তাহলে বোঝা যায়, ফলের পার্থক্য শুধু সারের জন্যই হয়েছে।",
+   "text": "তাহলে বোঝা যায়, ফলের পার্থক্য শুধু সারের জন্যই হয়েছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই সপ্তাহ ধরে প্রতিদিন সে চারা দুটোর উচ্চতা মেপে খাতায় লিখলো।",
+   "text": "দুই সপ্তাহ ধরে প্রতিদিন সে চারা দুটোর উচ্চতা মেপে খাতায় লিখল।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "সার দেওয়া চারাটি বেশি লম্বা হলো। তার অনুমান ঠিক প্রমাণ হলো।",
+   "text": "সার দেওয়া চারাটি বেশি লম্বা হলো। তার অনুমান ঠিক প্রমাণ হলো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, পরীক্ষণ দিয়ে যাচাই করা হয় অনুমান ঠিক না ভুল।",
+   "text": "মনে রাখো: পরীক্ষণ দিয়ে যাচাই করা হয় অনুমান ঠিক না ভুল।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "অনুমান ভুল হলেও ক্ষতি নেই; তখন নতুন অনুমান করে আবার পরীক্ষা করা হয়।",
+   "text": "অনুমান ভুল হলেও ক্ষতি নেই; তখন নতুন অনুমান করে আবার পরীক্ষা করা হয়।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-a8d542f8"
+}

@@ -1,0 +1,77 @@
+{
+ "key": "6-science-1-7-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-1-7.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "টেবিলের উপরের অংশটা কতখানি জায়গা জুড়ে আছে, তা-ই এর ক্ষেত্রফল।",
+   "text": "টেবিলের উপরের অংশটা কতখানি জায়গা জুড়ে আছে, তা-ই এর ক্ষেত্রফল।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "খাতার পাতা, ঘরের মেঝে বা খেলার মাঠ, সবারই ক্ষেত্রফল আছে।",
+   "text": "খাতার পাতা, ঘরের মেঝে বা খেলার মাঠ: সবারই ক্ষেত্রফল আছে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আয়তাকার জিনিসের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।",
+   "text": "আয়তাকার জিনিসের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুই মিটার লম্বা আর এক মিটার চওড়া টেবিলের ক্ষেত্রফল দুই বর্গমিটার।",
+   "text": "দুই মিটার লম্বা আর এক মিটার চওড়া টেবিলের ক্ষেত্রফল দুই বর্গমিটার।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোনো বস্তু কতখানি জায়গা দখল করে, তা হলো তার আয়তন।",
+   "text": "কোনো বস্তু কতখানি জায়গা দখল করে, তা হলো তার আয়তন।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বাক্সের আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা; একক ঘনমিটার বা ঘনসেন্টিমিটার।",
+   "text": "বাক্সের আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা; একক ঘনমিটার বা ঘনসেন্টিমিটার।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পাথরের মতো অসমান বস্তুর আয়তন মাপতে সেটি পানিভরা মাপনি চোঙে ডোবাও।",
+   "text": "পাথরের মতো অসমান বস্তুর আয়তন মাপতে সেটি পানিভরা মাপনি চোঙে ডোবাও।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "পানি যতটা ওপরে ওঠে, সেটাই বস্তুর আয়তন।",
+   "text": "পানি যতটা ওপরে ওঠে, সেটাই বস্তুর আয়তন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, ক্ষেত্রফলের একক বর্গ, আয়তনের একক ঘন।",
+   "text": "মনে রাখো: ক্ষেত্রফলের একক বর্গ, আয়তনের একক ঘন।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ক্ষেত্রফলে দুটি মাপ গুণ করি, আয়তনে তিনটি।",
+   "text": "ক্ষেত্রফলে দুটি মাপ গুণ করি, আয়তনে তিনটি।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-8eea5412"
+}

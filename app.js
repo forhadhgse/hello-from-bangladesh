@@ -1723,7 +1723,6 @@
     const en = MEDIUM === 'en', X = (b, e) => en ? e : b, q = x.bp, ps = chapterParts(n), li = ps.findIndex(p => p.id === `part/${i}`);
     WHERE = `অধ্যায় ${bn(n)} · ${q.t.bn}`;
     const lang = en && SUBJ().ev && SUBJ().ev !== SUBJ().bv ? 'en' : 'bn', pdf = chPdf(n, lang);
-    const vk = x.vid ? +x.vid.split('-').pop() : 0;
     const Q = x.q.map((qq, j) => { const r = (i * 2 + j) % qq.o.length; return { ...qq, o: qq.o.slice(r).concat(qq.o.slice(0, r)), k: (qq.o.length - r) % qq.o.length }; });
     app.innerHTML = `<div class="wrap ppage">
       ${guestNote()}
@@ -1731,7 +1730,9 @@
         <h1><span class="pp-no">${esc(L1(ps[li].k))}</span> ${L(q.t)}</h1>
 </section>
       <section class="pblock"><h2>💡 ${X('মূল কথা', 'Key points')}</h2><div class="pp-sum">${L(q.sum)}</div></section>
-      ${x.vid ? `<section class="pblock"><h2>🎬 ${X('ভিডিওতে দেখো', 'Watch it')}</h2>${videoCard(x.vid, x.seg)}<p class="muted" style="margin:.5rem 0 0;font-size:.93rem">${X('এখানে ভিডিও পাঠের শুধু এই অংশটুকু।', 'This is just the part of the video lesson for this topic.')} <a href="#${B}/${n}/learn/${vk}">${X('পুরো ভিডিও পাঠ দেখো', 'Watch the whole video lesson')} →</a></p></section>` : ''}
+      ${x.lec || x.vid ? (() => { const id = x.lec || x.vid, F = (window.VIDEOS || {})[id], fr = F && F.for ? L1(F.for) : '', same = x.lec ? PX.map((y, k) => y.lec === x.lec ? k + 1 : 0).filter(Boolean) : [];
+        const also = same.length > 1 ? X(`এই একই ভিডিও আছে ${same.map(k => 'পাঠ ' + bn(ps.findIndex(p => p.id === `part/${k}`) + 1)).join(' ও ')}-এ।`, `This same video is in ${same.map(k => 'lesson ' + (ps.findIndex(p => p.id === `part/${k}`) + 1)).join(' and ')}.`) : '';
+        return `<section class="pblock"><h2>🎬 ${X('ভিডিও লেকচার', 'Video lecture')}${fr ? ` <span class="vfor">${esc(fr)}${X('-এর জন্য', '')}</span>` : ''}</h2>${x.lec ? videoCard(id) : videoCard(id, x.seg)}${also ? `<p class="muted" style="margin:.45rem 0 0;font-size:.93rem">${also}</p>` : ''}</section>`; })() : ''}
       ${q.act ? `<section class="pblock pp-act"><h2>🧪 ${X('নিজে করে দেখো', 'Try it yourself')}</h2><div>${L(q.act)}</div></section>` : ''}
       <section class="pblock"><h2>✅ ${X('বুঝেছ কি?', 'Did you get it?')}</h2><p class="muted" style="margin:-.3rem 0 .7rem">${X('নিচের প্রশ্নে সঠিক উত্তরে চাপ দাও: ঠিক হলে সবুজ, ভুল হলে লাল, আর সঠিক উত্তরটি সবুজ দেখাবে। দুটি প্রশ্নের উত্তর দিলে পাঠটিতে ✓ বসবে।', 'Tap the right answer to each question below: green if right; if wrong it turns red and the right one shows green. Answer both to tick this lesson ✓.')}</p>
         ${Q.map((qq, j) => `<div class="card pq" id="pq${j}"><div class="pq-q"><span class="pq-n">${NUM(j + 1)}</span><div>${L(qq.q)}</div></div>

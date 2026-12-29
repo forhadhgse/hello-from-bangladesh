@@ -1,0 +1,77 @@
+{
+ "key": "6-science-1-7-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-1-7.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "How much space the top of a table covers is its area.",
+   "text": "How much space the top of a table covers is its area.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A page of a notebook, the floor of a room, a playground, they all have an area.",
+   "text": "A page of a notebook, the floor of a room, a playground: they all have an area.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The area of a rectangle = length × breadth.",
+   "text": "The area of a rectangle = length × breadth.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A table 2 metres long and 1 metre wide has an area of 2 square metres.",
+   "text": "A table 2 metres long and 1 metre wide has an area of 2 square metres.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "How much space an object takes up is its volume.",
+   "text": "How much space an object takes up is its volume.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Volume of a box = length × breadth × height; the unit is the cubic metre or cubic centimetre.",
+   "text": "Volume of a box = length × breadth × height; the unit is the cubic metre or cubic centimetre.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "To find the volume of an irregular object like a stone, dip it in a measuring cylinder of water.",
+   "text": "To find the volume of an irregular object like a stone, dip it in a measuring cylinder of water.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The amount the water rises is the volume of the object.",
+   "text": "The amount the water rises is the volume of the object.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, area is measured in square units, volume in cubic units.",
+   "text": "Remember: area is measured in square units, volume in cubic units.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "For area we multiply two measurements; for volume, three.",
+   "text": "For area we multiply two measurements; for volume, three.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-0e526b42"
+}

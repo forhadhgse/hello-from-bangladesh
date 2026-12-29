@@ -1,0 +1,71 @@
+{
+ "key": "6-science-1-6-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-1-6.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The unit of mass is the kilogram. One kilogram equals one thousand grams.",
+   "text": "The unit of mass is the kilogram. One kilogram equals one thousand grams.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One hundred kilograms make a quintal, and ten quintals make a metric ton.",
+   "text": "One hundred kilograms make a quintal, and ten quintals make a metric ton.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The unit of time is the second. Sixty seconds make a minute, and sixty minutes make an hour.",
+   "text": "The unit of time is the second. Sixty seconds make a minute, and sixty minutes make an hour.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In a race, time is measured in seconds.",
+   "text": "In a race, time is measured in seconds.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "We measure length with a ruler, mass with a balance, and time with a clock or stopwatch.",
+   "text": "We measure length with a ruler, mass with a balance, and time with a clock or stopwatch.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A shopkeeper puts a weight on one side of the balance and rice on the other.",
+   "text": "A shopkeeper puts a weight on one side of the balance and rice on the other.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When reading a ruler, keep your eye straight in line with the mark; looking from a slant gives a wrong reading.",
+   "text": "When reading a ruler, keep your eye straight in line with the mark; looking from a slant gives a wrong reading.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "To measure something very thin like a coin, measure a stack together, then divide the total by the number of coins.",
+   "text": "To measure something very thin like a coin, measure a stack together, then divide the total by the number of coins.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "For example, if ten coins are two centimetres high, one coin is two millimetres thick.",
+   "text": "For example, if ten coins are two centimetres high, one coin is two millimetres thick.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-d7b5d4bb"
+}

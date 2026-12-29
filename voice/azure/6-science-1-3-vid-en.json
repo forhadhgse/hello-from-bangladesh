@@ -1,0 +1,83 @@
+{
+ "key": "6-science-1-3-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-1-3.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "There are so many questions around us, why does it rain, how does a plant grow?",
+   "text": "There are so many questions around us: why does it rain, how does a plant grow?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Science is the way we look for the answers.",
+   "text": "Science is the way we look for the answers.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Finding out which shop has fresher eggs by looking and comparing is science too.",
+   "text": "Finding out which shop has fresher eggs by looking and comparing is science too.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Knowledge about nature that we get by observing and testing is science.",
+   "text": "Knowledge about nature that we get by observing and testing is science.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And this way of finding out is science too.",
+   "text": "And this way of finding out is science too.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Thinking logically, listening to others and accepting your own mistakes, this is a scientific attitude.",
+   "text": "Thinking logically, listening to others and accepting your own mistakes: this is a scientific attitude.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "When there is evidence, a scientist is ready to change their mind.",
+   "text": "When there is evidence, a scientist is ready to change their mind.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Scientists work step by step, a question, gathering information, a hypothesis and planning the test.",
+   "text": "Scientists work step by step: a question, gathering information, a hypothesis and planning the test.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Then observing, analysing the data, concluding, and finally sharing the result.",
+   "text": "Then observing, analysing the data, concluding, and finally sharing the result.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, science begins with a question.",
+   "text": "Remember: science begins with a question.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And the answer comes from observing, testing and thinking it through.",
+   "text": "And the answer comes from observing, testing and thinking it through.",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-425a2e0a"
+}

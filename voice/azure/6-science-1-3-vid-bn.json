@@ -1,0 +1,83 @@
+{
+ "key": "6-science-1-3-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-1-3.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আমাদের চারপাশে কত প্রশ্ন, বৃষ্টি কেন হয়, গাছ কীভাবে বড় হয়?",
+   "text": "আমাদের চারপাশে কত প্রশ্ন: বৃষ্টি কেন হয়, গাছ কীভাবে বড় হয়?",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এসব প্রশ্নের উত্তর খোঁজার পথই বিজ্ঞান।",
+   "text": "এসব প্রশ্নের উত্তর খোঁজার পথই বিজ্ঞান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোন দোকানের ডিম বেশি তাজা, তা দেখে আর তুলনা করে বের করাও বিজ্ঞান।",
+   "text": "কোন দোকানের ডিম বেশি তাজা, তা দেখে আর তুলনা করে বের করাও বিজ্ঞান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দেখে আর পরীক্ষা করে প্রকৃতি সম্পর্কে যে জ্ঞান পাই, তা-ই বিজ্ঞান।",
+   "text": "দেখে আর পরীক্ষা করে প্রকৃতি সম্পর্কে যে জ্ঞান পাই, তা-ই বিজ্ঞান।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর এভাবে জানার পদ্ধতিটাও বিজ্ঞান।",
+   "text": "আর এভাবে জানার পদ্ধতিটাও বিজ্ঞান।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "যুক্তি দিয়ে ভাবা, অন্যের মত শোনা আর নিজের ভুল মেনে নেওয়া, এটাই বিজ্ঞানমনস্কতা।",
+   "text": "যুক্তি দিয়ে ভাবা, অন্যের মত শোনা আর নিজের ভুল মেনে নেওয়া: এটাই বিজ্ঞানমনস্কতা।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "প্রমাণ পেলে বিজ্ঞানী নিজের মত বদলাতেও রাজি থাকেন।",
+   "text": "প্রমাণ পেলে বিজ্ঞানী নিজের মত বদলাতেও রাজি থাকেন।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "বিজ্ঞানীরা ধাপে ধাপে কাজ করেন, প্রশ্ন, তথ্য সংগ্রহ, অনুমান আর পরীক্ষার পরিকল্পনা।",
+   "text": "বিজ্ঞানীরা ধাপে ধাপে কাজ করেন: প্রশ্ন, তথ্য সংগ্রহ, অনুমান আর পরীক্ষার পরিকল্পনা।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তারপর পর্যবেক্ষণ, উপাত্ত বিশ্লেষণ, সিদ্ধান্ত, আর শেষে ফল প্রকাশ।",
+   "text": "তারপর পর্যবেক্ষণ, উপাত্ত বিশ্লেষণ, সিদ্ধান্ত, আর শেষে ফল প্রকাশ।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, প্রশ্ন দিয়েই বিজ্ঞানের শুরু।",
+   "text": "মনে রাখো: প্রশ্ন দিয়েই বিজ্ঞানের শুরু।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "আর উত্তর মেলে দেখে, পরীক্ষা করে আর যুক্তি দিয়ে ভেবে।",
+   "text": "আর উত্তর মেলে দেখে, পরীক্ষা করে আর যুক্তি দিয়ে ভেবে।",
+   "new_part": false
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-95bb9092"
+}

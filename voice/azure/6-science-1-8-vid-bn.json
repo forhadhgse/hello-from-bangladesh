@@ -1,0 +1,71 @@
+{
+ "key": "6-science-1-8-bn",
+ "lang": "bn",
+ "out": "audio/6-science/bn/vid-1-8.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "দুধ, পানি বা তেলের মতো তরল মাপা হয় লিটার আর মিলিলিটারে।",
+   "text": "দুধ, পানি বা তেলের মতো তরল মাপা হয় লিটার আর মিলিলিটারে।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "এক লিটার সমান এক হাজার মিলিলিটার।",
+   "text": "এক লিটার সমান এক হাজার মিলিলিটার।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তরলের আয়তন মাপতে গায়ে দাগ কাটা মাপনি চোঙ ব্যবহার করি।",
+   "text": "তরলের আয়তন মাপতে গায়ে দাগ কাটা মাপনি চোঙ ব্যবহার করি।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "চোঙটি সমান জায়গায় রাখো, আর চোখ তরলের তলের সোজাসুজি রেখে মাপ পড়ো।",
+   "text": "চোঙটি সমান জায়গায় রাখো, আর চোখ তরলের তলের সোজাসুজি রেখে মাপ পড়ো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "কোনো কিছু কতটা গরম বা ঠান্ডা, তা হলো তার তাপমাত্রা।",
+   "text": "কোনো কিছু কতটা গরম বা ঠান্ডা, তা হলো তার তাপমাত্রা।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "তাপমাত্রার SI একক কেলভিন, তবে দৈনন্দিন জীবনে আমরা ডিগ্রি সেলসিয়াস ব্যবহার করি।",
+   "text": "তাপমাত্রার SI একক কেলভিন, তবে দৈনন্দিন জীবনে আমরা ডিগ্রি সেলসিয়াস ব্যবহার করি।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "শিক্ষকের সাহায্যে ক্লিনিক্যাল থার্মোমিটার দিয়ে শরীরের তাপমাত্রা মেপে দেখো।",
+   "text": "শিক্ষকের সাহায্যে ক্লিনিক্যাল থার্মোমিটার দিয়ে শরীরের তাপমাত্রা মেপে দেখো।",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "ব্যবহারের পর থার্মোমিটার পরিষ্কার করে রাখো।",
+   "text": "ব্যবহারের পর থার্মোমিটার পরিষ্কার করে রাখো।",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "মনে রাখো, তরল মাপি লিটারে, তাপমাত্রা মাপি থার্মোমিটারে।",
+   "text": "মনে রাখো: তরল মাপি লিটারে, তাপমাত্রা মাপি থার্মোমিটারে।",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "bn-BD",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-9afcf7ae"
+}

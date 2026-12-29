@@ -1,0 +1,71 @@
+{
+ "key": "6-science-1-8-en",
+ "lang": "en",
+ "out": "audio/6-science/en/vid-1-8.m4a",
+ "lines": [
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Liquids like milk, water or oil are measured in litres and millilitres.",
+   "text": "Liquids like milk, water or oil are measured in litres and millilitres.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "One litre equals one thousand millilitres.",
+   "text": "One litre equals one thousand millilitres.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "To measure the volume of a liquid we use a measuring cylinder with marks on its side.",
+   "text": "To measure the volume of a liquid we use a measuring cylinder with marks on its side.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Stand the cylinder on a flat surface and read with your eye level with the liquid.",
+   "text": "Stand the cylinder on a flat surface and read with your eye level with the liquid.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "How hot or cold something is, is its temperature.",
+   "text": "How hot or cold something is, is its temperature.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The SI unit of temperature is the kelvin, but in daily life we use degrees Celsius.",
+   "text": "The SI unit of temperature is the kelvin, but in daily life we use degrees Celsius.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "With your teacher's help, measure body temperature with a clinical thermometer.",
+   "text": "With your teacher's help, measure body temperature with a clinical thermometer.",
+   "new_part": true
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Clean the thermometer after using it.",
+   "text": "Clean the thermometer after using it.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Remember, we measure liquids in litres and temperature with a thermometer.",
+   "text": "Remember: we measure liquids in litres and temperature with a thermometer.",
+   "new_part": true
+  }
+ ],
+ "prosody": {
+  "en-GB-Sonia:DragonHDLatestNeural": {
+   "rate": "-4%"
+  }
+ },
+ "speak_lang": "en-GB",
+ "gap": 0.45,
+ "part_gap": 0.9,
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-b4c30979"
+}
