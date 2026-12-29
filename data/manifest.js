@@ -24,7 +24,7 @@ window.MANIFEST = {
 "data/c6-bangla2-1.js?v=9dd14088",
 "data/c6-bangla2-2.js?v=a45180ba",
 "data/c6-bangla2-3.js?v=0f51abe5",
-"pron/6-bangla2.js?v=c1f3d68e"
+"pron/6-bangla2.js?v=f7457574"
 ],
 "6-bgs": [
 "data/c6-bgs-1.js?v=9d99d0ab",
@@ -121,8 +121,8 @@ window.MANIFEST = {
 "data/c6-science-2.js?v=6046fefc",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
-"data/c6-science-parts.js?v=cf0c7cf0",
-"data/c6-science-video.js?v=2fd7e10c",
+"data/c6-science-parts.js?v=5a3cc07d",
+"data/c6-science-video.js?v=b8a2c0ae",
 "pron/6-science.js?v=1a831913"
 ],
 "6-work": [

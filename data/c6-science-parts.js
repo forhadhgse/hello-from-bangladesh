@@ -193,8 +193,8 @@ PARTX['6-science-1'] = [
       'সময়ের SI একক সেকেন্ড; মিনিট ও ঘণ্টা সেকেন্ড থেকেই হিসাব করা হয়।', 'The SI unit of time is the second; minutes and hours are counted from it.')] },
   { lec: '6-science-1-6', q: [
     PQ('কোনো বস্তুর ভর মাপা হয় কী দিয়ে?', 'What do we use to measure mass?',
-      ['নিক্তি বা তুলাযন্ত্র', 'স্কেল', 'থার্মোমিটার', 'ঘড়ি'], ['A balance', 'A ruler', 'A thermometer', 'A clock'],
-      'দোকানি নিক্তিতে চাল মাপেন; স্কেলে দৈর্ঘ্য, ঘড়িতে সময় মাপা হয়।', 'A shopkeeper weighs rice on a balance; a ruler measures length and a clock measures time.'),
+      ['দাঁড়িপাল্লা', 'স্কেল', 'থার্মোমিটার', 'ঘড়ি'], ['A balance', 'A ruler', 'A thermometer', 'A clock'],
+      'দোকানি দাঁড়িপাল্লায় চাল মাপেন; স্কেলে দৈর্ঘ্য, ঘড়িতে সময় মাপা হয়।', 'A shopkeeper weighs rice on a balance; a ruler measures length and a clock measures time.'),
     PQ('স্কেলে মাপ পড়ার সময় চোখ কোথায় রাখবে?', 'Where should your eye be when reading a ruler?',
       ['দাগের ঠিক সোজাসুজি', 'বাঁ দিক থেকে কোনাকুনি', 'ডান দিক থেকে কোনাকুনি', 'স্কেলের অনেক ওপরে'],
       ['Straight in line with the mark', 'At a slant from the left', 'At a slant from the right', 'High above the ruler'],
@@ -211,8 +211,8 @@ PARTX['6-science-1'] = [
       ['১২ ঘনসেন্টিমিটার', '৭ ঘনসেন্টিমিটার', '১২ বর্গসেন্টিমিটার', '৬ ঘনসেন্টিমিটার'], ['12 cubic centimetres', '7 cubic centimetres', '12 square centimetres', '6 cubic centimetres'],
       'আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা = ৩ × ২ × ২ = ১২ ঘনসেন্টিমিটার।', 'Volume = length × breadth × height = 3 × 2 × 2 = 12 cubic centimetres.'),
     PQ('একটি পাথরের মতো অসমান বস্তুর আয়তন কীভাবে মাপা যায়?', 'How can we find the volume of an irregular object like a stone?',
-      ['পানিভরা মাপনি চোঙে ডুবিয়ে পানি কতটা ওঠে তা দেখে', 'স্কেল দিয়ে দৈর্ঘ্য মেপে', 'নিক্তিতে ওজন করে', 'থার্মোমিটার দিয়ে'],
-      ['By dipping it in a measuring cylinder of water and seeing how much the water rises', 'By measuring its length with a ruler', 'By weighing it on a balance', 'With a thermometer'],
+      ['কিছুটা পানি রাখা মাপনি চোঙে ডুবিয়ে পানি কতটা ওঠে তা দেখে', 'স্কেল দিয়ে দৈর্ঘ্য মেপে', 'নিক্তিতে ওজন করে', 'থার্মোমিটার দিয়ে'],
+      ['By dipping it in a measuring cylinder partly filled with water and seeing how much the water rises', 'By measuring its length with a ruler', 'By weighing it on a balance', 'With a thermometer'],
       'বস্তুটি যতটা জায়গা নেয়, পানি ঠিক ততটা ওপরে ওঠে; ওই বাড়তি পানিই বস্তুর আয়তন।', 'The water rises by exactly the space the object takes up; that extra volume is the object\'s volume.')] },
   { lec: '6-science-1-8', q: [
     PQ('তরলের আয়তন মাপতে কী ব্যবহার করা হয়?', 'What do we use to measure the volume of a liquid?',

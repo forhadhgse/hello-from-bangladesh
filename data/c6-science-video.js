@@ -565,7 +565,7 @@ VIDEOS['6-science-1-7'] = {
         T('বাক্সের আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা; একক ঘনমিটার বা ঘনসেন্টিমিটার।', 'Volume of a box = length × breadth × height; the unit is the cubic metre or cubic centimetre.')],
       items: [VB(T('আয়তন', 'Volume')), VEc('📦', 300, 320, 1.2, 0, { plain: 1 }), VLc(T('দৈর্ঘ্য × প্রস্থ × উচ্চতা', 'length × breadth × height'), 840, 270, 1, { w: 520, s: 1.1, bg: '#3B82F6' }), VLc(T('একক: ঘনসেন্টিমিটার', 'Unit: cubic centimetre'), 840, 410, 1, { w: 520, s: 1.1, bg: '#0E9F87', d: 2 })] },
     { bg: 'lab', lines: [
-        T('পাথরের মতো অসমান বস্তুর আয়তন মাপতে সেটি পানিভরা মাপনি চোঙে ডোবাও।', 'To find the volume of an irregular object like a stone, dip it in a measuring cylinder of water.'),
+        T('পাথরের মতো অসমান বস্তুর আয়তন মাপতে সেটি কিছুটা পানি রাখা মাপনি চোঙে ডোবাও।', 'To find the volume of an irregular object like a stone, dip it in a measuring cylinder partly filled with water.'),
         T('পানি যতটা ওপরে ওঠে, সেটাই বস্তুর আয়তন।', 'The amount the water rises is the volume of the object.')],
       items: [VEc('🪨', 250, 300, .9, 0, { t: T('পাথর', 'Stone'), tfs: 30 }), VAc(440, 300, 0, { d: 1 }), VEc('🧪', 640, 300, 1, 0, { t: T('মাপনি চোঙ', 'Measuring cylinder'), tfs: 26, d: 1.5 }), VLc(T('পানি যতটা ওঠে = আয়তন', 'Water rise = volume'), 1030, 300, 1, { bg: '#0E9F87', w: 380 })] },
     { bg: 'board', lines: [

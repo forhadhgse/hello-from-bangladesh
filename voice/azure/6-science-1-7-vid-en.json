@@ -41,8 +41,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "To find the volume of an irregular object like a stone, dip it in a measuring cylinder of water.",
-   "text": "To find the volume of an irregular object like a stone, dip it in a measuring cylinder of water.",
+   "say": "To find the volume of an irregular object like a stone, dip it in a measuring cylinder partly filled with water.",
+   "text": "To find the volume of an irregular object like a stone, dip it in a measuring cylinder partly filled with water.",
    "new_part": true
   },
   {
@@ -73,5 +73,5 @@
  "gap": 0.45,
  "part_gap": 0.9,
  "who": "Sonia HD (Microsoft Azure)",
- "rev": "vid-sonia-0e526b42"
+ "rev": "vid-sonia-b520b494"
 }

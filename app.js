@@ -1641,7 +1641,9 @@
 
 
   function chapterCrumbs(n, extra) {
-    return crumbs([['হোম', '/home'], [SUBJ().name.bn, B], [`অধ্যায় ${bn(n)}`, extra ? `${B}/${n}` : null], ...(extra ? [[extra]] : [])]);
+    const en = MEDIUM === 'en', EX = { 'কুইজ': 'Quiz', 'ব্লুম প্রশ্ন': 'Think', 'উদাহরণ': 'Examples', 'অনুশীলন': 'Practice', 'শিখি': 'Learn', 'শুনি': 'Listen' };
+    if (en && typeof extra === 'string') extra = EX[extra] || extra.replace(/উদাহরণ ([০-৯]+)/, (m, d) => 'Example ' + [...d].map(c => '০১২৩৪৫৬৭৮৯'.indexOf(c)).join('')).replace(/অনুশীলন ([০-৯]+)/, (m, d) => 'Practice ' + [...d].map(c => '০১২৩৪৫৬৭৮৯'.indexOf(c)).join(''));
+    return crumbs([[en ? 'Home' : 'হোম', '/home'], [en ? SUBJ().name.en : SUBJ().name.bn, B], [en ? `Chapter ${n}` : `অধ্যায় ${bn(n)}`, extra ? `${B}/${n}` : null], ...(extra ? [[extra]] : [])]);
   }
 
 
@@ -2001,7 +2003,7 @@
         <div class="stair" aria-hidden="true">${LV_KEYS.map((k, i) => `<span style="--lv:${LV[k].c};height:${1.4 + i * .55}rem">${LV[k].ic}</span>`).join('')}</div>
       </div>
       <div class="bloom-list">${a.bloom.map((b, i) => `<div class="card bq" style="--lv:${LV[b.lvl].c}">
-        <div class="bq-top">${lvChip(b.lvl)}<span class="muted nctb">${L(T(`সৃজনশীল প্রশ্নের স্তর: ${LV[b.lvl].nctb}`, '', ''), true)}</span></div>
+        <div class="bq-top">${lvChip(b.lvl)}<span class="muted nctb">${L(T(`সৃজনশীল প্রশ্নের স্তর: ${LV[b.lvl].nctb}`, `Creative-question level: ${({ 'জ্ঞান': 'Knowledge', 'অনুধাবন': 'Comprehension', 'প্রয়োগ': 'Application', 'উচ্চতর দক্ষতা': 'Higher-order ability' })[LV[b.lvl].nctb] || LV[b.lvl].nctb}`, ''), true)}</span></div>
         <div class="bq-q"><b>${bn(i + 1)}.</b> ${L(b.q)}</div>
         <details class="bq-a"><summary>${L(T('নমুনা উত্তর দেখো', 'See a sample answer', 'اطّلع على إجابة نموذجية'), true)}</summary><div>${L(b.a)}</div></details>
       </div>`).join('')}</div>
@@ -2221,14 +2223,14 @@
       <div class="card note" style="margin-top:1rem">${L(T('প্রতিটি প্রশ্নের একটি উত্তর বেছে নাও। খাতা-কলম ব্যবহার করো। সব শেষে "জমা দাও" চাপলে ফলাফল, ভুলের ব্যাখ্যা আর কোন শিখনফল আয়ত্ত হয়েছে তা দেখতে পাবে।', 'Choose one answer for each question. Use pen and paper. When you press "Submit" at the end, you will see your score, explanations and which learning outcomes you have mastered.', 'اختر إجابة واحدة لكل سؤال. استعمل الورقة والقلم. عند الضغط على "إرسال" في النهاية سترى نتيجتك والشرح ونواتج التعلّم التي أتقنتها.'))}</div>
       <div class="qz-bar"><span id="qz-count"></span><span class="meter"><i id="qz-meter"></i></span></div>
       <ol class="qz-list">${o.items.map((q, i) => `<li class="card qz" id="qz${i}">
-        <div class="qz-top"><span class="qz-n">${bn(i + 1)}</span>${lvChip(q.lvl)}${o.qid === (K + '-test') ? `<span class="muted" style="font-size:.85rem">অধ্যায় ${bn(q.ch)}</span>` : ''}</div>
+        <div class="qz-top"><span class="qz-n">${NUM(i + 1)}</span>${lvChip(q.lvl)}${o.qid === (K + '-test') ? `<span class="muted" style="font-size:.85rem">অধ্যায় ${bn(q.ch)}</span>` : ''}</div>
         <div class="qz-q">${L(q.q)}</div>
         <div class="qz-opts" role="radiogroup">${q.o.map((x, j) => `<button type="button" class="opt" role="radio" aria-checked="false" data-q="${i}" data-o="${j}">${L(x, true)}</button>`).join('')}</div>
       </li>`).join('')}</ol>
       <p class="err" id="qz-err"></p>
       <p><button class="btn btn-solid btn-lg" id="qz-go">✅ ${L(T('জমা দাও', 'Submit', 'إرسال'), true)}</button></p>
     </div>`;
-    const upd = () => { const d = ans.filter(x => x !== null).length; $('qz-count').textContent = `${bn(d)}/${bn(ans.length)} উত্তর দেওয়া হয়েছে`; $('qz-meter').style.width = pct(d, ans.length) + '%'; };
+    const upd = () => { const d = ans.filter(x => x !== null).length; $('qz-count').textContent = MEDIUM === 'en' ? `${d}/${ans.length} answered` : `${bn(d)}/${bn(ans.length)} উত্তর দেওয়া হয়েছে`; $('qz-meter').style.width = pct(d, ans.length) + '%'; };
     upd();
     // Chapter quizzes answer at once, with a sound: a bright ding for right, a soft low buzz for wrong.
     // The full assessment test keeps its answers hidden until "Submit".
@@ -2434,7 +2436,7 @@
       <p class="muted">${L(T('প্রতিটি ধাপের উত্তর তুমি লিখবে। আটকে গেলে পাশের "আটকে গেছি" বোতাম চাপো।', 'You write the answer to each step. If you get stuck, press "I\'m stuck" beside it.', 'أنت تكتب إجابة كل خطوة. إذا توقفت، اضغط زر "توقفت" بجانبها.'))}</p>
       <div id="steps">${pr.steps.map((s, i) => `<div class="stepbox ${i === 0 ? 'active' : 'locked'}" id="sb${i}">
           <div class="sh"><span class="k">${bn(i + 1)}</span><span>${L(s.p)}</span></div>
-          <div class="sbody" ${i === 0 ? '' : 'hidden'}>${inputFor(s.a, 'si' + i)}${s.a.c ? '<div class="row">' : ''}<button class="btn btn-help" type="button" data-help="${i}">🆘 আটকে গেছি</button></div>
+          <div class="sbody" ${i === 0 ? '' : 'hidden'}>${inputFor(s.a, 'si' + i)}${s.a.c ? '<div class="row">' : ''}<button class="btn btn-help" type="button" data-help="${i}">🆘 ${MEDIUM === 'en' ? 'I\'m stuck' : 'আটকে গেছি'}</button></div>
             <div class="fb" id="fb${i}" aria-live="polite"></div><div class="hints" id="hn${i}"></div></div>
         </div>`).join('')}</div>
       <div id="done"></div>
