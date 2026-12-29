@@ -1602,7 +1602,6 @@
       </section>
 
       <h2 class="st"><span class="stn">১</span> 📖 ${X('অধ্যায়টি পড়ো বা শোনো', 'Read or listen to the chapter')}</h2>
-      <p class="muted" style="margin:-.4rem 0 .8rem">${X('যার ইচ্ছা পাঠ্যবইয়ে পড়বে, যার ইচ্ছা শুনবে।', 'Read it in the textbook, or listen to it: your choice.')}</p>
       <div class="rl2">
         <div class="card rl"><span class="ic">📖</span><b>${X('পড়ো', 'Read')}</b><div>${bookLinks(n)}</div></div>
         <div class="card rl"><span class="ic">🎧</span><b>${X('শোনো', 'Listen')}</b><div><a href="#${B}/${n}/listen">${X('অধ্যায়টি অডিওবুকের মতো শোনো', 'Listen to the chapter like an audiobook')} →</a> <span class="muted">${X('· শিক্ষকের কণ্ঠ বা ফোনের কণ্ঠ, বাংলা বা ইংরেজিতে', '· a teacher\'s or the phone\'s voice, in Bangla or English')}</span></div>${bookAudio(n)}</div>
