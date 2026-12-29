@@ -219,14 +219,15 @@
     const back = $('nav-back'); delete back.dataset.href;
     let backLbl = 'পেছনে', pageNo = '';
     if (cm && typeof ch === 'function' && K === `${cm[1]}-${cm[2]}` && ch(+cm[3])) {
-      const n0 = +cm[3], ps = chapterParts(n0), i = Math.max(0, ps.findIndex(x => x.id === pathId(n0, path().split('/').filter(Boolean).slice(4))));
-      if (i > 0) { back.dataset.href = ps[i - 1].href; backLbl = 'পেছনে'; }
+      const n0 = +cm[3], ps = chapterParts(n0), i0 = ps.findIndex(x => x.id === pathId(n0, path().split('/').filter(Boolean).slice(4))), i = Math.max(0, i0);
+      if (i0 < 0 && path().split('/').filter(Boolean)[4]) { back.dataset.href = `${B}/${n0}`; backLbl = 'অধ্যায়ের পাতা'; }   // a page outside the lesson path (e.g. "listen to the whole chapter")
+      else if (i > 0) { back.dataset.href = ps[i - 1].href; backLbl = 'পেছনে'; }
       else if (n0 > 1) { back.dataset.href = `${B}/${n0 - 1}`; backLbl = 'আগের অধ্যায়'; }
       else { back.dataset.href = B; backLbl = 'সূচিপত্র'; }
       back.disabled = false;
-      pageNo = MEDIUM === 'en' ? `Lesson ${i + 1}/${ps.length}` : `পাঠ ${bn(i + 1)}/${bn(ps.length)}`;
+      pageNo = i0 < 0 && path().split('/').filter(Boolean)[4] ? '' : MEDIUM === 'en' ? `Lesson ${i + 1}/${ps.length}` : `পাঠ ${bn(i + 1)}/${bn(ps.length)}`;
     }
-    const EN = { 'পেছনে': 'Back', 'আগের অধ্যায়': 'Previous chapter', 'সূচিপত্র': 'Contents', 'সামনে': 'Next', 'পরের অধ্যায়': 'Next chapter', 'সমাপনী মূল্যায়ন': 'Final assessment', 'কোর্স নির্বাচন': 'Choose a course' };
+    const EN = { 'অধ্যায়ের পাতা': 'Chapter page', 'পেছনে': 'Back', 'আগের অধ্যায়': 'Previous chapter', 'সূচিপত্র': 'Contents', 'সামনে': 'Next', 'পরের অধ্যায়': 'Next chapter', 'সমাপনী মূল্যায়ন': 'Final assessment', 'কোর্স নির্বাচন': 'Choose a course' };
     if (MEDIUM === 'en') { backLbl = EN[backLbl] || backLbl; if (NEXT && EN[NEXT.label]) NEXT = { ...NEXT, label: EN[NEXT.label] }; }
     back.innerHTML = `← <span class="lbl">${backLbl}</span>`;
     $('nav-page').textContent = pageNo;
@@ -256,7 +257,7 @@
     const p = path();
     const parts = p.split('/').filter(Boolean);
     NEXT = null; WHERE = ''; app.classList.remove('withside');
-    stopAnims(); stopListen();
+    stopAnims(); stopListen(); if (window.speechSynthesis) speechSynthesis.cancel();
     const open = ['', 'signup', 'signin', 'privacy', 'shelf', 'how', 'teachers', 'languages', 'c', 'subject', 'soon', 'home'];   // learning is open to everyone; an account keeps progress on every device
     if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/signin'); return render(); }
     try {
@@ -1480,7 +1481,7 @@
     out.push({ id: 'ex', href: `${B}/${n}/ex/1`, k: T('উদাহরণ', 'Examples', 'أمثلة'), t: T(`${bn(c.examples.length)}টি উদাহরণ, ধাপে ধাপে`, `${c.examples.length} worked examples`, ''), done: exDone || seen('ex') });
     out.push({ id: 'practice', href: `${B}/${n}/practice`, k: T('অনুশীলন', 'Practice', 'تمارين'), t: T(`${bn(c.problems.length)}টি ${QW().bn} · ★ ${bn(s)}/${bn(m)}`, `${c.problems.length} questions · ★ ${s}/${m}`, ''), done: pr });
     out.push({ id: 'bloom', href: `${B}/${n}/bloom`, k: T('ভাবো', 'Think', 'فكّر'), t: T('চিন্তার ছয় ধাপের প্রশ্ন', 'Questions on six levels of thinking', ''), done: seen('bloom') });
-    out.push({ id: 'listen', href: `${B}/${n}/listen`, k: T('শোনো', 'Listen', 'استمع'), t: T('পুরো অধ্যায়টি অডিওবুকের মতো', 'The whole chapter as an audiobook', ''), done: !!P[`${K}-${n}-listen`] || seen('listen') });
+    if (!PX) out.push({ id: 'listen', href: `${B}/${n}/listen`, k: T('শোনো', 'Listen', 'استمع'), t: T('পুরো অধ্যায়টি অডিওবুকের মতো', 'The whole chapter as an audiobook', ''), done: !!P[`${K}-${n}-listen`] || seen('listen') });
     out.push({ id: 'quiz', href: `${B}/${n}/quiz`, k: T('কুইজ', 'Quiz', 'اختبار'), t: T('ধারাবাহিক মূল্যায়ন: শিখনফল যাচাই', 'Formative check of the learning outcomes', ''), done: quizDone });
     return out;
   }
@@ -1727,7 +1728,7 @@
       ${guestNote()}
       <section class="pp-h"><span class="ch-tag">${X(`অধ্যায় ${bn(n)} · পাঠ ${bn(li + 1)}/${bn(ps.length)}`, `Chapter ${n} · Lesson ${li + 1} of ${ps.length}`)}</span>
         <h1><span class="pp-no">${esc(L1(ps[li].k))}</span> ${L(q.t)}</h1>
-        ${pdf ? `<a class="pp-pdf" href="${pdf}" target="_blank" rel="noopener">📖 ${X(`পাঠ্যবইয়ে এই অংশটি পড়ো (অধ্যায় ${bn(n)})`, `Read this part in the textbook (chapter ${n})`)}</a>` : ''}</section>
+        <div class="pp-tools"><button type="button" class="pill pp-say" aria-pressed="false">🔊 ${X('এই পাতাটি শোনো', 'Listen to this page')}</button>${pdf ? `<a class="pp-pdf" href="${pdf}" target="_blank" rel="noopener">📖 ${X(`পাঠ্যবইয়ে এই অংশটি পড়ো (অধ্যায় ${bn(n)})`, `Read this part in the textbook (chapter ${n})`)}</a>` : ''}</div></section>
       <section class="pblock"><h2>💡 ${X('মূল কথা', 'Key points')}</h2><div class="pp-sum">${L(q.sum)}</div></section>
       ${x.vid ? `<section class="pblock"><h2>🎬 ${X('ভিডিওতে দেখো', 'Watch it')}</h2>${videoCard(x.vid, x.seg)}<p class="muted" style="margin:.5rem 0 0;font-size:.93rem">${X('এখানে ভিডিও পাঠের শুধু এই অংশটুকু।', 'This is just the part of the video lesson for this topic.')} <a href="#${B}/${n}/learn/${vk}">${X('পুরো ভিডিও পাঠ দেখো', 'Watch the whole video lesson')} →</a></p></section>` : ''}
       ${q.act ? `<section class="pblock pp-act"><h2>🧪 ${X('নিজে করে দেখো', 'Try it yourself')}</h2><div>${L(q.act)}</div></section>` : ''}
@@ -1749,6 +1750,25 @@
       if (got >= Q.length) { const OK = LS.get('aal.pqok', {}); OK[key] = app.querySelectorAll('.pq .opt.sel.right').length; LS.set('aal.pqok', OK); }
       if (got >= Q.length) { const rb = app.querySelector('.ribbon'); if (rb) rb.outerHTML = ribbonHTML(n); const side = app.querySelector('.lside .parts'); if (side) side.outerHTML = partsList(n, `part/${i}`); }
     }));
+    // read the page aloud in the chosen version, with the phone's own voice (no data): title, key points, activity, questions
+    const sayBtn = app.querySelector('.pp-say');
+    if (sayBtn) {
+      const vl = en ? 'en' : 'bn', pick = t => (t && (t[vl] || t.bn)) || '';
+      const list = [pick(q.t), pick(q.sum), ...(q.act ? [X('নিজে করে দেখো। ', 'Try it yourself. ') + pick(q.act)] : []),
+        ...Q.map((qq, j) => `${X('প্রশ্ন', 'Question')} ${j + 1}. ${pick(qq.q)} ${qq.o.map(pick).join(', ')}`)];
+      let on = false;
+      const stop = () => { on = false; if (window.speechSynthesis) speechSynthesis.cancel(); sayBtn.setAttribute('aria-pressed', 'false'); sayBtn.textContent = '🔊 ' + X('এই পাতাটি শোনো', 'Listen to this page'); };
+      const voice = () => window.AalSound && AalSound.pick ? AalSound.pick(vl) : null;
+      sayBtn.addEventListener('click', () => {
+        if (on) return stop();
+        if (!window.speechSynthesis) { sayBtn.textContent = X('এই ফোনে পড়ে শোনানো যায় না', 'This device cannot read aloud'); return; }
+        on = true; sayBtn.setAttribute('aria-pressed', 'true'); sayBtn.textContent = '⏹ ' + X('থামাও', 'Stop');
+        let k = 0; const next = () => { if (!on || !app.contains(sayBtn)) return stop(); if (k >= list.length) return stop();
+          const u = new SpeechSynthesisUtterance(speakable(list[k++], vl)); const v = voice(); if (v) { try { u.voice = v; } catch (e) {} u.lang = v.lang; } else u.lang = vl === 'en' ? 'en-GB' : 'bn-BD';
+          u.rate = vl === 'en' ? 0.9 : 0.85; u.onend = () => setTimeout(next, 350); u.onerror = stop; speechSynthesis.speak(u); };
+        speechSynthesis.cancel(); next();
+      });
+    }
     const nx = ps[li + 1];
     NEXT = nx ? { href: nx.href, label: 'সামনে' } : { href: `${B}/${n}/quiz`, label: 'সামনে' };
     mountVideos();
