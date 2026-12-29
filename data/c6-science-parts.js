@@ -9,12 +9,12 @@ BOOKPARTS['6-science-1'] = [
   BP('', 'বৈজ্ঞানিক প্রক্রিয়ার ধাপ', 'Steps of the scientific process', 'প্রশ্ন বা সমস্যা নির্বাচন → তথ্য সংগ্রহ → সম্ভাব্য ফলাফল অনুমান → পরীক্ষণ ও পর্যবেক্ষণের পরিকল্পনা → পর্যবেক্ষণ ও উপাত্ত সংগ্রহ → উপাত্ত বিশ্লেষণ → অনুমান গ্রহণ বা বর্জন → ফল প্রকাশ।', 'Choose a question → collect information → guess a likely result (hypothesis) → plan the experiment and observation → observe and collect data → analyse the data → accept or reject the hypothesis → share the findings.', 'learn/1'),
   BP('পাঠ ২–৩', 'পরীক্ষণ', 'Experiment', 'পরীক্ষণে বিজ্ঞানী আগে একটি অনুমান করেন, তারপর পরীক্ষা করে দেখেন অনুমানটি ঠিক কি না। পরীক্ষণের মূল কথা: একবারে শুধু একটি বিষয় বদলানো, বাকি সব একই রাখা।', 'In an experiment a scientist first makes a hypothesis, then tests whether it is right. The key idea: change only one thing at a time and keep everything else the same.', 'learn/1', 'একই রকম দুটি চারাগাছের একটিতে নিয়মিত পানি দাও, অন্যটিতে দিয়ো না; কয়েক দিন পর্যবেক্ষণ করে লিখে রাখো।', 'Water one of two similar seedlings regularly and not the other; observe for a few days and record what happens.'),
   BP('পাঠ ৪–৫', 'পরিমাপের প্রয়োজনীয়তা ও একক', 'Why we measure, and units', 'চাল-ডাল কেনা, জামা বানানো, সময়মতো ক্লাস শুরু: সবখানে সঠিক পরিমাপ দরকার। অনুমানে মাপলে মাপ মানুষভেদে আলাদা হয়, তাই সবার জন্য একই মানের একক লাগে।', 'Buying rice, making clothes, starting class on time: we need accurate measurement everywhere. Guesses differ from person to person, so everyone needs the same standard units.', 'learn/2', 'নিজের পা দিয়ে শ্রেণিকক্ষের দৈর্ঘ্য মাপো, তারপর বন্ধুদের মাপের সঙ্গে তুলনা করো। মাপ মেলে কি?', 'Measure the classroom with your own feet and compare with your friends\' results. Do they match?'),
-  BP('পাঠ ৬', 'মৌলিক ও যৌগিক একক', 'Fundamental and derived units', 'দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, তড়িৎপ্রবাহ, দীপন তীব্রতা ও পদার্থের পরিমাণ: এই সাতটির একক মৌলিক একক। ক্ষেত্রফল, আয়তন বা দ্রুতির মতো যেসব একক মৌলিক একক মিলিয়ে তৈরি, সেগুলো যৌগিক একক।', 'Length, mass, time, temperature, electric current, luminous intensity and amount of substance have fundamental units. Units built from them, like those of area, volume or speed, are derived units.', 'learn/2'),
+  BP('পাঠ ৬', 'মৌলিক ও যৌগিক একক', 'Fundamental and derived units', 'দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, বিদ্যুৎ প্রবাহ, আলোক ঔজ্জ্বল্য ও পদার্থের পরিমাণ: এই সাতটির একক মৌলিক একক। ক্ষেত্রফল, আয়তন বা বেগর মতো যেসব একক মৌলিক একক মিলিয়ে তৈরি, সেগুলো যৌগিক একক।', 'Length, mass, time, temperature, electric current, luminous intensity and amount of substance have fundamental units. Units built from them, like those of area, volume or velocity, are derived units.', 'learn/2'),
   BP('পাঠ ৭', 'ভর ও সময়ের একক', 'Units of mass and time', 'আন্তর্জাতিক পদ্ধতিতে ভরের একক কিলোগ্রাম (kg)। ১ কিলোগ্রাম = ১০০০ গ্রাম, ১ কুইন্টাল = ১০০ কিলোগ্রাম, ১ মেট্রিক টন = ১০ কুইন্টাল। সময়ের একক সেকেন্ড; ১ মিনিট = ৬০ সেকেন্ড, ১ ঘণ্টা = ৬০ মিনিট।', 'In the international system the unit of mass is the kilogram (kg). 1 kg = 1000 g, 1 quintal = 100 kg, 1 metric ton = 10 quintals. The unit of time is the second; 1 minute = 60 seconds, 1 hour = 60 minutes.', 'learn/2'),
-  BP('পাঠ ৮–৯', 'দৈর্ঘ্য, ভর ও সময়ের পরিমাপ', 'Measuring length, mass and time', 'দৈর্ঘ্য মাপতে স্কেল, ভর মাপতে দাঁড়িপাল্লা আর সময় মাপতে ঘড়ি বা থামাঘড়ি লাগে। স্কেল পড়ার সময় চোখ রাখতে হয় দাগের ঠিক সোজাসুজি।', 'We measure length with a scale, mass with a balance, and time with a clock or stopwatch. When reading a scale, keep your eye straight in line with the mark.', 'learn/2', 'কয়েকটি একই রকম মুদ্রা একটির ওপর আরেকটি সাজিয়ে মোট উচ্চতা মাপো, তারপর ভাগ করে একটি মুদ্রার পুরুত্ব বের করো।', 'Stack several identical coins, measure the total height, then divide to find the thickness of one coin.'),
+  BP('পাঠ ৮–৯', 'দৈর্ঘ্য, ভর ও সময়ের পরিমাপ', 'Measuring length, mass and time', 'দৈর্ঘ্য মাপতে স্কেল, ভর মাপতে নিক্তি বা দাঁড়িপাল্লা আর সময় মাপতে ঘড়ি বা থামা-ঘড়ি লাগে। স্কেল পড়ার সময় চোখ রাখতে হয় দাগের ঠিক সোজাসুজি।', 'We measure length with a scale, mass with a balance, and time with a clock or stopwatch. When reading a scale, keep your eye straight in line with the mark.', 'learn/2', 'কয়েকটি একই রকম মুদ্রা একটির উপর আরেকটি সাজিয়ে মোট উচ্চতা মাপো, তারপর ভাগ করে একটি মুদ্রার পুরুত্ব বের করো।', 'Stack several identical coins, measure the total height, then divide to find the thickness of one coin.'),
   BP('পাঠ ১০', 'ক্ষেত্রফল ও তার পরিমাপ', 'Area and its measurement', 'কোনো তল কতখানি জায়গা জুড়ে আছে, তা-ই ক্ষেত্রফল। আয়তাকার তলের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ; একক বর্গমিটার বা বর্গসেন্টিমিটার।', 'Area is how much space a surface covers. Area of a rectangle = length × breadth; the unit is the square metre or square centimetre.', 'ex/1'),
   BP('পাঠ ১১', 'আয়তন ও তার পরিমাপ', 'Volume and its measurement', 'কোনো বস্তু যতখানি জায়গা দখল করে, তা তার আয়তন। আয়তাকার বস্তুর আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা; একক ঘনমিটার বা ঘনসেন্টিমিটার। অসমান বস্তুর আয়তন মাপা যায় পানিতে ডুবিয়ে, বেড়ে যাওয়া পানির আয়তন দেখে।', 'Volume is the space an object takes up. Volume of a box shape = length × breadth × height; the unit is the cubic metre or cubic centimetre. An irregular object\'s volume can be found by dipping it in water and measuring how much the water rises.', 'ex/1'),
-  BP('পাঠ ১২', 'তরলের আয়তন ও তাপমাত্রা পরিমাপ', 'Volume of liquids and temperature', 'তরলের আয়তন মাপা হয় দাগকাটা মাপনি চোঙে, একক লিটার ও মিলিলিটার। তাপমাত্রার একক কেলভিন; দৈনন্দিন জীবনে সেলসিয়াস ও ফারেনহাইট ব্যবহার হয়। জ্বর মাপা হয় ক্লিনিক্যাল থার্মোমিটারে।', 'Liquid volume is measured in a marked measuring cylinder, in litres and millilitres. The unit of temperature is the kelvin; in daily life we use Celsius and Fahrenheit. Fever is measured with a clinical thermometer.', 'practice', 'শিক্ষকের সাহায্যে ক্লিনিক্যাল থার্মোমিটার দিয়ে নিজের শরীরের তাপমাত্রা মাপো।', 'With your teacher\'s help, measure your body temperature with a clinical thermometer.'),
+  BP('পাঠ ১২', 'তরলের আয়তন ও তাপমাত্রা পরিমাপ', 'Volume of liquids and temperature', 'তরলের আয়তন মাপা হয় দাগকাটা মাপচোঙে, একক লিটার ও মিলিলিটার। তাপমাত্রার একক কেলভিন; দৈনন্দিন জীবনে সেলসিয়াস ও ফারেনহাইট ব্যবহার হয়। জ্বর মাপা হয় ডাক্তারি থার্মোমিটারে।', 'Liquid volume is measured in a marked measuring cylinder, in litres and millilitres. The unit of temperature is the kelvin; in daily life we use Celsius and Fahrenheit. Fever is measured with a clinical thermometer.', 'practice', 'শিক্ষকের সাহায্যে ডাক্তারি থার্মোমিটার দিয়ে নিজের শরীরের তাপমাত্রা মাপো।', 'With your teacher\'s help, measure your body temperature with a clinical thermometer.'),
   BQ(),
 ];
 BOOKPARTS['6-science-2'] = [
@@ -158,7 +158,7 @@ PARTX['6-science-1'] = [
       ['Choosing a question or problem', 'Sharing the result', 'Analysing the data', 'Drawing a conclusion'],
       'তানিয়ার মতো সব বিজ্ঞানী শুরু করেন একটি প্রশ্ন দিয়ে।', 'Like Tania, every scientist begins with a question.'),
     PQ('পরীক্ষার আগে সম্ভাব্য উত্তরটি আন্দাজ করে লেখাকে কী বলে?', 'What do we call writing a likely answer before testing?',
-      ['অনুমান (হাইপোথিসিস)', 'পর্যবেক্ষণ', 'উপাত্ত', 'সিদ্ধান্ত'],
+      ['অনুমান বা অনুমিত সিদ্ধান্ত', 'পর্যবেক্ষণ', 'উপাত্ত', 'সিদ্ধান্ত'],
       ['A hypothesis', 'Observation', 'Data', 'Conclusion'],
       '"গাছ হয়তো আলোর দিকে বাড়ে": তানিয়ার এই আন্দাজই অনুমান, পরীক্ষা করে যা যাচাই করা হয়।', '"Maybe plants grow towards light": Tania\'s guess is a hypothesis, which an experiment then tests.')] },
   { lec: '6-science-1-4', q: [
@@ -179,7 +179,7 @@ PARTX['6-science-1'] = [
       'মিটারের মতো একই একক ব্যবহার করায় রাফি আর বাবা দুজনেই ১.২ মিটার পেল।', 'Using the same unit, the metre, both Rafi and his father got 1.2 metres.')] },
   { lec: '6-science-1-5', q: [
     PQ('নিচের কোনটি মৌলিক রাশি?', 'Which of these is a fundamental quantity?',
-      ['দৈর্ঘ্য', 'ক্ষেত্রফল', 'আয়তন', 'দ্রুতি'], ['Length', 'Area', 'Volume', 'Speed'],
+      ['দৈর্ঘ্য', 'ক্ষেত্রফল', 'আয়তন', 'বেগ'], ['Length', 'Area', 'Volume', 'Velocity'],
       'দৈর্ঘ্য সাতটি মৌলিক রাশির একটি; বাকিগুলো দৈর্ঘ্য বা সময় মিলিয়ে তৈরি।', 'Length is one of the seven fundamental quantities; the others are built from length or time.'),
     PQ('ক্ষেত্রফলের একক বর্গমিটার কোন ধরনের একক?', 'What kind of unit is the square metre, the unit of area?',
       ['যৌগিক একক', 'মৌলিক একক', 'সময়ের একক', 'ভরের একক'], ['A derived unit', 'A fundamental unit', 'A unit of time', 'A unit of mass'],
@@ -193,10 +193,10 @@ PARTX['6-science-1'] = [
       'সময়ের SI একক সেকেন্ড; মিনিট ও ঘণ্টা সেকেন্ড থেকেই হিসাব করা হয়।', 'The SI unit of time is the second; minutes and hours are counted from it.')] },
   { lec: '6-science-1-6', q: [
     PQ('কোনো বস্তুর ভর মাপা হয় কী দিয়ে?', 'What do we use to measure mass?',
-      ['দাঁড়িপাল্লা', 'স্কেল', 'থার্মোমিটার', 'ঘড়ি'], ['A balance', 'A ruler', 'A thermometer', 'A clock'],
-      'দোকানি দাঁড়িপাল্লায় চাল মাপেন; স্কেলে দৈর্ঘ্য, ঘড়িতে সময় মাপা হয়।', 'A shopkeeper weighs rice on a balance; a ruler measures length and a clock measures time.'),
+      ['নিক্তি বা দাঁড়িপাল্লা', 'স্কেল', 'থার্মোমিটার', 'ঘড়ি'], ['A balance', 'A ruler', 'A thermometer', 'A clock'],
+      'দোকানি নিক্তি বা দাঁড়িপাল্লায় চাল মাপেন; স্কেলে দৈর্ঘ্য, ঘড়িতে সময় মাপা হয়।', 'A shopkeeper weighs rice on a balance; a ruler measures length and a clock measures time.'),
     PQ('স্কেলে মাপ পড়ার সময় চোখ কোথায় রাখবে?', 'Where should your eye be when reading a ruler?',
-      ['দাগের ঠিক সোজাসুজি', 'বাঁ দিক থেকে কোনাকুনি', 'ডান দিক থেকে কোনাকুনি', 'স্কেলের অনেক ওপরে'],
+      ['দাগের ঠিক সোজাসুজি', 'বাঁ দিক থেকে কোনাকুনি', 'ডান দিক থেকে কোনাকুনি', 'স্কেলের অনেক উপরে'],
       ['Straight in line with the mark', 'At a slant from the left', 'At a slant from the right', 'High above the ruler'],
       'কোনাকুনি দেখলে মাপ ভুল আসে; চোখ দাগের সোজাসুজি রাখতে হয়।', 'Looking at a slant gives a wrong reading; keep your eye straight in line with the mark.')] },
   { lec: '6-science-1-7', q: [
@@ -211,13 +211,13 @@ PARTX['6-science-1'] = [
       ['১২ ঘনসেন্টিমিটার', '৭ ঘনসেন্টিমিটার', '১২ বর্গসেন্টিমিটার', '৬ ঘনসেন্টিমিটার'], ['12 cubic centimetres', '7 cubic centimetres', '12 square centimetres', '6 cubic centimetres'],
       'আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা = ৩ × ২ × ২ = ১২ ঘনসেন্টিমিটার।', 'Volume = length × breadth × height = 3 × 2 × 2 = 12 cubic centimetres.'),
     PQ('একটি পাথরের মতো অসমান বস্তুর আয়তন কীভাবে মাপা যায়?', 'How can we find the volume of an irregular object like a stone?',
-      ['কিছুটা পানি রাখা মাপনি চোঙে ডুবিয়ে পানি কতটা ওঠে তা দেখে', 'স্কেল দিয়ে দৈর্ঘ্য মেপে', 'নিক্তিতে ওজন করে', 'থার্মোমিটার দিয়ে'],
+      ['কিছুটা পানিভরা মাপচোঙে ডুবিয়ে পানি কতটা ওঠে তা দেখে', 'স্কেল দিয়ে দৈর্ঘ্য মেপে', 'নিক্তি বা দাঁড়িপাল্লায় ওজন করে', 'থার্মোমিটার দিয়ে'],
       ['By dipping it in a measuring cylinder partly filled with water and seeing how much the water rises', 'By measuring its length with a ruler', 'By weighing it on a balance', 'With a thermometer'],
-      'বস্তুটি যতটা জায়গা নেয়, পানি ঠিক ততটা ওপরে ওঠে; ওই বাড়তি পানিই বস্তুর আয়তন।', 'The water rises by exactly the space the object takes up; that extra volume is the object\'s volume.')] },
+      'বস্তুটি যতটা জায়গা নেয়, পানি ঠিক ততটা উপরে ওঠে; ওই বাড়তি পানিই বস্তুর আয়তন।', 'The water rises by exactly the space the object takes up; that extra volume is the object\'s volume.')] },
   { lec: '6-science-1-8', q: [
     PQ('তরলের আয়তন মাপতে কী ব্যবহার করা হয়?', 'What do we use to measure the volume of a liquid?',
-      ['দাগ কাটা মাপনি চোঙ', 'স্কেল', 'নিক্তি', 'ঘড়ি'], ['A marked measuring cylinder', 'A ruler', 'A balance', 'A clock'],
-      'মাপনি চোঙের গায়ের দাগ দেখে লিটার বা মিলিলিটারে তরল মাপা হয়।', 'The marks on a measuring cylinder show liquid in litres or millilitres.'),
+      ['দাগ কাটা মাপচোঙ', 'স্কেল', 'নিক্তি বা দাঁড়িপাল্লা', 'ঘড়ি'], ['A marked measuring cylinder', 'A ruler', 'A balance', 'A clock'],
+      'মাপচোঙের গায়ের দাগ দেখে লিটার বা মিলিলিটারে তরল মাপা হয়।', 'The marks on a measuring cylinder show liquid in litres or millilitres.'),
     PQ('আন্তর্জাতিক (SI) পদ্ধতিতে তাপমাত্রার একক কী?', 'What is the SI unit of temperature?',
       ['কেলভিন', 'সেলসিয়াস', 'মিটার', 'লিটার'], ['Kelvin', 'Celsius', 'Metre', 'Litre'],
       'SI একক কেলভিন; দৈনন্দিন জীবনে আমরা বেশি ব্যবহার করি ডিগ্রি সেলসিয়াস।', 'The SI unit is the kelvin; in daily life we mostly use degrees Celsius.')] },
@@ -250,8 +250,8 @@ PARTAR['6-science-1'] = [
       'الشِّبْرُ يَخْتَلِفُ مِنْ شَخْصٍ لِآخَرَ، فَيَخْتَلِفُ القِيَاسُ أَيْضًا.'),
     AQ('مَاذَا نَحْتَاجُ لِيَحْصُلَ الجَمِيعُ عَلَى القِيَاسِ نَفْسِهِ؟', ['وَحْدَةٌ وَاحِدَةٌ لِلْجَمِيعِ', 'أَيْدٍ أَكْبَرُ', 'القِيَاسُ بِالتَّخْمِينِ', 'القِيَاسُ بِالشِّبْرِ مِرَارًا'],
       'بِاسْتِخْدَامِ المِتْرِ حَصَلَ رَافِي وَأَبُوهُ كِلَاهُمَا عَلَى 1.2 مِتْرٍ.')] },
-  { t: A3('الوَحَدَاتُ الأَسَاسِيَّةُ وَالمُشْتَقَّةُ'), s: A3('لِلطُّولِ وَالكُتْلَةِ وَالزَّمَنِ وَدَرَجَةِ الحَرَارَةِ وَالتَّيَّارِ الكَهْرَبَائِيِّ وَشِدَّةِ الإِضَاءَةِ وَكَمِّيَّةِ المَادَّةِ وَحَدَاتٌ أَسَاسِيَّةٌ. وَالوَحَدَاتُ المَبْنِيَّةُ مِنْهَا، مِثْلُ وَحَدَاتِ المِسَاحَةِ وَالحَجْمِ وَالسُّرْعَةِ، وَحَدَاتٌ مُشْتَقَّةٌ.'), q: [
-    AQ('أَيُّ هَذِهِ كَمِّيَّةٌ أَسَاسِيَّةٌ؟', ['الطُّولُ', 'المِسَاحَةُ', 'الحَجْمُ', 'السُّرْعَةُ'],
+  { t: A3('الوَحَدَاتُ الأَسَاسِيَّةُ وَالمُشْتَقَّةُ'), s: A3('لِلطُّولِ وَالكُتْلَةِ وَالزَّمَنِ وَدَرَجَةِ الحَرَارَةِ وَالتَّيَّارِ الكَهْرَبَائِيِّ وَشِدَّةِ الإِضَاءَةِ وَكَمِّيَّةِ المَادَّةِ وَحَدَاتٌ أَسَاسِيَّةٌ. وَالوَحَدَاتُ المَبْنِيَّةُ مِنْهَا، مِثْلُ وَحَدَاتِ المِسَاحَةِ وَالحَجْمِ وَالسُّرْعَةِ المُتَّجِهَةِ، وَحَدَاتٌ مُشْتَقَّةٌ.'), q: [
+    AQ('أَيُّ هَذِهِ كَمِّيَّةٌ أَسَاسِيَّةٌ؟', ['الطُّولُ', 'المِسَاحَةُ', 'الحَجْمُ', 'السُّرْعَةُ المُتَّجِهَةُ'],
       'الطُّولُ إِحْدَى الكَمِّيَّاتِ الأَسَاسِيَّةِ السَّبْعِ؛ وَالبَاقِي مَبْنِيٌّ مِنَ الطُّولِ أَوِ الزَّمَنِ.'),
     AQ('مَا نَوْعُ المِتْرِ المُرَبَّعِ، وَحْدَةِ المِسَاحَةِ؟', ['وَحْدَةٌ مُشْتَقَّةٌ', 'وَحْدَةٌ أَسَاسِيَّةٌ', 'وَحْدَةُ زَمَنٍ', 'وَحْدَةُ كُتْلَةٍ'],
       'المِتْرُ المُرَبَّعُ = مِتْرٌ × مِتْرٍ؛ مَبْنِيٌّ مِنْ وَحْدَةٍ أَسَاسِيَّةٍ، فَهُوَ مُشْتَقٌّ.')] },
@@ -292,5 +292,102 @@ PARTAR['6-science-1'] = [
       const x = X && X[i]; if (!x) return;
       (a.q || []).forEach((qq, j) => { const Q = x.q[j]; if (!Q) return; Q.q.ar = qq[0].ar; qq[1].forEach((o, k) => { if (Q.o[k]) Q.o[k].ar = o.ar; }); Q.e.ar = qq[2].ar; });
     });
+  }
+})();
+
+// Points from the NCTB Bangla textbook (2026) that the chapter 1 summaries were missing: appended (or replacing an activity), in all three languages.
+window.PARTADD = window.PARTADD || {};
+PARTADD['6-science-1'] = {
+  2: { sum: T(' এই অনুমানকে অনুমিত সিদ্ধান্তও বলে। উপাত্ত দেখে অনুমান ভুল হলে নতুন অনুমান করে আবার পরীক্ষা করা হয়।', ' This guess is also called a tentative conclusion. If the data show it was wrong, a new one is made and tested again.', ' وَتُسَمَّى هَذِهِ الفَرَضِيَّةُ أَيْضًا اسْتِنْتَاجًا مَبْدَئِيًّا. وَإِذَا أَظْهَرَتِ البَيَانَاتُ خَطَأَهَا، تُوضَعُ فَرَضِيَّةٌ جَدِيدَةٌ وَتُخْتَبَرُ مِنْ جَدِيدٍ.') },
+  3: { sum: T(' কোনো পরিমাপ প্রকাশ করতে একটি সংখ্যা ও একটি একক দুটোই লাগে, যেমন ১০ মিটার; শুধু ১০ বললে কোনো অর্থ হয় না।', ' A measurement needs both a number and a unit, such as 10 metres; just saying 10 means nothing.', ' وَيَحْتَاجُ كُلُّ قِيَاسٍ إِلَى عَدَدٍ وَوَحْدَةٍ مَعًا، مِثْلُ 10 أَمْتَارٍ؛ فَقَوْلُ 10 وَحْدَهُ لَا مَعْنَى لَهُ.') },
+  4: { sum: T(' যৌগিক এককের আরেক নাম লব্ধ একক। এসআই পদ্ধতিতে সাতটি মৌলিক একক: মিটার, কিলোগ্রাম, সেকেন্ড, কেলভিন, অ্যাম্পিয়ার, ক্যান্ডেলা ও মোল। দৈর্ঘ্যের একক মিটার: ১ কিলোমিটার = ১০০০ মিটার, ১ মিটার = ১০০ সেন্টিমিটার, ১ সেন্টিমিটার = ১০ মিলিমিটার।', ' Derived units are also called compound units. The seven SI base units are the metre, kilogram, second, kelvin, ampere, candela and mole. For length: 1 kilometre = 1000 metres, 1 metre = 100 centimetres, 1 centimetre = 10 millimetres.', ' وَتُسَمَّى الوَحَدَاتُ المُشْتَقَّةُ أَيْضًا وَحَدَاتٍ مُرَكَّبَةً. وَالوَحَدَاتُ الأَسَاسِيَّةُ السَّبْعُ فِي النِّظَامِ الدَّوْلِيِّ: المِتْرُ، وَالكِيلُوغْرَامُ، وَالثَّانِيَةُ، وَالكِلْفِنُ، وَالأَمْبِيرُ، وَالكَانْدِيلَا، وَالمُولُ. وَلِلطُّولِ: 1 كِيلُومِتْرٌ = 1000 مِتْرٍ، وَ1 مِتْرٌ = 100 سَنْتِيمِتْرٍ، وَ1 سَنْتِيمِتْرٌ = 10 مِلِّيمِتْرَاتٍ.') },
+  5: { sum: T(' এ ছাড়া ১ গ্রাম = ১০০০ মিলিগ্রাম, আর ১ দিন = ২৪ ঘণ্টা।', ' Also 1 gram = 1000 milligrams, and 1 day = 24 hours.', ' وَكَذَلِكَ 1 غْرَامٌ = 1000 مِلِّيغْرَامٍ، وَ1 يَوْمٌ = 24 سَاعَةً.') },
+  6: { act: T(' নিক্তি বা দাঁড়িপাল্লার এক পাল্লায় ১০০ গ্রামের বাটখারা রেখে অন্য পাল্লায় মার্বেল দিয়ে একটি মার্বেলের ভর বের করো। রোদে একটি লাঠি খাড়া করে ছায়ার প্রান্তে প্রতি ঘণ্টায় দাগ দিয়ে একটি সূর্যঘড়ি বানাও।', ' Put a 100 g weight on one pan of a balance and marbles on the other to find the mass of one marble. Stand a stick in the sun and mark the tip of its shadow every hour to make a sundial.', ' ضَعْ ثِقْلًا مِقْدَارُهُ 100 غْرَامٍ فِي كَفَّةِ المِيزَانِ، وَضَعْ كُرَاتٍ زُجَاجِيَّةً فِي الكَفَّةِ الأُخْرَى لِتَعْرِفَ كُتْلَةَ الكُرَةِ الوَاحِدَةِ. وَاغْرِزْ عَصًا فِي الشَّمْسِ، وَضَعْ عَلَامَةً عِنْدَ طَرَفِ ظِلِّهَا كُلَّ سَاعَةٍ لِتَصْنَعَ سَاعَةً شَمْسِيَّةً.') },
+  8: { sum: T(' আয়তন = ক্ষেত্রফল × উচ্চতা। সিজিএস পদ্ধতিতে আয়তনের একক ঘন সেন্টিমিটার, যাকে সংক্ষেপে সিসি বলে।', ' Volume = area × height. In the CGS system the unit is the cubic centimetre, called cc for short.', ' الحَجْمُ = المِسَاحَةُ × الاِرْتِفَاعُ. وَفِي النِّظَامِ السَّنْتِيمِتْرِيِّ وَحْدَتُهُ السَّنْتِيمِتْرُ المُكَعَّبُ، وَيُخْتَصَرُ cc.') },
+  9: { sum: T(' ১ লিটার = ১০০০ সিসি = ১০০০ মিলিলিটার।', ' 1 litre = 1000 cc = 1000 millilitres.', ' 1 لِتْرٌ = 1000 cc = 1000 مِلِّيلِتْرٍ.'),
+       actSet: T('শিক্ষকের সাহায্যে ডাক্তারি থার্মোমিটার হাতের নিচে বা জিহ্বার নিচে ১ মিনিট রেখে শরীরের তাপমাত্রা মাপো।', 'With your teacher\'s help, place a clinical thermometer under your arm or tongue for 1 minute and read your body temperature.', 'بِمُسَاعَدَةِ مُعَلِّمِكَ، ضَعْ مِيزَانَ الحَرَارَةِ الطِّبِّيَّ تَحْتَ الإِبْطِ أَوْ تَحْتَ اللِّسَانِ دَقِيقَةً وَاحِدَةً، ثُمَّ اقْرَأْ دَرَجَةَ حَرَارَةِ جِسْمِكَ.') },
+};
+(function () {
+  for (const key of Object.keys(window.PARTADD)) {
+    const B = BOOKPARTS[key]; if (!B) continue;
+    for (const [i, a] of Object.entries(PARTADD[key])) {
+      const p = B[+i]; if (!p) continue;
+      const add = (o, t) => { for (const l of ['bn', 'en', 'ar']) if (t[l]) o[l] = (o[l] || '') + t[l]; };
+      if (a.sum) add(p.sum, a.sum);
+      if (a.act) { if (p.act) add(p.act, a.act); else p.act = T(a.act.bn.trim(), a.act.en.trim(), a.act.ar.trim()); }
+      if (a.actSet) p.act = a.actSet;
+    }
+  }
+})();
+
+// Feedback for each wrong option of chapter 1's quick checks: the misconception behind it (options 2–4 in their written order).
+var W3 = (bn, en, ar) => T(bn, en, ar);
+window.PARTW = window.PARTW || {};
+PARTW['6-science-1'] = [
+  [[W3('মুখস্থ করা জানার একটি উপায়, কিন্তু বিজ্ঞান হলো দেখে ও পরীক্ষা করে পাওয়া জ্ঞান।', 'Memorising is one way to know things, but science is knowledge from observing and testing.', 'الحِفْظُ طَرِيقَةٌ لِلْمَعْرِفَةِ، لَكِنَّ العِلْمَ مَعْرِفَةٌ مِنَ المُلَاحَظَةِ وَالاِخْتِبَارِ.'),
+    W3('বিজ্ঞান শুধু গবেষণাগারে নয়; ঘরে-বাইরে দেখে ও পরীক্ষা করেও বিজ্ঞান হয়।', 'Science is not only in a laboratory; observing and testing at home or outside is science too.', 'العِلْمُ لَيْسَ فِي المُخْتَبَرِ فَقَطْ؛ فَالمُلَاحَظَةُ وَالاِخْتِبَارُ فِي البَيْتِ أَوْ خَارِجَهُ عِلْمٌ أَيْضًا.'),
+    W3('প্রমাণ ছাড়া মনগড়া ব্যাখ্যা বিজ্ঞান নয়; বিজ্ঞানের জ্ঞান পরীক্ষা বা পর্যবেক্ষণে সমর্থিত হতে হয়।', 'A made-up explanation without proof is not science; scientific knowledge must be backed by tests or observation.', 'التَّفْسِيرُ المُخْتَلَقُ بِلَا دَلِيلٍ لَيْسَ عِلْمًا؛ فَالمَعْرِفَةُ العِلْمِيَّةُ تُؤَيِّدُهَا التَّجْرِبَةُ أَوِ المُلَاحَظَةُ.')],
+   [W3('বিজ্ঞানমনস্ক মানুষ অন্যের মতের মূল্য দেয়, মন দিয়ে শোনে।', 'A scientific person values other people\'s views and listens to them.', 'صَاحِبُ الرُّوحِ العِلْمِيَّةِ يَحْتَرِمُ آرَاءَ الآخَرِينَ وَيَسْتَمِعُ إِلَيْهَا.'),
+    W3('বিজ্ঞানমনস্ক মানুষ প্রমাণ চায়; প্রমাণ ছাড়া বিশ্বাস করে না।', 'A scientific person asks for evidence and does not believe without it.', 'صَاحِبُ الرُّوحِ العِلْمِيَّةِ يَطْلُبُ الدَّلِيلَ وَلَا يُصَدِّقُ بِدُونِهِ.'),
+    W3('প্রশ্ন করাই বিজ্ঞানের শুরু; প্রশ্ন না করলে নতুন কিছু জানা যায় না।', 'Asking questions is how science begins; without questions we learn nothing new.', 'طَرْحُ الأَسْئِلَةِ بِدَايَةُ العِلْمِ؛ وَبِدُونِهَا لَا نَعْرِفُ شَيْئًا جَدِيدًا.')]],
+  [[W3('ফল প্রকাশ শেষ ধাপ, ৮ নম্বর; প্রথম নয়।', 'Sharing the result is the last step, number 8, not the first.', 'نَشْرُ النَّتِيجَةِ هُوَ الخُطْوَةُ الأَخِيرَةُ، الثَّامِنَةُ، لَا الأُولَى.'),
+    W3('উপাত্ত বিশ্লেষণ আসে উপাত্ত সংগ্রহের পরে, ৬ নম্বর ধাপে।', 'Analysing data comes after collecting it, at step 6.', 'تَحْلِيلُ البَيَانَاتِ يَأْتِي بَعْدَ جَمْعِهَا، فِي الخُطْوَةِ السَّادِسَةِ.'),
+    W3('সিদ্ধান্ত আসে বিশ্লেষণের পরে; শুরুতে ঠিক করতে হয় কী জানতে চাই।', 'A conclusion comes after analysis; first we decide what we want to find out.', 'الاِسْتِنْتَاجُ يَأْتِي بَعْدَ التَّحْلِيلِ؛ وَفِي البِدَايَةِ نُحَدِّدُ مَا نُرِيدُ مَعْرِفَتَهُ.')],
+   [W3('পর্যবেক্ষণ হলো দেখে তথ্য নেওয়া; আগে থেকে উত্তর আন্দাজ করা নয়।', 'Observation is gathering information by looking, not guessing the answer in advance.', 'المُلَاحَظَةُ جَمْعُ المَعْلُومَاتِ بِالنَّظَرِ، لَا تَخْمِينُ الإِجَابَةِ مُسْبَقًا.'),
+    W3('উপাত্ত হলো পরীক্ষায় পাওয়া তথ্য বা মাপ; আন্দাজ নয়।', 'Data are the facts or measurements from a test, not a guess.', 'البَيَانَاتُ هِيَ الحَقَائِقُ أَوِ القِيَاسَاتُ مِنَ التَّجْرِبَةِ، لَا التَّخْمِينُ.'),
+    W3('সিদ্ধান্ত আসে পরীক্ষার পরে; পরীক্ষার আগের আন্দাজ হলো অনুমান।', 'A conclusion comes after the test; the guess before it is the hypothesis.', 'الاِسْتِنْتَاجُ يَأْتِي بَعْدَ التَّجْرِبَةِ؛ أَمَّا التَّخْمِينُ قَبْلَهَا فَهُوَ الفَرَضِيَّةُ.')]],
+  [[W3('দুটি চারাতেই একই পরিমাণ পানি দেওয়া হয়েছিল।', 'Both seedlings got the same amount of water.', 'حَصَلَتِ الشَّتْلَتَانِ عَلَى القَدْرِ نَفْسِهِ مِنَ المَاءِ.'),
+    W3('দুটি টবে একই মাটি ছিল।', 'Both pots had the same soil.', 'كَانَتْ فِي الأَصِيصَيْنِ التُّرْبَةُ نَفْسُهَا.'),
+    W3('দুটি টবই একই রকম ছিল; জায়গা বদলে শুধু আলো আলাদা করা হয়েছিল।', 'The pots were the same; only the light was made different by moving one.', 'كَانَ الأَصِيصَانِ مُتَشَابِهَيْنِ؛ وَتَغَيَّرَ الضَّوْءُ فَقَطْ بِنَقْلِ أَحَدِهِمَا.')],
+   [W3('দুটি বিষয় বদলালে বোঝা যাবে না কোনটির জন্য ফল বদলাল।', 'If two things change, we cannot tell which one changed the result.', 'إِذَا تَغَيَّرَ شَيْئَانِ لَا نَعْرِفُ أَيُّهُمَا غَيَّرَ النَّتِيجَةَ.'),
+    W3('সব বদলালে ফলের কারণ খুঁজে পাওয়া অসম্ভব।', 'If everything changes, it is impossible to find the cause.', 'إِذَا تَغَيَّرَ كُلُّ شَيْءٍ يَسْتَحِيلُ مَعْرِفَةُ السَّبَبِ.'),
+    W3('কিছু না বদলালে তুলনার কিছু থাকে না; একটি বিষয় বদলাতেই হয়।', 'If nothing changes, there is nothing to compare; one thing must change.', 'إِذَا لَمْ يَتَغَيَّرْ شَيْءٌ فَلَا شَيْءَ لِلْمُقَارَنَةِ؛ يَجِبُ أَنْ يَتَغَيَّرَ شَيْءٌ وَاحِدٌ.')]],
+  [[W3('টেবিল একই ছিল; পার্থক্য ছিল মাপার হাতে।', 'The table was the same; the difference was in the hands used.', 'كَانَتِ الطَّاوِلَةُ نَفْسَهَا؛ وَكَانَ الفَرْقُ فِي اليَدَيْنِ.'),
+    W3('দুজনেই একই টেবিল মেপেছিল।', 'Both measured the same table.', 'قَاسَ كِلَاهُمَا الطَّاوِلَةَ نَفْسَهَا.'),
+    W3('উল্টো: বিঘত মানুষভেদে বদলায়, তাই এটি নিখুঁত একক নয়।', 'The opposite: a hand span changes from person to person, so it is not an exact unit.', 'بِالعَكْسِ: الشِّبْرُ يَخْتَلِفُ مِنْ شَخْصٍ لِآخَرَ، فَلَيْسَ وَحْدَةً دَقِيقَةً.')],
+   [W3('হাত বড় হলেও সবার হাত সমান হবে না; দরকার সবার জন্য একই একক।', 'Even big hands are not all equal; we need one unit for everyone.', 'حَتَّى الأَيْدِي الكَبِيرَةُ لَيْسَتْ مُتَسَاوِيَةً؛ نَحْتَاجُ وَحْدَةً وَاحِدَةً لِلْجَمِيعِ.'),
+    W3('আন্দাজ মানুষভেদে আলাদা হয়; এতে মাপ মেলে না।', 'Guesses differ from person to person, so measurements do not agree.', 'التَّخْمِينُ يَخْتَلِفُ مِنْ شَخْصٍ لِآخَرَ، فَلَا تَتَّفِقُ القِيَاسَاتُ.'),
+    W3('বারবার মাপলেও প্রত্যেকের বিঘত আলাদাই থাকে।', 'Measuring again and again does not make everyone\'s span the same.', 'تَكْرَارُ القِيَاسِ لَا يَجْعَلُ أَشْبَارَ النَّاسِ مُتَسَاوِيَةً.')]],
+  [[W3('ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ; দুটি দৈর্ঘ্য মিলিয়ে তৈরি, তাই যৌগিক।', 'Area = length × breadth; it is built from two lengths, so it is derived.', 'المِسَاحَةُ = الطُّولُ × العَرْضُ؛ مَبْنِيَّةٌ مِنْ طُولَيْنِ، فَهِيَ مُشْتَقَّةٌ.'),
+    W3('আয়তন তিনটি দৈর্ঘ্যের গুণফল, তাই যৌগিক।', 'Volume is the product of three lengths, so it is derived.', 'الحَجْمُ حَاصِلُ ضَرْبِ ثَلَاثَةِ أَطْوَالٍ، فَهُوَ مُشْتَقٌّ.'),
+    W3('বেগ = দৈর্ঘ্য ÷ সময়; দুটি মৌলিক রাশি থেকে তৈরি, তাই যৌগিক।', 'Velocity = length ÷ time; it is built from two fundamental quantities, so it is derived.', 'السُّرْعَةُ المُتَّجِهَةُ = الطُّولُ ÷ الزَّمَنِ؛ مَبْنِيَّةٌ مِنْ كَمِّيَّتَيْنِ أَسَاسِيَّتَيْنِ، فَهِيَ مُشْتَقَّةٌ.')],
+   [W3('মৌলিক একক একটিমাত্র রাশির; বর্গমিটার দুটি মিটারের গুণফল।', 'A fundamental unit belongs to one quantity; the square metre is two metres multiplied.', 'الوَحْدَةُ الأَسَاسِيَّةُ لِكَمِّيَّةٍ وَاحِدَةٍ؛ وَالمِتْرُ المُرَبَّعُ حَاصِلُ ضَرْبِ مِتْرَيْنِ.'),
+    W3('সময়ের একক সেকেন্ড; বর্গমিটারে সময় নেই।', 'The unit of time is the second; there is no time in a square metre.', 'وَحْدَةُ الزَّمَنِ الثَّانِيَةُ؛ وَلَا زَمَنَ فِي المِتْرِ المُرَبَّعِ.'),
+    W3('ভরের একক কিলোগ্রাম; বর্গমিটার মাপে তলের জায়গা।', 'The unit of mass is the kilogram; a square metre measures the space a surface covers.', 'وَحْدَةُ الكُتْلَةِ الكِيلُوغْرَامُ؛ أَمَّا المِتْرُ المُرَبَّعُ فَيَقِيسُ مِسَاحَةَ السَّطْحِ.')]],
+  [[W3('১০০ গ্রাম মাত্র এক কিলোগ্রামের দশ ভাগের এক ভাগ।', '100 grams is only one tenth of a kilogram.', '100 غْرَامٍ عُشْرُ الكِيلُوغْرَامِ فَقَطْ.'),
+    W3('১০ গ্রাম খুবই কম; "কিলো" মানে হাজার।', '10 grams is far too little; "kilo" means a thousand.', '10 غْرَامَاتٍ قَلِيلَةٌ جِدًّا؛ «كِيلُو» تَعْنِي أَلْفًا.'),
+    W3('১০০০০ গ্রাম হলো ১০ কিলোগ্রাম।', '10000 grams is 10 kilograms.', '10000 غْرَامٍ تُسَاوِي 10 كِيلُوغْرَامَاتٍ.')],
+   [W3('মিনিট দৈনন্দিন একক; ১ মিনিট = ৬০ সেকেন্ড।', 'The minute is an everyday unit; 1 minute = 60 seconds.', 'الدَّقِيقَةُ وَحْدَةٌ يَوْمِيَّةٌ؛ 1 دَقِيقَةٌ = 60 ثَانِيَةً.'),
+    W3('ঘণ্টা বড় একক; এসআই একক সেকেন্ড।', 'The hour is a larger unit; the SI unit is the second.', 'السَّاعَةُ وَحْدَةٌ أَكْبَرُ؛ وَالوَحْدَةُ الدَّوْلِيَّةُ الثَّانِيَةُ.'),
+    W3('দিন আরও বড় একক; ১ দিন = ২৪ ঘণ্টা।', 'The day is larger still; 1 day = 24 hours.', 'اليَوْمُ وَحْدَةٌ أَكْبَرُ؛ 1 يَوْمٌ = 24 سَاعَةً.')]],
+  [[W3('স্কেল দিয়ে দৈর্ঘ্য মাপি, ভর নয়।', 'A ruler measures length, not mass.', 'المِسْطَرَةُ تَقِيسُ الطُّولَ لَا الكُتْلَةَ.'),
+    W3('থার্মোমিটার দিয়ে তাপমাত্রা মাপি।', 'A thermometer measures temperature.', 'مِيزَانُ الحَرَارَةِ يَقِيسُ دَرَجَةَ الحَرَارَةِ.'),
+    W3('ঘড়ি দিয়ে সময় মাপি।', 'A clock measures time.', 'السَّاعَةُ تَقِيسُ الزَّمَنَ.')],
+   [W3('কোনাকুনি দেখলে দাগ সরে গেছে মনে হয়, মাপ ভুল আসে।', 'Looking at a slant makes the mark seem to move, so the reading is wrong.', 'النَّظَرُ المَائِلُ يُظْهِرُ العَلَامَةَ فِي غَيْرِ مَكَانِهَا، فَتَخْطَأُ القِرَاءَةُ.'),
+    W3('ডান দিক থেকেও কোনাকুনি দেখলে মাপ ভুল হয়।', 'A slant from the right gives a wrong reading too.', 'النَّظَرُ المَائِلُ مِنَ اليَمِينِ يُعْطِي قِرَاءَةً خَاطِئَةً أَيْضًا.'),
+    W3('অনেক উপর থেকে দাগ স্পষ্ট বোঝা যায় না; চোখ দাগের সোজাসুজি রাখো।', 'From high above the mark is not clear; keep your eye level with it.', 'مِنْ أَعْلَى لَا تَظْهَرُ العَلَامَةُ بِوُضُوحٍ؛ اجْعَلْ عَيْنَكَ مُقَابِلَهَا.')]],
+  [[W3('২ + ১ = ৩ যোগ করা হয়েছে; ক্ষেত্রফলে দৈর্ঘ্য ও প্রস্থ গুণ করতে হয়।', 'You added 2 + 1 = 3; for area, multiply length by breadth.', 'لَقَدْ جَمَعْتَ 2 + 1 = 3؛ وَلِلْمِسَاحَةِ نَضْرِبُ الطُّولَ فِي العَرْضِ.'),
+    W3('সংখ্যা ঠিক, কিন্তু একক ভুল; ক্ষেত্রফলের একক বর্গমিটার।', 'The number is right but the unit is wrong; area is in square metres.', 'العَدَدُ صَحِيحٌ لَكِنَّ الوَحْدَةَ خَاطِئَةٌ؛ وَحْدَةُ المِسَاحَةِ المِتْرُ المُرَبَّعُ.'),
+    W3('যোগ করা হয়েছে আর এককও ভুল; গুণ করো, একক হবে বর্গমিটার।', 'You added and the unit is wrong too; multiply, and the unit is square metres.', 'لَقَدْ جَمَعْتَ وَالوَحْدَةُ خَاطِئَةٌ أَيْضًا؛ اضْرِبْ، وَالوَحْدَةُ المِتْرُ المُرَبَّعُ.')],
+   [W3('সেন্টিমিটার দৈর্ঘ্যের একক।', 'The centimetre is a unit of length.', 'السَّنْتِيمِتْرُ وَحْدَةُ طُولٍ.'),
+    W3('ঘনসেন্টিমিটার আয়তনের একক।', 'The cubic centimetre is a unit of volume.', 'السَّنْتِيمِتْرُ المُكَعَّبُ وَحْدَةُ حَجْمٍ.'),
+    W3('কিলোগ্রাম ভরের একক।', 'The kilogram is a unit of mass.', 'الكِيلُوغْرَامُ وَحْدَةُ كُتْلَةٍ.')]],
+  [[W3('৩ + ২ + ২ = ৭ যোগ করা হয়েছে; আয়তনে তিনটি মাপ গুণ করতে হয়।', 'You added 3 + 2 + 2 = 7; for volume, multiply the three measurements.', 'لَقَدْ جَمَعْتَ 3 + 2 + 2 = 7؛ وَلِلْحَجْمِ نَضْرِبُ القِيَاسَاتِ الثَّلَاثَةَ.'),
+    W3('সংখ্যা ঠিক, কিন্তু আয়তনের একক ঘন, বর্গ নয়।', 'The number is right, but volume is in cubic units, not square.', 'العَدَدُ صَحِيحٌ، لَكِنَّ وَحْدَةَ الحَجْمِ مُكَعَّبَةٌ لَا مُرَبَّعَةٌ.'),
+    W3('শুধু দুটি মাপ গুণ করা হয়েছে (৩ × ২); উচ্চতা দিয়েও গুণ করো।', 'Only two measurements were multiplied (3 × 2); multiply by the height too.', 'ضُرِبَ قِيَاسَانِ فَقَطْ (3 × 2)؛ اضْرِبْ فِي الاِرْتِفَاعِ أَيْضًا.')],
+   [W3('অসমান বস্তুর দৈর্ঘ্য, প্রস্থ, উচ্চতা ঠিকমতো মাপা যায় না।', 'An irregular object\'s length, breadth and height cannot be measured properly.', 'لَا يُمْكِنُ قِيَاسُ طُولِ الجِسْمِ غَيْرِ المُنْتَظِمِ وَعَرْضِهِ وَارْتِفَاعِهِ بِدِقَّةٍ.'),
+    W3('এতে ভর জানা যায়, আয়তন নয়।', 'That gives the mass, not the volume.', 'هَذَا يُعْطِي الكُتْلَةَ لَا الحَجْمَ.'),
+    W3('থার্মোমিটারে তাপমাত্রা মাপা হয়।', 'A thermometer measures temperature.', 'مِيزَانُ الحَرَارَةِ يَقِيسُ دَرَجَةَ الحَرَارَةِ.')]],
+  [[W3('স্কেলে দৈর্ঘ্য মাপা হয়; তরল পাত্রের আকার নেয়।', 'A ruler measures length; a liquid takes the shape of its container.', 'المِسْطَرَةُ تَقِيسُ الطُّولَ؛ وَالسَّائِلُ يَأْخُذُ شَكْلَ إِنَائِهِ.'),
+    W3('এতে ভর মাপা হয়, আয়তন নয়।', 'That measures mass, not volume.', 'هَذَا يَقِيسُ الكُتْلَةَ لَا الحَجْمَ.'),
+    W3('ঘড়িতে সময় মাপা হয়।', 'A clock measures time.', 'السَّاعَةُ تَقِيسُ الزَّمَنَ.')],
+   [W3('সেলসিয়াস দৈনন্দিন জীবনে বেশি ব্যবহৃত, তবে এসআই একক কেলভিন।', 'Celsius is used most in daily life, but the SI unit is the kelvin.', 'السِّلْسِيُوسُ الأَكْثَرُ اسْتِعْمَالًا فِي الحَيَاةِ اليَوْمِيَّةِ، لَكِنَّ الوَحْدَةَ الدَّوْلِيَّةَ الكِلْفِنُ.'),
+    W3('মিটার দৈর্ঘ্যের একক।', 'The metre is a unit of length.', 'المِتْرُ وَحْدَةُ طُولٍ.'),
+    W3('লিটার তরলের আয়তনের একক।', 'The litre is a unit of liquid volume.', 'اللِّتْرُ وَحْدَةُ حَجْمِ السَّوَائِلِ.')]],
+];
+(function () {
+  for (const key of Object.keys(window.PARTW)) {
+    const X = (window.PARTX || {})[key]; if (!X) continue;
+    PARTW[key].forEach((qs, i) => qs.forEach((ws, j) => { const Q = X[i] && X[i].q[j]; if (Q) Q.w = [null, ...ws]; }));
   }
 })();

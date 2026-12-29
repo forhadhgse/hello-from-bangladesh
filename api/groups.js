@@ -62,13 +62,13 @@ module.exports = L.handler(async (req, res) => {
     const mem = await L.sql`SELECT u.id, u.name, u.username, u.cls, m.joined_at FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ${g.id} ORDER BY u.name`;
     const ids = mem.map(r => r.id), pre = g.cls + '-%';
     const prog = ids.length ? await L.sql`SELECT user_id, pid, stars FROM progress WHERE user_id = ANY(${ids}) AND pid LIKE ${pre}` : [];
-    const qz = ids.length ? await L.sql`SELECT user_id, qid, score, total, taken_at FROM quiz_attempts WHERE user_id = ANY(${ids}) AND qid LIKE ${pre} ORDER BY taken_at` : [];
+    const qz = ids.length ? await L.sql`SELECT user_id, qid, score, total, detail, taken_at FROM quiz_attempts WHERE user_id = ANY(${ids}) AND qid LIKE ${pre} ORDER BY taken_at` : [];
     const as = await L.sql`SELECT * FROM assignments WHERE group_id = ${g.id} ORDER BY created_at DESC`;
     const aids = as.map(r => r.id);
     const subs = aids.length ? await L.sql`SELECT id, assignment_id, user_id, body, link, file_name, file_type, file_size, submitted_at, marks, feedback, reviewed_at
       FROM submissions WHERE assignment_id = ANY(${aids})` : [];
     const P = {}; prog.forEach(r => { (P['s' + r.user_id] = P['s' + r.user_id] || {})[r.pid] = r.stars; });
-    const Q = {}; qz.forEach(r => { (Q['s' + r.user_id] = Q['s' + r.user_id] || []).push({ qid: r.qid, score: r.score, total: r.total, at: iso(r.taken_at) }); });
+    const Q = {}; qz.forEach(r => { (Q['s' + r.user_id] = Q['s' + r.user_id] || []).push({ qid: r.qid, score: r.score, total: r.total, wq: (r.detail || {}).wq || [], at: iso(r.taken_at) }); });
     return L.send(res, 200, { ok: true, group: { id: String(g.id), name: g.name, cls: g.cls, code: g.code },
       members: mem.map(r => ({ id: 's' + r.id, name: r.name, username: r.username, cls: r.cls, joined: iso(r.joined_at) })),
       progress: P, quizzes: Q, assignments: as.map(pubA), submissions: subs.map(pubS) });

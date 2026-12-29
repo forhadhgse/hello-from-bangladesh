@@ -60,13 +60,18 @@
     t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     return t.replace(/\n/g, '<br>');
   };
+  const enDigits = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+  // a short Bangla label shown inside English text: Latin digits and English unit names
+  const EN_UNITS = [['সেন্টিমিটার', 'centimetre'], ['মিলিমিটার', 'millimetre'], ['কিলোমিটার', 'kilometre'], ['কিলোগ্রাম', 'kilogram'], ['মিলিগ্রাম', 'milligram'], ['গ্রাম', 'gram'], ['মিটার', 'metre'], ['সেকেন্ড', 'second'], ['মিনিট', 'minute'], ['ঘণ্টা', 'hour'], ['লিটার', 'litre'], ['বিঘত', 'hand span']];
+  const enLabel = s => { let t = enDigits(s); EN_UNITS.forEach(([b, e]) => { t = t.split(b).join(e); }); return t; };
   // L(): show a text in Bangla, plus English and Arabic when the reader has chosen them
   const L = (t, inline) => {
     if (t == null) return '';
     if (typeof t === 'string') t = { bn: t };
     const sep = inline ? '<span class="sep" aria-hidden="true"> · </span>' : '';
     const pr = (fn, s, cls) => { const v = window[fn] ? window[fn](s) : ''; return v ? `<span class="t-pr ${cls}" lang="bn">(${esc(v)})</span>` : ''; };
-    const bnS = `<span class="t-bn">${fmt(t.bn, 'bn')}</span>`;
+    const noEn = MEDIUM === 'en' && !t.en;   // English version, text with no English: keep its digits Latin
+    const bnS = `<span class="t-bn">${noEn ? fmt(enDigits(t.bn), 'en') : fmt(t.bn, 'bn')}</span>`;
     const enS = t.en ? `<span class="t-en" lang="en">${fmt(t.en, 'en')}</span>${MEDIUM === 'en' ? '' : pr('pronEn', t.en, 'pr-en')}` : '';
     const arS = t.ar ? `<bdi class="t-ar" lang="ar" dir="rtl">${fmt(t.ar, 'ar')}</bdi>${pr('pronAr', t.ar, 'pr-ar')}` : '';
     // LANG: 'bn' = main language only, 'en' = main + second language, 'all' = all three
@@ -443,6 +448,20 @@
   }
   const gHead = (r, extra) => `${crumbs([['হোম', '/home'], ['আমার শিক্ষার্থী গ্রুপ', '/groups'], [r.group.name, extra ? '/groups/' + r.group.id : null], ...(extra ? [[extra]] : [])])}`;
 
+  // the questions this group gets wrong most often: each student's first attempt at each quiz
+  function errBoard(r) {
+    const per = {}, tried = {};
+    Object.values(r.quizzes || {}).forEach(list => {
+      const first = {}; (list || []).forEach(a => { if (!first[a.qid] || a.at < first[a.qid].at) first[a.qid] = a; });
+      Object.values(first).forEach(a => { tried[a.qid] = (tried[a.qid] || 0) + 1; (a.wq || []).forEach(([k, t]) => { const id = a.qid + '|' + k; (per[id] = per[id] || { qid: a.qid, t, n: 0 }).n++; }); });
+    });
+    const rows = Object.values(per).filter(x => x.n >= 1).map(x => ({ ...x, of: tried[x.qid], p: Math.round(100 * x.n / tried[x.qid]) })).sort((a, b) => b.p - a.p || b.n - a.n).slice(0, 12);
+    const where = qid => { const m = qid.match(/^(\d+)-([a-z0-9]+)-(q(\d+)|test)$/); if (!m) return qid; const S = (window.SUBJECTS || {})[m[1]] ? null : null; return m[4] ? `অধ্যায় ${bn(+m[4])}-এর কুইজ` : 'সমাপনী মূল্যায়ন'; };
+    return `<h2 class="sec-h">❌ যে প্রশ্নে বেশি ভুল হচ্ছে</h2>
+      <div class="card">${rows.length ? `<p class="muted" style="margin:0 0 .5rem">প্রতিটি শিক্ষার্থীর প্রথম চেষ্টা ধরে হিসাব। এই প্রশ্নগুলো ক্লাসে আবার বুঝিয়ে দিলে ভালো।</p>
+        <table class="errt"><thead><tr><th>প্রশ্ন</th><th>কোথায়</th><th>ভুল করেছে</th></tr></thead><tbody>${rows.map(x => `<tr><td>${esc(x.t)}</td><td class="muted">${where(x.qid)}</td><td><b>${bn(x.n)}/${bn(x.of)}</b> জন <span class="bar3"><i style="width:${x.p}%"></i></span></td></tr>`).join('')}</tbody></table>`
+        : '<p class="muted" style="margin:0">শিক্ষার্থীরা কুইজ দিলে এখানে দেখাবে কোন প্রশ্নে বেশি ভুল হচ্ছে।</p>'}</div>`;
+  }
   function groupMain(r) {
     const g = r.group; WHERE = g.name;
     const subOf = (aid, uid) => r.submissions.find(s => s.assignment === aid && s.user === uid);
@@ -461,6 +480,7 @@
         : `<div class="mx-wrap"><table class="mx"><thead><tr><th>শিক্ষার্থী</th>${cols.map(a => `<th><a href="#/groups/${g.id}/a/${a.id}">${esc(a.title)}</a><br><small class="muted">${a.due ? 'শেষ: ' + bnDate(a.due) : ''}</small></th>`).join('')}</tr></thead>
           <tbody>${r.members.map(m => `<tr><th><a href="#/groups/${g.id}/s/${m.id}">${esc(m.name)}</a></th>${cols.map(a => `<td><a href="#/groups/${g.id}/a/${a.id}">${statusChip(workStatus(a, g.cls, r.progress[m.id], r.quizzes[m.id], subOf(a.id, m.id)), a.due)}</a></td>`).join('')}</tr>`).join('')}
           <tr class="mx-sum"><th>সম্পন্ন করেছে</th>${cols.map(a => { const k = r.members.filter(m => { const s = workStatus(a, g.cls, r.progress[m.id], r.quizzes[m.id], subOf(a.id, m.id)); return s.done === s.total; }).length; return `<td><b>${bn(k)}/${bn(r.members.length)}</b></td>`; }).join('')}</tr></tbody></table></div>`}
+      ${errBoard(r)}
       <h2 class="sec-h">👥 শিক্ষার্থী</h2>
       <div class="card">${r.members.length ? `<ul class="mem">${r.members.map(m => `<li><a href="#/groups/${g.id}/s/${m.id}">${esc(m.name)}</a> <span class="muted" lang="en">@${esc(m.username)}</span> <span class="muted">· যুক্ত: ${bnDate(m.joined)}</span> <button class="btn-x" data-kick="${m.id}" type="button" title="গ্রুপ থেকে বাদ দিন">✕</button></li>`).join('')}</ul>` : '<p class="muted">কেউ যুক্ত হয়নি।</p>'}</div>
       <details style="margin-top:1.4rem"><summary class="muted">গ্রুপ মুছে ফেলুন</summary>
@@ -1567,8 +1587,7 @@
       : `<a class="pill solid" href="#${ps[nextI].href}">▶ ${X(`যেখানে থেমেছিলে সেখান থেকে: পাঠ ${bn(nextI + 1)}`, `Continue from lesson ${nextI + 1}`)}</a>`;
     const partsHTML = `<div class="lpath">
       <div class="card lp-top">
-        <div class="lp-ways"><div><b>① ${X('পুরো অধ্যায় একটানা', 'The whole chapter in one go')}</b><span>${X('নিচের "‹ আগের" আর "পরের ›" দিয়ে এখান থেকেই পাঠগুলো সামনে-পেছনে দেখো; নামে চাপ দিলে পাঠটি খুলবে। প্রতিটি পাঠের শেষে "পরের পাঠে যাও →" চাপলে পরের পাঠ আসবে।', 'Use "‹ Back" and "Next ›" below to move through the lessons from here; tap the name to open one. At the end of each lesson press "Next lesson →" for the next one.')}</span></div>
-          <div><b>② ${X('একটা একটা পাঠ', 'One lesson at a time')}</b><span>${X('নিচের তালিকা থেকে যেকোনো পাঠ খোলো, সারাংশ পড়ো, তারপর সেই পাঠটি শেষ করো।', 'Open any lesson in the list below, read its summary, then finish that lesson.')}</span></div></div>
+        <p class="lp-one">${X('পুরো অধ্যায় একটানা শিখতে নিচের বড় বোতাম চাপো, অথবা তালিকা থেকে যেকোনো পাঠ বেছে নাও।', 'Press the big button to learn the whole chapter in order, or pick any lesson from the list.')}</p>
         <div class="lp-bar"><span>✓ ${X(`শেখা হয়েছে ${bn(ps.length)}টির মধ্যে ${bn(nDone)}টি পাঠ`, `Learnt ${nDone} of ${ps.length} lessons`)}</span><i><b style="width:${Math.round(100 * nDone / ps.length)}%"></b></i></div>
         <div class="lp-step" data-at="${nextI < 0 ? 1 : nextI}">
           <button type="button" class="lp-arr" data-d="-1" aria-label="${X('আগের পাঠ', 'Previous lesson')}">‹ ${X('আগের', 'Back')}</button>
@@ -1578,8 +1597,8 @@
         <div class="cta" style="display:flex;flex-wrap:wrap;gap:.6rem">${startBtn}</div>
       </div>
       <div class="lstep here"><div class="lsum"><span class="lno">${X('পাঠ ১', 'Lesson 1')}</span><span class="ltt">${L1(ps[0].t)} <small>· ${X('এই পাতা', 'this page')}</small></span><span class="ldone">✓</span></div></div>
-      ${ps.slice(1).map((p, j) => { const i = j + 1, d = isDone(p), nx = i === nextI; return `<details class="lstep${d ? ' done' : ''}${nx ? ' next' : ''}"${nx && BPs ? ' open' : ''}><summary class="lsum"><span class="lno">${X(`পাঠ ${bn(i + 1)}`, `Lesson ${i + 1}`)}</span><span class="ltt">${plbl(p)}${nx ? ` <small class="lnext">${X('এখন এটি', 'up next')}</small>` : ''}</span>${d ? `<span class="ldone" title="${X('শেষ', 'Done')}">✓</span>` : ''}<span class="chev" aria-hidden="true">▾</span></summary>
-        <div class="bbody">${p.id.startsWith('part/') ? bpFor(p.id).map(q => `<p class="bsum">💡 ${L(q.sum, true)}</p>${q.act ? `<p class="bact">🧪 <b>${X('কাজ', 'Activity')}:</b> ${L(q.act, true)}</p>` : ''}`).join('') : bpHTML(bpFor(p.id))}${p.id === 'listen' ? `<p class="bsum">${X('পড়তে অসুবিধা হলে পুরো অধ্যায়টি অডিওবুকের মতো শুনে নাও।', 'If reading is hard, listen to the whole chapter like an audiobook.')}</p>` : ''}${p.id === 'quiz' ? `<p class="bsum">${X('অধ্যায়ের শিখনফল যাচাইয়ের কুইজ। প্রতিটি উত্তর দেওয়ার সঙ্গে সঙ্গে ঠিক বা ভুল দেখাবে।', 'A quiz on the chapter\'s learning outcomes. Each answer shows right or wrong at once.')}</p>` : ''}<a class="pill sm navy" href="#${p.href}">${openLbl(p.id)} →</a></div></details>`; }).join('')}
+      ${ps.slice(1).map((p, j) => { const i = j + 1, d = isDone(p), nx = i === nextI; return `<details class="lstep${d ? ' done' : ''}${nx ? ' next' : ''}"><summary class="lsum"><span class="lno">${X(`পাঠ ${bn(i + 1)}`, `Lesson ${i + 1}`)}</span><span class="ltt">${plbl(p)}${nx ? ` <small class="lnext">${X('এখন এটি', 'up next')}</small>` : ''}</span>${d ? `<span class="ldone" title="${X('শেষ', 'Done')}">✓</span>` : ''}<span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="bbody">${p.id.startsWith('part/') ? bpFor(p.id).map(q => `<p class="bsum">💡 ${L(q.sum, true)}</p>${q.act ? `<p class="bact">🧪 <b>${X('কাজ', 'Activity')}:</b> ${L(q.act, true)}</p>` : ''}`).join('') : bpHTML(bpFor(p.id))}${p.id === 'listen' ? `<p class="bsum">${X('পড়তে অসুবিধা হলে পুরো অধ্যায়টি অডিওবুকের মতো শুনে নাও।', 'If reading is hard, listen to the whole chapter like an audiobook.')}</p>` : ''}${p.id === 'quiz' ? `<p class="bsum">${X('অধ্যায়ের শিখনফল যাচাইয়ের কুইজ। প্রতিটি উত্তর দেওয়ার সঙ্গে সঙ্গে ঠিক বা ভুল দেখাবে।', 'A quiz on the chapter\'s learning outcomes. Each answer shows right or wrong at once.')}</p>` : ''}<a class="pill sm" href="#${p.href}">${openLbl(p.id)} →</a></div></details>`; }).join('')}
     </div>`;
     app.innerHTML = `${ribbonHTML(n)}<div class="wrap">
       ${guestNote()}
@@ -1614,9 +1633,11 @@
       ${partsHTML}
 
       <h2 class="st"><span class="stn">৪</span> 🌐 ${LM(T('তিন ভাষার শব্দভান্ডার', 'Three-language word bank', ''))}</h2>
-      <div class="card" style="overflow-x:auto"><table class="gloss"><thead><tr><th>বাংলা</th><th>English</th><th style="text-align:right">العربية (উচ্চারণ)</th></tr></thead><tbody>
+      <details class="card wb"><summary>${X(`${bn(c.gloss.length)}টি শব্দ বাংলা, ইংরেজি ও আরবিতে · খুলে দেখো`, `${c.gloss.length} words in Bangla, English and Arabic · tap to open`)}</summary><div style="overflow-x:auto"><table class="gloss"><thead><tr><th>বাংলা</th><th>English</th><th style="text-align:right">العربية (উচ্চারণ)</th></tr></thead><tbody>
         ${c.gloss.map(g => `<tr><td>${esc(g[0])}</td><td class="en">${esc(g[1])} <button class="say-s" type="button" data-say="${esc(g[1])}" data-lang="en" aria-label="English শোনো">🔊</button></td><td class="ar" lang="ar"><button class="say-s" type="button" data-say="${esc(g[2])}" data-lang="ar" aria-label="আরবি শোনো">🔊</button> ${esc(g[2])}<span class="tr">${esc(g[3] || (window.pronAr ? window.pronAr(g[2]) : ''))}</span></td></tr>`).join('')}
-      </tbody></table></div>
+      </tbody></table></div></details>
+
+      ${((window.TERMS || {})[`${K}-${n}`] || []).filter(t => t[1] !== '(spelling)').length ? `<details class="card wb" style="margin-top:.6rem"><summary>📘 ${X('এই অধ্যায়ের পরিভাষা (পাঠ্যবই অনুযায়ী) · খুলে দেখো', 'Terms of this chapter (as in the textbook) · tap to open')}</summary><div class="terms">${(window.TERMS[`${K}-${n}`]).filter(t => t[1] !== '(spelling)').map(t => `<div><b>${esc(t[0])}</b><span lang="en">${esc(t[1])}</span><span lang="ar" dir="rtl">${esc(t[2])}</span></div>`).join('')}</div></details>` : ''}
 
       <h2 class="st"><span class="stn">৫</span> 🏁 ${X('কুইজ ও শিখন মূল্যায়ন', 'Quiz and learning check')}</h2>
       <div class="assess3">
@@ -1725,12 +1746,19 @@
     const en = MEDIUM === 'en', X = (b, e) => en ? e : b, q = x.bp, ps = chapterParts(n), li = ps.findIndex(p => p.id === `part/${i}`);
     WHERE = `অধ্যায় ${bn(n)} · ${q.t.bn}`;
     const lang = en && SUBJ().ev && SUBJ().ev !== SUBJ().bv ? 'en' : 'bn', pdf = chPdf(n, lang);
-    const Q = x.q.map((qq, j) => { const r = (i * 2 + j) % qq.o.length; return { ...qq, o: qq.o.slice(r).concat(qq.o.slice(0, r)), k: (qq.o.length - r) % qq.o.length }; });
+    const rot = (qq, r) => { const w = qq.w || []; return { ...qq, o: qq.o.slice(r).concat(qq.o.slice(0, r)), w: w.slice(r).concat(w.slice(0, r)), k: (qq.o.length - r) % qq.o.length }; };
+    const Q = x.q.map((qq, j) => rot(qq, (i * 2 + j) % qq.o.length));
+    // review: one question from the previous lesson (not counted)
+    const prevX = i > 1 ? PX[i - 2] : null, RQ = prevX && prevX.q.length ? rot(prevX.q[i % prevX.q.length], (i + 1) % prevX.q[i % prevX.q.length].o.length) : null;
+    const prevLbl = RQ ? ps[li - 1] : null;
     app.innerHTML = `<div class="wrap ppage">
       ${guestNote()}
       <section class="pp-h"><span class="ch-tag">${X(`অধ্যায় ${bn(n)} · পাঠ ${bn(li + 1)}/${bn(ps.length)}`, `Chapter ${n} · Lesson ${li + 1} of ${ps.length}`)}</span>
         <h1><span class="pp-no">${esc(L1(ps[li].k))}</span> ${L(q.t)}</h1>
 </section>
+      ${RQ ? `<section class="pblock rv"><h2>🔁 ${X('আগের পাঠ মনে আছে?', 'Remember the last lesson?')} <span class="vfor">${esc(L1(prevLbl.k || T('', '')))} · ${esc(L1(prevLbl.t))}</span></h2>
+        <div class="card pq" id="rq"><div class="pq-q"><span class="pq-n">↺</span><div>${L(RQ.q)}</div></div>
+          <div class="qz-opts" role="radiogroup">${RQ.o.map((o, k) => `<button type="button" class="opt" role="radio" aria-checked="false" data-rq="1" data-o="${k}">${L(o, true)}</button>`).join('')}</div></div></section>` : ''}
       <section class="pblock"><h2>💡 ${X('মূল কথা', 'Key points')}</h2><div class="pp-sum">${L(q.sum)}</div></section>
       ${x.lec || x.vid ? (() => { const id = x.lec || x.vid, F = (window.VIDEOS || {})[id], fr = F && F.for ? L1(F.for) : '', same = x.lec ? PX.map((y, k) => y.lec === x.lec ? k + 1 : 0).filter(Boolean) : [];
         const also = same.length > 1 ? X(`এই একই ভিডিও আছে ${same.map(k => 'পাঠ ' + bn(ps.findIndex(p => p.id === `part/${k}`) + 1)).join(' ও ')}-এ।`, `This same video is in ${same.map(k => 'lesson ' + (ps.findIndex(p => p.id === `part/${k}`) + 1)).join(' and ')}.`) : '';
@@ -1741,13 +1769,23 @@
           <div class="qz-opts" role="radiogroup">${qq.o.map((o, k) => `<button type="button" class="opt" role="radio" aria-checked="false" data-pq="${j}" data-o="${k}">${L(o, true)}</button>`).join('')}</div></div>`).join('')}</section>
     </div>`;
     const SND = window.AalSound; if (SND && SND.wire) SND.wire(app);
+    app.querySelectorAll('[data-rq]').forEach(b => b.addEventListener('click', () => {
+      const box = b.parentNode; if (box.dataset.done) return; box.dataset.done = 1;
+      const ok = +b.dataset.o === RQ.k, wf = !ok && RQ.w && RQ.w[+b.dataset.o];
+      box.querySelectorAll('.opt').forEach(o => { o.disabled = true; o.setAttribute('aria-checked', o === b); });
+      b.classList.add('sel', ok ? 'right' : 'wrong'); if (!ok) box.querySelector(`[data-o="${RQ.k}"]`).classList.add('right');
+      const fb = document.createElement('div'); fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = (ok ? '✓ ' + X('ঠিক! আগের পাঠ মনে আছে।', 'Right! You remember the last lesson.') : '✗ ' + X('হয়নি। সঠিক উত্তরটি সবুজ রঙে দেখানো হলো।', 'Not quite. The right answer is shown in green.')) + (wf ? `<div class="wfb">🤔 ${L(wf, true)}</div>` : '') + `<div class="muted" style="margin-top:.3rem">💡 ${L(RQ.e, true)}</div>`;
+      box.after(fb); const SN2 = window.AalSound; if (SN2 && SN2.chime) SN2.chime(ok ? 'right' : 'wrong');
+    }));
     app.querySelectorAll('[data-pq]').forEach(b => b.addEventListener('click', () => {
       const j = +b.dataset.pq, box = b.parentNode; if (box.dataset.done) return; box.dataset.done = 1;
       const ok = +b.dataset.o === Q[j].k;
       box.querySelectorAll('.opt').forEach(o => { o.disabled = true; o.setAttribute('aria-checked', o === b); });
       b.classList.add('sel', ok ? 'right' : 'wrong'); if (!ok) box.querySelector(`[data-o="${Q[j].k}"]`).classList.add('right');
       const fb = document.createElement('div'); fb.className = 'fb ' + (ok ? 'ok' : 'no');
-      fb.innerHTML = (ok ? '✓ ' + X('ঠিক!', 'Right!') : '✗ ' + X('হয়নি। সঠিক উত্তরটি সবুজ রঙে দেখানো হলো।', 'Not quite. The right answer is shown in green.')) + `<div class="muted" style="margin-top:.3rem">💡 ${L(Q[j].e, true)}</div>`;
+      const wf = !ok && Q[j].w && Q[j].w[+b.dataset.o];
+      fb.innerHTML = (ok ? '✓ ' + X('ঠিক!', 'Right!') : '✗ ' + X('হয়নি। সঠিক উত্তরটি সবুজ রঙে দেখানো হলো।', 'Not quite. The right answer is shown in green.')) + (wf ? `<div class="wfb">🤔 ${L(wf, true)}</div>` : '') + `<div class="muted" style="margin-top:.3rem">💡 ${L(Q[j].e, true)}</div>`;
       box.after(fb); if (SND && SND.chime) SND.chime(ok ? 'right' : 'wrong');
       const PQd = LS.get('aal.pq', {}), key = `${K}-${n}-${i}`, got = app.querySelectorAll('.pq .qz-opts[data-done]').length;
       if (got > (PQd[key] || 0)) { PQd[key] = got; LS.set('aal.pq', PQd); }
@@ -1958,7 +1996,7 @@
     const caps = [];
     c.concepts.forEach((cp, ci) => (cp.scenes || []).forEach(sc => { const h = sc.e.replace(EMO, '').replace(/\s+/g, ' ').trim(); caps.push({ h, t: sc.t, ci, title: cp.title }); }));
     const heads = caps.filter(x => x.h.length >= 2 && !/^[\d\s+×=:−\-.,/০-৯]+$/.test(x.h) && caps.filter(y => y.h === x.h).length === 1);
-    heads.forEach(x => mk(T(`"${x.title.bn}" অংশে "${x.h}" বলতে কী বোঝায়?`, `In "${x.title.en}", what does "${x.h}" refer to?`, `في "${x.title.ar || ''}"، ماذا يعني "${x.h}"؟`), x.t, [...shuf(caps.filter(y => y !== x && y.ci === x.ci && y.t.bn !== x.t.bn), r), ...shuf(caps.filter(y => y.ci !== x.ci && y.t.bn !== x.t.bn), r)].map(y => y.t), 'understand', x.ci, x.t, true));
+    heads.forEach(x => mk(T(`"${x.title.bn}" অংশে "${x.h}" বলতে কী বোঝায়?`, `In "${x.title.en}", what does "${enLabel(x.h)}" refer to?`, `في "${x.title.ar || ''}"، ماذا يعني "${x.h}"؟`), x.t, [...shuf(caps.filter(y => y !== x && y.ci === x.ci && y.t.bn !== x.t.bn), r), ...shuf(caps.filter(y => y.ci !== x.ci && y.t.bn !== x.t.bn), r)].map(y => y.t), 'understand', x.ci, x.t, true));
     // 3. the written quiz questions
     ((a && a.quiz) || []).forEach(q => items.push({ ...q, ch: n }));
     // 4. practice questions with choices
@@ -2003,7 +2041,7 @@
         <div class="stair" aria-hidden="true">${LV_KEYS.map((k, i) => `<span style="--lv:${LV[k].c};height:${1.4 + i * .55}rem">${LV[k].ic}</span>`).join('')}</div>
       </div>
       <div class="bloom-list">${a.bloom.map((b, i) => `<div class="card bq" style="--lv:${LV[b.lvl].c}">
-        <div class="bq-top">${lvChip(b.lvl)}<span class="muted nctb">${L(T(`সৃজনশীল প্রশ্নের স্তর: ${LV[b.lvl].nctb}`, `Creative-question level: ${({ 'জ্ঞান': 'Knowledge', 'অনুধাবন': 'Comprehension', 'প্রয়োগ': 'Application', 'উচ্চতর দক্ষতা': 'Higher-order ability' })[LV[b.lvl].nctb] || LV[b.lvl].nctb}`, ''), true)}</span></div>
+        <div class="bq-top">${lvChip(b.lvl)}<span class="muted nctb">${L(T(`সৃজনশীল প্রশ্নের স্তর: ${LV[b.lvl].nctb}`, `Creative-question level: ${({ 'জ্ঞান': 'Knowledge', 'অনুধাবন': 'Comprehension', 'প্রয়োগ': 'Application', 'উচ্চতর দক্ষতা': 'Higher-order ability' })[LV[b.lvl].nctb] || LV[b.lvl].nctb}`, `مُسْتَوَى السُّؤَالِ الإِبْدَاعِيِّ: ${({ 'জ্ঞান': 'المَعْرِفَةُ', 'অনুধাবন': 'الفَهْمُ', 'প্রয়োগ': 'التَّطْبِيقُ', 'উচ্চতর দক্ষতা': 'المَهَارَاتُ العُلْيَا' })[LV[b.lvl].nctb] || ''}`), true)}</span></div>
         <div class="bq-q"><b>${bn(i + 1)}.</b> ${L(b.q)}</div>
         <details class="bq-a"><summary>${L(T('নমুনা উত্তর দেখো', 'See a sample answer', 'اطّلع على إجابة نموذجية'), true)}</summary><div>${L(b.a)}</div></details>
       </div>`).join('')}</div>
@@ -2268,7 +2306,9 @@
         lvl[q.lvl] = [(lvl[q.lvl] || [0, 0])[0] + ok1, (lvl[q.lvl] || [0, 0])[1] + 1];
         out[ok2] = [(out[ok2] || [0, 0])[0] + ok1, (out[ok2] || [0, 0])[1] + 1];
       });
-      const att = { cid: newCid(), qid: o.qid, score, total: o.items.length, lvl, out, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() };
+      const qkey = t => { let h = 0; for (const ch of String(t || '')) h = (h * 31 + ch.codePointAt(0)) >>> 0; return 'q' + h.toString(36); };
+      const wq = o.items.map((q, i) => ans[i] === q.k ? null : [qkey(q.q.bn), String(q.q.bn || '').replace(/\s+/g, ' ').slice(0, 110)]).filter(Boolean).slice(0, 40);
+      const att = { wq, cid: newCid(), qid: o.qid, score, total: o.items.length, lvl, out, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() };
       saveAttempt(att);
       if (window.AalSound) AalSound.chime(pct(score, o.items.length) >= 50 ? 'win' : 'try');
       showResult(o, att, ans);

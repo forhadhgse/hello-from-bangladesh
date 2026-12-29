@@ -131,26 +131,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Step 1: a question or problem: \"Do plants grow towards light?\"",
-   "text": "Step 1: a question or problem: \"Do plants grow towards light?\"",
+   "say": "Step 1: choose a question or problem: \"Do plants grow towards light?\"",
+   "text": "Step 1: choose a question or problem: \"Do plants grow towards light?\"",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Steps 2-3: gather information and write a likely answer (hypothesis).",
-   "text": "Steps 2-3: gather information and write a likely answer (hypothesis).",
+   "say": "Steps 2–3: collect existing information and predict a likely result (hypothesis).",
+   "text": "Steps 2–3: collect existing information and predict a likely result (hypothesis).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Step 4: experiment: one seedling in light, one in the dark.",
-   "text": "Step 4: experiment: one seedling in light, one in the dark.",
+   "say": "Steps 4–5: plan the experiment, then observe and collect data: one seedling in light, one in the dark.",
+   "text": "Steps 4–5: plan the experiment, then observe and collect data: one seedling in light, one in the dark.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Steps 5-6: analyse results, conclude and share the results.",
-   "text": "Steps 5-6: analyse results, conclude and share the results.",
+   "say": "Steps 6–8: analyse the data, accept or reject the hypothesis, and share the results.",
+   "text": "Steps 6–8: analyse the data, accept or reject the hypothesis, and share the results.",
    "new_part": false
   },
   {
@@ -161,8 +161,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Scientific process: question, then gather information, then hypothesis, then experiment and observation, then analyse results, then conclude and share.",
-   "text": "Scientific process: question → gather information → hypothesis → experiment and observation → analyse results → conclude and share.",
+   "say": "The 8 steps of the scientific process: choose a question or problem, then collect existing information, then predict a likely result (hypothesis), then plan the experiment and observation, then observe and collect data, then analyse the data, then accept or reject the hypothesis, then share the results.",
+   "text": "The 8 steps of the scientific process: choose a question or problem → collect existing information → predict a likely result (hypothesis) → plan the experiment and observation → observe and collect data → analyse the data → accept or reject the hypothesis → share the results.",
    "new_part": false
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Scientific process: question, then gather information, then hypothesis, then experiment and observation, then analyse results, then conclude and share.",
-   "text": "Scientific process: question → gather information → hypothesis → experiment and observation → analyse results → conclude and share.",
+   "say": "The 8 steps of the scientific process: choose a question or problem, then collect existing information, then predict a likely result (hypothesis), then plan the experiment and observation, then observe and collect data, then analyse the data, then accept or reject the hypothesis, then share the results.",
+   "text": "The 8 steps of the scientific process: choose a question or problem → collect existing information → predict a likely result (hypothesis) → plan the experiment and observation → observe and collect data → analyse the data → accept or reject the hypothesis → share the results.",
    "new_part": false
   },
   {
@@ -390,7 +390,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch1-r3-en"
 }

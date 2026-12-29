@@ -12,18 +12,18 @@ VIDEOS['6-science-1-1'] = {
     { bg: 'plain', lines: [
         T('বিজ্ঞানীরা ঠিক এভাবেই শুরু করেন: একটি প্রশ্ন দিয়ে।', 'Scientists begin exactly like this: with a question.'),
         T('তানিয়ার প্রশ্ন: গাছ কি আলোর দিকে বাড়ে?', 'Tania\'s question: do plants grow towards light?')],
-      items: [['label', 540, 30, 1, 0, 'pop', { t: T('ধাপ ১: প্রশ্ন', 'Step 1: a question'), w: 300, bg: '#F5A623', fg: '#13254F' }], ['question', 230, 220, 1.4, 0, 'pulse'],
+      items: [['label', 540, 30, 1, 0, 'pop', { t: T('ধাপ ১: প্রশ্ন বা সমস্যা', 'Step 1: a question or problem'), w: 300, bg: '#F5A623', fg: '#13254F' }], ['question', 230, 220, 1.4, 0, 'pulse'],
         ['girl', 560, 300, 1.6, 0, 'bob', { pose: 'think' }], ['think', 760, 140, 1.25, 1, 'pop', { t: T('গাছ কি আলোর', 'Do plants grow'), t2: T('দিকে বাড়ে?', 'towards light?'), fs: 30 }]] },
     { bg: 'plain', lines: [
         T('এরপর সে বই পড়ে আর মাকে জিজ্ঞেস করে তথ্য জোগাড় করল।', 'Next she gathered information by reading and asking her mother.'),
         T('তারপর একটি সম্ভাব্য উত্তর লিখল: হয়তো গাছ আলোর দিকে বাড়ে। একে বলে অনুমান।', 'Then she wrote a likely answer: maybe plants grow towards light. This is called a hypothesis.')],
-      items: [['label', 540, 30, 1, 0, 'pop', { t: T('ধাপ ২–৩: তথ্য ও অনুমান', 'Steps 2–3: information and hypothesis'), w: 460, bg: '#F5A623', fg: '#13254F' }],
+      items: [['label', 540, 30, 1, 0, 'pop', { t: T('ধাপ ২–৩: তথ্য সংগ্রহ ও অনুমান', 'Steps 2–3: information and hypothesis'), w: 460, bg: '#F5A623', fg: '#13254F' }],
         ['notebook', 180, 250, 1.3, 0, 'float'], ['girl', 520, 300, 1.6, 0, 'bob', { pose: 'write' }], ['bulb', 880, 170, 1.2, 1, 'pop'], ['label', 860, 420, 1, 1, 'pop', { t: T('অনুমান', 'Hypothesis'), bg: '#0E9F87' }]] },
     { bg: 'split', lines: [
         T('এবার পরীক্ষা। সে একই রকম দুটি চারা নিল।', 'Now the experiment. She took two similar seedlings.'),
         T('একটি রাখল জানালার পাশে আলোতে, অন্যটি ঘরের অন্ধকার কোণে।', 'She kept one by the window in the light, and the other in a dark corner of the room.'),
         T('পানি, মাটি আর টব একই রাখল; বদলাল শুধু আলো।', 'Water, soil and pot stayed the same; only the light was different.')],
-      items: [['label', 540, 20, 1, 0, 'pop', { t: T('ধাপ ৪: পরীক্ষা', 'Step 4: experiment'), w: 340, bg: '#F5A623', fg: '#13254F' }],
+      items: [['label', 540, 20, 1, 0, 'pop', { t: T('ধাপ ৪–৫: পরীক্ষণ ও পর্যবেক্ষণ', 'Steps 4–5: experiment and observation'), w: 480, bg: '#F5A623', fg: '#13254F' }],
         ['plant', 200, 360, 1.3, 1, 'pop', { h: .55 }], ['plant', 860, 360, 1.3, 1, 'pop', { h: .55 }],
         ['label', 160, 260, .9, 1, 'pop', { t: T('আলো', 'Light'), bg: '#F5A623', fg: '#13254F' }], ['label', 820, 260, .9, 1, 'pop', { t: T('অন্ধকার', 'Dark'), bg: '#13254F' }],
         ['label', 540, 130, 1, 2, 'pop', { t: T('বদলাল শুধু একটি জিনিস: আলো', 'Only one thing changed: light'), w: 520, bg: '#0E9F87' }]] },
@@ -39,12 +39,12 @@ VIDEOS['6-science-1-1'] = {
     { bg: 'plain', lines: [
         T('তানিয়া ফল মিলিয়ে দেখল: তার অনুমান ঠিক।', 'Tania compared the results: her hypothesis was right.'),
         T('সিদ্ধান্ত: গাছ আলোর দিকে বাড়ে। সে ক্লাসে সবাইকে ফলটি জানাল।', 'Conclusion: plants grow towards light. She shared the result with her class.')],
-      items: [['label', 540, 30, 1, 0, 'pop', { t: T('ধাপ ৫–৬: বিশ্লেষণ ও সিদ্ধান্ত', 'Steps 5–6: analyse and conclude'), w: 480, bg: '#F5A623', fg: '#13254F' }],
+      items: [['label', 540, 30, 1, 0, 'pop', { t: T('ধাপ ৬–৮: বিশ্লেষণ, সিদ্ধান্ত ও প্রকাশ', 'Steps 6–8: analyse, conclude and share'), w: 560, bg: '#F5A623', fg: '#13254F' }],
         ['chart', 160, 230, 1.5, 0, 'pop', { a: 130, b: 45 }], ['girl', 560, 300, 1.6, 0, 'bob', { pose: 'point', mood: 'wow' }], ['check', 900, 200, 1, 0, 'pop'],
         ['bubble', 820, 400, 1.1, 1, 'pop', { t: T('গাছ আলোর দিকে', 'Plants grow'), t2: T('বাড়ে!', 'towards light!'), fs: 28 }]] },
     { bg: 'board', lines: [
-        T('এই ধাপগুলোকেই বলে বৈজ্ঞানিক প্রক্রিয়া।', 'These steps are called the scientific process.'),
-        T('প্রশ্ন, তথ্য সংগ্রহ, অনুমান, পরীক্ষা ও পর্যবেক্ষণ, ফল বিশ্লেষণ, তারপর সিদ্ধান্ত ও প্রকাশ।', 'Question, gathering information, hypothesis, experiment and observation, analysing the results, then concluding and sharing.')],
+        T('এই আটটি ধাপকেই বলে বৈজ্ঞানিক প্রক্রিয়া।', 'These eight steps are called the scientific process.'),
+        T('প্রশ্ন নির্বাচন, তথ্য সংগ্রহ, অনুমান, পরীক্ষার পরিকল্পনা, পর্যবেক্ষণ ও উপাত্ত সংগ্রহ, উপাত্ত বিশ্লেষণ, অনুমান গ্রহণ বা বর্জন, আর ফল প্রকাশ।', 'Choosing a question, gathering information, a hypothesis, planning the test, observing and collecting data, analysing the data, accepting or rejecting the hypothesis, and sharing the results.')],
       items: [['label', 540, 60, 1.1, 0, 'pop', { t: T('বৈজ্ঞানিক প্রক্রিয়া', 'The scientific process'), w: 420, bg: '#F5A623', fg: '#13254F' }],
         ...[['১', '❓', T('প্রশ্ন', 'Question')], ['২', '📚', T('তথ্য সংগ্রহ', 'Information')], ['৩', '💡', T('অনুমান', 'Hypothesis')], ['৪', '🪴', T('পরীক্ষা', 'Experiment')], ['৫', '📊', T('বিশ্লেষণ', 'Analysis')], ['৬', '📢', T('সিদ্ধান্ত ও প্রকাশ', 'Conclude & share')]]
           .map(([n, ic, t], i) => ['step', 190 + (i % 3) * 330, 150 + Math.floor(i / 3) * 165, 1.2, 1, 'pop', { n, ic, t, d: i * .45, fs: 19 }])] },
@@ -510,13 +510,13 @@ VIDEOS['6-science-1-5'] = {
         T('তাই দরকার সবার জন্য একই মানের একক।', 'So everyone needs the same standard units.')],
       items: [['hand', 250, 290, 1.2, 0, 'pop'], ['hand', 760, 240, 1.45, 0, 'pop', { big: 1, c: '#C98B63' }], ['question', 540, 40, 1, 0, 'pulse'], VLc(T('একই একক চাই', 'Same units needed'), 640, 500, 1, { bg: '#0E9F87', s: 1.1 })] },
     { bg: 'plain', lines: [
-        T('দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, তড়িৎপ্রবাহ, দীপন তীব্রতা আর পদার্থের পরিমাণ: এই সাতটি মৌলিক রাশি।', 'Length, mass, time, temperature, electric current, luminous intensity and amount of substance: these are the seven fundamental quantities.'),
+        T('দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, বিদ্যুৎ প্রবাহ, আলোক ঔজ্জ্বল্য আর পদার্থের পরিমাণ: এই সাতটি মৌলিক রাশি।', 'Length, mass, time, temperature, electric current, luminous intensity and amount of substance: these are the seven fundamental quantities.'),
         T('এদের এককগুলোকে বলে মৌলিক একক।', 'Their units are called fundamental units.')],
-      items: [VB(T('সাতটি মৌলিক রাশি', 'Seven fundamental quantities')), ...[['📏', T('দৈর্ঘ্য', 'Length')], ['⚖️', T('ভর', 'Mass')], ['⏱️', T('সময়', 'Time')], ['🌡️', T('তাপমাত্রা', 'Temperature')]].map(([e, t], i) => VEc(e, 220 + i * 280, 240, .7, 0, { t, tfs: 30, d: i * .9 })), ...[['⚡', T('তড়িৎপ্রবাহ', 'Current')], ['💡', T('দীপন তীব্রতা', 'Luminous intensity')], ['🧪', T('পদার্থের পরিমাণ', 'Amount of substance')]].map(([e, t], i) => VEc(e, 360 + i * 280, 430, .7, 0, { t, tfs: 30, d: 3.6 + i * .9 }))] },
+      items: [VB(T('সাতটি মৌলিক রাশি', 'Seven fundamental quantities')), ...[['📏', T('দৈর্ঘ্য', 'Length')], ['⚖️', T('ভর', 'Mass')], ['⏱️', T('সময়', 'Time')], ['🌡️', T('তাপমাত্রা', 'Temperature')]].map(([e, t], i) => VEc(e, 220 + i * 280, 240, .7, 0, { t, tfs: 30, d: i * .9 })), ...[['⚡', T('বিদ্যুৎ প্রবাহ', 'Current')], ['💡', T('আলোক ঔজ্জ্বল্য', 'Luminous intensity')], ['🧪', T('পদার্থের পরিমাণ', 'Amount of substance')]].map(([e, t], i) => VEc(e, 360 + i * 280, 430, .7, 0, { t, tfs: 30, d: 3.6 + i * .9 }))] },
     { bg: 'plain', lines: [
-        T('মৌলিক একক মিলিয়ে যে একক তৈরি হয়, যেমন ক্ষেত্রফল বা দ্রুতির একক, তাকে বলে যৌগিক একক।', 'Units made by combining fundamental units, such as the units of area or speed, are called derived units.'),
+        T('মৌলিক একক মিলিয়ে যে একক তৈরি হয়, যেমন ক্ষেত্রফল বা বেগের একক, তাকে বলে যৌগিক একক।', 'Units made by combining fundamental units, such as the units of area or velocity, are called derived units.'),
         T('যেমন, বর্গমিটার তৈরি হয় মিটারকে মিটার দিয়ে গুণ করে।', 'For example, the square metre is made by multiplying a metre by a metre.')],
-      items: [VB(T('যৌগিক একক', 'Derived units')), VLc(T('ক্ষেত্রফল: মিটার × মিটার = বর্গমিটার', 'Area: metre × metre = square metre'), 640, 270, 0, { w: 700, s: 1.1, bg: '#3B82F6' }), VLc(T('দ্রুতি: মিটার ÷ সেকেন্ড', 'Speed: metre ÷ second'), 640, 410, 0, { w: 700, s: 1.1, bg: '#0E9F87', d: 2.5 })] },
+      items: [VB(T('যৌগিক একক', 'Derived units')), VLc(T('ক্ষেত্রফল: মিটার × মিটার = বর্গমিটার', 'Area: metre × metre = square metre'), 640, 270, 0, { w: 700, s: 1.1, bg: '#3B82F6' }), VLc(T('বেগ: মিটার ÷ সেকেন্ড', 'Velocity: metre ÷ second'), 640, 410, 0, { w: 700, s: 1.1, bg: '#0E9F87', d: 2.5 })] },
     { bg: 'board', lines: [
         T('মনে রাখো: মৌলিক একক সাতটি, বাকিগুলো যৌগিক।', 'Remember: there are seven fundamental units; the rest are derived.'),
         T('দৈর্ঘ্যের মৌলিক একক মিটার, ভরের কিলোগ্রাম আর সময়ের সেকেন্ড।', 'The fundamental unit of length is the metre, of mass the kilogram, and of time the second.')],
@@ -535,8 +535,8 @@ VIDEOS['6-science-1-6'] = {
         T('দৌড় প্রতিযোগিতায় সময় মাপা হয় সেকেন্ডে।', 'In a race, time is measured in seconds.')],
       items: [VLc(T('১ মিনিট = ৬০ সেকেন্ড', '1 minute = 60 seconds'), 500, 230, 0, { w: 500, s: 1.2, bg: '#F5A623', fg: '#13254F' }), VLc(T('১ ঘণ্টা = ৬০ মিনিট', '1 hour = 60 minutes'), 500, 370, 0, { w: 500, s: 1.2, bg: '#FFFFFF', fg: '#13254F', d: 2.5 }), VC('clock', 980, 300, 1.1, 0, 'pop')] },
     { bg: 'plain', lines: [
-        T('দৈর্ঘ্য মাপি স্কেল দিয়ে, ভর মাপি দাঁড়িপাল্লায়, আর সময় মাপি ঘড়ি বা থামাঘড়িতে।', 'We measure length with a ruler, mass with a balance, and time with a clock or stopwatch.'),
-        T('দোকানি দাঁড়িপাল্লার এক দিকে বাটখারা রেখে অন্য দিকে চাল মাপেন।', 'A shopkeeper puts a weight on one side of the balance and rice on the other.')],
+        T('দৈর্ঘ্য মাপি স্কেল দিয়ে, ভর মাপি নিক্তি বা দাঁড়িপাল্লায়, আর সময় মাপি ঘড়ি বা থামা-ঘড়িতে।', 'We measure length with a ruler, mass with a balance, and time with a clock or stopwatch.'),
+        T('দোকানি নিক্তি বা দাঁড়িপাল্লার এক দিকে বাটখারা রেখে অন্য দিকে চাল মাপেন।', 'A shopkeeper puts a weight on one side of the balance and rice on the other.')],
       items: [['ruler', 80, 230, 1.5, 0, 'slide'], VL(T('দৈর্ঘ্য', 'Length'), 180, 420, 0, { bg: '#3B82F6' }), ['scale', 440, 200, 1.3, 0, 'sway', { d: 1.5 }], VL(T('ভর', 'Mass'), 540, 420, 0, { bg: '#0E9F87', d: 1.5 }),
         ['stopwatch', 800, 190, 1.2, 0, 'pop', { d: 3 }], VL(T('সময়', 'Time'), 910, 420, 0, { bg: '#EF5B4B', d: 3 })] },
     { bg: 'plain', lines: [
@@ -565,9 +565,9 @@ VIDEOS['6-science-1-7'] = {
         T('বাক্সের আয়তন = দৈর্ঘ্য × প্রস্থ × উচ্চতা; একক ঘনমিটার বা ঘনসেন্টিমিটার।', 'Volume of a box = length × breadth × height; the unit is the cubic metre or cubic centimetre.')],
       items: [VB(T('আয়তন', 'Volume')), VEc('📦', 300, 320, 1.2, 0, { plain: 1 }), VLc(T('দৈর্ঘ্য × প্রস্থ × উচ্চতা', 'length × breadth × height'), 840, 270, 1, { w: 520, s: 1.1, bg: '#3B82F6' }), VLc(T('একক: ঘনসেন্টিমিটার', 'Unit: cubic centimetre'), 840, 410, 1, { w: 520, s: 1.1, bg: '#0E9F87', d: 2 })] },
     { bg: 'lab', lines: [
-        T('পাথরের মতো অসমান বস্তুর আয়তন মাপতে সেটি কিছুটা পানি রাখা মাপনি চোঙে ডোবাও।', 'To find the volume of an irregular object like a stone, dip it in a measuring cylinder partly filled with water.'),
-        T('পানি যতটা ওপরে ওঠে, সেটাই বস্তুর আয়তন।', 'The amount the water rises is the volume of the object.')],
-      items: [VEc('🪨', 250, 300, .9, 0, { t: T('পাথর', 'Stone'), tfs: 30 }), VAc(440, 300, 0, { d: 1 }), VEc('🧪', 640, 300, 1, 0, { t: T('মাপনি চোঙ', 'Measuring cylinder'), tfs: 26, d: 1.5 }), VLc(T('পানি যতটা ওঠে = আয়তন', 'Water rise = volume'), 1030, 300, 1, { bg: '#0E9F87', w: 380 })] },
+        T('পাথরের মতো অসমান বস্তুর আয়তন মাপতে সেটি কিছুটা পানিভরা মাপচোঙে ডোবাও।', 'To find the volume of an irregular object like a stone, dip it in a measuring cylinder partly filled with water.'),
+        T('পানি যতটা উপরে ওঠে, সেটাই বস্তুর আয়তন।', 'The amount the water rises is the volume of the object.')],
+      items: [VEc('🪨', 250, 300, .9, 0, { t: T('পাথর', 'Stone'), tfs: 30 }), VAc(440, 300, 0, { d: 1 }), VEc('🧪', 640, 300, 1, 0, { t: T('মাপচোঙ', 'Measuring cylinder'), tfs: 26, d: 1.5 }), VLc(T('পানি যতটা ওঠে = আয়তন', 'Water rise = volume'), 1030, 300, 1, { bg: '#0E9F87', w: 380 })] },
     { bg: 'board', lines: [
         T('মনে রাখো: ক্ষেত্রফলের একক বর্গ, আয়তনের একক ঘন।', 'Remember: area is measured in square units, volume in cubic units.'),
         T('ক্ষেত্রফলে দুটি মাপ গুণ করি, আয়তনে তিনটি।', 'For area we multiply two measurements; for volume, three.')],
@@ -582,15 +582,15 @@ VIDEOS['6-science-1-8'] = {
         T('এক লিটার সমান এক হাজার মিলিলিটার।', 'One litre equals one thousand millilitres.')],
       items: [VLc(T('১ লিটার = ১০০০ মিলিলিটার', '1 litre = 1000 millilitres'), 640, 120, 1, { w: 600, s: 1.15, bg: '#F5A623', fg: '#13254F' }), VEc('🥛', 330, 380, .9, 0, { t: T('দুধ', 'Milk'), tfs: 30 }), VEc('💧', 640, 380, .9, 0, { t: T('পানি', 'Water'), tfs: 30, d: .8 }), VEc('🫗', 950, 380, .9, 0, { t: T('তেল', 'Oil'), tfs: 30, d: 1.6 })] },
     { bg: 'lab', lines: [
-        T('তরলের আয়তন মাপতে গায়ে দাগ কাটা মাপনি চোঙ ব্যবহার করি।', 'To measure the volume of a liquid we use a measuring cylinder with marks on its side.'),
+        T('তরলের আয়তন মাপতে গায়ে দাগ কাটা মাপচোঙ ব্যবহার করি।', 'To measure the volume of a liquid we use a measuring cylinder with marks on its side.'),
         T('চোঙটি সমান জায়গায় রাখো, আর চোখ তরলের তলের সোজাসুজি রেখে মাপ পড়ো।', 'Stand the cylinder on a flat surface and read with your eye level with the liquid.')],
-      items: [VEc('🧪', 480, 300, 1.2, 0, { t: T('মাপনি চোঙ', 'Measuring cylinder'), tfs: 26 }), VLc(T('দাগ দেখে পড়ো', 'Read the marks'), 900, 300, 0, { bg: '#3B82F6', s: 1.1, d: 2 })] },
+      items: [VEc('🧪', 480, 300, 1.2, 0, { t: T('মাপচোঙ', 'Measuring cylinder'), tfs: 26 }), VLc(T('দাগ দেখে পড়ো', 'Read the marks'), 900, 300, 0, { bg: '#3B82F6', s: 1.1, d: 2 })] },
     { bg: 'plain', lines: [
         T('কোনো কিছু কতটা গরম বা ঠান্ডা, তা হলো তার তাপমাত্রা।', 'How hot or cold something is, is its temperature.'),
         T('তাপমাত্রার SI একক কেলভিন, তবে দৈনন্দিন জীবনে আমরা ডিগ্রি সেলসিয়াস ব্যবহার করি।', 'The SI unit of temperature is the kelvin, but in daily life we use degrees Celsius.')],
       items: [VB(T('তাপমাত্রা', 'Temperature')), VC('thermo', 200, 350, 1.4, 0, 'pop', { lv: 70 }), VEc('🔥', 470, 270, .65, 0, { t: T('গরম', 'Hot'), tfs: 30 }), VEc('🧊', 470, 450, .65, 0, { t: T('ঠান্ডা', 'Cold'), tfs: 30, d: 1 }), VLc(T('SI একক: কেলভিন', 'SI unit: kelvin'), 920, 280, 1, { bg: '#3B82F6', s: 1.1 }), VLc(T('দৈনন্দিন: ডিগ্রি সেলসিয়াস', 'Daily life: degrees Celsius'), 920, 420, 1, { bg: '#0E9F87', s: 1.05, d: 2.5, w: 440 })] },
     { bg: 'room', lines: [
-        T('শিক্ষকের সাহায্যে ক্লিনিক্যাল থার্মোমিটার দিয়ে শরীরের তাপমাত্রা মেপে দেখো।', 'With your teacher\'s help, measure body temperature with a clinical thermometer.'),
+        T('শিক্ষকের সাহায্যে ডাক্তারি থার্মোমিটার দিয়ে শরীরের তাপমাত্রা মেপে দেখো।', 'With your teacher\'s help, measure body temperature with a clinical thermometer.'),
         T('ব্যবহারের পর থার্মোমিটার পরিষ্কার করে রাখো।', 'Clean the thermometer after using it.')],
       items: [['girl', 300, 300, 1.6, 0, 'bob', { pose: 'point' }], ['teacher', 760, 260, 1.4, 0, 'bob'], ['thermo', 560, 150, 1.1, 0, 'pop', { lv: 60, d: 1 }]] },
     { bg: 'board', lines: [

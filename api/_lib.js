@@ -148,7 +148,8 @@ async function saveQuizzes(userId, list) {
     const total = parseInt(a.total, 10), score = parseInt(a.score, 10);
     if (!(total > 0 && total <= 100 && score >= 0 && score <= total)) continue;
     const t = Date.parse(a.at); const at = isNaN(t) || t > Date.now() + 864e5 ? new Date() : new Date(t);
-    const detail = { lvl: cleanTally(a.lvl, LVL), out: cleanTally(a.out, OUT), secs: Math.min(36000, Math.max(0, parseInt(a.secs, 10) || 0)) };
+    const wq = Array.isArray(a.wq) ? a.wq.slice(0, 40).filter(x => Array.isArray(x) && /^q[a-z0-9]{1,12}$/.test(x[0]) && typeof x[1] === 'string').map(x => [x[0], x[1].slice(0, 120)]) : [];
+    const detail = { lvl: cleanTally(a.lvl, LVL), out: cleanTally(a.out, OUT), secs: Math.min(36000, Math.max(0, parseInt(a.secs, 10) || 0)), wq };
     await sql`INSERT INTO quiz_attempts (user_id, cid, qid, score, total, detail, taken_at)
       VALUES (${userId}, ${a.cid}, ${a.qid}, ${score}, ${total}, ${JSON.stringify(detail)}::jsonb, ${at.toISOString()})
       ON CONFLICT (user_id, cid) DO NOTHING`;
@@ -156,7 +157,7 @@ async function saveQuizzes(userId, list) {
 }
 async function loadQuizzes(userId) {
   const rows = await sql`SELECT cid, qid, score, total, detail, taken_at FROM quiz_attempts WHERE user_id = ${userId} ORDER BY taken_at DESC LIMIT 200`;
-  return rows.map(r => ({ cid: r.cid, qid: r.qid, score: r.score, total: r.total, lvl: (r.detail || {}).lvl || {}, out: (r.detail || {}).out || {}, secs: (r.detail || {}).secs || 0, at: new Date(r.taken_at).toISOString() }));
+  return rows.map(r => ({ cid: r.cid, qid: r.qid, score: r.score, total: r.total, lvl: (r.detail || {}).lvl || {}, out: (r.detail || {}).out || {}, secs: (r.detail || {}).secs || 0, wq: (r.detail || {}).wq || [], at: new Date(r.taken_at).toISOString() }));
 }
 
 async function newSession(userId) {

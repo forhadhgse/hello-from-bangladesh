@@ -41,7 +41,7 @@ tpl = foreign(tpl)
 # the rest go into one small pack per subject (pron/<key>.js), loaded together with that subject's lessons.
 import os, collections
 def subj_key(f):
-    m = re.match(r'c(\d+)-([a-z]+\d*)(?:-(?:\d+|assess-[a-z]|video|parts))?\.js$', os.path.basename(f))
+    m = re.match(r'c(\d+)-([a-z]+\d*)(?:-(?:\d+|assess-[a-z]|video|parts|terms))?\.js$', os.path.basename(f))
     return f'{m.group(1)}-{m.group(2)}' if m else None
 TRE = re.compile(r"T\(\s*(['`])(?:\\.|(?!\1).)*\1\s*,\s*(['`])((?:\\.|(?!\2).)*)\2\s*,\s*(['`])((?:\\.|(?!\4).)*)\4")
 TRE2 = re.compile(r"T\(\s*(['`])(?:\\.|(?!\1).)*\1\s*,\s*(['`])((?:\\.|(?!\2).)*)\2")
@@ -141,3 +141,6 @@ else:
     html = html[:i] + block + html[j:]
 html = re.sub(r'(navigator\.serviceWorker\.register\(\'/sw\.js)(\?v=[0-9a-f]+)?', lambda m: m.group(1) + '?v=' + ver('sw.js') if os.path.exists('sw.js') else m.group(0), html)
 open('index.html', 'w', encoding='utf-8').write(html)
+# chapter terminology check (non-standard variants of fixed terms)
+_ct = _sp.run(['python3', 'tools/check_terms.py'], capture_output=True, text=True).stdout.strip()
+if _ct: print(_ct)

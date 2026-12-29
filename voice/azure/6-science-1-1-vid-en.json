@@ -89,14 +89,14 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "These steps are called the scientific process.",
-   "text": "These steps are called the scientific process.",
+   "say": "These eight steps are called the scientific process.",
+   "text": "These eight steps are called the scientific process.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Question, gathering information, hypothesis, experiment and observation, analysing the results, then concluding and sharing.",
-   "text": "Question, gathering information, hypothesis, experiment and observation, analysing the results, then concluding and sharing.",
+   "say": "Choosing a question, gathering information, a hypothesis, planning the test, observing and collecting data, analysing the data, accepting or rejecting the hypothesis, and sharing the results.",
+   "text": "Choosing a question, gathering information, a hypothesis, planning the test, observing and collecting data, analysing the data, accepting or rejecting the hypothesis, and sharing the results.",
    "new_part": false
   },
   {
@@ -120,6 +120,6 @@
  "speak_lang": "en-GB",
  "gap": 0.45,
  "part_gap": 0.9,
- "rev": "vid-sonia-1",
- "who": "Sonia HD (Microsoft Azure)"
+ "who": "Sonia HD (Microsoft Azure)",
+ "rev": "vid-sonia-ea221326"
 }
