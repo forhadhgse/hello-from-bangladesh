@@ -17,9 +17,28 @@ if not KEY or not REGION:
 URL = f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1'
 SR = 24000
 
+# Bangla: the multilingual HD voice reads স close to ছ. Spoken Bangla says স as শ, except before
+# ক খ ট ঠ ত থ ন প ফ ম র ল (স্কেল, স্তর, স্নান), after a hasanta (বক্স), and in English loanwords (সেকেন্ড).
+import re as _re
+_S_KEEP_WORDS = ('সেকেন্ড', 'সেন্টি', 'সেলসিয়াস', 'সিলিন্ডার', 'সিস্টেম', 'সুইচ', 'সাইকেল', 'সার্কিট', 'সোডিয়াম', 'সেল', 'সিমেন্ট', 'সাইন্স', 'সায়েন্স', 'সিগন্যাল', 'সোলার', 'স্টেশন', 'সাপ্লাই', 'সেন্সর', 'সিরিজ')
+def bn_s(text):
+    def word(m):
+        w = m.group(0)
+        if w.startswith(_S_KEEP_WORDS) or 'স' not in w: return w
+        out = []
+        for i, ch in enumerate(w):
+            if ch == 'স':
+                nxt = w[i + 1:i + 3]; prev = w[i - 1] if i else ''
+                if (len(nxt) == 2 and nxt[0] == '\u09CD' and nxt[1] in 'কখটঠতথনপফমরল') or prev == '\u09CD': out.append(ch)
+                else: out.append('শ')
+            else: out.append(ch)
+        return ''.join(out)
+    return _re.sub(r'[\u0980-\u09FF]+', word, text)
+
 def say(text, voice, pros, out_mp3, speak_lang=None):
     lang = speak_lang or voice[:5]
     p = f"rate='{pros.get('rate', '0%')}'" + (f" pitch='{pros['pitch']}'" if pros.get('pitch') else '')
+    if lang.startswith('bn'): text = bn_s(text)
     body = f"<prosody {p}>{html.escape(text)}</prosody>"
     if speak_lang and not voice.startswith(speak_lang):   # a multilingual (HD) voice told which language to speak
         body = f"<lang xml:lang='{speak_lang}'>{body}</lang>"
