@@ -537,7 +537,7 @@
   @media (max-width: 1500px) { .brand-name small { display: none; } }
   .topnav { display: flex; gap: .15rem; margin-right: .4rem; }
   .topnav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1rem; padding: .35rem .75rem; border-radius: 999px; white-space: nowrap; }
-  @media (max-width: 1240px) { .topnav a[data-nav="how"], .topnav a[data-nav="teachers"] { display: none; } }
+  @media (max-width: 1080px) { .topnav a[data-nav="how"] { display: none; } }
   .topnav a:hover { background: var(--paper-2); }
   .topnav a.on { background: var(--navy); color: #fff; }
   .signin-btn { text-decoration: none; font-weight: 600; color: var(--navy); background: #FFE7B8; padding: .38rem 1rem; border-radius: 999px; white-space: nowrap; }
@@ -872,7 +872,6 @@
     .hero3 .stats { gap: 1rem 1.4rem; } .hero3 .stats b { font-size: 1.4rem; }
     .langband { padding: 1.4rem; border-radius: 22px; }
     .wq-opts { grid-template-columns: 1fr; }
-    .topnav a[data-nav="shelf"] { display: none; }
   }
 
   /* ---- tighter spacing: the same content, less empty space ---- */
@@ -906,6 +905,28 @@
   }
   .langband { margin-top: 2.2rem; } .site-foot { margin-top: 2.2rem; } main { padding-bottom: 5.2rem; }
   @media (max-width: 640px) { .hero3 .wrap { padding-top: 1.6rem; padding-bottom: 2rem; } }
+
+  /* start page: four steps */
+  .start .wrap { grid-template-columns: 1fr minmax(320px, 470px); align-items: start; }
+  .st-card { color: var(--ink); padding: 1.1rem 1.2rem; display: grid; gap: .55rem; }
+  .st-step { border-left: 3px solid var(--line); padding: .15rem 0 .35rem .8rem; }
+  .st-step.done { border-color: var(--green, #0E9F87); }
+  .st-step.off { opacity: .45; }
+  .st-h { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; }
+  .st-n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--navy); color: #fff; font-size: .85rem; font-weight: 700; flex: none; }
+  .st-step.done .st-n { background: var(--green, #0E9F87); }
+  .st-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+  .st-b { font: inherit; font-weight: 600; padding: .45rem .8rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white, #fff); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .st-b:hover { border-color: var(--navy); }
+  .st-b[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .st-form { margin-top: .45rem; gap: .5rem; }
+  .st-new { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .st-guest { margin-top: .5rem; font-size: .9rem; }
+  .acct-line { margin-top: 1.2rem; }
+  .user-chip.on { box-shadow: 0 0 0 2px var(--sun, #F5A623); }
+  body.at-start .gobar { display: none; }
+  .foot-how { display: none; } @media (max-width: 1080px) { .foot-how { display: inline; } }
+  @media (max-width: 860px) { .start .wrap { grid-template-columns: 1fr; } .start .stats { display: none; } .start h1 { font-size: 2rem; } }
 </style>
 </head>
 <body class="gridbg">
@@ -917,15 +938,13 @@
       <span class="brand-name">Aalonova <small>জাতীয় পাঠ্যক্রম</small></span>
     </a>
     <nav class="topnav" aria-label="প্রধান মেনু">
-      <a href="#/" data-nav="home" title="Aalonova-র মূল পাতা">🏠 মূল পাতা</a>
       <a href="#/shelf" data-nav="shelf">পাঠ্যবই</a>
       <a href="#/languages" data-nav="languages">ভাষা শিখি</a>
       <a href="#/how" data-nav="how">কীভাবে শিখবে</a>
-      <a href="#/teachers" data-nav="teachers">শিক্ষক-অভিভাবক</a>
     </nav>
     <label class="sr" for="lang-sel">ভাষা</label>
-    <select class="lang-sel" id="lang-sel" title="ভাষা · Language · اللغة">
-      <option value="bn">বাংলা</option>
+    <select class="lang-sel" id="lang-sel" title="লেখা কোন কোন ভাষায় দেখাবে · Languages shown on the page">
+      <option value="bn">শুধু বাংলা</option>
       <option value="en">বাংলা + English</option>
       <option value="all">বাংলা + English + العربية</option>
     </select>
@@ -937,7 +956,7 @@
 <nav class="gobar" aria-label="সামনে-পেছনে যাও">
   <div class="wrap">
     <button class="navbtn" id="nav-back" type="button" aria-label="পেছনে যাও">← <span class="lbl">পেছনে</span></button>
-    <span class="grow gocenter"><a class="navbtn" id="nav-home" href="#/home" aria-label="প্রথম পাতা">🏠 <span class="lbl">হোম</span></a><span class="nav-page" id="nav-page"></span><span id="nav-where" hidden></span></span>
+    <span class="grow gocenter"><span class="nav-page" id="nav-page"></span><span id="nav-where" hidden></span></span>
     <button class="navbtn" id="nav-fwd" type="button" aria-label="সামনে যাও"><span class="lbl">সামনে</span> →</button>
     <a class="btn btn-solid" id="nav-next" href="#" hidden>এরপর →</a>
   </div>
@@ -948,8 +967,8 @@
 <script src="data/manifest.js?v=896263e5"></script>
 <script src="pron.js?v=6707f6d6"></script>
 <script src="sound.js?v=0b1619d1"></script>
-<script src="data/voices.js?v=5d627d74"></script>
-<script src="app.js?v=23353449"></script>
+<script src="data/voices.js?v=c782862b"></script>
+<script src="app.js?v=d8454a3a"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

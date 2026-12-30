@@ -21,7 +21,7 @@ module.exports = L.handler(async (req, res) => {
   const a = await L.authUser(req);
   if (!a) return L.send(res, 401, { error: 'auth' });
   const u = a.user, q = new URL(req.url, 'http://x').searchParams, act = q.get('a') || '', b = req.body || {};
-  const T = u.role === 'teacher';
+  const T = u.role === 'teacher' || u.role === 'parent';   // parents follow their children the same way
 
   // ----- overview: a teacher's groups, or a student's groups with their work -----
   if (req.method === 'GET' && act === 'mine') {

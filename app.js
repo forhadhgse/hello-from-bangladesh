@@ -160,6 +160,7 @@
     LS.del('aal.prog.x'); LS.del('aal.quiz.x'); setTimeout(() => { syncPending(); syncQuiz(); }, 50);
     LS.set(quizKey(), mergeQuiz(quizzes(), r.quizzes));
     if (r.user.cls) LS.set('aal.cls', r.user.cls);
+    if (r.user.role) LS.set('aal.role', r.user.role);
   }
   async function refreshMe() {
     if (!token()) return;
@@ -201,15 +202,19 @@
   $('nav-fwd').addEventListener('click', () => { if (idx < maxIdx) history.forward(); });
   const langLabels = () => { const o = $('lang-sel').options; const en = MEDIUM === 'en';
     const sm = window.innerWidth < 600;
-    o[0].textContent = en ? 'English' : 'বাংলা'; o[1].textContent = en ? (sm ? 'Eng + বাং' : 'English + বাংলা') : (sm ? 'বাং + Eng' : 'বাংলা + English'); o[2].textContent = en ? (sm ? 'Eng + বাং + عر' : 'English + বাংলা + العربية') : (sm ? 'বাং + Eng + عر' : 'বাংলা + English + العربية');
+    o[0].textContent = en ? 'English only' : 'শুধু বাংলা'; o[1].textContent = en ? (sm ? 'Eng + বাং' : 'English + বাংলা') : (sm ? 'বাং + Eng' : 'বাংলা + English'); o[2].textContent = en ? (sm ? 'Eng + বাং + عر' : 'English + বাংলা + العربية') : (sm ? 'বাং + Eng + عر' : 'বাংলা + English + العربية');
     document.body.classList.toggle('med-en', en); };
   let lastSm = window.innerWidth < 600; window.addEventListener('resize', () => { const sm = window.innerWidth < 600; if (sm !== lastSm) { lastSm = sm; langLabels(); } });
   const setMedium = m => { MEDIUM = m === 'en' ? 'en' : 'bn'; LS.set('aal.medium', MEDIUM); langLabels(); render(true); };
   langLabels();
   $('lang-sel').value = LANG;
   $('lang-sel').addEventListener('change', e => { LANG = e.target.value; LS.set('aal.lang', LANG); render(true); });
-  $('user-chip').addEventListener('click', () => go('/account'));
+  $('user-chip').addEventListener('click', () => go('/home'));
 
+  const ROLES = ['student', 'teacher', 'parent'];
+  const ROLE_IC = { student: '🧒', teacher: '👩‍🏫', parent: '👪' };
+  const ROLE_N = { student: ['শিক্ষার্থী', 'Student'], teacher: ['শিক্ষক', 'Teacher'], parent: ['অভিভাবক', 'Parent'] };
+  const isGuide = u => !!u && (u.role === 'teacher' || u.role === 'parent');   // teachers and parents both follow children's work through groups
   let NEXT = null, WHERE = '';
   function chrome() {
     $('nav-back').disabled = idx <= 0 && path() === '/';
@@ -240,24 +245,23 @@
     if (MEDIUM === 'en') { backLbl = EN[backLbl] || backLbl; if (NEXT && EN[NEXT.label]) NEXT = { ...NEXT, label: EN[NEXT.label] }; }
     back.innerHTML = `← <span class="lbl">${backLbl}</span>`;
     $('nav-page').textContent = pageNo;
-    // bottom middle: "আমার পাতা" (your own page: carry on, homework, your books) when signed in; the main page otherwise.
-    // The top menu's "মূল পাতা" is always the platform's main page.
+    // one place for each thing: the logo is the start page, the name button is "আমার পাতা", the bottom bar only goes back and forward
     const en2 = MEDIUM === 'en', u = me();
-    $('nav-home').setAttribute('href', u ? '#/home' : '#/');
-    $('nav-home').innerHTML = u ? `👤 <span class="lbl">${en2 ? 'My page' : 'আমার পাতা'}</span>` : `🏠 <span class="lbl">${en2 ? 'Main page' : 'মূল পাতা'}</span>`;
-    $('nav-home').title = u ? (en2 ? 'Your page: carry on, homework and your books' : 'তোমার পাতা: যেখানে ছিলে, বাড়ির কাজ, তোমার বই') : (en2 ? 'Aalonova main page' : 'Aalonova-র মূল পাতা');
-    const TN = en2 ? { home: '🏠 Main page', shelf: 'Textbooks', languages: 'Languages', how: 'How to learn', teachers: 'Teachers & parents' } : { home: '🏠 মূল পাতা', shelf: 'পাঠ্যবই', languages: 'ভাষা শিখি', how: 'কীভাবে শিখবে', teachers: 'শিক্ষক-অভিভাবক' };
-    document.querySelectorAll('.topnav a').forEach(a => { if (TN[a.dataset.nav]) a.textContent = TN[a.dataset.nav]; });
+    document.querySelector('.brand').setAttribute('href', u ? '#/home' : '#/');
+    const TN = en2 ? { shelf: 'Textbooks', languages: 'Languages', how: 'How it works' } : { shelf: 'পাঠ্যবই', languages: 'ভাষা শিখি', how: 'কীভাবে শিখবে' };
+    const TT = en2 ? { shelf: 'All books of your class', languages: 'Learn English and Arabic words', how: 'How Aalonova works, for students, teachers and parents' } : { shelf: 'তোমার শ্রেণির সব বই', languages: 'English ও আরবি শব্দ শেখো', how: 'Aalonova কীভাবে কাজ করে: শিক্ষার্থী, শিক্ষক ও অভিভাবকের জন্য' };
+    document.querySelectorAll('.topnav a').forEach(a => { if (TN[a.dataset.nav]) { a.textContent = TN[a.dataset.nav]; a.title = TT[a.dataset.nav]; } });
     if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
     // (u is set above)
     const top = path().split('/')[1] || 'home';
-    document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.dataset.nav === 'home' ? path() === '/' : a.dataset.nav === top));
-    $('signin-btn').hidden = !!u || ['signin', 'signup'].includes(top);
+    document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.dataset.nav === top || (a.dataset.nav === 'how' && top === 'teachers')));
+    $('signin-btn').hidden = !!u || ['signin', 'signup', 'home'].includes(top) || path() === '/';
+    $('signin-btn').textContent = en2 ? 'Sign in' : 'ঢোকো';
     const chip = $('user-chip');
-    if (u) { chip.hidden = false; chip.textContent = (u.role === 'teacher' ? '👩‍🏫 ' : '🧒 ') + u.name; } else chip.hidden = true;
+    if (u) { chip.hidden = false; chip.textContent = ROLE_IC[u.role] + ' ' + u.name; chip.title = en2 ? 'My page' : 'আমার পাতা'; chip.classList.toggle('on', top === 'home' || top === 'account'); } else chip.hidden = true;
     document.body.classList.toggle('role-teacher', !!u && u.role === 'teacher');
-    $('nav-home').setAttribute('href', u ? '#/home' : '#/');
     document.body.classList.toggle('guest', !u);
+    document.body.classList.toggle('at-start', path() === '/');
     edBtn();
   }
   const path = () => (location.hash || '#/').slice(1) || '/';
@@ -270,10 +274,11 @@
     const open = ['', 'signup', 'signin', 'privacy', 'shelf', 'how', 'teachers', 'languages', 'c', 'subject', 'soon', 'home'];   // learning is open to everyone; an account keeps progress on every device
     if (!me() && !open.includes(parts[0] || '')) { history.replaceState({ i: idx }, '', '#/signin'); return render(); }
     try {
-      if (!parts.length) pageWelcome();
-      else if (parts[0] === 'shelf' || parts[0] === 'how' || parts[0] === 'teachers') pageWelcome(parts[0]);
+      if (!parts.length) { if (me()) { history.replaceState({ i: idx }, '', '#/home'); return render(); } pageStart(); }
+      else if (parts[0] === 'shelf') pageShelf();
+      else if (parts[0] === 'how' || parts[0] === 'teachers') pageWelcome(parts[0] === 'teachers' ? 'teachers' : '');
       else if (parts[0] === 'languages') pageLanguages();
-      else if (parts[0] === 'signup') pageSignup(parts[1] === 'teacher' ? 'teacher' : 'student', parts[2]);
+      else if (parts[0] === 'signup') pageSignup(ROLES.includes(parts[1]) ? parts[1] : 'student', parts[2]);
       else if (parts[0] === 'privacy') pagePrivacy();
       else if (parts[0] === 'signin') pageSignin(parts[1]);
       else if (parts[0] === 'account') (parts[1] === 'edit' ? pageAccountEdit() : pageAccount());
@@ -315,7 +320,7 @@
           if (!app.querySelector('.ribbon')) app.insertAdjacentHTML('afterbegin', ribbonHTML(n2));
         }
         LS.set('aal.last', { cls: CLS, sid: SID, href: p, label: WHERE });
-      } else pageWelcome();
+      } else pageStart();
     } catch (err) {
       console.error(err);
       app.innerHTML = `<div class="wrap"><h1 class="pt">দুঃখিত, পাতাটি খুলতে সমস্যা হয়েছে।</h1><p><a href="#/home">হোমে ফিরে যাও</a></p></div>`;
@@ -397,22 +402,23 @@
   };
   const workWhere = (a, cls) => { const s = a.sid && subjOf(cls, a.sid); return [s ? s.name.bn : '', a.chapter ? `অধ্যায় ${bn(a.chapter)}` : ''].filter(Boolean).join(' · '); };
 
-  function pageGroups() { return me().role === 'teacher' ? pageGroupsTeacher() : pageGroupsStudent(); }
+  function pageGroups() { return isGuide(me()) ? pageGroupsTeacher() : pageGroupsStudent(); }
 
   // Teacher: list of groups + make a new one.
   function pageGroupsTeacher() {
-    WHERE = 'আমার শিক্ষার্থী গ্রুপ';
-    const head = `${crumbs([['হোম', '/home'], [WHERE]])}<h1 class="pt">${L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'))}</h1>`;
+    const par = me().role === 'parent';
+    WHERE = par ? 'সন্তানের অগ্রগতি' : 'আমার শিক্ষার্থী গ্রুপ';
+    const head = `${crumbs([['আমার পাতা', '/home'], [WHERE]])}<h1 class="pt">${par ? L(T('সন্তানের অগ্রগতি', 'My child\'s progress', 'تقدّم ابني')) : L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'))}</h1>`;
     app.innerHTML = loading(head);
     api('groups?a=mine').then(r => {
       if (path() !== '/groups') return;
       if (!r.ok) { app.innerHTML = `<div class="wrap">${head}<p class="err">${gErr(r.error)}</p></div>`; return; }
       app.innerHTML = `<div class="wrap">${head}
-        <p class="muted">গ্রুপ খুলে কোডটি শিক্ষার্থীদের দিন। তারা নিজের অ্যাকাউন্ট থেকে কোড দিয়ে যুক্ত হলে আপনি তাদের অগ্রগতি দেখতে, কাজ দিতে ও বাড়ির কাজ মূল্যায়ন করতে পারবেন।</p>
+        ${par ? '<p class="muted">একটি গ্রুপ খুলে কোডটি সন্তানকে দিন। সে নিজের শিক্ষার্থী অ্যাকাউন্ট থেকে কোড দিয়ে যুক্ত হলে আপনি তার পাঠ, কুইজ ও বাড়ির কাজ দেখতে এবং কাজ দিতে পারবেন।</p>' : `<p class="muted">গ্রুপ খুলে কোডটি শিক্ষার্থীদের দিন। তারা নিজের অ্যাকাউন্ট থেকে কোড দিয়ে যুক্ত হলে আপনি তাদের অগ্রগতি দেখতে, কাজ দিতে ও বাড়ির কাজ মূল্যায়ন করতে পারবেন।</p>`}
         <div class="grp-grid">${r.groups.map(g => `<a class="card grp" href="#/groups/${g.id}"><b>${esc(g.name)}</b><span class="muted">${clsOf(g.cls).name.bn} · ${bn(g.members)} জন শিক্ষার্থী · ${bn(g.assignments)}টি কাজ</span><span class="grp-code">কোড: <b lang="en">${esc(g.code)}</b></span></a>`).join('') || '<p class="muted">এখনো কোনো গ্রুপ নেই।</p>'}</div>
         <form class="card form" id="gnew" style="margin-top:1.2rem;max-width:560px">
           <h2 style="font-size:1.15rem">➕ নতুন গ্রুপ খুলুন</h2>
-          <div><label for="g-name">গ্রুপের নাম</label><input class="in" id="g-name" maxlength="60" placeholder="যেমন: ষষ্ঠ শ্রেণি, ক শাখা, ২০২৬"></div>
+          <div><label for="g-name">গ্রুপের নাম</label><input class="in" id="g-name" maxlength="60" placeholder="${par ? 'যেমন: রাফির পড়া' : 'যেমন: ষষ্ঠ শ্রেণি, ক শাখা, ২০২৬'}"></div>
           <div><label for="g-cls">শ্রেণি</label><select class="in" id="g-cls">${CLASSES.map(c => `<option value="${c.id}">${c.name.bn}</option>`).join('')}</select></div>
           <p class="err" id="g-err" role="alert"></p>
           <button class="btn btn-solid" type="submit">গ্রুপ খুলুন</button>
@@ -776,7 +782,8 @@
   // A short "work from teacher" box on the home page.
   function homeWorkBox() {
     const u = me(); if (!u) return '';
-    if (u.role === 'teacher') return `<a class="card home-work" href="#/groups"><span class="ic">👩‍🏫</span><span><b>${L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'), true)}</b><br><span class="muted">শিক্ষার্থীদের অগ্রগতি দেখুন, কাজ দিন, বাড়ির কাজ মূল্যায়ন করুন</span></span><span class="go">→</span></a>`;
+    if (u.role === 'parent') return `<a class="card home-work" href="#/groups"><span class="ic">👪</span><span><b>${L(T('সন্তানের অগ্রগতি', 'My child\'s progress', 'تقدّم ابني'), true)}</b><br><span class="muted">${MEDIUM === 'en' ? 'Open a group, give the code to your child, then see lessons, quizzes and homework' : 'গ্রুপ খুলে কোডটি সন্তানকে দিন; তারপর তার পাঠ, কুইজ ও বাড়ির কাজ দেখুন'}</span></span><span class="go">→</span></a>`;
+    if (isGuide(u)) return `<a class="card home-work" href="#/groups"><span class="ic">👩‍🏫</span><span><b>${L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'), true)}</b><br><span class="muted">শিক্ষার্থীদের অগ্রগতি দেখুন, কাজ দিন, বাড়ির কাজ মূল্যায়ন করুন</span></span><span class="go">→</span></a>`;
     return `<a class="card home-work" href="#/groups" id="hw-box"><span class="ic">📝</span><span><b>${L(T('শিক্ষকের দেওয়া কাজ', 'Work from my teacher', 'واجبات من معلّمي'), true)}</b><br><span class="muted" id="hw-box-t">শিক্ষকের গ্রুপে যুক্ত হও, দেওয়া কাজ দেখো ও বাড়ির কাজ জমা দাও</span></span><span class="go">→</span></a>`;
   }
   function fillHomeWorkBox() {
@@ -1066,28 +1073,15 @@
   </svg>`;
   const siteFoot = () => `<footer class="site-foot"><div class="wrap cols">
       <div><b>Aalonova</b> · ${MEDIUM === 'en' ? 'school subjects and languages, free, for Classes 6–10.' : 'ষষ্ঠ–দশম শ্রেণির পাঠ্যবিষয় ও ভাষা শিক্ষা, বিনামূল্যে।'}<br><span style="font-size:.88rem">${MEDIUM === 'en' ? 'This is not the official NCTB website. Lessons support the textbook; they do not replace it.' : 'এটি NCTB-র অফিসিয়াল ওয়েবসাইট নয়। পাঠগুলো পাঠ্যবইয়ের সহায়ক, বিকল্প নয়।'}</span></div>
-      <div><a href="#/shelf">পাঠ্যবই</a> · <a href="#/languages">ভাষা শিখি</a> · <a href="#/how">কীভাবে শিখবে</a> · <a href="#/teachers">শিক্ষক-অভিভাবক</a> · <a href="#/privacy">গোপনীয়তা নীতি</a></div>
+      <div><a class="foot-how" href="#/how">${MEDIUM === 'en' ? 'How it works' : 'কীভাবে শিখবে'}</a><span class="foot-how"> · </span><a href="#/privacy">${MEDIUM === 'en' ? 'Privacy policy' : 'গোপনীয়তা নীতি'}</a></div>
     </div></footer>`;
   function pageWelcome(focus) {
-    WHERE = 'শুরু';
+    WHERE = 'কীভাবে শিখবে';
     const u = me(), M = window.MSTAT || {}, en = MEDIUM === 'en';
     let nc = 0, nq = 0, nw = 0; Object.values(M).forEach(v => { nc += v[0]; nq += v[2]; nw += v[3] || 0; });
     const total = CLASSES.reduce((a, c) => a + c.subjects.length, 0);
     const X = (b, e) => en ? e : b;
-    app.innerHTML = `<section class="hero3"><div class="wrap">
-        <div>
-          <p class="eyebrow">✦ ${X('শেখার নতুন আলো', 'A new light for learning')}</p>
-          <h1>${X('পাঠ্যবই আর ভাষা,<br><span class="glow">এক জায়গায় শিখি</span>', 'School subjects and languages,<br><span class="glow">learned in one place</span>')}</h1>
-          <p class="lead">${X('ষষ্ঠ থেকে দশম শ্রেণির জাতীয় শিক্ষাক্রমের সব বিষয়, সাথে English ও আরবি ভাষা শিক্ষা। গল্পে বোঝো, নিজে করো, শুনে শেখো, যাচাই করো। সম্পূর্ণ বিনামূল্যে।', 'Every national-curriculum subject for Classes 6 to 10, plus English and Arabic. Understand through stories, do it yourself, learn by listening, check yourself. Completely free.')}</p>
-          <div class="cta"><a class="pill solid" href="#/shelf">📚 ${X('পাঠ্যবই শিখি', 'Study my textbooks')}</a><a class="pill ghost" href="#/languages">🌐 ${X('ভাষা শিখি', 'Learn a language')}</a></div>
-          <div class="stats"><div><b>${bn(total)}</b><span>${X('পাঠ্যবই', 'textbooks')}</span></div><div><b>${bn(nc)}</b><span>${X('অধ্যায়', 'chapters')}</span></div><div><b>${bn(nq)}</b><span>${X('উদাহরণ ও অনুশীলন', 'examples & practice')}</span></div><div><b>${bn(nw)}</b><span>${X('তিন ভাষার শব্দ', 'words in 3 languages')}</span></div></div>
-        </div>
-        <div class="hero-side">${NOVA_ART}
-          <div class="hero-med"><span>${X('কোন ভার্সনে পড়বে?', 'Which version will you study?')}</span>
-            <div class="tabs" role="radiogroup" aria-label="ভার্সন"><button type="button" data-med="bn" aria-pressed="${!en}">বাংলা ভার্সন</button><button type="button" data-med="en" aria-pressed="${en}" lang="en">English Version</button></div></div>
-        </div>
-      </div></section>
-    <div class="wrap">
+    app.innerHTML = `<div class="wrap"><h1 class="pt" style="margin-top:1.4rem">${X('Aalonova কীভাবে কাজ করে', 'How Aalonova works')}</h1>
       <div class="pillars">
         <div class="pillar p-acad"><div class="ic">📚</div><h3>${X('একাডেমিক শিক্ষা', 'Academic learning')}</h3>
           <p>${X('NCTB-র ২০২৬ সালের পাঠ্যবই অনুযায়ী প্রতিটি অধ্যায়: গল্প ও অ্যানিমেশনে ধারণা, ধাপে ধাপে উদাহরণ, নিজে অনুশীলন, চিন্তার প্রশ্ন আর মূল্যায়ন।', 'Every chapter of the NCTB 2026 textbooks: ideas through stories and animation, worked examples, practice, thinking questions and assessment.')}</p>
@@ -1114,7 +1108,6 @@
         <div class="jstep"><div class="ic">🎯</div><h3>${X('যাচাই', 'Check')}</h3><p>${X('কুইজ, শেষে সমাপনী মূল্যায়ন', 'Quiz, then the final assessment')}</p></div>
       </div>
 
-      ${shelfHTML({ noMed: true })}
 
       <section class="langband">
         <div><p class="eyebrow">${X('ভাষা শিক্ষা', 'Language learning')}</p><h2>${X('প্রতিটি পাঠে তিন ভাষা', 'Three languages in every lesson')}</h2>
@@ -1130,7 +1123,7 @@
           <li>${X('কোড দিয়ে গ্রুপ খুলুন, শিক্ষার্থীরা কোড দিয়ে যোগ দেবে।', 'Open a group with a code; students join with it.')}</li>
           <li>${X('অধ্যায়, অনুশীলন, কুইজ বা বাড়ির কাজ দিন, শেষ তারিখসহ।', 'Set chapters, practice, quizzes or homework with a due date.')}</li>
           <li>${X('কে কোনটা শেষ করেছে এক টেবিলে দেখুন; বাড়ির কাজে নম্বর ও মন্তব্য দিন।', 'See who finished what in one table; mark homework with comments.')}</li></ul>
-          <p style="margin-top:.8rem"><a class="pill sm navy" href="${u ? '#/groups' : '#/signup/teacher'}">${u ? X('আমার গ্রুপ', 'My groups') : X('শিক্ষক অ্যাকাউন্ট খুলুন', 'Teacher account')} →</a></p></div>
+          <p style="margin-top:.8rem"><a class="pill sm navy" href="${u ? '#/groups' : '#/'}">${u ? X('আমার গ্রুপ', 'My groups') : X('শিক্ষক অ্যাকাউন্ট খুলুন', 'Teacher account')} →</a></p></div>
         <div class="card"><h3>👪 ${X('অভিভাবক', 'Parents')}</h3><ul>
           <li>${X('পাঠ NCTB-র ২০২৬ সালের বই অনুযায়ী; পাঠ্যবইয়ের সহায়ক।', 'Lessons follow the NCTB 2026 books and support the textbook.')}</li>
           <li>${X('কোনো টাকা লাগে না, বিজ্ঞাপন নেই।', 'No fees and no ads.')}</li>
@@ -1139,9 +1132,65 @@
       ${!u ? `<p style="text-align:center;margin-top:1.6rem">${X('শিখতে অ্যাকাউন্ট লাগে না। সব ডিভাইসে অগ্রগতি রাখতে', 'No account needed to learn. To keep progress on every device,')} <a href="#/signup/student">${X('বিনামূল্যে অ্যাকাউন্ট খোলো', 'create a free account')}</a> · <a href="#/signin">${X('ঢোকো', 'sign in')}</a></p>` : ''}
     </div>
     ${siteFoot()}`;
-    wireShelf();
-    NEXT = { href: '/shelf', label: 'কোর্স নির্বাচন' };
+    NEXT = null;
     if (focus) setTimeout(() => { const el = document.getElementById(focus); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
+  }
+
+  // ---------- start page: who are you → version → class → sign in (or open an account) ----------
+  function pageStart() {
+    WHERE = 'শুরু';
+    const en = MEDIUM === 'en', X = (b, e) => en ? e : b;
+    const role = LS.get('aal.role', ''), cls = LS.get('aal.cls', 0), picked = LS.get('aal.picked', {});
+    const hasMed = !!picked.med, hasCls = !!picked.cls && !!cls;
+    const M = window.MSTAT || {}; let nc = 0, nq = 0, nw = 0; Object.values(M).forEach(v => { nc += v[0]; nq += v[2]; nw += v[3] || 0; });
+    const total = CLASSES.reduce((a, c) => a + c.subjects.length, 0);
+    const clsQ = { student: X('তুমি কোন শ্রেণিতে পড়ো?', 'Which class are you in?'), teacher: X('কোন শ্রেণিতে পড়ান?', 'Which class do you teach?'), parent: X('সন্তান কোন শ্রেণিতে পড়ে?', 'Which class is your child in?') }[role] || X('কোন শ্রেণি?', 'Which class?');
+    const step = (n, on, done, title, body) => `<div class="st-step${on ? '' : ' off'}${done ? ' done' : ''}"><div class="st-h"><span class="st-n">${done ? '✓' : en ? n : bn(n)}</span><b>${title}</b></div>${on ? body : ''}</div>`;
+    const btn = (attr, val, cur, label, extra = '') => `<button type="button" class="st-b" ${attr}="${val}" aria-pressed="${val === cur}"${extra}>${label}</button>`;
+    app.innerHTML = `<section class="hero3 start"><div class="wrap">
+        <div>
+          <p class="eyebrow">✦ ${X('শেখার নতুন আলো', 'A new light for learning')}</p>
+          <h1>${X('পাঠ্যবই আর ভাষা,<br><span class="glow">এক জায়গায় শিখি</span>', 'School subjects and languages,<br><span class="glow">learned in one place</span>')}</h1>
+          <p class="lead">${X('ষষ্ঠ থেকে দশম শ্রেণির জাতীয় শিক্ষাক্রমের সব বিষয়, সাথে English ও আরবি ভাষা শিক্ষা। সম্পূর্ণ বিনামূল্যে।', 'Every subject of the national curriculum for Classes 6 to 10, plus English and Arabic. Completely free.')}</p>
+          <div class="stats"><div><b>${en ? total : bn(total)}</b><span>${X('পাঠ্যবই', 'textbooks')}</span></div><div><b>${en ? nc : bn(nc)}</b><span>${X('অধ্যায়', 'chapters')}</span></div><div><b>${en ? nq : bn(nq)}</b><span>${X('উদাহরণ ও অনুশীলন', 'examples & practice')}</span></div><div><b>${en ? nw : bn(nw)}</b><span>${X('তিন ভাষার শব্দ', 'words in 3 languages')}</span></div></div>
+        </div>
+        <div class="card st-card" aria-label="${X('শুরু করো', 'Get started')}">
+          ${step(1, true, !!role, X('তুমি কে?', 'Who are you?'), `<div class="st-row">${ROLES.map(r => btn('data-role', r, role, `${ROLE_IC[r]} ${ROLE_N[r][en ? 1 : 0]}`)).join('')}</div>`)}
+          ${step(2, !!role, hasMed, X('কোন ভার্সন?', 'Which version?'), `<div class="st-row">${btn('data-medpick', 'bn', hasMed ? MEDIUM : '', 'বাংলা ভার্সন')}${btn('data-medpick', 'en', hasMed ? MEDIUM : '', 'English Version', ' lang="en"')}</div>`)}
+          ${step(3, !!role && hasMed, hasCls, clsQ, `<div class="st-row">${CLASSES.map(c => btn('data-cls', String(c.id), hasCls ? String(cls) : '', en ? (c.id === 9 ? 'Class 9–10' : 'Class ' + c.id) : c.name.bn)).join('')}</div>`)}
+          ${step(4, !!role && hasMed && hasCls, false, X('ঢোকো', 'Sign in'), `<form class="form st-form" id="st-si" novalidate>
+              <div><label for="st-user">${X('ইউজারনেম', 'Username')}</label><input class="in" id="st-user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" lang="en"></div>
+              <div><label for="st-pass">${X('পাসওয়ার্ড', 'Password')}</label><input class="in" id="st-pass" type="password" maxlength="100" autocomplete="current-password"></div>
+              <p class="err" id="st-err" role="alert"></p>
+              <button class="btn btn-solid btn-lg" type="submit" id="st-go">${X('ঢোকো', 'Sign in')} →</button>
+            </form>
+            <div class="st-new"><span>${X('নতুন?', 'New here?')}</span> <a class="btn btn-quiet" href="#/signup/${role}">${X('অ্যাকাউন্ট খোলো', 'Create an account')}</a></div>
+            <p class="st-guest"><a href="#/shelf">${X('অ্যাকাউন্ট ছাড়া বইগুলো দেখো →', 'Look at the books without an account →')}</a> <span class="muted">${X('(অগ্রগতি শুধু এই ডিভাইসে থাকবে)', '(progress stays on this device only)')}</span></p>`)}
+        </div>
+      </div></section>
+      ${siteFoot()}`;
+    const pick = (k, v) => { const P = LS.get('aal.picked', {}); P[k] = 1; LS.set('aal.picked', P); };
+    app.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => { LS.set('aal.role', b.dataset.role); render(true); }));
+    app.querySelectorAll('[data-medpick]').forEach(b => b.addEventListener('click', () => { pick('med'); setMedium(b.dataset.medpick); }));
+    app.querySelectorAll('[data-cls]').forEach(b => b.addEventListener('click', () => { pick('cls'); LS.set('aal.cls', +b.dataset.cls); SHELF_CLS = +b.dataset.cls; render(true); setTimeout(() => { const f = $('st-user'); if (f) f.focus({ preventScroll: false }); }, 30); }));
+    const f = $('st-si');
+    if (f) f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = $('st-err'); err.textContent = '';
+      const username = $('st-user').value.trim().toLowerCase(), password = $('st-pass').value;
+      if (!username || !password) { err.textContent = X('ইউজারনেম ও পাসওয়ার্ড লেখো।', 'Type your username and password.'); return; }
+      $('st-go').disabled = true;
+      const r = await api('login', 'POST', { username, password });
+      $('st-go').disabled = false;
+      if (!r.ok) { err.textContent = errText(r.error); return; }
+      signedIn(r); go('/home');
+    });
+  }
+  // ---------- the bookshelf of the chosen class ----------
+  function pageShelf() {
+    WHERE = 'পাঠ্যবই';
+    app.innerHTML = `<div class="wrap">${shelfHTML({})}</div>${siteFoot()}`;
+    wireShelf();
   }
 
   // ---------- language learning: word cards and a quick check, from the word banks of the lessons ----------
@@ -1233,10 +1282,11 @@
       <h1 class="pt" style="margin-top:1.4rem">${LM(T(`স্বাগতম, ${u.name}!`, `Welcome, ${u.name}!`, `مرحبًا، \u2068${u.name}\u2069!`))}</h1>
       ${lastC ? `<a class="card now-ch" href="#${last.href}" style="margin-top:.8rem"><span class="now-n"><small>${MEDIUM === 'en' ? 'Carry on' : 'যেখানে ছিলে'}</small>${lastC.s.ic}</span><span class="now-t">${LM(lastC.s.name, true)}<span class="muted now-p">${esc(last.label || '')}</span></span><span class="go" aria-hidden="true">▶</span></a>` : ''}
       ${homeWorkBox()}
-      ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">শিক্ষকের জন্য:</b> <a href="#/groups">আমার গ্রুপ</a>: কাজ দিন, অগ্রগতি দেখুন, বাড়ির কাজ মূল্যায়ন করুন। প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে।</div>` : ''}
-      ${shelfHTML({ title: MEDIUM === 'en' ? 'Your books' : 'তোমার বইগুলো' })}
+      ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">${MEDIUM === 'en' ? 'For teachers:' : 'শিক্ষকের জন্য:'}</b> ${MEDIUM === 'en' ? 'Every chapter has a "For the teacher" section with teaching tips.' : 'প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে।'}</div>` : ''}
+      ${lastC ? '' : `<a class="card home-work" href="#/shelf" style="margin-top:.8rem"><span class="ic">📚</span><span><b>${MEDIUM === 'en' ? 'Start with a textbook' : 'একটি পাঠ্যবই দিয়ে শুরু করো'}</b><br><span class="muted">${MEDIUM === 'en' ? 'All books of ' + clsOf(LS.get('aal.cls', u.cls || 6)).name.en : clsOf(LS.get('aal.cls', u.cls || 6)).name.bn + 'র সব বই'}</span></span><span class="go">→</span></a>`}
+      <p class="acct-line"><a href="#/account">⚙️ ${MEDIUM === 'en' ? 'My account: details, results, sign out' : 'আমার অ্যাকাউন্ট: তথ্য, ফলাফল, লগ আউট'}</a></p>
     </div>${siteFoot()}`;
-    wireShelf(); fillHomeWorkBox();
+    fillHomeWorkBox();
     if (lastC) NEXT = { href: last.href, label: 'চালিয়ে যাও' };
   }
 
@@ -1304,18 +1354,18 @@
           <div><label for="su-pass2">পাসওয়ার্ডটি আবার লেখো</label><input class="in" id="su-pass2" type="password" maxlength="100" autocomplete="new-password"></div>`;
 
   function pageSignup(role, fromId) {
-    WHERE = role === 'teacher' ? 'শিক্ষকের অ্যাকাউন্ট' : 'শিক্ষার্থীর অ্যাকাউন্ট';
-    const isT = role === 'teacher';
+    WHERE = { teacher: 'শিক্ষকের অ্যাকাউন্ট', parent: 'অভিভাবকের অ্যাকাউন্ট' }[role] || 'শিক্ষার্থীর অ্যাকাউন্ট';
+    const isT = role === 'teacher', isP = role === 'parent', pickCls = LS.get('aal.cls', 6);
     const old = fromId ? legacy().find(a => a.id === fromId && sessionStorage.getItem('aal.unlocked') === a.id) : null;
     app.innerHTML = `<div class="wrap">
       ${crumbs([['শুরু', '/'], [WHERE]])}
-      <h1 class="pt">${isT ? L(T('শিক্ষকের অ্যাকাউন্ট খুলুন', 'Create a teacher account', 'أنشئ حساب معلّم')) : L(T('তোমার অ্যাকাউন্ট খোলো', 'Create your account', 'أنشئ حسابك'))}</h1>
+      <h1 class="pt">${isT ? L(T('শিক্ষকের অ্যাকাউন্ট খুলুন', 'Create a teacher account', 'أنشئ حساب معلّم')) : isP ? L(T('অভিভাবকের অ্যাকাউন্ট খুলুন', 'Create a parent account', 'أنشئ حساب وليّ أمر')) : L(T('তোমার অ্যাকাউন্ট খোলো', 'Create your account', 'أنشئ حسابك'))}</h1>
       ${old ? `<p class="note" style="margin-top:.6rem">এই ডিভাইসের পুরনো অ্যাকাউন্ট "<b>${esc(old.name)}</b>" অনলাইনে নেওয়া হচ্ছে। তারাগুলোও সাথে যাবে। শুধু একটি ইউজারনেম ও পাসওয়ার্ড বেছে নাও।</p>` : ''}
       <div class="grid2" style="align-items:start;margin-top:1rem">
         <form class="card form" id="su" novalidate>
-          <div><label for="su-name">${isT ? 'আপনার নাম' : 'তোমার নাম'}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name" value="${esc(old ? old.name : '')}"></div>
+          <div><label for="su-name">${isT || isP ? 'আপনার নাম' : 'তোমার নাম'}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name" value="${esc(old ? old.name : '')}"></div>
           ${isT ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" placeholder="যেমন: গণিত" value="${esc(old && old.subject || '')}"></div>`
-                 : `<div><label for="su-cls">তোমার শ্রেণি</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${old && old.cls === c.id ? ' selected' : ''}>${c.name.bn}</option>`).join('')}</select></div>`}
+                 : `<div><label for="su-cls">${isP ? 'সন্তানের শ্রেণি' : 'তোমার শ্রেণি'}</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${(old ? old.cls : pickCls) === c.id ? ' selected' : ''}>${c.name.bn}</option>`).join('')}</select></div>`}
           ${locFields(old || {})}
           ${credFields()}
           <label class="consent"><input type="checkbox" id="su-ok"> <span>${isT ? 'আমি <a href="#/privacy">গোপনীয়তা নীতি</a> পড়েছি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।' : 'আমি ও আমার মা-বাবা/অভিভাবক <a href="#/privacy">গোপনীয়তা নীতি</a> জানি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।'}</span></label>
@@ -1324,7 +1374,7 @@
         </form>
         <div>
           <p class="note">🌐 ${L(T('অ্যাকাউন্টটি অনলাইনে সংরক্ষিত থাকে। যেকোনো ফোন বা কম্পিউটার থেকে ইউজারনেম আর পাসওয়ার্ড দিয়ে ঢুকলে তোমার সব তারা ও অগ্রগতি পাবে। পাসওয়ার্ড কাউকে বলবে না।', 'Your account is saved online. Sign in with your username and password on any phone or computer to get all your stars and progress. Never tell anyone your password.', 'يُحفَظ حسابك على الإنترنت. سجّل الدخول باسم المستخدم وكلمة المرور من أي هاتف أو حاسوب لتجد كل نجومك وتقدّمك. لا تُخبر أحدًا بكلمة المرور.'))}</p>
-          <p style="margin-top:1rem">আগেই অ্যাকাউন্ট আছে? <a href="#/signin">এখানে ঢোকো</a></p>
+          <p style="margin-top:1rem">আগেই অ্যাকাউন্ট আছে? <a href="#/">ঢোকো</a></p>
         </div>
       </div>
     </div>`;
@@ -1379,7 +1429,7 @@
           <div><label for="si-pass">পাসওয়ার্ড</label><input class="in" id="si-pass" type="password" maxlength="100" autocomplete="current-password"></div>
           <p class="err" id="si-err" role="alert"></p>
           <button class="btn btn-solid btn-lg" type="submit" id="si-go">ঢোকো →</button>
-          <p>নতুন? <a href="#/">অ্যাকাউন্ট খোলো</a></p>
+          <p>নতুন? <a href="#/${LS.get('aal.role', '') ? 'signup/' + LS.get('aal.role') : ''}">অ্যাকাউন্ট খোলো</a></p>
         </form>
         ${olds.length ? `<div class="card"><p><b>এই ডিভাইসের পুরনো অ্যাকাউন্ট</b></p><p class="muted" style="font-size:.95rem">আগে পিন দিয়ে খোলা অ্যাকাউন্ট একবার অনলাইনে নিয়ে নাও, তারাগুলো হারাবে না।</p>
           <div class="acct-list" style="margin-top:.6rem">${olds.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${a.school ? ' · ' + esc(a.school) : ''}</span></span></a>`).join('')}</div></div>` : ''}
@@ -1401,12 +1451,12 @@
   function pageAccount() {
     const u = me(); WHERE = 'আমার অ্যাকাউন্ট';
     const p = prog(); const total = Object.values(p).reduce((a, b) => a + b, 0);
-    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], [WHERE]])}
+    app.innerHTML = `<div class="wrap">${crumbs([['আমার পাতা', '/home'], [WHERE]])}
       <h1 class="pt">${esc(u.name)}</h1>
-      <div class="card" style="max-width:600px"><p>${u.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''} · ইউজারনেম: <b lang="en">${esc(u.username || '')}</b></p>
+      <div class="card" style="max-width:600px"><p>${ROLE_N[u.role] ? ROLE_N[u.role][0] : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''} · ইউজারনেম: <b lang="en">${esc(u.username || '')}</b></p>
       <p class="muted" style="margin-top:.3rem">🏫 ${locText(u) || 'বিদ্যালয় ও ঠিকানা দেওয়া হয়নি'}</p>
       <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span> <span class="muted" style="font-size:.9rem">· অনলাইনে সংরক্ষিত</span></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#${B}/results">📊 আমার মূল্যায়ন</a><a class="btn btn-quiet" href="#/groups">${u.role === 'teacher' ? '👩‍🏫 শিক্ষার্থী গ্রুপ' : '📝 শিক্ষকের দেওয়া কাজ'}</a><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#${B}/results">📊 আমার মূল্যায়ন</a><a class="btn btn-quiet" href="#/groups">${u.role === 'teacher' ? '👩‍🏫 শিক্ষার্থী গ্রুপ' : u.role === 'parent' ? '👪 সন্তানের অগ্রগতি' : '📝 শিক্ষকের দেওয়া কাজ'}</a><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
       <details style="margin-top:1.2rem"><summary class="muted">অ্যাকাউন্ট মুছে ফেলো</summary>
         <p class="muted" style="margin-top:.5rem">অ্যাকাউন্ট মুছলে তোমার নাম, ঠিকানা, সব তারা ও কুইজের ফলাফল সার্ভার থেকে চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</p>
         <p style="margin-top:.5rem"><label><input type="checkbox" id="del-ok"> আমি বুঝেছি, মুছে ফেলতে চাই</label></p>
@@ -2661,6 +2711,7 @@
     if (!b) { b = document.createElement('button'); b.id = 'ed-toggle'; b.type = 'button'; b.className = 'ed-toggle'; $('user-chip').before(b); b.addEventListener('click', () => setEditing(!EDITING)); }
     b.textContent = EDITING ? '✏️ সম্পাদনা চালু · বন্ধ করো' : '✏️ সম্পাদনা';
     b.setAttribute('aria-pressed', EDITING);
+    b.title = 'শুধু অ্যাডমিন দেখেন: এই পাতার লেখা ঠিক করার জন্য';
   }
   function openEditor(key) {
     const set = KEYMAP[key]; if (!set || !set.size) return;

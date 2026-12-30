@@ -12,7 +12,7 @@ function schema() {
       id BIGSERIAL PRIMARY KEY,
       username TEXT UNIQUE NOT NULL,
       pass_hash TEXT NOT NULL,
-      role TEXT NOT NULL CHECK (role IN ('student','teacher')),
+      role TEXT NOT NULL CHECK (role IN ('student','teacher','parent')),
       name TEXT NOT NULL,
       cls INT,
       subject TEXT,
@@ -20,6 +20,12 @@ function schema() {
       loc JSONB,
       consent BOOLEAN NOT NULL DEFAULT false,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    // parents joined students and teachers in Dec 2026: widen the old role check once
+    const rc = await sql`SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname = 'users_role_check'`;
+    if (rc.length && !rc[0].d.includes('parent')) {
+      await sql`ALTER TABLE users DROP CONSTRAINT users_role_check`;
+      await sql`ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('student','teacher','parent'))`;
+    }
     await sql`CREATE TABLE IF NOT EXISTS progress (
       user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       pid TEXT NOT NULL,
@@ -105,11 +111,11 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 function cleanProfile(b) {
-  const role = b.role === 'teacher' ? 'teacher' : 'student';
+  const role = ['teacher', 'parent'].includes(b.role) ? b.role : 'student';
   const loc = b.loc && typeof b.loc === 'object' ? {
     country: str(b.loc.country, 60), region: str(b.loc.region, 60), district: str(b.loc.district, 60), upazila: str(b.loc.upazila, 60),
   } : null;
-  const cls = role === 'student' ? Math.min(9, Math.max(6, parseInt(b.cls, 10) || 6)) : null;
+  const cls = role !== 'teacher' ? Math.min(9, Math.max(6, parseInt(b.cls, 10) || 6)) : null;
   return { role, name: str(b.name, 40), cls, subject: role === 'teacher' ? str(b.subject, 60) : null, school: str(b.school, 100), loc };
 }
 function profileError(p) {
@@ -185,4 +191,4 @@ function handler(fn) {
   };
 }
 
-module.exports = { isAdmin, sql, send, sha, str, cleanProfile, profileError, saveProgress, loadProgress, saveQuizzes, loadQuizzes, newSession, authUser, publicUser, handler };
+module.exports = { schema, isAdmin, sql, send, sha, str, cleanProfile, profileError, saveProgress, loadProgress, saveQuizzes, loadQuizzes, newSession, authUser, publicUser, handler };
