@@ -417,7 +417,7 @@ VIDEOS['6-science-13-2'] = { for: T('পাঠ ৮', 'Lesson 8', ''), title: T('
 ] };
 
 // ===== Chapter 14: environment =====
-VIDEOS['6-science-14-1'] = { title: T('পরিবেশ ও খাদ্যশৃঙ্খল', 'The environment and food chains'), scenes: [
+VIDEOS['6-science-14-1'] = { for: T('পাঠ ৭–৮', 'Lessons 7–8', ''), title: T('পরিবেশ ও খাদ্যশৃঙ্খল', 'The environment and food chains'), scenes: [
   { bg: 'garden', lines: [T('গ্রামের পুকুরে শৈবাল সূর্যের আলোয় খাবার তৈরি করে।', 'In the village pond, algae make food in sunlight.'), T('ছোট পোকা খায় শৈবাল, পুঁটি মাছ খায় পোকা, আর বক ধরে মাছ।', 'Tiny insects eat the algae, puti fish eat the insects, and herons catch the fish.')],
     items: [['sun', 1060, 30, .7, 0, 'pulse'], VE('🌿', 80, 260, .8, 0, { t: T('শৈবাল', 'Algae'), tfs: 24 }), VA(270, 310, 1), VE('🦗', 380, 260, .8, 1), VA(570, 310, 1), VE('🐟', 680, 260, .8, 1, { d: .8 }), VA(870, 310, 1), VE('🦢', 980, 260, .8, 1, { d: 1.6 })] },
   { bg: 'garden', lines: [T('বক মারা গেলে ব্যাকটেরিয়া আর ছত্রাক তাকে পচিয়ে খনিজ মাটি আর পানিতে ফিরিয়ে দেয়, যা শৈবাল আবার কাজে লাগায়।', 'When a heron dies, bacteria and fungi decompose it and return minerals to the soil and water, which the algae use again.'),
@@ -427,7 +427,7 @@ VIDEOS['6-science-14-1'] = { title: T('পরিবেশ ও খাদ্যশ
       T('খাদ্যশৃঙ্খল সবসময় উৎপাদক দিয়ে শুরু; এক কড়ি ক্ষতি হলে পুরো শৃঙ্খলে প্রভাব পড়ে।', 'A food chain always starts with a producer; harming one link affects the whole chain.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ...['💧', '🌬️', '🪨', '☀️'].map((e, i) => VE(e, 150 + i * 250, 180, .55, 0, { d: i * .3 })), ['chain', 370, 262, 1.8, 1, 'pop', { items: ['🌿', '🦗', '🐟', '🦢'] }]] },
 ] };
-VIDEOS['6-science-14-2'] = { title: T('দূষণ ও আমাদের দায়িত্ব', 'Pollution and our responsibility'), scenes: [
+VIDEOS['6-science-14-2'] = { for: T('পাঠ ৯–১০', 'Lessons 9–10', ''), title: T('দূষণ ও আমাদের দায়িত্ব', 'Pollution and our responsibility'), scenes: [
   { bg: 'market', lines: [T('রিনার পাড়ার লোকেরা খালে পলিথিন আর ময়লা ফেলত।', 'People in Rina\'s neighbourhood dumped polythene and rubbish in the canal.'), T('বর্ষায় খাল আটকে রাস্তায় পানি উঠল, মশা বাড়ল, দুর্গন্ধ ছড়াল।', 'In the rains the canal blocked, water flooded the road, mosquitoes multiplied and it stank.')],
     items: [VE('🛍️', 140, 280, .8), VE('🗑️', 360, 280, .8), VE('🌊', 620, 280, .8, 1), VE('🦟', 860, 200, .7, 1), ['girl', 1040, 310, 1.3, 1, 'bob', { mood: 'wow' }]] },
   { bg: 'plain', lines: [T('কলকারখানা, ইটভাটা আর গাড়ির ধোঁয়ায় বায়ুদূষণ।', 'Smoke from factories, brick kilns and vehicles causes air pollution.'), T('নদী-খালে পলিথিন, ময়লা আর রাসায়নিকে পানিদূষণ। আর অকারণ হর্ন ও জোরে শব্দে শব্দদূষণ।', 'Polythene, rubbish and chemicals in rivers cause water pollution. And needless horns and loud sound cause noise pollution.')],

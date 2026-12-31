@@ -5,8 +5,8 @@
  "lines": [
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chapter 14. Environmental Balance and Our Life.",
-   "text": "Chapter 14. Environmental Balance and Our Life.",
+   "say": "Chapter 14. Environmental balance and our lives.",
+   "text": "Chapter 14. Environmental balance and our lives.",
    "new_part": true
   },
   {
@@ -17,26 +17,32 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The environment is everything around us; all the non-living and living things of a place together make up its environment.",
-   "text": "The environment is everything around us; all the non-living and living things of a place together make up its environment.",
+   "say": "The environment is everything around us; all the non-living things and living things of a place make up its environment.",
+   "text": "The environment is everything around us; all the non-living things and living things of a place make up its environment.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Different regions of the world have different environments, so their plants and animals differ too; the trees of the Sundarbans are not like the trees of the hills.",
-   "text": "Different regions of the world have different environments, so their plants and animals differ too; the trees of the Sundarbans are not like the trees of the hills.",
+   "say": "Different regions of the world have different environments, so their plants and animals differ too.",
+   "text": "Different regions of the world have different environments, so their plants and animals differ too.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The parts of the environment affect all living things, including people: cutting trees makes it hotter, plastic thrown in rivers kills fish, and polluted pond water makes us ill.",
-   "text": "The parts of the environment affect all living things, including people: cutting trees makes it hotter, plastic thrown in rivers kills fish, and polluted pond water makes us ill.",
+   "say": "Which living things live where depends on factors such as soil, water, air, light and temperature.",
+   "text": "Which living things live where depends on factors such as soil, water, air, light and temperature.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In this chapter we learn the parts of the environment, how they depend on each other and how to keep the balance.",
-   "text": "In this chapter we learn the parts of the environment, how they depend on each other and how to keep the balance.",
+   "say": "Why the dinosaurs vanished, how bees help pollinate flowers, and why a filthy pond is a danger to fish are all stories of environmental balance.",
+   "text": "Why the dinosaurs vanished, how bees help pollinate flowers, and why a filthy pond is a danger to fish are all stories of environmental balance.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In this chapter we learn about the natural environment and its components, how the components depend on one another, and how to conserve the environment.",
+   "text": "In this chapter we learn about the natural environment and its components, how the components depend on one another, and how to conserve the environment.",
    "new_part": false
   },
   {
@@ -47,50 +53,56 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Explain the living and non-living parts of the environment and food chains.",
-   "text": "One. Explain the living and non-living parts of the environment and food chains.",
+   "say": "One. Explain the natural environment.",
+   "text": "One. Explain the natural environment.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Describe causes and effects of pollution.",
-   "text": "Two. Describe causes and effects of pollution.",
+   "say": "Two. Explain the components of the environment.",
+   "text": "Two. Explain the components of the environment.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Plan their own role in protecting the environment.",
-   "text": "Three. Plan their own role in protecting the environment.",
+   "say": "Three. Explain how the components are interrelated in keeping the environment in balance.",
+   "text": "Three. Explain how the components are interrelated in keeping the environment in balance.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 1: The environment and food chains.",
-   "text": "Idea 1: The environment and food chains.",
+   "say": "Four. Explain ways to conserve the components of the environment.",
+   "text": "Four. Explain ways to conserve the components of the environment.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: The environment and its components.",
+   "text": "Idea 1: The environment and its components.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In the village pond algae make food in sunlight.",
-   "text": "In the village pond algae make food in sunlight.",
+   "say": "On her way to school Mina wrote two lists.",
+   "text": "On her way to school Mina wrote two lists.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Tiny insects eat algae, puti fish eat the insects, and herons catch the fish.",
-   "text": "Tiny insects eat algae, puti fish eat the insects, and herons catch the fish.",
+   "say": "On one side: houses, roads, a bridge, buses, the school, all made by people.",
+   "text": "On one side: houses, roads, a bridge, buses, the school, all made by people.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "When a heron dies, bacteria and fungi decompose it and return minerals to soil and water, which the algae use again.",
-   "text": "When a heron dies, bacteria and fungi decompose it and return minerals to soil and water, which the algae use again.",
+   "say": "On the other: the river, soil, trees, birds, the Sun in the sky, which people cannot make.",
+   "text": "On the other: the river, soil, trees, birds, the Sun in the sky, which people cannot make.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One cycle, everyone connected!",
-   "text": "One cycle, everyone connected!",
+   "say": "In class the teacher said the things in the second list make up the natural environment; it contains both non-living and living things.",
+   "text": "In class the teacher said the things in the second list make up the natural environment; it contains both non-living and living things.",
    "new_part": false
   },
   {
@@ -101,26 +113,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Producers: algae and green plants.",
-   "text": "Producers: algae and green plants.",
+   "say": "Natural environment: naturally formed non-living and living things that people cannot make.",
+   "text": "Natural environment: naturally formed non-living and living things that people cannot make.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Food chain: algae, then insect, then fish, then heron.",
-   "text": "Food chain: algae → insect → fish → heron.",
+   "say": "Human-made environment: houses, roads, bridges, schools, hospitals.",
+   "text": "Human-made environment: houses, roads, bridges, schools, hospitals.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Decomposers: break down dead things and return minerals to the soil.",
-   "text": "Decomposers: break down dead things and return minerals to the soil.",
+   "say": "Non-living components: soil, water, air (the main ones), light, temperature, humidity, climate.",
+   "text": "Non-living components: soil, water, air (the main ones), light, temperature, humidity, climate.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Non-living parts: water, air, soil, light.",
-   "text": "Non-living parts: water, air, soil, light.",
+   "say": "Living components: all plants and animals; they need water, air and food, plants also light and animals shelter.",
+   "text": "Living components: all plants and animals; they need water, air and food, plants also light and animals shelter.",
    "new_part": false
   },
   {
@@ -131,14 +143,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Environment equals living things (producers, consumers, decomposers) plus non-living parts (water, air, soil, light).",
-   "text": "Environment = living things (producers, consumers, decomposers) + non-living parts (water, air, soil, light).",
+   "say": "All the non-living and living things of a place make up its environment.",
+   "text": "All the non-living and living things of a place make up its environment.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "A food chain always starts with a producer; damaging one link affects the whole chain.",
-   "text": "A food chain always starts with a producer; damaging one link affects the whole chain.",
+   "say": "No living thing can survive without soil, water and air, so these are the main non-living components.",
+   "text": "No living thing can survive without soil, water and air, so these are the main non-living components.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The availability of non-living components decides which living things live where.",
+   "text": "The availability of non-living components decides which living things live where.",
    "new_part": false
   },
   {
@@ -149,38 +167,32 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Too much pesticide kills insects, and frogs and birds that eat them decline too, later letting pests return.",
-   "text": "Too much pesticide kills insects, and frogs and birds that eat them decline too, later letting pests return.",
+   "say": "Forest, mountain, river and desert environments differ, so do their plants and animals: cactus and camel in the desert, tall trees and monkeys in the forest.",
+   "text": "Forest, mountain, river and desert environments differ, so do their plants and animals: cactus and camel in the desert, tall trees and monkeys in the forest.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In the Sundarbans, fewer tigers could mean too many deer damaging plants.",
-   "text": "In the Sundarbans, fewer tigers could mean too many deer damaging plants.",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 2: Pollution and our responsibility.",
-   "text": "Idea 2: Pollution and our responsibility.",
+   "say": "Idea 2: Balance, interdependence and conservation.",
+   "text": "Idea 2: Balance, interdependence and conservation.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "People in Rina's neighbourhood dumped polythene and rubbish in the canal.",
-   "text": "People in Rina's neighbourhood dumped polythene and rubbish in the canal.",
+   "say": "Millions of years ago there were dinosaurs on Earth; now there are none.",
+   "text": "Millions of years ago there were dinosaurs on Earth; now there are none.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In the rains it blocked, water flooded the road, mosquitoes multiplied and it stank.",
-   "text": "In the rains it blocked, water flooded the road, mosquitoes multiplied and it stank.",
+   "say": "Scientists' two main ideas are an asteroid strike about 66 million years ago and huge volcanic eruptions; both suddenly changed the climate and broke the food chain.",
+   "text": "Scientists' two main ideas are an asteroid strike about 66 million years ago and huge volcanic eruptions; both suddenly changed the climate and broke the food chain.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rina's class ran a \"Save the Canal\" campaign: cloth bags instead of polythene, rubbish in the right place, and trees along the banks.",
-   "text": "Rina's class ran a \"Save the Canal\" campaign: cloth bags instead of polythene, rubbish in the right place, and trees along the banks.",
+   "say": "Today too, cutting forests for houses and roads or dumping rubbish in ponds changes the environment, and many plants and animals lose their homes.",
+   "text": "Today too, cutting forests for houses and roads or dumping rubbish in ponds changes the environment, and many plants and animals lose their homes.",
    "new_part": false
   },
   {
@@ -191,26 +203,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Air pollution: smoke from factories, brick kilns and vehicles.",
-   "text": "Air pollution: smoke from factories, brick kilns and vehicles.",
+   "say": "When nature or human activity changes the environment, the balance is upset and living things suffer.",
+   "text": "When nature or human activity changes the environment, the balance is upset and living things suffer.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Water pollution: polythene, rubbish and chemicals in rivers and canals.",
-   "text": "Water pollution: polythene, rubbish and chemicals in rivers and canals.",
+   "say": "Oxygen from plants' photosynthesis is used in respiration, and carbon dioxide from respiration is used by plants.",
+   "text": "Oxygen from plants' photosynthesis is used in respiration, and carbon dioxide from respiration is used by plants.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Noise pollution: unnecessary horns and loud sound.",
-   "text": "Noise pollution: unnecessary horns and loud sound.",
+   "say": "Bees visiting flowers bring about pollination; animals and birds also help plants spread.",
+   "text": "Bees visiting flowers bring about pollination; animals and birds also help plants spread.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Solutions: reduce, reuse, recycle; plant trees.",
-   "text": "Solutions: reduce, reuse, recycle; plant trees.",
+   "say": "Conservation: stop polluting soil, water and air, stop destroying forests and wildlife, use resources wisely.",
+   "text": "Conservation: stop polluting soil, water and air, stop destroying forests and wildlife, use resources wisely.",
    "new_part": false
   },
   {
@@ -221,14 +233,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Pollution: harmful substances or energy added to air, water, soil or sound.",
-   "text": "Pollution: harmful substances or energy added to air, water, soil or sound.",
+   "say": "The relationship of interdependence between the living and non-living components of an area is called an ecosystem.",
+   "text": "The relationship of interdependence between the living and non-living components of an area is called an ecosystem.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The 3R rule: Reduce, Reuse, Recycle.",
-   "text": "The 3R rule: Reduce, Reuse, Recycle.",
+   "say": "Photosynthesis (plants) and respiration (plants and animals) are the two main links between living and non-living things.",
+   "text": "Photosynthesis (plants) and respiration (plants and animals) are the two main links between living and non-living things.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "As the population grows, forest clearing and pollution are upsetting the balance; so the environment must be conserved.",
+   "text": "As the population grows, forest clearing and pollution are upsetting the balance; so the environment must be conserved.",
    "new_part": false
   },
   {
@@ -239,8 +257,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Reusing water bottles, writing on both sides of paper, making compost from food waste, switching off lights and fans when not needed: small actions make a big difference.",
-   "text": "Reusing water bottles, writing on both sides of paper, making compost from food waste, switching off lights and fans when not needed: small actions make a big difference.",
+   "say": "Cloth bags instead of polythene, rubbish in its proper place, planting trees and keeping ponds and canals clean: these everyday acts are conservation.",
+   "text": "Cloth bags instead of polythene, rubbish in its proper place, planting trees and keeping ponds and canals clean: these everyday acts are conservation.",
    "new_part": false
   },
   {
@@ -251,8 +269,14 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In the chain grass, then grasshopper, then frog, then snake, what happens if frogs decline?",
-   "text": "In the chain grass → grasshopper → frog → snake, what happens if frogs decline?",
+   "say": "A factory starts dumping waste into a pond.",
+   "text": "A factory starts dumping waste into a pond.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Explain step by step how this affects the environment's balance.",
+   "text": "Explain step by step how this affects the environment's balance.",
    "new_part": false
   },
   {
@@ -263,20 +287,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Fewer animals eat grasshoppers, so grasshoppers increase.",
-   "text": "Fewer animals eat grasshoppers, so grasshoppers increase.",
+   "say": "The pond water (a non-living component) becomes polluted.",
+   "text": "The pond water (a non-living component) becomes polluted.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "More grasshoppers eat more grass; snakes have less food.",
-   "text": "More grasshoppers eat more grass; snakes have less food.",
+   "say": "Plants and fish in the water (living components) are harmed or die; birds and people that eat the fish lose food too.",
+   "text": "Plants and fish in the water (living components) are harmed or die; birds and people that eat the fish lose food too.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Answer: Grasshoppers rise, grass falls, snakes fall: the balance is upset.",
-   "text": "Answer: Grasshoppers rise, grass falls, snakes fall: the balance is upset.",
+   "say": "Harm to one component spreads to others, so the balance is upset; the remedy is to treat waste before release and stop pollution.",
+   "text": "Harm to one component spreads to others, so the balance is upset; the remedy is to treat waste before release and stop pollution.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: Polluted water, then harm to living things, then balance upset",
+   "text": "Answer: Polluted water → harm to living things → balance upset",
    "new_part": false
   },
   {
@@ -287,32 +317,44 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Environment equals living things (producers, consumers, decomposers) plus non-living parts (water, air, soil, light).",
-   "text": "Environment = living things (producers, consumers, decomposers) + non-living parts (water, air, soil, light).",
+   "say": "All the non-living and living things of a place make up its environment.",
+   "text": "All the non-living and living things of a place make up its environment.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "A food chain always starts with a producer; damaging one link affects the whole chain.",
-   "text": "A food chain always starts with a producer; damaging one link affects the whole chain.",
+   "say": "No living thing can survive without soil, water and air, so these are the main non-living components.",
+   "text": "No living thing can survive without soil, water and air, so these are the main non-living components.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Pollution: harmful substances or energy added to air, water, soil or sound.",
-   "text": "Pollution: harmful substances or energy added to air, water, soil or sound.",
+   "say": "The availability of non-living components decides which living things live where.",
+   "text": "The availability of non-living components decides which living things live where.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The 3R rule: Reduce, Reuse, Recycle.",
-   "text": "The 3R rule: Reduce, Reuse, Recycle.",
+   "say": "The relationship of interdependence between the living and non-living components of an area is called an ecosystem.",
+   "text": "The relationship of interdependence between the living and non-living components of an area is called an ecosystem.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Key words of this chapter: environment, ecosystem, food chain, producer, consumer, decomposer, pollution, recycling.",
-   "text": "Key words of this chapter: environment, ecosystem, food chain, producer, consumer, decomposer, pollution, recycling.",
+   "say": "Photosynthesis (plants) and respiration (plants and animals) are the two main links between living and non-living things.",
+   "text": "Photosynthesis (plants) and respiration (plants and animals) are the two main links between living and non-living things.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "As the population grows, forest clearing and pollution are upsetting the balance; so the environment must be conserved.",
+   "text": "As the population grows, forest clearing and pollution are upsetting the balance; so the environment must be conserved.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: environment, natural environment, non-living component, living component, environmental balance, ecosystem, pollination, pollution.",
+   "text": "Key words of this chapter: environment, natural environment, non-living component, living component, environmental balance, ecosystem, pollination, pollution.",
    "new_part": false
   },
   {
@@ -330,7 +372,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch14-book-en"
 }
