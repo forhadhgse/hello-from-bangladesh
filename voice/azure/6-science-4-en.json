@@ -47,20 +47,38 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Identify the main parts of a flowering plant (root, stem, leaf, flower, fruit).",
-   "text": "One. Identify the main parts of a flowering plant (root, stem, leaf, flower, fruit).",
+   "say": "One. Explain the outer features of plants.",
+   "text": "One. Explain the outer features of plants.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Explain the job of each part.",
-   "text": "Two. Explain the job of each part.",
+   "say": "Two. Explain the main features, parts, kinds and work of roots.",
+   "text": "Two. Explain the main features, parts, kinds and work of roots.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Recognise types of roots (tap, fibrous) and leaf veins (net, parallel).",
-   "text": "Three. Recognise types of roots (tap, fibrous) and leaf veins (net, parallel).",
+   "say": "Three. Explain the main features, parts, kinds and work of stems.",
+   "text": "Three. Explain the main features, parts, kinds and work of stems.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Four. Explain the main features, parts, kinds and work of leaves.",
+   "text": "Four. Explain the main features, parts, kinds and work of leaves.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five. Explain why roots, stems and leaves matter to plants and to people.",
+   "text": "Five. Explain why roots, stems and leaves matter to plants and to people.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Six. Treat plants with care and kindness.",
+   "text": "Six. Treat plants with care and kindness.",
    "new_part": false
   },
   {
@@ -179,20 +197,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Mustard had one thick root going straight down, with thin side branches.",
-   "text": "Mustard had one thick root going straight down, with thin side branches.",
+   "say": "In the mustard, the radicle had grown into one main root going straight down, with thin branches: a tap root.",
+   "text": "In the mustard, the radicle had grown into one main root going straight down, with thin branches: a tap root.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Grass had many equal thin roots in a bunch.",
-   "text": "Grass had many equal thin roots in a bunch.",
+   "say": "In the grass, many thin roots grew in a bunch from the base of the stem: adventitious fibrous roots.",
+   "text": "In the grass, many thin roots grew in a bunch from the base of the stem: adventitious fibrous roots.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Leaves differ too: mango leaves have net-like veins; rice and grass leaves have parallel veins.",
-   "text": "Leaves differ too: mango leaves have net-like veins; rice and grass leaves have parallel veins.",
+   "say": "Leaves differ too: a mango leaf has a single whole blade (a simple leaf), while a tamarind leaf's blade is divided into many small leaflets (a compound leaf).",
+   "text": "Leaves differ too: a mango leaf has a single whole blade (a simple leaf), while a tamarind leaf's blade is divided into many small leaflets (a compound leaf).",
    "new_part": false
   },
   {
@@ -203,26 +221,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Tap root: one thick main root with branches (mustard, mango, radish).",
-   "text": "Tap root: one thick main root with branches (mustard, mango, radish).",
+   "say": "Tap root: the radicle grows into a main root with branches (mango, mustard, aubergine).",
+   "text": "Tap root: the radicle grows into a main root with branches (mango, mustard, aubergine).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Fibrous roots: many equal thin roots (rice, grass, coconut).",
-   "text": "Fibrous roots: many equal thin roots (rice, grass, coconut).",
+   "say": "Adventitious roots grow from the stem or leaves: fibrous (rice, grass, coconut) or non-fibrous (banyan prop roots, screw pine stilt roots).",
+   "text": "Adventitious roots grow from the stem or leaves: fibrous (rice, grass, coconut) or non-fibrous (banyan prop roots, screw pine stilt roots).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Net veins: mango, hibiscus, jackfruit leaves.",
-   "text": "Net veins: mango, hibiscus, jackfruit leaves.",
+   "say": "Simple leaf: a single blade on the petiole (mango, black plum, jackfruit, banyan).",
+   "text": "Simple leaf: a single blade on the petiole (mango, black plum, jackfruit, banyan).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Parallel veins: rice, bamboo, banana leaves.",
-   "text": "Parallel veins: rice, bamboo, banana leaves.",
+   "say": "Compound leaf: the blade is divided into many leaflets arranged on a rachis (tamarind, rose, neem).",
+   "text": "Compound leaf: the blade is divided into many leaflets arranged on a rachis (tamarind, rose, neem).",
    "new_part": false
   },
   {
@@ -233,14 +251,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Usually tap roots go with net-veined leaves (dicots).",
-   "text": "Usually tap roots go with net-veined leaves (dicots).",
+   "say": "Roots are of two kinds: tap and adventitious (fibrous and non-fibrous).",
+   "text": "Roots are of two kinds: tap and adventitious (fibrous and non-fibrous).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Fibrous roots go with parallel-veined leaves (monocots).",
-   "text": "Fibrous roots go with parallel-veined leaves (monocots).",
+   "say": "Monocots usually have fibrous roots.",
+   "text": "Monocots usually have fibrous roots.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Leaves are of two kinds: simple and compound (pinnate and palmate).",
+   "text": "Leaves are of two kinds: simple and compound (pinnate and palmate).",
    "new_part": false
   },
   {
@@ -323,20 +347,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Usually tap roots go with net-veined leaves (dicots).",
-   "text": "Usually tap roots go with net-veined leaves (dicots).",
+   "say": "Roots are of two kinds: tap and adventitious (fibrous and non-fibrous).",
+   "text": "Roots are of two kinds: tap and adventitious (fibrous and non-fibrous).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Fibrous roots go with parallel-veined leaves (monocots).",
-   "text": "Fibrous roots go with parallel-veined leaves (monocots).",
+   "say": "Monocots usually have fibrous roots.",
+   "text": "Monocots usually have fibrous roots.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Key words of this chapter: root, stem, leaf, flower, fruit, seed, vein, tap root.",
-   "text": "Key words of this chapter: root, stem, leaf, flower, fruit, seed, vein, tap root.",
+   "say": "Leaves are of two kinds: simple and compound (pinnate and palmate).",
+   "text": "Leaves are of two kinds: simple and compound (pinnate and palmate).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: root, stem, leaf, flower, fruit, seed, compound leaf, tap root.",
+   "text": "Key words of this chapter: root, stem, leaf, flower, fruit, seed, compound leaf, tap root.",
    "new_part": false
   },
   {
@@ -354,7 +384,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch4-book-en"
 }

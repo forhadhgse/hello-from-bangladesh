@@ -114,7 +114,7 @@ var VH = (t, w) => ['label', 540, 26, 1.1, 0, 'pop', { t, w: w || 420, bg: '#F5A
 var VA = (x, y, at, o) => ['arrow', x, y, (o && o.s) || .7, at || 0, 'slide', o || {}];
 
 // ===== Chapter 2: the living world =====
-VIDEOS['6-science-2-1'] = { title: T('জীব চেনার উপায়', 'How to recognise a living thing'), scenes: [
+VIDEOS['6-science-2-1'] = { for: T('পাঠ ১–২', 'Lessons 1–2', ''), title: T('জীব চেনার উপায়', 'How to recognise a living thing'), scenes: [
   { bg: 'room', lines: [T('মিনা ছোট ভাইকে জিজ্ঞেস করল, খেলনা গাড়ি আর বিড়ালছানার মধ্যে কোনটা জীব?', 'Mina asked her little brother: a toy car and a kitten, which one is alive?'),
       T('ভাই বলল, দুটোই তো নড়ে! মিনা হেসে বলল, নড়লেই জীব হয় না।', 'He said, both of them move! Mina laughed: moving alone does not make something alive.')],
     items: [['girl', 160, 300, 1.5, 0, 'bob', { pose: 'point' }], VE('🚗', 520, 300, .9), VE('🐱', 820, 290, 1), ['boy', 1020, 330, 1.3, 1, 'bob', { mood: 'wow' }], ['think', 840, 60, .9, 0, 'pop', { t: T('কোনটা জীব?', 'Which is alive?'), fs: 30 }]] },
@@ -127,7 +127,7 @@ VIDEOS['6-science-2-1'] = { title: T('জীব চেনার উপায়'
       T('জড় বস্তুর এসব বৈশিষ্ট্য থাকে না।', 'Non-living things do not have these features.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['🍚', T('খাদ্য', 'Food')], ['🫁', T('শ্বসন', 'Breathing')], ['🌱', T('বৃদ্ধি', 'Growth')], ['🌼', T('সাড়া', 'Response')], ['🐣', T('প্রজনন', 'Young')], ['🚽', T('বর্জ্য', 'Waste')]].map(([e, t], i) => VE(e, 170 + (i % 3) * 330, 165 + Math.floor(i / 3) * 185, .75, 0, { t, tfs: 30, d: i * .35 })), VE('🚗', 1030, 245, .55, 1, { t: T('জড়', 'Non-living'), tfs: 34 })] },
 ] };
-VIDEOS['6-science-2-2'] = { title: T('শ্রেণিবিন্যাস: জীবকে দলে সাজানো', 'Classification: sorting living things'), scenes: [
+VIDEOS['6-science-2-2'] = { for: T('পাঠ ৩', 'Lesson 3', ''), title: T('শ্রেণিবিন্যাস: জীবকে দলে সাজানো', 'Classification: sorting living things'), scenes: [
   { bg: 'market', lines: [T('মাছের বাজারে ইলিশ, রুই, চিংড়ি আর কাঁকড়া। রাফি বলল, সবই মাছ!', 'At the fish market there were hilsa, rui, prawns and crabs. Rafi said, they are all fish!'),
       T('বাবা বললেন, ইলিশ আর রুইয়ের ভেতরে মেরুদণ্ড আছে। চিংড়ি আর কাঁকড়ার মেরুদণ্ড নেই, আছে শক্ত খোলস।', 'Father said, hilsa and rui have a backbone inside. Prawns and crabs have no backbone, only a hard shell.')],
     items: [VE('🐟', 140, 360, .8), VE('🐠', 330, 360, .8), VE('🦐', 720, 360, .8, 1), VE('🦀', 910, 360, .8, 1), ['boy', 520, 300, 1.4, 0, 'bob', { pose: 'point' }], ['man', 1100, 290, 1.1, 1, 'bob']] },
@@ -145,7 +145,7 @@ VIDEOS['6-science-2-2'] = { title: T('শ্রেণিবিন্যাস: �
 ] };
 
 // ===== Chapter 3: cells =====
-VIDEOS['6-science-3-1'] = { title: T('কোষ: জীবনের ইট', 'The cell: the brick of life'), scenes: [
+VIDEOS['6-science-3-1'] = { for: T('পাঠ ১, ৯–১০', 'Lessons 1, 9–10', ''), title: T('কোষ: জীবনের ইট', 'The cell: the brick of life'), scenes: [
   { bg: 'room', lines: [T('রিনা দেখল, মা পেঁয়াজ কাটছেন। পেঁয়াজের পাতলা স্বচ্ছ খোসাটা সে স্কুলে নিয়ে গেল।', 'Rina saw her mother cutting onions. She took the thin, clear onion skin to school.')],
     items: [VE('🧅', 560, 300, 1), ['girl', 860, 300, 1.5, 0, 'bob', { pose: 'point' }]] },
   { bg: 'lab', lines: [T('অণুবীক্ষণ যন্ত্রে দেখে সে অবাক! সারি সারি ছোট্ট ইটের মতো ঘর।', 'Under the microscope she was amazed: rows of tiny brick-like rooms!'),
@@ -157,7 +157,7 @@ VIDEOS['6-science-3-1'] = { title: T('কোষ: জীবনের ইট', 'Th
   { bg: 'board', lines: [T('মনে রাখো: বেশির ভাগ কোষ খালি চোখে দেখা যায় না, দেখতে লাগে অণুবীক্ষণ যন্ত্র।', 'Remember: most cells cannot be seen with the naked eye; we need a microscope.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), VE('👁️', 300, 200, 1), ['cross', 330, 380, .5, 0, 'pop'], VE('🔬', 740, 200, 1), ['check', 770, 380, .5, 0, 'pop']] },
 ] };
-VIDEOS['6-science-3-2'] = { title: T('উদ্ভিদ কোষ বনাম প্রাণী কোষ', 'Plant cell versus animal cell'), scenes: [
+VIDEOS['6-science-3-2'] = { for: T('পাঠ ৩–৮', 'Lessons 3–8', ''), title: T('উদ্ভিদ কোষ বনাম প্রাণী কোষ', 'Plant cell versus animal cell'), scenes: [
   { bg: 'plain', lines: [T('কোষকে একটা কারখানা ভাবো।', 'Think of a cell as a factory.'), T('নিউক্লিয়াস হলো ম্যানেজারের অফিস; সেখান থেকে সব কাজের নির্দেশ আসে।', 'The nucleus is the manager\'s office: all the instructions come from there.'),
       T('সাইটোপ্লাজম কারখানার মেঝে, যেখানে কাজ হয়। আর কোষঝিল্লি দারোয়ান: কী ঢুকবে আর কী বের হবে, তা ঠিক করে।', 'The cytoplasm is the factory floor, where the work happens. The membrane is the gatekeeper: it decides what goes in and out.')],
     items: [VE('🏭', 120, 240, 1), ['cell', 480, 200, 1.6, 0, 'pop'], VL(T('নিউক্লিয়াস', 'Nucleus'), 860, 130, 1, { bg: '#6A5AE0' }), VL(T('কোষঝিল্লি', 'Membrane'), 860, 300, 2, { bg: '#D9826B' })] },
@@ -170,7 +170,7 @@ VIDEOS['6-science-3-2'] = { title: T('উদ্ভিদ কোষ বনাম 
 ] };
 
 // ===== Chapter 4: the outside of a plant =====
-VIDEOS['6-science-4-1'] = { title: T('গাছের অংশ ও কাজ', 'Plant parts and their jobs'), scenes: [
+VIDEOS['6-science-4-1'] = { for: T('পাঠ ১, ৭–৮', 'Lessons 1, 7–8', ''), title: T('গাছের অংশ ও কাজ', 'Plant parts and their jobs'), scenes: [
   { bg: 'garden', lines: [T('ঝড়ে পেঁপে গাছটা হেলে পড়ল, কিন্তু ভাঙল না। দাদু বললেন, মাটির নিচে মূল গাছটাকে শক্ত করে ধরে রাখে।', 'In the storm the papaya tree leaned but did not fall. Grandpa said, the roots hold it firmly under the ground.'),
       T('রাফি জিজ্ঞেস করল, পানি পাতায় না দিয়ে গোড়ায় দিলেন কেন? দাদু হাসলেন: মূল পানি টানে, কাণ্ড সেটা পাতায় পৌঁছে দেয়।', 'Rafi asked, why water the base and not the leaves? Grandpa smiled: roots draw up water and the stem carries it to the leaves.')],
     items: [['plant', 420, 160, 2, 0, 'sway', { lean: 10, h: 1.2 }], ['man', 860, 290, 1.2, 0, 'bob', { pose: 'point' }], ['boy', 120, 330, 1.4, 1, 'bob', { pose: 'think' }], VE('💧', 470, 420, .5, 1)] },
@@ -182,7 +182,7 @@ VIDEOS['6-science-4-1'] = { title: T('গাছের অংশ ও কাজ', 
   { bg: 'board', lines: [T('মনে রাখো: মূল আটকায় ও শোষে, কাণ্ড ধরে রাখে ও বহন করে, পাতা খাবার বানায়, আর ফুল থেকে হয় ফল ও বীজ।', 'Remember: roots anchor and absorb, stems support and carry, leaves make food, and flowers give fruits and seeds.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['🌱', T('মূল', 'Root')], ['🪵', T('কাণ্ড', 'Stem')], ['🍃', T('পাতা', 'Leaf')], ['🌸', T('ফুল', 'Flower')]].map(([e, t], i) => VE(e, 150 + i * 250, 230, .8, 0, { t, tfs: 26, d: i * .5 }))] },
 ] };
-VIDEOS['6-science-4-2'] = { title: T('মূল ও পাতার রকমফের', 'Kinds of roots and leaves'), scenes: [
+VIDEOS['6-science-4-2'] = { for: T('পাঠ ৩–৪', 'Lessons 3–4', ''), title: T('মূল ও পাতার রকমফের', 'Kinds of roots and leaves'), scenes: [
   { bg: 'garden', lines: [T('মিনা একটা সরিষার চারা আর এক গোছা দূর্বা ঘাস তুলল।', 'Mina pulled up a mustard seedling and some durba grass.'),
       T('সরিষার একটা মোটা মূল সোজা নিচে গেছে, পাশে সরু শাখা। একে বলে প্রধান মূল।', 'The mustard had one thick root going straight down, with thin side branches. This is a tap root.'),
       T('ঘাসের অনেকগুলো সমান সরু মূল গুচ্ছ হয়ে আছে। একে বলে গুচ্ছমূল।', 'The grass had many equal thin roots in a bunch. These are fibrous roots.')],

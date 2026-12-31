@@ -6,9 +6,14 @@ def load_terms():
     return json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True).stdout or '{}')
 def chapter_text(key):
     n = int(key.split('-')[-1]); out = []
-    ch = N(open('data/c6-science-1.js').read())
-    a = ch.find(f'add({n}, {{'); b = ch.find(f'add({n + 1}, {{', a + 1)
-    if a >= 0: out.append(('chapter data', ch[a:b if b > 0 else None]))
+    import glob, os
+    for f in sorted(glob.glob('data/c6-science-[0-9].js')):
+        ch = N(open(f).read())
+        a = ch.find(f'add({n}, {{')
+        if a < 0: continue
+        b = ch.find('add(', a + 5); out.append(('chapter data', ch[a:b if b > 0 else None]))
+    px = f'data/c6-science-px{n}.js'
+    if os.path.exists(px): out.append(('part pages', N(open(px).read())))
     pt = N(open('data/c6-science-parts.js').read())
     a = pt.find(f"BOOKPARTS['{key}']"); b = pt.find("BOOKPARTS['", a + 10)
     if a >= 0: out.append(('textbook parts', pt[a:b if b > 0 else None]))

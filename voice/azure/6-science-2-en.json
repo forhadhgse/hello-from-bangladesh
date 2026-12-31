@@ -53,20 +53,38 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Tell the difference between living and non-living things.",
-   "text": "One. Tell the difference between living and non-living things.",
+   "say": "One. Explain the main features of living things.",
+   "text": "One. Explain the main features of living things.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Explain why living things are classified.",
-   "text": "Two. Explain why living things are classified.",
+   "say": "Two. Classify the living world by its main features.",
+   "text": "Two. Classify the living world by its main features.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Group plants and animals by features such as backbones and flowers.",
-   "text": "Three. Group plants and animals by features such as backbones and flowers.",
+   "say": "Three. Explain the features of flowering and non-flowering plants.",
+   "text": "Three. Explain the features of flowering and non-flowering plants.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Four. Explain the features of vertebrates and invertebrates.",
+   "text": "Four. Explain the features of vertebrates and invertebrates.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five. Be aware of the living world around you and understand how these living things matter to people.",
+   "text": "Five. Be aware of the living world around you and understand how these living things matter to people.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Six. Classify the living things around your school and show them on a poster.",
+   "text": "Six. Classify the living things around your school and show them on a poster.",
    "new_part": false
   },
   {
@@ -227,6 +245,12 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The living world has five kingdoms: Monera, Protista, Fungi, plants and animals.",
+   "text": "The living world has five kingdoms: Monera, Protista, Fungi, plants and animals.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
    "say": "Animals, then vertebrates and invertebrates.",
    "text": "Animals → vertebrates and invertebrates.",
    "new_part": false
@@ -317,6 +341,12 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The living world has five kingdoms: Monera, Protista, Fungi, plants and animals.",
+   "text": "The living world has five kingdoms: Monera, Protista, Fungi, plants and animals.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
    "say": "Animals, then vertebrates and invertebrates.",
    "text": "Animals → vertebrates and invertebrates.",
    "new_part": false
@@ -354,7 +384,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch2-book-en"
 }

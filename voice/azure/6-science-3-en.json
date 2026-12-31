@@ -53,20 +53,32 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Explain the cell as the unit of structure and function of living bodies.",
-   "text": "One. Explain the cell as the unit of structure and function of living bodies.",
+   "say": "One. Explain what a cell is.",
+   "text": "One. Explain what a cell is.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Name the main parts of a cell and their jobs.",
-   "text": "Two. Name the main parts of a cell and their jobs.",
+   "say": "Two. Explain the main features that tell plant and animal cells apart.",
+   "text": "Two. Explain the main features that tell plant and animal cells apart.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Distinguish plant cells from animal cells.",
-   "text": "Three. Distinguish plant cells from animal cells.",
+   "say": "Three. Explain the role of cells in a living body.",
+   "text": "Three. Explain the role of cells in a living body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Four. Understand how cells contribute to the many activities of a living body.",
+   "text": "Four. Understand how cells contribute to the many activities of a living body.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five. Draw labelled diagrams of plant and animal cells.",
+   "text": "Five. Draw labelled diagrams of plant and animal cells.",
    "new_part": false
   },
   {
@@ -227,8 +239,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Animal cells are usually round, with no wall.",
-   "text": "Animal cells are usually round, with no wall.",
+   "say": "Animal cells have no cell wall and no plastids; usually no vacuole, or a small one.",
+   "text": "Animal cells have no cell wall and no plastids; usually no vacuole, or a small one.",
    "new_part": false
   },
   {
@@ -378,7 +390,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch3-book-en"
 }
