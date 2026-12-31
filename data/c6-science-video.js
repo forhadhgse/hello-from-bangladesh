@@ -301,7 +301,7 @@ VIDEOS['6-science-8-2'] = { for: T('পাঠ ৮–৯', 'Lessons 8–9', ''), 
 ] };
 
 // ===== Chapter 9: light =====
-VIDEOS['6-science-9-1'] = { title: T('আলো সোজা পথে চলে, তাই ছায়া হয়', 'Light travels straight, so shadows form'), scenes: [
+VIDEOS['6-science-9-1'] = { for: T('পাঠ ১–২', 'Lessons 1–2', ''), title: T('আলো সোজা পথে চলে, তাই ছায়া হয়', 'Light travels straight, so shadows form'), scenes: [
   { bg: 'dark', lines: [T('বিদ্যুৎ চলে গেলে মিনা মোমবাতি জ্বালাল।', 'When the power went out, Mina lit a candle.'), T('দেয়ালে হাতের বিশাল ছায়া পড়ল। সে বানাল একটা খরগোশ!', 'A huge shadow of her hand fell on the wall. She made a rabbit!')],
     items: [VE('🕯️', 160, 300, .9, 0, { bg: '#4B4F6E' }), ['hand', 480, 250, .8, 1, 'pop'], ['wall', 900, 120, 2, 1, 'pop', { shadow: '🐰' }]] },
   { bg: 'plain', lines: [T('ভাই জিজ্ঞেস করল, ছায়া হয় কেন? মিনা বলল, আলো সবসময় সোজা পথে চলে।', 'Her brother asked, why do shadows form? Mina said, light always travels in straight lines.'),
@@ -313,7 +313,7 @@ VIDEOS['6-science-9-1'] = { title: T('আলো সোজা পথে চলে
   { bg: 'board', lines: [T('মনে রাখো: আলো সোজা পথে চলে; পথে অস্বচ্ছ বস্তু থাকলে তার পেছনে ছায়া পড়ে।', 'Remember: light travels in straight lines; an opaque object in its path casts a shadow behind it.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ['torch', 180, 220, 1, 0, 'pop'], ['dash', 380, 200, .8, 0, 'slide', { len: 220, c: '#F5A623' }], VE('🧱', 580, 220, .7), ['wall', 820, 170, 1.2, 0, 'pop', { shadow: '⬛' }]] },
 ] };
-VIDEOS['6-science-9-2'] = { title: T('প্রতিফলন ও প্রতিসরণ', 'Reflection and refraction'), scenes: [
+VIDEOS['6-science-9-2'] = { for: T('পাঠ ৮', 'Lesson 8', ''), title: T('প্রতিফলন ও প্রতিসরণ', 'Reflection and refraction'), scenes: [
   { bg: 'room', lines: [T('সকালে রাফি আয়নায় চুল আঁচড়াল। আলো মসৃণ আয়নায় লেগে ফিরে আসে, তাই সে নিজেকে দেখে। এটা প্রতিফলন।', 'In the morning Rafi combed his hair in a mirror. Light hits the smooth mirror and bounces back, so he sees himself. This is reflection.'),
       T('আয়নায় ডান-বাম উল্টে যায়।', 'In a mirror, left and right are swapped.')],
     items: [['boy', 200, 300, 1.5, 0, 'bob'], ['mirror', 560, 180, 1.6, 0, 'pop'], ['boy', 840, 300, 1.5, 1, 'bob', { shirt: '#93B8F5' }], VL(T('প্রতিফলন', 'Reflection'), 640, 60, 0, { bg: '#F5A623', fg: '#13254F' })] },
