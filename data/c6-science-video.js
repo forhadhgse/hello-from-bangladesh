@@ -349,7 +349,7 @@ VIDEOS['6-science-10-2'] = { for: T('পাঠ ১০', 'Lesson 10', ''), title:
 ] };
 
 // ===== Chapter 11: force and simple machines =====
-VIDEOS['6-science-11-1'] = { title: T('বল: ধাক্কা বা টান', 'Force: a push or a pull'), scenes: [
+VIDEOS['6-science-11-1'] = { for: T('পাঠ ১–২', 'Lessons 1–2', ''), title: T('বল: ধাক্কা বা টান', 'Force: a push or a pull'), scenes: [
   { bg: 'garden', lines: [T('মাঠে রাফি থেমে থাকা বলে লাথি দিল, বল ছুটে গেল।', 'On the field Rafi kicked a still ball and it shot off.'), T('গোলকিপার হাত দিয়ে থামাল, আর মিনা মাথা দিয়ে বলের দিক বদলে দিল।', 'The goalkeeper stopped it with his hands, and Mina headed it in a new direction.')],
     items: [['boy', 120, 310, 1.4, 0, 'bob', { pose: 'point' }], ['emo', 420, 360, .7, 0, 'slide', { e: '⚽' }], VE('🧤', 760, 280, .8, 1), ['girl', 960, 310, 1.4, 1, 'bob']] },
   { bg: 'plain', lines: [T('কাদার দলা চাপ দিলে চ্যাপ্টা হয়: আকার বদলায়।', 'A lump of clay goes flat when pressed: its shape changes.'), T('এসবের পেছনে আছে বল: একটা ধাক্কা বা টান।', 'Behind all of these is force: a push or a pull.')],
@@ -360,13 +360,13 @@ VIDEOS['6-science-11-1'] = { title: T('বল: ধাক্কা বা টা�
   { bg: 'board', lines: [T('মনে রাখো: বল বস্তুকে চলতে শুরু করায় বা থামায়, দ্রুতি বা দিক বদলায়, আর আকার বদলাতে পারে।', 'Remember: a force can start or stop motion, change speed or direction, and change shape.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['⚽', T('চলা', 'Start')], ['🧤', T('থামা', 'Stop')], ['↪️', T('দিক বদল', 'Turn')], ['🥞', T('আকার বদল', 'Shape')]].map(([e, t], i) => VE(e, 140 + i * 250, 220, .75, 0, { t, tfs: 24, d: i * .5 }))] },
 ] };
-VIDEOS['6-science-11-2'] = { title: T('সরল যন্ত্র: কম বলে বেশি কাজ', 'Simple machines: more work with less force'), scenes: [
+VIDEOS['6-science-11-2'] = { for: T('পাঠ ৩–৭', 'Lessons 3–7', ''), title: T('সরল যন্ত্র: কম বলে বেশি কাজ', 'Simple machines: more work with less force'), scenes: [
   { bg: 'garden', lines: [T('ভারী পাথর সরাতে দাদু একটা লম্বা বাঁশ পাথরের নিচে দিলেন, মাঝে একটা ইট।', 'To move a heavy stone, Grandpa put a long bamboo under it, with a brick in the middle.'),
       T('তারপর অন্য মাথায় চাপ দিতেই পাথরটা সহজে উঠে গেল! এটাই লিভার।', 'Then he pressed the far end, and the stone lifted easily! That is a lever.')],
     items: [['lever', 360, 260, 1.8, 0, 'pop', { tilt: 0 }], ['man', 920, 290, 1.2, 1, 'bob', { pose: 'point' }], VL(T('লিভার', 'Lever'), 560, 100, 1, { bg: '#F5A623', fg: '#13254F' })] },
-  { bg: 'plain', lines: [T('কাঁচি, চিমটা আর হ্যান্ড পাম্পও লিভার।', 'Scissors, tongs and a hand pump are levers too.'), T('কপিকলে নিচে টেনে কুয়া থেকে পানি তুলি। আর ঢালু তক্তায় ঠেলে ভ্যানে চালের বস্তা তুলি: আনত তল।', 'With a pulley we pull down to lift water up from a well. And on a sloping plank we push sacks of rice onto a van: an inclined plane.')],
-    items: [VE('✂️', 100, 120, .7), VE('🔧', 100, 340, .7), ['pulley', 420, 160, 1.6, 1, 'pop'], VL(T('কপিকল', 'Pulley'), 520, 420, 1, { s: .8 }), ['ramp', 820, 220, 1.5, 1, 'pop'], VL(T('আনত তল', 'Inclined plane'), 970, 420, 1, { s: .8 })] },
-  { bg: 'board', lines: [T('মনে রাখো: সরল যন্ত্র হলো লিভার, কপিকল, আনত তল, চাকা ও অক্ষদণ্ড, স্ক্রু আর কীলক।', 'Remember: simple machines are the lever, pulley, inclined plane, wheel and axle, screw and wedge.'),
+  { bg: 'plain', lines: [T('কাঁচি, চিমটা আর হ্যান্ড পাম্পও লিভার।', 'Scissors, tongs and a hand pump are levers too.'), T('কপিকলে নিচে টেনে কুয়া থেকে পানি তুলি। আর ঢালু তক্তায় ঠেলে ভ্যানে চালের বস্তা তুলি: হেলানো তল।', 'With a pulley we pull down to lift water up from a well. And on a sloping plank we push sacks of rice onto a van: an inclined plane.')],
+    items: [VE('✂️', 100, 120, .7), VE('🔧', 100, 340, .7), ['pulley', 420, 160, 1.6, 1, 'pop'], VL(T('কপিকল', 'Pulley'), 520, 420, 1, { s: .8 }), ['ramp', 820, 220, 1.5, 1, 'pop'], VL(T('হেলানো তল', 'Inclined plane'), 970, 420, 1, { s: .8 })] },
+  { bg: 'board', lines: [T('মনে রাখো: সরল যন্ত্র হলো লিভার, কপিকল, হেলানো তল, চাকা ও অক্ষদণ্ড, স্ক্রু আর কীলক।', 'Remember: simple machines are the lever, pulley, inclined plane, wheel and axle, screw and wedge.'),
       T('লিভারে আলম্ব থেকে যত দূরে চাপ দেবে, তত কম বল লাগবে।', 'On a lever, the farther from the pivot you push, the less force you need.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ['lever', 380, 160, 1.4, 0, 'pop'], VL(T('দূরে চাপ = কম বল', 'Push far = less force'), 540, 430, 1, { w: 480, bg: '#FFFFFF', fg: '#13254F' })] },
 ] };
