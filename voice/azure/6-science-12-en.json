@@ -5,8 +5,8 @@
  "lines": [
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chapter 12. Origin and Formation of the Earth.",
-   "text": "Chapter 12. Origin and Formation of the Earth.",
+   "say": "Chapter 12. The origin and structure of the Earth.",
+   "text": "Chapter 12. The origin and structure of the Earth.",
    "new_part": true
   },
   {
@@ -17,26 +17,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "For thousands of years people have wondered how the Earth and the universe were created, and different societies have their own stories.",
-   "text": "For thousands of years people have wondered how the Earth and the universe were created, and different societies have their own stories.",
+   "say": "For thousands of years people have wondered how the Earth and the universe came to be, and different societies tell different stories.",
+   "text": "For thousands of years people have wondered how the Earth and the universe came to be, and different societies tell different stories.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Based on evidence, most scientists now think the universe began with a great explosion (the Big Bang), and the Earth is one of its planets.",
-   "text": "Based on evidence, most scientists now think the universe began with a great explosion (the Big Bang), and the Earth is one of its planets.",
+   "say": "On the evidence, most scientists now think the universe began with a Big Bang, and the Earth is one planet in it.",
+   "text": "On the evidence, most scientists now think the universe began with a Big Bang, and the Earth is one planet in it.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "We see the outside of the Earth, but earthquakes and volcanic eruptions help us understand its inner structure.",
-   "text": "We see the outside of the Earth, but earthquakes and volcanic eruptions help us understand its inner structure.",
+   "say": "We can see the Earth's outside, but its inside is not easily seen; events such as earthquakes and volcanic eruptions give us clues.",
+   "text": "We can see the Earth's outside, but its inside is not easily seen; events such as earthquakes and volcanic eruptions give us clues.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "This chapter answers the questions that come to mind when we hear about an earthquake on the news or look at the Moon and stars at night.",
-   "text": "This chapter answers the questions that come to mind when we hear about an earthquake on the news or look at the Moon and stars at night.",
+   "say": "In this chapter we learn how the Earth formed, about the Sun, the Earth and the Moon, the Earth's layers, the cause of earthquakes, and about soil and minerals.",
+   "text": "In this chapter we learn how the Earth formed, about the Sun, the Earth and the Moon, the Earth's layers, the cause of earthquakes, and about soil and minerals.",
    "new_part": false
   },
   {
@@ -47,44 +47,56 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Describe scientists' main idea of how the solar system and Earth formed.",
-   "text": "One. Describe scientists' main idea of how the solar system and Earth formed.",
+   "say": "One. Describe how the Earth came to be.",
+   "text": "One. Describe how the Earth came to be.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Identify and describe the Earth's layers (crust, mantle, core).",
-   "text": "Two. Identify and describe the Earth's layers (crust, mantle, core).",
+   "say": "Two. Explain the structure of the Earth.",
+   "text": "Two. Explain the structure of the Earth.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. State how to stay safe during an earthquake.",
-   "text": "Three. State how to stay safe during an earthquake.",
+   "say": "Three. Explain what the Earth, the Sun and the Moon are.",
+   "text": "Three. Explain what the Earth, the Sun and the Moon are.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 1: How the Earth formed.",
-   "text": "Idea 1: How the Earth formed.",
+   "say": "Four. Explain the cause of earthquakes.",
+   "text": "Four. Explain the cause of earthquakes.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: The universe, the Sun, the Earth and the Moon.",
+   "text": "Idea 1: The universe, the Sun, the Earth and the Moon.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Scientists think that about 4.6 billion years ago a huge cloud of gas and dust was spinning in space.",
-   "text": "Scientists think that about 4.6 billion years ago a huge cloud of gas and dust was spinning in space.",
+   "say": "Lying on the roof at night, Mina watched the sky: the Moon and countless stars.",
+   "text": "Lying on the roof at night, Mina watched the sky: the Moon and countless stars.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The centre clumped into the Sun, and the dust and rock around it stuck together to form the planets, including Earth.",
-   "text": "The centre clumped into the Sun, and the dust and rock around it stuck together to form the planets, including Earth.",
+   "say": "Her brother drew a few ink dots on a balloon and blew it up; as the balloon grew, the dots moved farther from one another.",
+   "text": "Her brother drew a few ink dots on a balloon and blew it up; as the balloon grew, the dots moved farther from one another.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "At first Earth was a burning molten ball; slowly its outer part cooled and hardened.",
-   "text": "At first Earth was a burning molten ball; slowly its outer part cooled and hardened.",
+   "say": "He said, \"The galaxies of the universe are moving apart like this.",
+   "text": "He said, \"The galaxies of the universe are moving apart like this.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "That is why scientists think everything was once in one place.\"",
+   "text": "That is why scientists think everything was once in one place.\"",
    "new_part": false
   },
   {
@@ -95,26 +107,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "A spinning cloud of gas and dust.",
-   "text": "A spinning cloud of gas and dust.",
+   "say": "About 13.7 billion years ago, the Big Bang; the universe is still expanding.",
+   "text": "About 13.7 billion years ago, the Big Bang; the universe is still expanding.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The Sun formed in the middle, planets around it.",
-   "text": "The Sun formed in the middle, planets around it.",
+   "say": "The Sun is a star: a ball of gas in which hydrogen joins together, making great heat and light.",
+   "text": "The Sun is a star: a ball of gas in which hydrogen joins together, making great heat and light.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Molten Earth cooled and formed a solid crust.",
-   "text": "Molten Earth cooled and formed a solid crust.",
+   "say": "The Earth is one of 8 planets circling the Sun; the Moon is its satellite and reflects sunlight.",
+   "text": "The Earth is one of 8 planets circling the Sun; the Moon is its satellite and reflects sunlight.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Vapour condensed into oceans; later life appeared.",
-   "text": "Vapour condensed into oceans; later life appeared.",
+   "say": "The hot young Earth slowly cooled and gained an atmosphere, seas and oxygen, becoming fit for life.",
+   "text": "The hot young Earth slowly cooled and gained an atmosphere, seas and oxygen, becoming fit for life.",
    "new_part": false
   },
   {
@@ -125,14 +137,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
-   "text": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
+   "say": "The Earth formed about 4.5 billion years ago from dust left over from the Sun.",
+   "text": "The Earth formed about 4.5 billion years ago from dust left over from the Sun.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Earth is the third planet; molten at first, it cooled to form a crust.",
-   "text": "Earth is the third planet; molten at first, it cooled to form a crust.",
+   "say": "The Sun's volume is about 1.3 million times the Earth's and its radius about 109 times; the Moon's volume is about 1/50 of the Earth's.",
+   "text": "The Sun's volume is about 1.3 million times the Earth's and its radius about 109 times; the Moon's volume is about 1/50 of the Earth's.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "The Moon goes round the Earth once in about 27 days 8 hours.",
+   "text": "The Moon goes round the Earth once in about 27 days 8 hours.",
    "new_part": false
   },
   {
@@ -143,38 +161,32 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Earth is the third planet from the Sun and the only one known to have life, because it has water, air and a suitable temperature.",
-   "text": "Earth is the third planet from the Sun and the only one known to have life, because it has water, air and a suitable temperature.",
+   "say": "The Sun and Moon look about the same size in the sky because the Sun is so far away; in fact, if the Sun were a football, the Earth would be like a grain of sand.",
+   "text": "The Sun and Moon look about the same size in the sky because the Sun is so far away; in fact, if the Sun were a football, the Earth would be like a grain of sand.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 2: Layers inside the Earth.",
-   "text": "Idea 2: Layers inside the Earth.",
+   "say": "Idea 2: The Earth's structure, earthquakes and soil.",
+   "text": "Idea 2: The Earth's structure, earthquakes and soil.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Mother cut a boiled egg in half.",
-   "text": "Mother cut a boiled egg in half.",
+   "say": "Rina's mother cut a boiled egg in half: a thin shell, thick white and a yolk in the middle.",
+   "text": "Rina's mother cut a boiled egg in half: a thin shell, thick white and a yolk in the middle.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rina saw: a thin shell, then thick white, and a yellow yolk in the middle.",
-   "text": "Rina saw: a thin shell, then thick white, and a yellow yolk in the middle.",
+   "say": "The teacher said the inside of the Earth is arranged in three parts too: the lithosphere, the mantle and the core.",
+   "text": "The teacher said the inside of the Earth is arranged in three parts too: the lithosphere, the mantle and the core.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Her teacher said the Earth is like this: a thin crust, a thick hot mantle beneath, and a very hot core in the middle.",
-   "text": "Her teacher said the Earth is like this: a thin crust, a thick hot mantle beneath, and a very hot core in the middle.",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "We live on the thin top \"shell\"!",
-   "text": "We live on the thin top \"shell\"!",
+   "say": "And the lithosphere is broken into several large pieces, or plates, which move very slowly; when plates push against each other, the Earth shakes.",
+   "text": "And the lithosphere is broken into several large pieces, or plates, which move very slowly; when plates push against each other, the Earth shakes.",
    "new_part": false
   },
   {
@@ -185,26 +197,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Like an egg, the Earth has layers.",
-   "text": "Like an egg, the Earth has layers.",
+   "say": "The Earth's three parts: the atmosphere, the surface and the interior.",
+   "text": "The Earth's three parts: the atmosphere, the surface and the interior.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Crust: the thin solid top layer; soil, rock, the ocean floor.",
-   "text": "Crust: the thin solid top layer; soil, rock, the ocean floor.",
+   "say": "The interior's three parts: lithosphere (hard), mantle (mostly solid, partly half-molten), core (solid inside, molten outside).",
+   "text": "The interior's three parts: lithosphere (hard), mantle (mostly solid, partly half-molten), core (solid inside, molten outside).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Mantle: a thick, hot layer of partly molten rock.",
-   "text": "Mantle: a thick, hot layer of partly molten rock.",
+   "say": "Earthquakes and volcanic eruptions happen most where plates rub or push together.",
+   "text": "Earthquakes and volcanic eruptions happen most where plates rub or push together.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Core: mostly iron and nickel, the hottest part.",
-   "text": "Core: mostly iron and nickel, the hottest part.",
+   "say": "Rock breaks into tiny bits; mixed with water, air, bacteria and decayed remains, they become soil.",
+   "text": "Rock breaks into tiny bits; mixed with water, air, bacteria and decayed remains, they become soil.",
    "new_part": false
   },
   {
@@ -215,14 +227,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
-   "text": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
+   "say": "The higher above the surface, the thinner the air; the troposphere reaches about 12 kilometres, and above it the stratosphere to about 50 kilometres, where ozone shields us from ultraviolet rays.",
+   "text": "The higher above the surface, the thinner the air; the troposphere reaches about 12 km, and above it the stratosphere to about 50 km, where ozone shields us from ultraviolet rays.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Temperature and pressure rise with depth.",
-   "text": "Temperature and pressure rise with depth.",
+   "say": "Molten rock underground is magma; molten material that comes out is lava.",
+   "text": "Molten rock underground is magma; molten material that comes out is lava.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A separate inorganic substance found in nature, not made by people, is a mineral; coal, petroleum and natural gas, made from living things, are fossil fuels.",
+   "text": "A separate inorganic substance found in nature, not made by people, is a mineral; coal, petroleum and natural gas, made from living things, are fossil fuels.",
    "new_part": false
   },
   {
@@ -233,14 +251,14 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "When huge pieces of crust (plates) move, earthquakes happen; molten rock escaping through cracks makes volcanoes.",
-   "text": "When huge pieces of crust (plates) move, earthquakes happen; molten rock escaping through cracks makes volcanoes.",
+   "say": "Limestone from Joypurhat and Sylhet makes cement; iron gives building rods, tube wells and plough blades; natural gas gives urea fertiliser.",
+   "text": "Limestone from Joypurhat and Sylhet makes cement; iron gives building rods, tube wells and plough blades; natural gas gives urea fertiliser.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In an earthquake: drop under a table, cover your head, hold on; don't use lifts.",
-   "text": "In an earthquake: drop under a table, cover your head, hold on; don't use lifts.",
+   "say": "Earthquakes now happen in Bangladesh too.",
+   "text": "Earthquakes now happen in Bangladesh too.",
    "new_part": false
   },
   {
@@ -251,8 +269,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Which is the Earth's thinnest layer, and where do we live?",
-   "text": "Which is the Earth's thinnest layer, and where do we live?",
+   "say": "Why is it hard to breathe high above the surface, as on a mountain top?",
+   "text": "Why is it hard to breathe high above the surface, as on a mountain top?",
    "new_part": false
   },
   {
@@ -263,20 +281,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In the egg model the thinnest part is the shell.",
-   "text": "In the egg model the thinnest part is the shell.",
+   "say": "The Earth pulls everything towards itself, so the air's gases crowd near the surface.",
+   "text": "The Earth pulls everything towards itself, so the air's gases crowd near the surface.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The Earth's \"shell\" is the crust, which we live on.",
-   "text": "The Earth's \"shell\" is the crust, which we live on.",
+   "say": "So the atmosphere is dense near the surface and thinner higher up.",
+   "text": "So the atmosphere is dense near the surface and thinner higher up.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Answer: The crust; we live on the crust.",
-   "text": "Answer: The crust; we live on the crust.",
+   "say": "High up, each breath brings less oxygen; that is why climbers carry oxygen.",
+   "text": "High up, each breath brings less oxygen; that is why climbers carry oxygen.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: High up the air is thin, with less oxygen",
+   "text": "Answer: High up the air is thin, with less oxygen",
    "new_part": false
   },
   {
@@ -287,32 +311,44 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
-   "text": "Scientists' view: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.",
+   "say": "The Earth formed about 4.5 billion years ago from dust left over from the Sun.",
+   "text": "The Earth formed about 4.5 billion years ago from dust left over from the Sun.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Earth is the third planet; molten at first, it cooled to form a crust.",
-   "text": "Earth is the third planet; molten at first, it cooled to form a crust.",
+   "say": "The Sun's volume is about 1.3 million times the Earth's and its radius about 109 times; the Moon's volume is about 1/50 of the Earth's.",
+   "text": "The Sun's volume is about 1.3 million times the Earth's and its radius about 109 times; the Moon's volume is about 1/50 of the Earth's.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
-   "text": "The Earth's three main layers: crust (thin, solid), mantle (thick, hot), core (iron-nickel, hottest).",
+   "say": "The Moon goes round the Earth once in about 27 days 8 hours.",
+   "text": "The Moon goes round the Earth once in about 27 days 8 hours.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Temperature and pressure rise with depth.",
-   "text": "Temperature and pressure rise with depth.",
+   "say": "The higher above the surface, the thinner the air; the troposphere reaches about 12 kilometres, and above it the stratosphere to about 50 kilometres, where ozone shields us from ultraviolet rays.",
+   "text": "The higher above the surface, the thinner the air; the troposphere reaches about 12 km, and above it the stratosphere to about 50 km, where ozone shields us from ultraviolet rays.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Key words of this chapter: the Earth, solar system, crust, mantle, core, earthquake, volcano, rock.",
-   "text": "Key words of this chapter: the Earth, solar system, crust, mantle, core, earthquake, volcano, rock.",
+   "say": "Molten rock underground is magma; molten material that comes out is lava.",
+   "text": "Molten rock underground is magma; molten material that comes out is lava.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A separate inorganic substance found in nature, not made by people, is a mineral; coal, petroleum and natural gas, made from living things, are fossil fuels.",
+   "text": "A separate inorganic substance found in nature, not made by people, is a mineral; coal, petroleum and natural gas, made from living things, are fossil fuels.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: Big Bang, star, satellite (moon), atmosphere, lithosphere, core, plate tectonic theory, humus.",
+   "text": "Key words of this chapter: Big Bang, star, satellite (moon), atmosphere, lithosphere, core, plate tectonic theory, humus.",
    "new_part": false
   },
   {
@@ -330,7 +366,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch12-book-en"
 }

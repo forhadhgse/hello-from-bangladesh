@@ -372,7 +372,7 @@ VIDEOS['6-science-11-2'] = { for: T('পাঠ ৩–৭', 'Lessons 3–7', ''),
 ] };
 
 // ===== Chapter 12: the Earth =====
-VIDEOS['6-science-12-1'] = { title: T('পৃথিবী কীভাবে হলো', 'How the Earth formed'), scenes: [
+VIDEOS['6-science-12-1'] = { for: T('পাঠ ৩–৪', 'Lessons 3–4', ''), title: T('পৃথিবী কীভাবে হলো', 'How the Earth formed'), scenes: [
   { bg: 'dark', lines: [T('বিজ্ঞানীদের ধারণা, প্রায় ৪৬০ কোটি বছর আগে মহাশূন্যে গ্যাস আর ধূলিকণার বিশাল এক মেঘ ঘুরছিল।', 'Scientists think that about 4.6 billion years ago, a huge cloud of gas and dust was spinning in space.')],
     items: [['swirl', 440, 140, 2, 0, 'pop'], VE('✨', 120, 100, .5, 0, { plain: 1 }), VE('✨', 1000, 380, .5, 0, { plain: 1 })] },
   { bg: 'dark', lines: [T('মাঝখানটা জমাট বেঁধে হলো সূর্য, আর চারপাশের ধূলি-পাথর জুড়ে হলো গ্রহগুলো, পৃথিবীও।', 'The centre clumped into the Sun, and the dust and rock around it stuck together to form the planets, including Earth.'),
@@ -384,15 +384,15 @@ VIDEOS['6-science-12-1'] = { title: T('পৃথিবী কীভাবে হ
   { bg: 'board', lines: [T('মনে রাখো: সৌরজগৎ তৈরি হয়েছে গ্যাস আর ধূলির মেঘ থেকে, প্রায় ৪৬০ কোটি বছর আগে।', 'Remember: the solar system formed from a cloud of gas and dust about 4.6 billion years ago.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ['swirl', 200, 180, 1, 0, 'pop'], VA(450, 260, 0), ['planets', 600, 180, 1.8, 0, 'pop', { d: 1 }]] },
 ] };
-VIDEOS['6-science-12-2'] = { title: T('পৃথিবীর ভেতরের স্তর', 'Layers inside the Earth'), scenes: [
+VIDEOS['6-science-12-2'] = { for: T('পাঠ ৭', 'Lesson 7', ''), title: T('পৃথিবীর ভেতরের স্তর', 'Layers inside the Earth'), scenes: [
   { bg: 'room', lines: [T('মা সেদ্ধ ডিম দুই ভাগ করলেন। রিনা দেখল: পাতলা খোসা, তারপর মোটা সাদা অংশ, মাঝে হলুদ কুসুম।', 'Mother cut a boiled egg in half. Rina saw a thin shell, then thick white, and a yellow yolk in the middle.'),
       T('শিক্ষক বললেন, পৃথিবীও এমন স্তরে স্তরে সাজানো।', 'Her teacher said the Earth is built in layers like this too.')],
     items: [VE('🥚', 340, 260, 1), VA(560, 310, 1), ['layers', 700, 220, 1.4, 1, 'pop'], ['girl', 1040, 300, 1.3, 0, 'bob']] },
-  { bg: 'plain', lines: [T('ওপরে পাতলা কঠিন স্তর ভূত্বক: মাটি, পাথর, সাগরতল। আমরা এর ওপরেই থাকি।', 'On top is the thin solid crust: soil, rock and the ocean floor. We live on it.'),
-      T('তার নিচে পুরু গরম স্তর গুরুমণ্ডল, আংশিক গলিত পাথর।', 'Below it is the thick hot mantle, made of partly molten rock.'),
-      T('আর মাঝখানে কেন্দ্রমণ্ডল, প্রধানত লোহা আর নিকেল, সবচেয়ে গরম।', 'And in the middle is the core, mostly iron and nickel, the hottest part.')],
-    items: [['layers', 140, 150, 1.9, 0, 'pop'], VL(T('ভূত্বক', 'Crust'), 780, 120, 0, { bg: '#7A5236' }), VL(T('গুরুমণ্ডল', 'Mantle'), 780, 250, 1, { bg: '#F08A3C' }), VL(T('কেন্দ্রমণ্ডল', 'Core'), 780, 380, 2, { bg: '#E5402E' })] },
-  { bg: 'board', lines: [T('মনে রাখো: পৃথিবীর তিন প্রধান স্তর ভূত্বক, গুরুমণ্ডল আর কেন্দ্রমণ্ডল।', 'Remember: the Earth\'s three main layers are the crust, the mantle and the core.'), T('যত গভীরে যাবে, তাপ আর চাপ তত বাড়বে।', 'The deeper you go, the higher the temperature and pressure.')],
+  { bg: 'plain', lines: [T('ওপরে শক্ত স্তর শিলামণ্ডল; এর ওপরের অংশ ভূত্বক: মাটি, পাথর, সাগরতল। আমরা এর ওপরেই থাকি।', 'On top is the hard lithosphere; its upper part is the crust: soil, rock and the ocean floor. We live on it.'),
+      T('তার নিচে পুরু গরম স্তর গুরুমণ্ডল, বেশির ভাগ কঠিন, কিছু অংশ আধা-গলিত।', 'Below it is the thick hot mantle, mostly solid but partly half-molten.'),
+      T('আর মাঝখানে কেন্দ্রমণ্ডল, সবচেয়ে গরম: ভেতরের অংশ কঠিন, বাইরের অংশ গলিত।', 'And in the middle is the core, the hottest part: solid inside, molten outside.')],
+    items: [['layers', 140, 150, 1.9, 0, 'pop'], VL(T('শিলামণ্ডল', 'Lithosphere'), 780, 120, 0, { bg: '#7A5236' }), VL(T('গুরুমণ্ডল', 'Mantle'), 780, 250, 1, { bg: '#F08A3C' }), VL(T('কেন্দ্রমণ্ডল', 'Core'), 780, 380, 2, { bg: '#E5402E' })] },
+  { bg: 'board', lines: [T('মনে রাখো: পৃথিবীর ভেতরের তিন ভাগ শিলামণ্ডল, গুরুমণ্ডল আর কেন্দ্রমণ্ডল।', 'Remember: the Earth\'s inside has three parts: the lithosphere, the mantle and the core.'), T('যত গভীরে যাবে, তাপ আর চাপ তত বাড়বে।', 'The deeper you go, the higher the temperature and pressure.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ['layers', 300, 150, 1.4, 0, 'pop'], VE('🌡️', 760, 200, .8, 1, { t: T('গভীরে বেশি তাপ', 'Hotter deeper'), tfs: 22 })] },
 ] };
 
