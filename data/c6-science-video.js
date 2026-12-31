@@ -276,7 +276,7 @@ VIDEOS['6-science-7-2'] = { for: T('পাঠ ৯–১১', 'Lessons 9–11', '
 ] };
 
 // ===== Chapter 8: mixtures =====
-VIDEOS['6-science-8-1'] = { title: T('মিশ্রণ ও দ্রবণ', 'Mixtures and solutions'), scenes: [
+VIDEOS['6-science-8-1'] = { for: T('পাঠ ১–৪', 'Lessons 1–4', ''), title: T('মিশ্রণ ও দ্রবণ', 'Mixtures and solutions'), scenes: [
   { bg: 'room', lines: [T('মা খিচুড়ির জন্য চাল আর ডাল মেশালেন।', 'Mother mixed rice and lentils for khichuri.'), T('চাল চালই থাকল, ডাল ডালই থাকল। চাইলে বেছে আলাদা করা যায়। একে বলে মিশ্রণ।', 'The rice stayed rice and the lentils stayed lentils; they could be picked apart. This is a mixture.')],
     items: [VE('🍚', 160, 260, .9), ['label', 360, 280, .8, 0, 'pop', { t: '+', w: 100, bg: '#13254F' }], VE('🫘', 540, 260, .9), VA(740, 310, 1), VE('🥘', 900, 250, 1, 1, { t: T('মিশ্রণ', 'Mixture'), tfs: 26 })] },
   { bg: 'plain', lines: [T('রাফি পানিতে চিনি আর লেবু গুলে শরবত বানাল। চিনি আর দেখা যায় না, কিন্তু মিষ্টি স্বাদে বোঝা যায়, সে আছে।', 'Rafi stirred sugar and lemon into water to make a drink. The sugar cannot be seen, but the sweet taste shows it is there.'),
@@ -288,7 +288,7 @@ VIDEOS['6-science-8-1'] = { title: T('মিশ্রণ ও দ্রবণ', '
       T('দ্রবণ হলো দ্রব আর দ্রাবকের সমসত্ত্ব মিশ্রণ। সবচেয়ে বেশি ব্যবহৃত দ্রাবক পানি।', 'A solution is an even mixture of solute and solvent. The most common solvent is water.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), VE('🥘', 300, 180, .9, 0, { t: T('মিশ্রণ', 'Mixture'), tfs: 24 }), VE('🧃', 720, 180, .9, 1, { t: T('দ্রবণ', 'Solution'), tfs: 24 }), VE('💧', 960, 360, .6, 1, { t: T('দ্রাবক', 'Solvent'), tfs: 22 })] },
 ] };
-VIDEOS['6-science-8-2'] = { title: T('মিশ্রণ আলাদা করার কৌশল', 'Ways to separate mixtures'), scenes: [
+VIDEOS['6-science-8-2'] = { for: T('পাঠ ৮–৯', 'Lessons 8–9', ''), title: T('মিশ্রণ আলাদা করার কৌশল', 'Ways to separate mixtures'), scenes: [
   { bg: 'garden', lines: [T('বন্যার পর গ্রামের নলকূপ ভেঙে গেল, পুকুরের পানি ঘোলা। নানি কলসিতে পানি রেখে দিলেন, ময়লা নিচে জমল।', 'After the flood the village tube-well broke and the pond water was muddy. Grandma let the water stand in a pitcher, and the dirt settled.'),
       T('তারপর পরিষ্কার কাপড়ে ছাঁকলেন, শেষে ফুটিয়ে জীবাণু মারলেন।', 'Then she filtered it through clean cloth, and finally boiled it to kill germs.')],
     items: [VE('🫙', 140, 260, 1, 0, { t: T('থিতানো', 'Settling'), tfs: 24 }), VA(360, 310, 1), VE('🧻', 500, 260, .9, 1, { t: T('ছাঁকা', 'Filtering'), tfs: 24 }), VA(700, 310, 1), VE('♨️', 840, 260, .9, 1, { t: T('ফোটানো', 'Boiling'), tfs: 24, d: 1.4 })] },
