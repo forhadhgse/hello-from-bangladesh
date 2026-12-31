@@ -4,17 +4,17 @@
 "who": "Sonia HD (Microsoft Azure)",
 "t": [
 0.0,
-7.63,
-12.08,
-18.91,
-23.97,
-29.89,
-35.64
+7.96,
+12.51,
+21.41,
+27.83,
+34.73,
+40.87
 ],
-"dur": 39.3,
+"dur": 44.7,
 "mb": 0.2,
 "voices": [
 "en-GB-Sonia:DragonHDLatestNeural"
 ],
-"job_rev": "vid-sonia-e895c947"
+"job_rev": "vid-sonia-1fa8a980-s"
 }
