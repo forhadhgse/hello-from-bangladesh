@@ -397,7 +397,7 @@ VIDEOS['6-science-12-2'] = { for: T('পাঠ ৭', 'Lesson 7', ''), title: T('
 ] };
 
 // ===== Chapter 13: food and nutrition =====
-VIDEOS['6-science-13-1'] = { title: T('খাদ্যের ছয় উপাদান', 'The six nutrients in food'), scenes: [
+VIDEOS['6-science-13-1'] = { for: T('পাঠ ২', 'Lesson 2', ''), title: T('খাদ্যের ছয় উপাদান', 'The six nutrients in food'), scenes: [
   { bg: 'room', lines: [T('রাফির দুপুরের থালায় ভাত, ডাল, মাছ, লালশাক, এক টুকরো পেয়ারা আর এক গ্লাস পানি।', 'Rafi\'s lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water.'),
       T('শিক্ষক বললেন, তোমার থালা একটা দল!', 'The teacher said, your plate is a team!')],
     items: [['plate', 440, 200, 1.5, 0, 'pop'], ['boy', 120, 310, 1.4, 0, 'bob'], ['teacher', 1000, 300, 1.3, 1, 'bob']] },
@@ -407,7 +407,7 @@ VIDEOS['6-science-13-1'] = { title: T('খাদ্যের ছয় উপা
   { bg: 'board', lines: [T('মনে রাখো: খাদ্যের ছয় উপাদান হলো শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ আর পানি।', 'Remember: the six nutrients are carbohydrates, proteins, fats, vitamins, minerals and water.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ...['🍚', '🐟', '🥜', '🍊', '🧂', '💧'].map((e, i) => VE(e, 150 + (i % 3) * 330, 172 + Math.floor(i / 3) * 190, .7, 0, { d: i * .35 }))] },
 ] };
-VIDEOS['6-science-13-2'] = { title: T('সুষম খাদ্য', 'A balanced diet'), scenes: [
+VIDEOS['6-science-13-2'] = { for: T('পাঠ ৮', 'Lesson 8', ''), title: T('সুষম খাদ্য', 'A balanced diet'), scenes: [
   { bg: 'room', lines: [T('মিনার ভাই প্রতিদিন শুধু চিপস আর কোমল পানীয় খেতে চায়।', 'Mina\'s brother wants only crisps and soft drinks every day.'), T('মা বললেন, এতে পেট ভরে, কিন্তু শরীর যা দরকার, তা পায় না।', 'Mother said, they fill you up, but your body does not get what it needs.')],
     items: [['boy', 200, 320, 1.3, 0, 'bob'], VE('🍟', 460, 250, .8), VE('🥤', 680, 250, .8), ['cross', 600, 80, .5, 1, 'pop'], ['man', 980, 290, 1.1, 1, 'bob', { shirt: '#EF5B4B' }]] },
   { bg: 'plain', lines: [T('সুষম খাদ্য মানে সব উপাদান সঠিক অনুপাতে।', 'A balanced diet means all nutrients in the right proportions.'), T('থালার অর্ধেক শাকসবজি আর ফল, এক চতুর্থাংশ ভাত বা রুটি, আর এক চতুর্থাংশ মাছ, ডাল বা ডিম।', 'Half the plate vegetables and fruit, a quarter rice or bread, and a quarter fish, lentils or eggs.')],

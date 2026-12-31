@@ -5,8 +5,8 @@
  "lines": [
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chapter 13. Food and Nutrition.",
-   "text": "Chapter 13. Food and Nutrition.",
+   "say": "Chapter 13. Food and nutrition.",
+   "text": "Chapter 13. Food and nutrition.",
    "new_part": true
   },
   {
@@ -17,32 +17,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "We see many kinds of food on Earth; they fall into two main groups: inorganic and organic.",
-   "text": "We see many kinds of food on Earth; they fall into two main groups: inorganic and organic.",
+   "say": "After walking, gardening, drawing water from a well or playing football we get tired and hungry; eating gives us our energy back.",
+   "text": "After walking, gardening, drawing water from a well or playing football we get tired and hungry; eating gives us our energy back.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Carbohydrates, proteins and fats come from living things, so they are organic.",
-   "text": "Carbohydrates, proteins and fats come from living things, so they are organic.",
+   "say": "We get organic substances such as carbohydrates, proteins and fats from living things and eat them as food.",
+   "text": "We get organic substances such as carbohydrates, proteins and fats from living things and eat them as food.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Nutrition is a daily process in which complex food is broken down into simple substances the body can use.",
-   "text": "Nutrition is a daily process in which complex food is broken down into simple substances the body can use.",
+   "say": "But the body cannot use rice, lentils, fish or vegetables directly; only after they are digested into simple substances can the body use them, and this whole process is nutrition.",
+   "text": "But the body cannot use rice, lentils, fish or vegetables directly; only after they are digested into simple substances can the body use them, and this whole process is nutrition.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chips or fruit for tiffin, why lentils and vegetables with rice, and why adulterated or stale food is dangerous: this chapter helps us understand all this.",
-   "text": "Chips or fruit for tiffin, why lentils and vegetables with rice, and why adulterated or stale food is dangerous: this chapter helps us understand all this.",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Here we learn about food and nutrition in detail.",
-   "text": "Here we learn about food and nutrition in detail.",
+   "say": "In this chapter we learn why food is needed, what the six food components do, and how to plan a balanced diet.",
+   "text": "In this chapter we learn why food is needed, what the six food components do, and how to plan a balanced diet.",
    "new_part": false
   },
   {
@@ -53,44 +47,44 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Name the six food nutrients and the main job of each.",
-   "text": "One. Name the six food nutrients and the main job of each.",
+   "say": "One. Explain why food and nutrition are needed.",
+   "text": "One. Explain why food and nutrition are needed.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Identify local food sources of each nutrient.",
-   "text": "Two. Identify local food sources of each nutrient.",
+   "say": "Two. Describe what the different food components do.",
+   "text": "Two. Describe what the different food components do.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Use the idea of a balanced diet to evaluate a day's meals.",
-   "text": "Three. Use the idea of a balanced diet to evaluate a day's meals.",
+   "say": "Three. Prepare a balanced diet list.",
+   "text": "Three. Prepare a balanced diet list.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 1: The six nutrients in food.",
-   "text": "Idea 1: The six nutrients in food.",
+   "say": "Idea 1: Food, nutrition and food components.",
+   "text": "Idea 1: Food, nutrition and food components.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rafi's lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water.",
-   "text": "Rafi's lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water.",
+   "say": "Moutushi loves hog plums and guavas, Robin fish, meat and sweets, and Tuli bread and biscuits.",
+   "text": "Moutushi loves hog plums and guavas, Robin fish, meat and sweets, and Tuli bread and biscuits.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The teacher said, \"Your plate is a team!",
-   "text": "The teacher said, \"Your plate is a team!",
+   "say": "Tastes differ, but we need every kind of food.",
+   "text": "Tastes differ, but we need every kind of food.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rice gives energy, lentils and fish build the body, cooking oil gives energy and warmth, greens and guava give vitamins and minerals that fight illness, and water keeps everything running.\"",
-   "text": "Rice gives energy, lentils and fish build the body, cooking oil gives energy and warmth, greens and guava give vitamins and minerals that fight illness, and water keeps everything running.\"",
+   "say": "Rafi's lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water; the teacher said that plate held all six food components.",
+   "text": "Rafi's lunch plate had rice, lentils, fish, red amaranth, a piece of guava and a glass of water; the teacher said that plate held all six food components.",
    "new_part": false
   },
   {
@@ -101,26 +95,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Carbohydrates: give energy (rice, bread, potato).",
-   "text": "Carbohydrates: give energy (rice, bread, potato).",
+   "say": "Carbohydrate: rice, flour, maize, sugar, molasses; gives energy for work and heat.",
+   "text": "Carbohydrate: rice, flour, maize, sugar, molasses; gives energy for work and heat.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Proteins: build and repair the body (fish, eggs, lentils).",
-   "text": "Proteins: build and repair the body (fish, eggs, lentils).",
+   "say": "Protein: fish, meat, eggs, milk (animal); lentils, nuts, beans (plant); body-building and growth.",
+   "text": "Protein: fish, meat, eggs, milk (animal); lentils, nuts, beans (plant); body-building and growth.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Fats: energy and warmth (oil, ghee, nuts).",
-   "text": "Fats: energy and warmth (oil, ghee, nuts).",
+   "say": "Fat: ghee, butter, fish oil (animal); soybean, mustard, sesame oil (plant); much heat and energy.",
+   "text": "Fat: ghee, butter, fish oil (animal); soybean, mustard, sesame oil (plant); much heat and energy.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Vitamins and minerals: fight illness (greens, fruit); water: needed for every process.",
-   "text": "Vitamins and minerals: fight illness (greens, fruit); water: needed for every process.",
+   "say": "Vitamins, mineral salts and water keep the body healthy and strong.",
+   "text": "Vitamins, mineral salts and water keep the body healthy and strong.",
    "new_part": false
   },
   {
@@ -131,26 +125,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Six nutrients: carbohydrates, proteins, fats, vitamins, minerals, water.",
-   "text": "Six nutrients: carbohydrates, proteins, fats, vitamins, minerals, water.",
+   "say": "Food is anything containing what the body needs for building, growth, repair, energy for work and good health.",
+   "text": "Food is anything containing what the body needs for building, growth, repair, energy for work and good health.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Energy-giving: carbohydrates, fats.",
-   "text": "Energy-giving: carbohydrates, fats.",
+   "say": "Complex food is digested into simple substances that reach the cells through the blood and serve growth, repair, energy and fighting disease: this whole process is nutrition.",
+   "text": "Complex food is digested into simple substances that reach the cells through the blood and serve growth, repair, energy and fighting disease: this whole process is nutrition.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Body-building: proteins.",
-   "text": "Body-building: proteins.",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Protective: vitamins, minerals.",
-   "text": "Protective: vitamins, minerals.",
+   "say": "There are three kinds of food (carbohydrate, protein, fat) and six food components (adding vitamins, mineral salts and water).",
+   "text": "There are three kinds of food (carbohydrate, protein, fat) and six food components (adding vitamins, mineral salts and water).",
    "new_part": false
   },
   {
@@ -161,38 +149,38 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Guava and amla are rich in vitamin C; small fish (mola, dhela) eaten with bones give calcium; dark greens give iron.",
-   "text": "Guava and amla are rich in vitamin C; small fish (mola, dhela) eaten with bones give calcium; dark greens give iron.",
+   "say": "Iodine turns a warm flour mixture deep blue-violet (carbohydrate); egg white sets hard when heated (protein); an oil spot on paper looks see-through against the light (fat).",
+   "text": "Iodine turns a warm flour mixture deep blue-violet (carbohydrate); egg white sets hard when heated (protein); an oil spot on paper looks see-through against the light (fat).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Local seasonal food is cheap and nutritious.",
-   "text": "Local seasonal food is cheap and nutritious.",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 2: A balanced diet.",
-   "text": "Idea 2: A balanced diet.",
+   "say": "Idea 2: Vitamins, minerals, water and a balanced diet.",
+   "text": "Idea 2: Vitamins, minerals, water and a balanced diet.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Mina's brother wants only crisps and soft drinks every day.",
-   "text": "Mina's brother wants only crisps and soft drinks every day.",
+   "say": "Jaya often feels weak and low and misses school through illness.",
+   "text": "Jaya often feels weak and low and misses school through illness.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Mother said, \"They fill you up, but your body doesn't get what it needs.\" A balanced diet means all nutrients in the right proportions.",
-   "text": "Mother said, \"They fill you up, but your body doesn't get what it needs.\" A balanced diet means all nutrients in the right proportions.",
+   "say": "Her friend Jitu learned that Jaya eats very little rice, fish and meat, and no eggs, milk, fruit or vegetables at all.",
+   "text": "Her friend Jitu learned that Jaya eats very little rice, fish and meat, and no eggs, milk, fruit or vegetables at all.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Regularly eating lots of sugar, oil, salt or packaged food raises the risk of tooth decay and illness.",
-   "text": "Regularly eating lots of sugar, oil, salt or packaged food raises the risk of tooth decay and illness.",
+   "say": "So her body lacks vitamins, mineral salts and other components; her diet is not balanced.",
+   "text": "So her body lacks vitamins, mineral salts and other components; her diet is not balanced.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And Mahi will not eat vegetables and for some days has not been able to see well at night; the doctor advised colourful vegetables and fruit.",
+   "text": "And Mahi will not eat vegetables and for some days has not been able to see well at night; the doctor advised colourful vegetables and fruit.",
    "new_part": false
   },
   {
@@ -203,20 +191,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "A balanced plate: half vegetables and fruit, a quarter rice or bread, a quarter fish, lentils or eggs.",
-   "text": "A balanced plate: half vegetables and fruit, a quarter rice or bread, a quarter fish, lentils or eggs.",
+   "say": "Vitamin A: liver, eggs, fish, ripe papaya, jackfruit; for growth, eyesight and fighting disease.",
+   "text": "Vitamin A: liver, eggs, fish, ripe papaya, jackfruit; for growth, eyesight and fighting disease.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Lots of sugar, oil and salt: eat in moderation.",
-   "text": "Lots of sugar, oil and salt: eat in moderation.",
+   "say": "Vitamin C: lemon, amla, guava (cooking destroys it); vitamin D: made in the skin in sunlight, for bones and teeth.",
+   "text": "Vitamin C: lemon, amla, guava (cooking destroys it); vitamin D: made in the skin in sunlight, for bones and teeth.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Wash hands before eating; drink safe water.",
-   "text": "Wash hands before eating; drink safe water.",
+   "say": "Mineral salts: lack of iodine causes goitre, lack of iron anaemia; calcium is for teeth and bones.",
+   "text": "Mineral salts: lack of iodine causes goitre, lack of iron anaemia; calcium is for teeth and bones.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "A balanced diet has all six components in the right amounts; if any one is short or missing, the diet is unbalanced.",
+   "text": "A balanced diet has all six components in the right amounts; if any one is short or missing, the diet is unbalanced.",
    "new_part": false
   },
   {
@@ -227,14 +221,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Balanced diet: all nutrients in the right proportion for age and activity.",
-   "text": "Balanced diet: all nutrients in the right proportion for age and activity.",
+   "say": "The unit of food energy is the kilocalorie; 1 calorie raises 1 gram of water by 1 degreesC, and 1000 calories equals 1 kilocalorie.",
+   "text": "The unit of food energy is the kilocalorie; 1 calorie raises 1 gram of water by 1 °C, and 1000 calories = 1 kilocalorie.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Varied local food, moderate sugar, oil and salt, plenty of water.",
-   "text": "Varied local food, moderate sugar, oil and salt, plenty of water.",
+   "say": "How many calories a person needs depends on age, weight, height and the kind of work done.",
+   "text": "How many calories a person needs depends on age, weight, height and the kind of work done.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "About two thirds of our body is water; roughage (fibre) is not digested but helps form stools.",
+   "text": "About two thirds of our body is water; roughage (fibre) is not digested but helps form stools.",
    "new_part": false
   },
   {
@@ -245,8 +245,14 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Home-made bread and egg or khichuri with a seasonal fruit for tiffin is more nutritious and cheaper than packaged food.",
-   "text": "Home-made bread and egg or khichuri with a seasonal fruit for tiffin is more nutritious and cheaper than packaged food.",
+   "say": "In our country many people's food is almost all carbohydrate.",
+   "text": "In our country many people's food is almost all carbohydrate.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "So we should regularly eat vegetables, fish and a variety of foods, eat less sugar, oil and salt, and drink safe water.",
+   "text": "So we should regularly eat vegetables, fish and a variety of foods, eat less sugar, oil and salt, and drink safe water.",
    "new_part": false
   },
   {
@@ -257,8 +263,14 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "On a plate of rice, lentils and red amaranth, which nutrient comes from which food?",
-   "text": "On a plate of rice, lentils and red amaranth, which nutrient comes from which food?",
+   "say": "One meal: rice, red lentils, fried fish, stir-fried red amaranth, a piece of guava and a glass of water.",
+   "text": "One meal: rice, red lentils, fried fish, stir-fried red amaranth, a piece of guava and a glass of water.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Check whether it is balanced.",
+   "text": "Check whether it is balanced.",
    "new_part": false
   },
   {
@@ -269,26 +281,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rice, then carbohydrate (energy).",
-   "text": "Rice → carbohydrate (energy).",
+   "say": "Find the components: rice gives carbohydrate; lentils and fish give protein; the frying oil gives fat.",
+   "text": "Find the components: rice gives carbohydrate; lentils and fish give protein; the frying oil gives fat.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Lentils, then protein (body-building).",
-   "text": "Lentils → protein (body-building).",
+   "say": "Red amaranth and guava give vitamins and minerals (vitamin C in guava, iron and calcium in greens), plus fibre.",
+   "text": "Red amaranth and guava give vitamins and minerals (vitamin C in guava, iron and calcium in greens), plus fibre.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Red amaranth, then vitamins and minerals (protection).",
-   "text": "Red amaranth → vitamins and minerals (protection).",
+   "say": "Water is there too; all six components are present, so with the right amounts it is a balanced meal.",
+   "text": "Water is there too; all six components are present, so with the right amounts it is a balanced meal.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Answer: Carbohydrate, protein, vitamins and minerals: all three groups are there.",
-   "text": "Answer: Carbohydrate, protein, vitamins and minerals: all three groups are there.",
+   "say": "Answer: All six components: balanced",
+   "text": "Answer: All six components: balanced",
    "new_part": false
   },
   {
@@ -299,44 +311,44 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Six nutrients: carbohydrates, proteins, fats, vitamins, minerals, water.",
-   "text": "Six nutrients: carbohydrates, proteins, fats, vitamins, minerals, water.",
+   "say": "Food is anything containing what the body needs for building, growth, repair, energy for work and good health.",
+   "text": "Food is anything containing what the body needs for building, growth, repair, energy for work and good health.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Energy-giving: carbohydrates, fats.",
-   "text": "Energy-giving: carbohydrates, fats.",
+   "say": "Complex food is digested into simple substances that reach the cells through the blood and serve growth, repair, energy and fighting disease: this whole process is nutrition.",
+   "text": "Complex food is digested into simple substances that reach the cells through the blood and serve growth, repair, energy and fighting disease: this whole process is nutrition.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Body-building: proteins.",
-   "text": "Body-building: proteins.",
+   "say": "There are three kinds of food (carbohydrate, protein, fat) and six food components (adding vitamins, mineral salts and water).",
+   "text": "There are three kinds of food (carbohydrate, protein, fat) and six food components (adding vitamins, mineral salts and water).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Protective: vitamins, minerals.",
-   "text": "Protective: vitamins, minerals.",
+   "say": "The unit of food energy is the kilocalorie; 1 calorie raises 1 gram of water by 1 degreesC, and 1000 calories equals 1 kilocalorie.",
+   "text": "The unit of food energy is the kilocalorie; 1 calorie raises 1 gram of water by 1 °C, and 1000 calories = 1 kilocalorie.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Balanced diet: all nutrients in the right proportion for age and activity.",
-   "text": "Balanced diet: all nutrients in the right proportion for age and activity.",
+   "say": "How many calories a person needs depends on age, weight, height and the kind of work done.",
+   "text": "How many calories a person needs depends on age, weight, height and the kind of work done.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Varied local food, moderate sugar, oil and salt, plenty of water.",
-   "text": "Varied local food, moderate sugar, oil and salt, plenty of water.",
+   "say": "About two thirds of our body is water; roughage (fibre) is not digested but helps form stools.",
+   "text": "About two thirds of our body is water; roughage (fibre) is not digested but helps form stools.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Key words of this chapter: food, nutrition, carbohydrate, protein, fat, vitamin, mineral, balanced diet.",
-   "text": "Key words of this chapter: food, nutrition, carbohydrate, protein, fat, vitamin, mineral, balanced diet.",
+   "say": "Key words of this chapter: food, nutrition, carbohydrate, protein, fat, vitamin, mineral salt, balanced diet.",
+   "text": "Key words of this chapter: food, nutrition, carbohydrate, protein, fat, vitamin, mineral salt, balanced diet.",
    "new_part": false
   },
   {
@@ -354,7 +366,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch13-book-en"
 }
