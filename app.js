@@ -145,7 +145,7 @@
     8: { before: '2026-12-31T17:20:00Z', map: { 0: 0, 1: 0, 2: 5 } }, 9: { before: '2026-12-31T17:27:00Z', map: { 0: 0, 1: 0, 2: 5 } },
     10: { before: '2026-12-31T17:35:00Z', map: { 0: 0, 1: 2, 2: 5 } }, 11: { before: '2026-12-31T17:43:00Z', map: { 0: 0, 1: 1, 2: 2 } },
     12: { before: '2026-12-31T17:52:00Z', map: { 0: 0, 1: 1, 2: 3 } }, 13: { before: '2026-12-31T18:00:00Z', map: { 0: 1, 1: 1, 2: 2 } },
-    14: { before: '2026-12-31T18:20:00Z', map: { 0: 1, 1: 2, 2: 3 } } } };
+    14: { before: '2026-12-31T18:06:00Z', map: { 0: 1, 1: 2, 2: 3 } } } };
   const migOut = a => { const c = a && OUTMIG[String(a.qid).split('-').slice(0, 2).join('-')]; if (!c || !a.out || a.outMig) return a;
     const out = {}; Object.entries(a.out).forEach(([k, v]) => { const [n, oi] = k.split('-').map(Number); const m = c[n]; const nk = m && a.at < m.before && m.map[oi] != null ? `${n}-${m.map[oi]}` : k; out[nk] = out[nk] ? [out[nk][0] + v[0], out[nk][1] + v[1]] : v; }); return { ...a, out, outMig: 1 }; };
   const quizzes = () => LS.get(quizKey(), []).map(migOut);
