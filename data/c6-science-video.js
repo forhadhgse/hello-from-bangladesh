@@ -195,7 +195,7 @@ VIDEOS['6-science-4-2'] = { for: T('পাঠ ৩–৪', 'Lessons 3–4', ''), 
 ] };
 
 // ===== Chapter 5: photosynthesis =====
-VIDEOS['6-science-5-1'] = { title: T('পাতার রান্নাঘর', 'The leaf\'s kitchen'), scenes: [
+VIDEOS['6-science-5-1'] = { for: T('পাঠ ১–৬', 'Lessons 1–6', ''), title: T('পাতার রান্নাঘর', 'The leaf\'s kitchen'), scenes: [
   { bg: 'room', lines: [T('মা চুলায় চাল আর পানি দিয়ে ভাত রাঁধেন। গাছও রান্না করে!', 'Mother cooks rice on a stove with rice and water. Plants cook too!')],
     items: [VE('🍳', 380, 280, 1), VE('🍚', 620, 280, .8), ['plant', 900, 300, 1.4, 0, 'sway', { flower: 1 }]] },
   { bg: 'garden', lines: [T('গাছের চুলা হলো সূর্যের আলো। পাতার সবুজ ক্লোরোফিল সেই আলো শোষণ করে।', 'The plant\'s stove is sunlight. The green chlorophyll in the leaf absorbs that light.'),
@@ -209,7 +209,7 @@ VIDEOS['6-science-5-1'] = { title: T('পাতার রান্নাঘর',
       T('এটা দিনের আলোয়, প্রধানত পাতায় ঘটে।', 'This happens in daylight, mainly in the leaves.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), VL(T('পানি + CO₂', 'Water + CO₂'), 250, 200, 0, { w: 300, bg: '#FFFFFF', fg: '#13254F' }), ['arrow', 430, 210, .7, 0, 'slide'], VE('☀️', 515, 250, .4, 0, { plain: 1 }), VL(T('চিনি + O₂', 'Sugar + O₂'), 830, 200, 0, { w: 300, bg: '#B9E07A', fg: '#13254F', d: 1 }), VE('🍃', 470, 340, .7, 1)] },
 ] };
-VIDEOS['6-science-5-2'] = { title: T('কেন সালোকসংশ্লেষণ এত জরুরি', 'Why photosynthesis matters'), scenes: [
+VIDEOS['6-science-5-2'] = { for: T('পাঠ ৭', 'Lesson 7', ''), title: T('কেন সালোকসংশ্লেষণ এত জরুরি', 'Why photosynthesis matters'), scenes: [
   { bg: 'garden', lines: [T('গরু ঘাস খায়, আর আমরা খাই গরুর দুধ। কিন্তু ঘাস খাবার পেল কোথা থেকে?', 'Cows eat grass and we drink their milk. But where did the grass get its food?'),
       T('সূর্যের আলো থেকে, সালোকসংশ্লেষণে! তাই সবুজ উদ্ভিদকে বলে উৎপাদক।', 'From sunlight, through photosynthesis! So green plants are called producers.')],
     items: [['sun', 1040, 40, .8, 0, 'pulse'], VE('🌿', 160, 300, .8), VA(340, 340, 0), VE('🐄', 470, 290, 1), VA(690, 340, 0), VE('🥛', 800, 300, .8), ['think', 880, 100, .8, 0, 'pop', { t: '?', fs: 50 }], VL(T('উৎপাদক', 'Producer'), 200, 180, 1, { bg: '#2E7D32' })] },
@@ -223,7 +223,7 @@ VIDEOS['6-science-5-2'] = { title: T('কেন সালোকসংশ্ল�
 ] };
 
 // ===== Chapter 6: sense organs =====
-VIDEOS['6-science-6-1'] = { title: T('পাঁচ ইন্দ্রিয়, এক মস্তিষ্ক', 'Five senses, one brain'), scenes: [
+VIDEOS['6-science-6-1'] = { for: T('পাঠ ১–৩, ৭–৮', 'Lessons 1–3, 7–8', ''), title: T('পাঁচ ইন্দ্রিয়, এক মস্তিষ্ক', 'Five senses, one brain'), scenes: [
   { bg: 'market', lines: [T('রিনা গেল পিঠা উৎসবে।', 'Rina went to a pitha festival.'),
       T('চোখে দেখল রঙিন পিঠা, নাকে পেল গুড়ের গন্ধ, কানে শুনল ভাজার ছ্যাঁৎ শব্দ।', 'Her eyes saw colourful cakes, her nose smelled jaggery, and her ears heard the sizzle of frying.'),
       T('হাতে ধরল গরম পুলি পিঠা, আর জিভে পেল মিষ্টি স্বাদ।', 'Her hands held a warm puli pitha, and her tongue tasted sweetness.')],
@@ -237,20 +237,20 @@ VIDEOS['6-science-6-1'] = { title: T('পাঁচ ইন্দ্রিয়, 
       T('ইন্দ্রিয় উদ্দীপনা গ্রহণ করে, স্নায়ু তা বহন করে, আর মস্তিষ্ক বুঝে সাড়া দেয়।', 'A sense organ receives the stimulus, nerves carry it, and the brain understands and responds.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ...[['👁️', T('দেখা', 'Sight')], ['👂', T('শোনা', 'Hearing')], ['👃', T('গন্ধ', 'Smell')], ['👅', T('স্বাদ', 'Taste')], ['✋', T('স্পর্শ', 'Touch')]].map(([e, t], i) => VE(e, 110 + i * 200, 190, .7, 0, { t, tfs: 26, d: i * .4 })), VL(T('ইন্দ্রিয় → স্নায়ু → মস্তিষ্ক', 'Sense organ → nerve → brain'), 540, 380, 1, { w: 560, bg: '#FFFFFF', fg: '#13254F' })] },
 ] };
-VIDEOS['6-science-6-2'] = { title: T('আমরা কীভাবে দেখি ও শুনি', 'How we see and hear'), scenes: [
-  { bg: 'plain', lines: [T('চোখ যেন একটা ক্যামেরা।', 'The eye is like a camera.'), T('আলো কর্নিয়া পেরিয়ে তারারন্ধ্র দিয়ে ঢোকে। লেন্স ছবিটাকে পেছনের রেটিনায় ফেলে।', 'Light passes the cornea and enters through the pupil. The lens focuses the picture onto the retina at the back.'),
+VIDEOS['6-science-6-2'] = { for: T('পাঠ ১–৬', 'Lessons 1–6', ''), title: T('আমরা কীভাবে দেখি ও শুনি', 'How we see and hear'), scenes: [
+  { bg: 'plain', lines: [T('চোখ যেন একটা ক্যামেরা।', 'The eye is like a camera.'), T('আলো কর্নিয়া পেরিয়ে পিউপিল দিয়ে ঢোকে। লেন্স ছবিটাকে পেছনের রেটিনায় ফেলে।', 'Light passes the cornea and enters through the pupil. The lens focuses the picture onto the retina at the back.'),
       T('তারপর একটা স্নায়ু ছবির খবর মস্তিষ্কে পাঠায়।', 'Then a nerve sends the picture to the brain.')],
     items: [VE('📷', 120, 220, .9), ['eyed', 470, 180, 1.6, 1, 'pop'], VL(T('লেন্স', 'Lens'), 470, 70, 1, { bg: '#C99A1E', s: .8 }), VL(T('রেটিনা', 'Retina'), 820, 70, 1, { bg: '#EF5B4B', s: .8 }), VE('🧠', 1060, 230, .7, 2)] },
   { bg: 'room', lines: [T('আর কান? ঢোল বাজালে বাতাস কাঁপে। সেই কম্পন কানের পর্দায় লাগে, পর্দাও কাঁপে।', 'And the ear? Beating a drum makes the air vibrate. The vibration hits the eardrum, and the eardrum vibrates too.'),
       T('তারপর স্নায়ু সেই খবর মস্তিষ্কে পৌঁছে দেয়।', 'Then a nerve carries the message to the brain.')],
     items: [VE('🪘', 120, 280, 1), ['wave', 360, 280, 1.4, 0, 'shine', { c: '#3B82F6' }], VE('👂', 700, 270, 1), ['dash', 880, 300, .8, 1, 'slide', { len: 160, dy: -100, c: '#F5A623' }], VE('🧠', 1040, 130, .8, 1)] },
-  { bg: 'board', lines: [T('মনে রাখো: চোখের অংশ কর্নিয়া, আইরিস, তারারন্ধ্র, লেন্স ও রেটিনা।', 'Remember: the parts of the eye are the cornea, iris, pupil, lens and retina.'),
+  { bg: 'board', lines: [T('মনে রাখো: চোখের অংশ কর্নিয়া, আইরিশ, পিউপিল, লেন্স ও রেটিনা।', 'Remember: the parts of the eye are the cornea, iris, pupil, lens and retina.'),
       T('যত্ন নাও: ভালো আলোয় পড়ো, চোখ ঘষো না, আর জোরে শব্দ এড়িয়ে চলো।', 'Take care: read in good light, do not rub your eyes, and avoid loud noise.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), ['eyed', 330, 140, 1, 0, 'pop'], VE('💡', 160, 360, .6, 1, { t: T('ভালো আলো', 'Good light'), tfs: 22 }), VE('🙅', 540, 360, .6, 1, { t: T('চোখ ঘষো না', 'No rubbing'), tfs: 22, d: .6 }), VE('🔇', 920, 360, .6, 1, { t: T('কম শব্দ', 'Less noise'), tfs: 22, d: 1.2 })] },
 ] };
 
 // ===== Chapter 7: matter =====
-VIDEOS['6-science-7-1'] = { title: T('পদার্থের তিন অবস্থা', 'Three states of matter'), scenes: [
+VIDEOS['6-science-7-1'] = { for: T('পাঠ ১–৩', 'Lessons 1–3', ''), title: T('পদার্থের তিন অবস্থা', 'Three states of matter'), scenes: [
   { bg: 'room', lines: [T('এক গ্লাস পানিতে বরফ দিলাম।', 'We put ice in a glass of water.'), T('বরফের নিজের আকার আছে: কঠিন। পানি পাত্রের আকার নেয়: তরল।', 'Ice has its own shape: it is a solid. Water takes the shape of its container: it is a liquid.'),
       T('ফুটন্ত পানির বাষ্প সারা ঘরে ছড়িয়ে পড়ে: বায়বীয়। একই পদার্থ, তিন রূপ!', 'Steam from boiling water spreads through the room: it is a gas. One substance, three forms!')],
     items: [VE('🧊', 140, 260, 1, 1, { t: T('কঠিন', 'Solid'), tfs: 26 }), VE('🥛', 520, 260, 1, 1, { t: T('তরল', 'Liquid'), tfs: 26, d: .8 }), VE('♨️', 900, 260, 1, 2, { t: T('বায়বীয়', 'Gas'), tfs: 26 })] },
@@ -261,7 +261,7 @@ VIDEOS['6-science-7-1'] = { title: T('পদার্থের তিন অব�
   { bg: 'board', lines: [T('মনে রাখো: কঠিনের আকার ও আয়তন দুটোই নির্দিষ্ট।', 'Remember: a solid has a fixed shape and a fixed volume.'), T('তরলের আয়তন নির্দিষ্ট, আকার নয়। আর গ্যাসের কোনোটাই নির্দিষ্ট নয়।', 'A liquid has a fixed volume but no fixed shape. A gas has neither.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), VL(T('কঠিন: আকার ✓ আয়তন ✓', 'Solid: shape ✓ volume ✓'), 540, 150, 0, { w: 560, bg: '#FFFFFF', fg: '#13254F' }), VL(T('তরল: আকার ✗ আয়তন ✓', 'Liquid: shape ✗ volume ✓'), 540, 270, 1, { w: 560, bg: '#FFFFFF', fg: '#13254F' }), VL(T('গ্যাস: আকার ✗ আয়তন ✗', 'Gas: shape ✗ volume ✗'), 540, 390, 1, { w: 560, bg: '#FFFFFF', fg: '#13254F', d: 1.6 })] },
 ] };
-VIDEOS['6-science-7-2'] = { title: T('তাপের প্রভাব ও পরিবর্তন', 'Effects of heat and kinds of change'), scenes: [
+VIDEOS['6-science-7-2'] = { for: T('পাঠ ৯–১১', 'Lessons 9–11', ''), title: T('তাপের প্রভাব ও পরিবর্তন', 'Effects of heat and kinds of change'), scenes: [
   { bg: 'room', lines: [T('শীতের সকালে মা খেজুরের রস জ্বাল দিয়ে গুড় বানাচ্ছিলেন। রাফি দেখল, ঢাকনার নিচে পানির ফোঁটা জমছে।', 'On a winter morning Mother was boiling date juice into jaggery. Rafi saw drops of water forming under the lid.')],
     items: [VE('🍯', 400, 280, 1), VE('♨️', 420, 80, .7), ['boy', 800, 300, 1.5, 0, 'bob', { mood: 'wow' }]] },
   { bg: 'plain', lines: [T('তাপ দিলে কঠিন গলে তরল হয়: গলন।', 'Heat turns a solid into a liquid: melting.'), T('আরও তাপে তরল বাষ্প হয়: স্ফুটন বা বাষ্পীভবন।', 'More heat turns a liquid into vapour: boiling or evaporation.'),

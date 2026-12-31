@@ -59,20 +59,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. State what photosynthesis needs and what it makes.",
-   "text": "One. State what photosynthesis needs and what it makes.",
+   "say": "One. Explain how plants make food.",
+   "text": "One. Explain how plants make food.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Explain the role of leaves and chlorophyll.",
-   "text": "Two. Explain the role of leaves and chlorophyll.",
+   "say": "Two. Explain how the living world depends on photosynthesis.",
+   "text": "Two. Explain how the living world depends on photosynthesis.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Analyse the importance of photosynthesis for living things.",
-   "text": "Three. Analyse the importance of photosynthesis for living things.",
+   "say": "Three. Understand what plants give us by making food, and care about plants.",
+   "text": "Three. Understand what plants give us by making food, and care about plants.",
    "new_part": false
   },
   {
@@ -354,7 +354,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch5-book-en"
 }

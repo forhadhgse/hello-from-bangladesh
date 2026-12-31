@@ -3,55 +3,55 @@ window.MANIFEST = {
 "6-agri": [
 "data/c6-agri-1.js?v=f2e1dbe3",
 "data/c6-agri-2.js?v=3d73170a",
-"pron/6-agri.js?v=f4f9342c"
+"pron/6-agri.js?v=12ab130c"
 ],
 "6-anandapath": [
 "data/c6-anandapath-1.js?v=7de37a13",
 "data/c6-anandapath-2.js?v=8b67eba3",
-"pron/6-anandapath.js?v=dde3444c"
+"pron/6-anandapath.js?v=fb0097eb"
 ],
 "6-arabic": [
 "data/c6-arabic-1.js?v=e47e6ce4",
 "data/c6-arabic-2.js?v=ef7282f9",
-"pron/6-arabic.js?v=70673e65"
+"pron/6-arabic.js?v=37e80ce6"
 ],
 "6-arts": [
 "data/c6-arts-1.js?v=2a6f1d20",
 "data/c6-arts-2.js?v=7d7dd8c0",
-"pron/6-arts.js?v=fc39183d"
+"pron/6-arts.js?v=c2621894"
 ],
 "6-bangla2": [
 "data/c6-bangla2-1.js?v=9dd14088",
 "data/c6-bangla2-2.js?v=a45180ba",
 "data/c6-bangla2-3.js?v=0f51abe5",
-"pron/6-bangla2.js?v=62135c60"
+"pron/6-bangla2.js?v=8c0dcee6"
 ],
 "6-bgs": [
 "data/c6-bgs-1.js?v=9d99d0ab",
 "data/c6-bgs-2.js?v=aed7203c",
-"pron/6-bgs.js?v=4c52727b"
+"pron/6-bgs.js?v=59e3714d"
 ],
 "6-buddhist": [
 "data/c6-buddhist-1.js?v=32f464ac",
 "data/c6-buddhist-2.js?v=a0b108ad",
 "data/c6-buddhist-3.js?v=f550c2fc",
-"pron/6-buddhist.js?v=ce955c24"
+"pron/6-buddhist.js?v=2fbf951b"
 ],
 "6-charupath": [
 "data/c6-charupath-1.js?v=dd803fbf",
 "data/c6-charupath-2.js?v=d6e0d905",
 "data/c6-charupath-3.js?v=735f7b4b",
-"pron/6-charupath.js?v=99234236"
+"pron/6-charupath.js?v=ab72fe7d"
 ],
 "6-christian": [
 "data/c6-christian-1.js?v=4db87a02",
 "data/c6-christian-2.js?v=abb48290",
-"pron/6-christian.js?v=556e9909"
+"pron/6-christian.js?v=6c177b83"
 ],
 "6-english2": [
 "data/c6-english2-1.js?v=0c612f9c",
 "data/c6-english2-2.js?v=91dbcfd1",
-"pron/6-english2.js?v=5b25c338"
+"pron/6-english2.js?v=b8966c1c"
 ],
 "6-english": [
 "data/c6-english-1.js?v=cfaa5743",
@@ -60,30 +60,30 @@ window.MANIFEST = {
 "data/c6-english-4.js?v=22897e80",
 "data/c6-english-5.js?v=bb315715",
 "data/c6-english-6.js?v=d3293d8d",
-"pron/6-english.js?v=2710c557"
+"pron/6-english.js?v=b837cd3a"
 ],
 "6-health": [
 "data/c6-health.js?v=328c5551",
-"pron/6-health.js?v=b8698c0c"
+"pron/6-health.js?v=91e52bf9"
 ],
 "6-hindu": [
 "data/c6-hindu-1.js?v=f6573dcc",
 "data/c6-hindu-2.js?v=aa39757e",
-"pron/6-hindu.js?v=b965277f"
+"pron/6-hindu.js?v=8bf4f970"
 ],
 "6-home": [
 "data/c6-home-1.js?v=ccf5179e",
 "data/c6-home-2.js?v=9393d673",
 "data/c6-home-3.js?v=7b3e9b8a",
-"pron/6-home.js?v=ba47ce74"
+"pron/6-home.js?v=fe364392"
 ],
 "6-ict": [
 "data/c6-ict.js?v=6046c1fe",
-"pron/6-ict.js?v=0bc0db0e"
+"pron/6-ict.js?v=85d5bad4"
 ],
 "6-islam": [
 "data/c6-islam.js?v=ef24be88",
-"pron/6-islam.js?v=05e850e0"
+"pron/6-islam.js?v=d6bdc81a"
 ],
 "6-math": [
 "data/c6-math-1.js?v=d9ca33c5",
@@ -97,37 +97,40 @@ window.MANIFEST = {
 "data/c6-math-assess-a.js?v=dc4ddac2",
 "data/c6-math-assess-b.js?v=fa85ea0e",
 "anims.js?v=25eb09b0",
-"pron/6-math.js?v=4c210006"
+"pron/6-math.js?v=2382b484"
 ],
 "6-music": [
 "data/c6-music.js?v=a264743c",
-"pron/6-music.js?v=2ecbdcd8"
+"pron/6-music.js?v=68b004cc"
 ],
 "6-pali": [
 "data/c6-pali-1.js?v=27cbe1f8",
 "data/c6-pali-2.js?v=d4d4bec8",
 "data/c6-pali-3.js?v=70a79652",
-"pron/6-pali.js?v=d2412636"
+"pron/6-pali.js?v=ceb00b6b"
 ],
 "6-sanskrit": [
 "data/c6-sanskrit-1.js?v=7c4e6c99",
 "data/c6-sanskrit-2.js?v=12315a56",
 "data/c6-sanskrit-3.js?v=1702d426",
 "data/c6-sanskrit-4.js?v=0ce67c35",
-"pron/6-sanskrit.js?v=feae2a60"
+"pron/6-sanskrit.js?v=ed562c78"
 ],
 "6-science": [
 "data/c6-science-1.js?v=df8e498c",
-"data/c6-science-2.js?v=6046fefc",
+"data/c6-science-2.js?v=afe842c0",
 "data/c6-science-3.js?v=cb2b5e70",
 "data/c6-science-4.js?v=ca42d4b6",
-"data/c6-science-parts.js?v=1d8d9b5b",
+"data/c6-science-parts.js?v=4da0de61",
 "data/c6-science-px2.js?v=1cf21a47",
 "data/c6-science-px3.js?v=d21ae1a1",
 "data/c6-science-px4.js?v=055872bb",
-"data/c6-science-terms.js?v=b8747af5",
-"data/c6-science-video.js?v=c0e6249e",
-"pron/6-science.js?v=5222c377"
+"data/c6-science-px5.js?v=b85c329d",
+"data/c6-science-px6.js?v=26f1ed84",
+"data/c6-science-px7.js?v=1ec7b2e8",
+"data/c6-science-terms.js?v=5ef8f911",
+"data/c6-science-video.js?v=287a76db",
+"pron/6-science.js?v=3dc3ee97"
 ],
 "6-work": [
 "data/c6-work.js?v=c9966374",

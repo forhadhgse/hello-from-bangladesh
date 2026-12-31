@@ -5,8 +5,8 @@
  "lines": [
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chapter 7. Properties of Matter and External Effect.",
-   "text": "Chapter 7. Properties of Matter and External Effect.",
+   "say": "Chapter 7. Properties of Matter and External Effects.",
+   "text": "Chapter 7. Properties of Matter and External Effects.",
    "new_part": true
   },
   {
@@ -17,26 +17,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Thousands of materials such as iron, copper, rubber and wood are part of our daily life.",
-   "text": "Thousands of materials such as iron, copper, rubber and wood are part of our daily life.",
+   "say": "Thousands of substances, such as iron, copper, rubber and wood, are part of our daily life.",
+   "text": "Thousands of substances, such as iron, copper, rubber and wood, are part of our daily life.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Because different materials have different properties, each is used for a different job: an electric wire is copper, its cover is rubber or plastic; a cooking pot is metal, but its handle is wood or plastic.",
-   "text": "Because different materials have different properties, each is used for a different job: an electric wire is copper, its cover is rubber or plastic; a cooking pot is metal, but its handle is wood or plastic.",
+   "say": "Because different substances have different properties, each is used for a different job: an electric wire is copper, with a covering of rubber or plastic; a cooking pot is metal, but its handle is wood or plastic.",
+   "text": "Because different substances have different properties, each is used for a different job: an electric wire is copper, with a covering of rubber or plastic; a cooking pot is metal, but its handle is wood or plastic.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Materials also change under outside effects: wax melts, water turns to steam and ice melts when heated.",
-   "text": "Materials also change under outside effects: wax melts, water turns to steam and ice melts when heated.",
+   "say": "Heat melts wax and boils water into steam, and melted wax hardens again when it cools.",
+   "text": "Heat melts wax and boils water into steam, and melted wax hardens again when it cools.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In this chapter we learn the properties of matter, how to classify it and the effect of heat.",
-   "text": "In this chapter we learn the properties of matter, how to classify it and the effect of heat.",
+   "say": "In this chapter we learn about the states and properties of matter, metals and non-metals, heat and electrical conductivity, and melting, boiling and freezing points.",
+   "text": "In this chapter we learn about the states and properties of matter, metals and non-metals, heat and electrical conductivity, and melting, boiling and freezing points.",
    "new_part": false
   },
   {
@@ -47,62 +47,104 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Describe the three states of matter (solid, liquid, gas) and their properties.",
-   "text": "One. Describe the three states of matter (solid, liquid, gas) and their properties.",
+   "say": "One. Describe the different properties of matter.",
+   "text": "One. Describe the different properties of matter.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Explain changes of state when heat is added or removed (melting, boiling, condensation, freezing).",
-   "text": "Two. Explain changes of state when heat is added or removed (melting, boiling, condensation, freezing).",
+   "say": "Two. Classify matter by its properties.",
+   "text": "Two. Classify matter by its properties.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Distinguish physical from chemical changes.",
-   "text": "Three. Distinguish physical from chemical changes.",
+   "say": "Three. Explain heat and electrical conductivity.",
+   "text": "Three. Explain heat and electrical conductivity.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 1: Three states of matter.",
-   "text": "Idea 1: Three states of matter.",
+   "say": "Four. Understand the benefits of metals and non-metals and use and conserve them with care.",
+   "text": "Four. Understand the benefits of metals and non-metals and use and conserve them with care.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five. Find out by experiment how metals and non-metals conduct heat and electricity.",
+   "text": "Five. Find out by experiment how metals and non-metals conduct heat and electricity.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Six. Explain melting point and boiling point.",
+   "text": "Six. Explain melting point and boiling point.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Seven. Find the melting and boiling points of substances by experiment.",
+   "text": "Seven. Find the melting and boiling points of substances by experiment.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Eight. Use a stopwatch and a thermometer skilfully.",
+   "text": "Eight. Use a stopwatch and a thermometer skilfully.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "9. Explain cooling (freezing).",
+   "text": "9. Explain cooling (freezing).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "10. Explain how metals and non-metals change when struck.",
+   "text": "10. Explain how metals and non-metals change when struck.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "11. Take proper safety measures during experiments and make others aware.",
+   "text": "11. Take proper safety measures during experiments and make others aware.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Idea 1: The three states of matter.",
+   "text": "Idea 1: The three states of matter.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "We put ice in a glass of water.",
-   "text": "We put ice in a glass of water.",
+   "say": "I put a piece of ice in a bowl; after a while it became water, and when the water was heated it became steam.",
+   "text": "I put a piece of ice in a bowl; after a while it became water, and when the water was heated it became steam.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Ice has its own shape: solid.",
-   "text": "Ice has its own shape: solid.",
+   "say": "Ice has its own shape: a solid.",
+   "text": "Ice has its own shape: a solid.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Water takes the shape of its container: liquid.",
-   "text": "Water takes the shape of its container: liquid.",
+   "say": "Water takes the shape of whatever container holds it, but its amount stays the same: a liquid.",
+   "text": "Water takes the shape of whatever container holds it, but its amount stays the same: a liquid.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Steam from boiling water spreads through the room: gas.",
-   "text": "Steam from boiling water spreads through the room: gas.",
+   "say": "Steam fills the whole of any container: a gas.",
+   "text": "Steam fills the whole of any container: a gas.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One substance, three forms!",
-   "text": "One substance, three forms!",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The difference is how close the particles are and how much they move.",
-   "text": "The difference is how close the particles are and how much they move.",
+   "say": "The same water, three states!",
+   "text": "The same water, three states!",
    "new_part": false
   },
   {
@@ -113,20 +155,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Solid: particles packed tight; fixed shape and volume.",
-   "text": "Solid: particles packed tight; fixed shape and volume.",
+   "say": "Solid: fixed shape, volume and rigidity (a banana or rice is less rigid).",
+   "text": "Solid: fixed shape, volume and rigidity (a banana or rice is less rigid).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Liquid: particles a bit apart; takes the container's shape; fixed volume.",
-   "text": "Liquid: particles a bit apart; takes the container's shape; fixed volume.",
+   "say": "Liquid: fixed volume but no fixed shape or rigidity; takes the shape of its container.",
+   "text": "Liquid: fixed volume but no fixed shape or rigidity; takes the shape of its container.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Gas: particles far apart, spreading out; no fixed shape or volume.",
-   "text": "Gas: particles far apart, spreading out; no fixed shape or volume.",
+   "say": "Gas: no fixed shape, volume or rigidity; fills the whole container.",
+   "text": "Gas: no fixed shape, volume or rigidity; fills the whole container.",
    "new_part": false
   },
   {
@@ -137,26 +179,32 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Solid: fixed shape and volume.",
-   "text": "Solid: fixed shape and volume.",
+   "say": "Matter: anything that has mass and takes up space.",
+   "text": "Matter: anything that has mass and takes up space.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Liquid: fixed volume, no fixed shape.",
-   "text": "Liquid: fixed volume, no fixed shape.",
+   "say": "Solid: fixed shape, volume and rigidity.",
+   "text": "Solid: fixed shape, volume and rigidity.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Gas: neither.",
-   "text": "Gas: neither.",
+   "say": "Liquid: only the volume is fixed.",
+   "text": "Liquid: only the volume is fixed.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Particle spacing and motion: solid < liquid < gas.",
-   "text": "Particle spacing and motion: solid < liquid < gas.",
+   "say": "Gas: nothing is fixed.",
+   "text": "Gas: nothing is fixed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Other properties: density, hardness, flexibility, heat and electrical conductivity.",
+   "text": "Other properties: density, hardness, flexibility, heat and electrical conductivity.",
    "new_part": false
   },
   {
@@ -167,38 +215,32 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Lots of gas can be squeezed into a cylinder; liquid milk can be poured into any bottle; solid bricks build houses.",
-   "text": "Lots of gas can be squeezed into a cylinder; liquid milk can be poured into any bottle; solid bricks build houses.",
+   "say": "The gas in a cylinder fills the whole cylinder; liquid milk can be poured into any bottle; firm bricks build houses.",
+   "text": "The gas in a cylinder fills the whole cylinder; liquid milk can be poured into any bottle; firm bricks build houses.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 2: Effects of heat and kinds of change.",
-   "text": "Idea 2: Effects of heat and kinds of change.",
+   "say": "Idea 2: Metals, non-metals and the effect of heat.",
+   "text": "Idea 2: Metals, non-metals and the effect of heat.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "On a winter morning Mother boiled date juice into jaggery.",
-   "text": "On a winter morning Mother boiled date juice into jaggery.",
+   "say": "Mother is cooking rice in an aluminium pot; the heat of the stove travels through the pot to the rice, but the wooden handle stays cool.",
+   "text": "Mother is cooking rice in an aluminium pot; the heat of the stove travels through the pot to the rice, but the wooden handle stays cool.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rafi saw water drops forming under the lid.",
-   "text": "Rafi saw water drops forming under the lid.",
+   "say": "Father lights a lamp with copper wire covered in plastic.",
+   "text": "Father lights a lamp with copper wire covered in plastic.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Wax near the stove melted and set again when cool: still wax.",
-   "text": "Wax near the stove melted and set again when cool: still wax.",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "But a matchstick burned to ash, and ash can never become a matchstick again.",
-   "text": "But a matchstick burned to ash, and ash can never become a matchstick again.",
+   "say": "In the laboratory Rafi saw that wax melts at about 57 degrees Celsius and water boils at 100 degrees Celsius.",
+   "text": "In the laboratory Rafi saw that wax melts at about 57 degrees Celsius and water boils at 100 degrees Celsius.",
    "new_part": false
   },
   {
@@ -209,26 +251,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Melting: heat turns a solid into a liquid.",
-   "text": "Melting: heat turns a solid into a liquid.",
+   "say": "Metals: usually shiny, good conductors of heat and electricity, ring when struck, do not break easily.",
+   "text": "Metals: usually shiny, good conductors of heat and electricity, ring when struck, do not break easily.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Boiling/evaporation: liquid becomes vapour.",
-   "text": "Boiling/evaporation: liquid becomes vapour.",
+   "say": "Non-metals: not shiny, poor or non-conductors of heat and electricity, break easily when struck (sulfur, coal).",
+   "text": "Non-metals: not shiny, poor or non-conductors of heat and electricity, break easily when struck (sulfur, coal).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Condensation: cooling turns vapour back to water (drops on the lid).",
-   "text": "Condensation: cooling turns vapour back to water (drops on the lid).",
+   "say": "Melting point: the temperature at which a solid becomes liquid (wax about 57 degreesC, ice 0 degreesC).",
+   "text": "Melting point: the temperature at which a solid becomes liquid (wax about 57°C, ice 0°C).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chemical change: wood burns to ash, a new substance; it cannot be reversed.",
-   "text": "Chemical change: wood burns to ash, a new substance; it cannot be reversed.",
+   "say": "Boiling point: the temperature at which a liquid starts to boil (water 100 degreesC); freezing point: the temperature at which a liquid becomes solid.",
+   "text": "Boiling point: the temperature at which a liquid starts to boil (water 100°C); freezing point: the temperature at which a liquid becomes solid.",
    "new_part": false
   },
   {
@@ -239,14 +281,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
-   "text": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
+   "say": "Metals are good conductors of heat and electricity; non-metals are poor conductors.",
+   "text": "Metals are good conductors of heat and electricity; non-metals are poor conductors.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
-   "text": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
+   "say": "A substance has the same melting point and freezing point (wax about 57 degreesC, water 0 degreesC).",
+   "text": "A substance has the same melting point and freezing point (wax about 57°C, water 0°C).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In experiments wear safety goggles and gloves; never heat flammable substances directly.",
+   "text": "In experiments wear safety goggles and gloves; never heat flammable substances directly.",
    "new_part": false
   },
   {
@@ -257,8 +305,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Wet clothes dry in the sun (evaporation); water forms on a cold glass (condensation); rusting iron and cooking rice are chemical changes.",
-   "text": "Wet clothes dry in the sun (evaporation); water forms on a cold glass (condensation); rusting iron and cooking rice are chemical changes.",
+   "say": "Refrigerators, air conditioners and solar panels need metals to carry heat, so it is our duty not to waste metals.",
+   "text": "Refrigerators, air conditioners and solar panels need metals to carry heat, so it is our duty not to waste metals.",
    "new_part": false
   },
   {
@@ -269,8 +317,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Is melting ice a physical or chemical change?",
-   "text": "Is melting ice a physical or chemical change?",
+   "say": "Why is a cooking pot aluminium but its handle wood or plastic?",
+   "text": "Why is a cooking pot aluminium but its handle wood or plastic?",
    "new_part": false
   },
   {
@@ -281,20 +329,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Melting gives water, which is the same substance.",
-   "text": "Melting gives water, which is the same substance.",
+   "say": "Aluminium is a metal and a good heat conductor; the stove's heat reaches the food quickly.",
+   "text": "Aluminium is a metal and a good heat conductor; the stove's heat reaches the food quickly.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In the freezer it becomes ice again: reversible.",
-   "text": "In the freezer it becomes ice again: reversible.",
+   "say": "Wood and plastic are poor heat conductors, so the handle stays cool and the hand is not burnt.",
+   "text": "Wood and plastic are poor heat conductors, so the handle stays cool and the hand is not burnt.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Answer: A physical change",
-   "text": "Answer: A physical change",
+   "say": "Answer: The pot must carry heat; the handle must block it.",
+   "text": "Answer: The pot must carry heat; the handle must block it.",
    "new_part": false
   },
   {
@@ -305,44 +353,56 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Solid: fixed shape and volume.",
-   "text": "Solid: fixed shape and volume.",
+   "say": "Matter: anything that has mass and takes up space.",
+   "text": "Matter: anything that has mass and takes up space.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Liquid: fixed volume, no fixed shape.",
-   "text": "Liquid: fixed volume, no fixed shape.",
+   "say": "Solid: fixed shape, volume and rigidity.",
+   "text": "Solid: fixed shape, volume and rigidity.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Gas: neither.",
-   "text": "Gas: neither.",
+   "say": "Liquid: only the volume is fixed.",
+   "text": "Liquid: only the volume is fixed.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Particle spacing and motion: solid < liquid < gas.",
-   "text": "Particle spacing and motion: solid < liquid < gas.",
+   "say": "Gas: nothing is fixed.",
+   "text": "Gas: nothing is fixed.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
-   "text": "Physical change: only state or shape changes, no new substance, usually reversible (melting ice or wax).",
+   "say": "Other properties: density, hardness, flexibility, heat and electrical conductivity.",
+   "text": "Other properties: density, hardness, flexibility, heat and electrical conductivity.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
-   "text": "Chemical change: a new substance forms, not easily reversed (burning, rusting, cooking).",
+   "say": "Metals are good conductors of heat and electricity; non-metals are poor conductors.",
+   "text": "Metals are good conductors of heat and electricity; non-metals are poor conductors.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Key words of this chapter: matter, solid, liquid, gas, melting, boiling, condensation, chemical change.",
-   "text": "Key words of this chapter: matter, solid, liquid, gas, melting, boiling, condensation, chemical change.",
+   "say": "A substance has the same melting point and freezing point (wax about 57 degreesC, water 0 degreesC).",
+   "text": "A substance has the same melting point and freezing point (wax about 57°C, water 0°C).",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "In experiments wear safety goggles and gloves; never heat flammable substances directly.",
+   "text": "In experiments wear safety goggles and gloves; never heat flammable substances directly.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: matter, solid, liquid, gas, metal, non-metal, good conductor, melting point.",
+   "text": "Key words of this chapter: matter, solid, liquid, gas, metal, non-metal, good conductor, melting point.",
    "new_part": false
   },
   {
@@ -360,7 +420,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch7-book-en"
 }

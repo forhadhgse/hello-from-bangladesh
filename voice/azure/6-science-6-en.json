@@ -53,20 +53,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Name the five sense organs and their jobs.",
-   "text": "One. Name the five sense organs and their jobs.",
+   "say": "One. Explain the work of the sense organs.",
+   "text": "One. Explain the work of the sense organs.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Explain the main parts of the eye and ear and how we see and hear.",
-   "text": "Two. Explain the main parts of the eye and ear and how we see and hear.",
+   "say": "Two. Show how the sense organs are used in experiments and observation.",
+   "text": "Two. Show how the sense organs are used in experiments and observation.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Describe how to care for the sense organs.",
-   "text": "Three. Describe how to care for the sense organs.",
+   "say": "Three. Explain how to take care of the sense organs.",
+   "text": "Three. Explain how to take care of the sense organs.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Four. Be careful with your own sense organs and help others to care for theirs.",
+   "text": "Four. Be careful with your own sense organs and help others to care for theirs.",
    "new_part": false
   },
   {
@@ -342,7 +348,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch6-book-en"
 }
