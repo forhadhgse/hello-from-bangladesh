@@ -23,26 +23,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Houses, street lamp posts and roadside trees are at rest; a moving bus, rickshaw and train, and even our own walking, are examples of motion.",
-   "text": "Houses, street lamp posts and roadside trees are at rest; a moving bus, rickshaw and train, and even our own walking, are examples of motion.",
+   "say": "Houses, buildings, lamp posts and roadside trees stand still: they are at rest.",
+   "text": "Houses, buildings, lamp posts and roadside trees stand still: they are at rest.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Knowing how to measure how far we went, in how much time and how fast lets us work out the time to reach school.",
-   "text": "Knowing how to measure how far we went, in how much time and how fast lets us work out the time to reach school.",
+   "say": "Moving buses, rickshaws and trains, and even our own walking, are examples of motion.",
+   "text": "Moving buses, rickshaws and trains, and even our own walking, are examples of motion.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "It also helps us understand why too much speed causes accidents and what the safe rules for crossing the road are.",
-   "text": "It also helps us understand why too much speed causes accidents and what the safe rules for crossing the road are.",
+   "say": "Yet to a passenger on a moving bus the next passenger is at rest, while the roadside trees slide backwards!",
+   "text": "Yet to a passenger on a moving bus the next passenger is at rest, while the roadside trees slide backwards!",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In this chapter we discuss rest, motion, distance and speed.",
-   "text": "In this chapter we discuss rest, motion, distance and speed.",
+   "say": "In this chapter we learn what rest and motion are, the kinds of motion, how to work out distance, displacement, speed, velocity and acceleration, and why too much speed puts lives at risk.",
+   "text": "In this chapter we learn what rest and motion are, the kinds of motion, how to work out distance, displacement, speed, velocity and acceleration, and why too much speed puts lives at risk.",
    "new_part": false
   },
   {
@@ -53,20 +53,62 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "One. Explain rest and motion and that motion is relative.",
-   "text": "One. Explain rest and motion and that motion is relative.",
+   "say": "One. Tell rest and motion apart.",
+   "text": "One. Tell rest and motion apart.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Two. Identify kinds of motion (straight-line, rotation, periodic).",
-   "text": "Two. Identify kinds of motion (straight-line, rotation, periodic).",
+   "say": "Two. Explain that all motion is relative.",
+   "text": "Two. Explain that all motion is relative.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Three. Calculate speed equals distance divided by time.",
-   "text": "Three. Calculate speed = distance ÷ time.",
+   "say": "Three. Describe the features of different kinds of motion.",
+   "text": "Three. Describe the features of different kinds of motion.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Four. Do calculations with the quantities of motion.",
+   "text": "Four. Do calculations with the quantities of motion.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Five. Measure the quantities of motion.",
+   "text": "Five. Measure the quantities of motion.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Six. Find distance and speed.",
+   "text": "Six. Find distance and speed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Seven. Use a stopwatch skilfully to measure speed.",
+   "text": "Seven. Use a stopwatch skilfully to measure speed.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Eight. Explain how excessive speed puts life at risk.",
+   "text": "Eight. Explain how excessive speed puts life at risk.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "9. Explain safety measures while travelling.",
+   "text": "9. Explain safety measures while travelling.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "10. Be careful to take the right safety measures when travelling, and help others do the same.",
+   "text": "10. Be careful to take the right safety measures when travelling, and help others do the same.",
    "new_part": false
   },
   {
@@ -77,26 +119,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "On a train Rina saw trees rushing backwards!",
-   "text": "On a train Rina saw trees rushing backwards!",
+   "say": "Ariyan stands at a bus stop.",
+   "text": "Ariyan stands at a bus stop.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Her mother sat still beside her.",
-   "text": "Her mother sat still beside her.",
+   "say": "A bus goes past him: relative to Ariyan, the bus and its passengers are moving and the nearby tree is at rest.",
+   "text": "A bus goes past him: relative to Ariyan, the bus and its passengers are moving and the nearby tree is at rest.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rina wondered, \"Is Mother at rest?\" Compared with the train, yes; but to someone on the platform, Mother is moving with the train.",
-   "text": "Rina wondered, \"Is Mother at rest?\" Compared with the train, yes; but to someone on the platform, Mother is moving with the train.",
+   "say": "But to a passenger on the bus, the next passenger is at rest and the tree at the stop is sliding backwards!",
+   "text": "But to a passenger on the bus, the next passenger is at rest and the tree at the stop is sliding backwards!",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "So motion depends on what we compare it with.",
-   "text": "So motion depends on what we compare it with.",
+   "say": "The same tree is at rest for one observer and moving for another.",
+   "text": "The same tree is at rest for one observer and moving for another.",
    "new_part": false
   },
   {
@@ -107,26 +149,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "If position changes relative to a reference, it is motion; if not, rest.",
-   "text": "If position changes relative to a reference, it is motion; if not, rest.",
+   "say": "Rest: position does not change with time relative to the observer.",
+   "text": "Rest: position does not change with time relative to the observer.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Straight-line motion: a car on a straight road.",
-   "text": "Straight-line motion: a car on a straight road.",
+   "say": "Motion is relative: it depends on what it is measured against (the frame of reference).",
+   "text": "Motion is relative: it depends on what it is measured against (the frame of reference).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Rotation: a Ferris wheel, a fan.",
-   "text": "Rotation: a Ferris wheel, a fan.",
+   "say": "Translational motion: every point moves the same distance the same way; rotational: points go round a centre in circles.",
+   "text": "Translational motion: every point moves the same distance the same way; rotational: points go round a centre in circles.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Periodic motion: repeats at regular intervals, like a pendulum.",
-   "text": "Periodic motion: repeats at regular intervals, like a pendulum.",
+   "say": "A bicycle wheel: combined motion; clock hands: periodic motion; a pendulum: oscillation (vibration).",
+   "text": "A bicycle wheel: combined motion; clock hands: periodic motion; a pendulum: oscillation (vibration).",
    "new_part": false
   },
   {
@@ -137,14 +179,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Motion and rest are relative: they depend on the reference object.",
-   "text": "Motion and rest are relative: they depend on the reference object.",
+   "say": "Nothing in the universe is in absolute rest or absolute motion; all motion is relative.",
+   "text": "Nothing in the universe is in absolute rest or absolute motion; all motion is relative.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
-   "text": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
+   "say": "The object or point against which rest or motion is measured is the frame of reference.",
+   "text": "The object or point against which rest or motion is measured is the frame of reference.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Covering the same path again and again at fixed intervals is periodic motion; moving to and fro equally on both sides of a position is oscillation.",
+   "text": "Covering the same path again and again at fixed intervals is periodic motion; moving to and fro equally on both sides of a position is oscillation.",
    "new_part": false
   },
   {
@@ -155,44 +203,44 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Clock hands rotate, a swing is periodic, a lift moves in a straight line.",
-   "text": "Clock hands rotate, a swing is periodic, a lift moves in a straight line.",
+   "say": "Even lying in bed you are moving with the Earth: at rest relative to the ground, but the Earth turns on its axis.",
+   "text": "Even lying in bed you are moving with the Earth: at rest relative to the ground, but the Earth turns on its axis.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "The Earth spins, giving day and night, though we don't feel it.",
-   "text": "The Earth spins, giving day and night, though we don't feel it.",
-   "new_part": false
-  },
-  {
-   "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Idea 2: Speed: how fast.",
-   "text": "Idea 2: Speed: how fast.",
+   "say": "Idea 2: Distance, displacement, speed, velocity and acceleration.",
+   "text": "Idea 2: Distance, displacement, speed, velocity and acceleration.",
    "new_part": true
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "In the school race Tania ran 100 metres in 20 seconds, Mina in 25 seconds.",
-   "text": "In the school race Tania ran 100 metres in 20 seconds, Mina in 25 seconds.",
+   "say": "Robin went 1600 metres to school in 20 minutes and Shaheen 2000 metres in 40 minutes.",
+   "text": "Robin went 1600 metres to school in 20 minutes and Shaheen 2000 metres in 40 minutes.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Who is faster?",
-   "text": "Who is faster?",
+   "say": "Who was faster?",
+   "text": "Who was faster?",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Each second Tania covered 100 divided by 20 equals 5 metres, Mina 100 divided by 25 equals 4 metres.",
-   "text": "Each second Tania covered 100 ÷ 20 = 5 metres, Mina 100 ÷ 25 = 4 metres.",
+   "say": "In one minute Robin went 1600 divided by 20 equals 80 metres and Shaheen 2000 divided by 40 equals 50 metres.",
+   "text": "In one minute Robin went 1600 ÷ 20 = 80 metres and Shaheen 2000 ÷ 40 = 50 metres.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Tania's speed is greater.",
-   "text": "Tania's speed is greater.",
+   "say": "So Robin was faster, though he went less far.",
+   "text": "So Robin was faster, though he went less far.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "And Anila walked 10 metres south, then 4 metres back north: she walked 14 metres in all, but ended only 6 metres south of where she started.",
+   "text": "And Anila walked 10 metres south, then 4 metres back north: she walked 14 metres in all, but ended only 6 metres south of where she started.",
    "new_part": false
   },
   {
@@ -203,20 +251,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Distance: how far it went.",
-   "text": "Distance: how far it went.",
+   "say": "Distance: total length travelled in any direction; displacement: straight-line distance in a given direction from start to finish.",
+   "text": "Distance: total length travelled in any direction; displacement: straight-line distance in a given direction from start to finish.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Time: how long it took.",
-   "text": "Time: how long it took.",
+   "say": "Speed equals distance divided by time; unit metres per second (m/s).",
+   "text": "Speed = distance ÷ time; unit metres per second (m/s).",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Speed equals 100 divided by 20 equals 5 metres per second.",
-   "text": "Speed = 100 ÷ 20 = 5 metres per second.",
+   "say": "Velocity: speed in a given direction; velocity has size and direction, speed only size.",
+   "text": "Velocity: speed in a given direction; velocity has size and direction, speed only size.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Acceleration: how much velocity rises each second; when it falls, that is deceleration (negative acceleration).",
+   "text": "Acceleration: how much velocity rises each second; when it falls, that is deceleration (negative acceleration).",
    "new_part": false
   },
   {
@@ -227,20 +281,20 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Speed equals distance covered divided by time.",
-   "text": "Speed = distance covered ÷ time.",
+   "say": "Speed equals distance divided by time.",
+   "text": "Speed = distance ÷ time.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Units: metres per second (m/s) or kilometres per hour (km/h).",
-   "text": "Units: metres per second (m/s) or kilometres per hour (km/h).",
+   "say": "Acceleration equals total rise in velocity divided by total time; unit m/s squared.",
+   "text": "Acceleration = total rise in velocity ÷ total time; unit m/s².",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Distance equals speed times time; time equals distance divided by speed.",
-   "text": "Distance = speed × time; time = distance ÷ speed.",
+   "say": "Example: velocity from 20 to 45 metres/s in 5 seconds gives acceleration equals 25 divided by 5 equals 5 metres/s squared.",
+   "text": "Example: velocity from 20 to 45 m/s in 5 seconds gives acceleration = 25 ÷ 5 = 5 m/s².",
    "new_part": false
   },
   {
@@ -251,14 +305,14 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "A bus speedometer shows speed (km/h).",
-   "text": "A bus speedometer shows speed (km/h).",
+   "say": "At excessive speed a driver loses control; the risk of accidents is highest on narrow roads, bends and bridges.",
+   "text": "At excessive speed a driver loses control; the risk of accidents is highest on narrow roads, bends and bridges.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Speed-limit signs keep us safe; higher speed raises accident risk.",
-   "text": "Speed-limit signs keep us safe; higher speed raises accident risk.",
+   "say": "That is why road speed limits must be obeyed.",
+   "text": "That is why road speed limits must be obeyed.",
    "new_part": false
   },
   {
@@ -269,8 +323,8 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "A bus travels 150 kilometres in 3 hours.",
-   "text": "A bus travels 150 km in 3 hours.",
+   "say": "A car goes 60 metres in 3 seconds.",
+   "text": "A car goes 60 metres in 3 seconds.",
    "new_part": false
   },
   {
@@ -287,20 +341,26 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Speed equals distance divided by time.",
-   "text": "Speed = distance ÷ time.",
+   "say": "Formula: speed equals distance divided by time.",
+   "text": "Formula: speed = distance ÷ time.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "150 divided by 3 equals 50.",
-   "text": "150 ÷ 3 = 50.",
+   "say": "Put in distance 60 metres and time 3 seconds: 60 divided by 3.",
+   "text": "Put in distance 60 metres and time 3 seconds: 60 ÷ 3.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Answer: 50 kilometres/h",
-   "text": "Answer: 50 km/h",
+   "say": "60 divided by 3 equals 20, in m/s.",
+   "text": "60 ÷ 3 = 20, in m/s.",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Answer: Speed equals 20 metres/s",
+   "text": "Answer: Speed = 20 m/s",
    "new_part": false
   },
   {
@@ -311,38 +371,44 @@
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Motion and rest are relative: they depend on the reference object.",
-   "text": "Motion and rest are relative: they depend on the reference object.",
+   "say": "Nothing in the universe is in absolute rest or absolute motion; all motion is relative.",
+   "text": "Nothing in the universe is in absolute rest or absolute motion; all motion is relative.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
-   "text": "Kinds of motion: straight-line, rotation, periodic (oscillation).",
+   "say": "The object or point against which rest or motion is measured is the frame of reference.",
+   "text": "The object or point against which rest or motion is measured is the frame of reference.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Speed equals distance covered divided by time.",
-   "text": "Speed = distance covered ÷ time.",
+   "say": "Covering the same path again and again at fixed intervals is periodic motion; moving to and fro equally on both sides of a position is oscillation.",
+   "text": "Covering the same path again and again at fixed intervals is periodic motion; moving to and fro equally on both sides of a position is oscillation.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Units: metres per second (m/s) or kilometres per hour (km/h).",
-   "text": "Units: metres per second (m/s) or kilometres per hour (km/h).",
+   "say": "Speed equals distance divided by time.",
+   "text": "Speed = distance ÷ time.",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Distance equals speed times time; time equals distance divided by speed.",
-   "text": "Distance = speed × time; time = distance ÷ speed.",
+   "say": "Acceleration equals total rise in velocity divided by total time; unit m/s squared.",
+   "text": "Acceleration = total rise in velocity ÷ total time; unit m/s².",
    "new_part": false
   },
   {
    "voice": "en-GB-Sonia:DragonHDLatestNeural",
-   "say": "Key words of this chapter: motion, rest, speed, distance, time, rotation, periodic, reference point.",
-   "text": "Key words of this chapter: motion, rest, speed, distance, time, rotation, periodic, reference point.",
+   "say": "Example: velocity from 20 to 45 metres/s in 5 seconds gives acceleration equals 25 divided by 5 equals 5 metres/s squared.",
+   "text": "Example: velocity from 20 to 45 m/s in 5 seconds gives acceleration = 25 ÷ 5 = 5 m/s².",
+   "new_part": false
+  },
+  {
+   "voice": "en-GB-Sonia:DragonHDLatestNeural",
+   "say": "Key words of this chapter: rest, motion, frame of reference, periodic motion, displacement, speed, velocity, acceleration.",
+   "text": "Key words of this chapter: rest, motion, frame of reference, periodic motion, displacement, speed, velocity, acceleration.",
    "new_part": false
   },
   {
@@ -360,7 +426,7 @@
  "speak_lang": "en-GB",
  "gap": 0.2,
  "part_gap": 0.9,
- "rev": "sonia-hd-1",
+ "approved": true,
  "who": "Sonia HD (Microsoft Azure)",
- "approved": true
+ "rev": "sonia-hd-ch10-book-en"
 }

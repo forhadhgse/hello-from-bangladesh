@@ -328,7 +328,7 @@ VIDEOS['6-science-9-2'] = { for: T('পাঠ ৮', 'Lesson 8', ''), title: T('�
 ] };
 
 // ===== Chapter 10: motion =====
-VIDEOS['6-science-10-1'] = { title: T('স্থিতি, গতি ও তার ধরন', 'Rest, motion and its kinds'), scenes: [
+VIDEOS['6-science-10-1'] = { for: T('পাঠ ১–৫', 'Lessons 1–5', ''), title: T('স্থিতি, গতি ও তার ধরন', 'Rest, motion and its kinds'), scenes: [
   { bg: 'garden', lines: [T('ট্রেনে বসে রিনা দেখল, গাছগুলো যেন পেছনে ছুটছে! মা পাশে চুপচাপ বসে আছেন।', 'On a train, Rina saw the trees seem to rush backwards! Her mother sat still beside her.'),
       T('রিনা ভাবল, মা কি স্থির? ট্রেনের তুলনায় হ্যাঁ। কিন্তু প্ল্যাটফর্মের লোকের কাছে মা ট্রেনের সঙ্গে চলছেন।', 'Rina wondered, is Mother at rest? Compared with the train, yes. But to someone on the platform, Mother is moving with the train.')],
     items: [VE('🌳', 60, 260, .7), VE('🌳', 240, 300, .6), ['emo', 420, 230, 1.5, 0, 'slide', { e: '🚆', plain: 1, fs: 150 }], ['think', 900, 70, .9, 1, 'pop', { t: T('মা কি স্থির?', 'Is Mother still?'), fs: 30 }], VE('🧍', 1020, 320, .7, 1)] },
@@ -339,7 +339,7 @@ VIDEOS['6-science-10-1'] = { title: T('স্থিতি, গতি ও তা�
   { bg: 'board', lines: [T('মনে রাখো: সাপেক্ষ বস্তুর তুলনায় অবস্থান বদলালে গতি, না বদলালে স্থিতি।', 'Remember: if the position changes compared with a reference object, it is motion; if not, it is rest.')],
     items: [VH(T('মনে রাখো', 'Remember'), 260), VE('🚆', 250, 200, .9), VE('🧍', 520, 200, .9), VE('🌳', 790, 200, .9)] },
 ] };
-VIDEOS['6-science-10-2'] = { title: T('দ্রুতি: কত তাড়াতাড়ি', 'Speed: how fast'), scenes: [
+VIDEOS['6-science-10-2'] = { for: T('পাঠ ১০', 'Lesson 10', ''), title: T('দ্রুতি: কত তাড়াতাড়ি', 'Speed: how fast'), scenes: [
   { bg: 'garden', lines: [T('স্কুলের দৌড়ে তানিয়া ১০০ মিটার দৌড়াল ২০ সেকেন্ডে, আর মিনা ২৫ সেকেন্ডে। কে বেশি দ্রুত?', 'In the school race Tania ran 100 metres in 20 seconds, and Mina in 25 seconds. Who is faster?')],
     items: [['girl', 160, 300, 1.4, 0, 'bob'], ['girl', 520, 300, 1.4, 0, 'bob', { shirt: '#6A5AE0' }], ['stopwatch', 900, 230, 1.1, 0, 'pop'], VL(T('১০০ মিটার', '100 metres'), 420, 120, 0, { bg: '#13254F' })] },
   { bg: 'board', lines: [T('প্রতি সেকেন্ডে তানিয়া গেল ১০০ ভাগ ২০, মানে ৫ মিটার।', 'Each second Tania covered 100 divided by 20, that is 5 metres.'), T('আর মিনা গেল ১০০ ভাগ ২৫, মানে ৪ মিটার। তাই তানিয়ার দ্রুতি বেশি।', 'Mina covered 100 divided by 25, that is 4 metres. So Tania\'s speed is greater.')],
