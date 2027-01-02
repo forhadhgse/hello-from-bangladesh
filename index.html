@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aalonova | জাতীয় পাঠ্যক্রম</title>
-<meta name="description" content="জাতীয় শিক্ষাক্রম (NCTB) অনুযায়ী ষষ্ঠ থেকে দশম শ্রেণির শিক্ষা-প্ল্যাটফর্ম: অ্যানিমেশন, জীবনভিত্তিক উদাহরণ, ধাপে ধাপে অনুশীলন। বাংলার সাথে ইংরেজি ও আরবি।">
+<meta name="description" content="জাতীয় শিক্ষাক্রম (NCTB) অনুযায়ী ষষ্ঠ থেকে দশম শ্রেণির শিক্ষা-প্ল্যাটফর্ম: অ্যানিমেশন, জীবনভিত্তিক উদাহরণ, ধাপে ধাপে অনুশীলন। বাংলা ও ইংরেজিতে পাঠ্যবিষয়, সাথে বাংলা, ইংরেজি ও আরবি ভাষা শিক্ষা।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" rel="stylesheet">
@@ -838,11 +838,13 @@
   .linkbtn { background: none; border: 0; font: inherit; color: var(--navy-2); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
   .wpair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .wl { border-radius: 18px; padding: 1rem .8rem 1.1rem; background: #F5F8FF; border: 1px solid #DCE6F7; }
+  .wpair.w3 { grid-template-columns: repeat(3, 1fr); } .wpair.w3 .word { font-size: clamp(1.4rem, 3vw, 2.1rem); overflow-wrap: anywhere; }
+  .wl.bn { background: #FFF9EC; border-color: #F3E3BD; } .wl.bn .wtag { background: #FBEBC8; color: #7A5200; }
   .wl.ar { background: #F0FAF6; border-color: #CDEBDD; }
   .wtag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 0 .6rem; background: #E6ECFA; color: var(--navy-2); margin-bottom: .3rem; }
   .wl.ar .wtag { background: #DDF2E9; color: #0B7F6C; }
   .wpair .word { font-size: clamp(1.8rem, 5vw, 2.8rem); }
-  @media (max-width: 600px) { .wpair { grid-template-columns: 1fr; gap: .6rem; } .wpair .bigsay { width: 3rem; height: 3rem; font-size: 1.3rem; } }
+  @media (max-width: 600px) { .wpair, .wpair.w3 { grid-template-columns: 1fr; gap: .6rem; } .wpair .bigsay { width: 3rem; height: 3rem; font-size: 1.3rem; } }
   .bigsay { font-size: 1.6rem; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 0; background: #E2F5F0; cursor: pointer; margin-top: .6rem; }
   .wq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
   .wq-opts button { font: inherit; font-size: 1.1rem; padding: .8rem; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
@@ -946,7 +948,6 @@
     <select class="lang-sel" id="lang-sel" title="লেখা কোন কোন ভাষায় দেখাবে · Languages shown on the page">
       <option value="bn">শুধু বাংলা</option>
       <option value="en">বাংলা + English</option>
-      <option value="all">বাংলা + English + العربية</option>
     </select>
     <button class="user-chip" id="user-chip" type="button" hidden></button>
     <a class="signin-btn" id="signin-btn" href="#/signin" hidden>ঢোকো</a>
@@ -967,8 +968,8 @@
 <script src="data/manifest.js?v=9e2c8beb"></script>
 <script src="pron.js?v=32dd8a2d"></script>
 <script src="sound.js?v=0b1619d1"></script>
-<script src="data/voices.js?v=a1626b97"></script>
-<script src="app.js?v=f02ada0d"></script>
+<script src="data/voices.js?v=312fd1ea"></script>
+<script src="app.js?v=5492d2cc"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
