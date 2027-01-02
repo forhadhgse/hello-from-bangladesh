@@ -3,55 +3,55 @@ window.MANIFEST = {
 "6-agri": [
 "data/c6-agri-1.js?v=f2e1dbe3",
 "data/c6-agri-2.js?v=3d73170a",
-"pron/6-agri.js?v=7400f2c6"
+"pron/6-agri.js?v=eb0b0dca"
 ],
 "6-anandapath": [
 "data/c6-anandapath-1.js?v=7de37a13",
 "data/c6-anandapath-2.js?v=8b67eba3",
-"pron/6-anandapath.js?v=aec8eace"
+"pron/6-anandapath.js?v=0b85665b"
 ],
 "6-arabic": [
 "data/c6-arabic-1.js?v=e47e6ce4",
 "data/c6-arabic-2.js?v=ef7282f9",
-"pron/6-arabic.js?v=a726a687"
+"pron/6-arabic.js?v=e7bec0fb"
 ],
 "6-arts": [
 "data/c6-arts-1.js?v=2a6f1d20",
 "data/c6-arts-2.js?v=7d7dd8c0",
-"pron/6-arts.js?v=f39709ec"
+"pron/6-arts.js?v=64d0cafe"
 ],
 "6-bangla2": [
 "data/c6-bangla2-1.js?v=9dd14088",
 "data/c6-bangla2-2.js?v=a45180ba",
 "data/c6-bangla2-3.js?v=0f51abe5",
-"pron/6-bangla2.js?v=27ba05d1"
+"pron/6-bangla2.js?v=97ea204e"
 ],
 "6-bgs": [
 "data/c6-bgs-1.js?v=9d99d0ab",
 "data/c6-bgs-2.js?v=aed7203c",
-"pron/6-bgs.js?v=ec886eed"
+"pron/6-bgs.js?v=e2074b3b"
 ],
 "6-buddhist": [
 "data/c6-buddhist-1.js?v=32f464ac",
 "data/c6-buddhist-2.js?v=a0b108ad",
 "data/c6-buddhist-3.js?v=f550c2fc",
-"pron/6-buddhist.js?v=7b347510"
+"pron/6-buddhist.js?v=f6b51ba9"
 ],
 "6-charupath": [
 "data/c6-charupath-1.js?v=dd803fbf",
 "data/c6-charupath-2.js?v=d6e0d905",
 "data/c6-charupath-3.js?v=735f7b4b",
-"pron/6-charupath.js?v=900fb084"
+"pron/6-charupath.js?v=719a7ea3"
 ],
 "6-christian": [
 "data/c6-christian-1.js?v=4db87a02",
 "data/c6-christian-2.js?v=b11b4a12",
-"pron/6-christian.js?v=77522494"
+"pron/6-christian.js?v=1489a41e"
 ],
 "6-english2": [
 "data/c6-english2-1.js?v=0c612f9c",
 "data/c6-english2-2.js?v=91dbcfd1",
-"pron/6-english2.js?v=a746d20b"
+"pron/6-english2.js?v=c28f9803"
 ],
 "6-english": [
 "data/c6-english-1.js?v=cfaa5743",
@@ -60,30 +60,30 @@ window.MANIFEST = {
 "data/c6-english-4.js?v=22897e80",
 "data/c6-english-5.js?v=bb315715",
 "data/c6-english-6.js?v=d3293d8d",
-"pron/6-english.js?v=2a8738b2"
+"pron/6-english.js?v=45dea597"
 ],
 "6-health": [
 "data/c6-health.js?v=328c5551",
-"pron/6-health.js?v=09f991c3"
+"pron/6-health.js?v=dac436fa"
 ],
 "6-hindu": [
 "data/c6-hindu-1.js?v=f6573dcc",
 "data/c6-hindu-2.js?v=aa39757e",
-"pron/6-hindu.js?v=4688d337"
+"pron/6-hindu.js?v=46e0364d"
 ],
 "6-home": [
 "data/c6-home-1.js?v=ccf5179e",
 "data/c6-home-2.js?v=9393d673",
 "data/c6-home-3.js?v=7b3e9b8a",
-"pron/6-home.js?v=0f5d6cec"
+"pron/6-home.js?v=6a169b9c"
 ],
 "6-ict": [
 "data/c6-ict.js?v=6046c1fe",
-"pron/6-ict.js?v=02ddb44f"
+"pron/6-ict.js?v=19fc0ab2"
 ],
 "6-islam": [
 "data/c6-islam.js?v=ef24be88",
-"pron/6-islam.js?v=7df67c87"
+"pron/6-islam.js?v=99b898d5"
 ],
 "6-math": [
 "data/c6-math-1.js?v=d9ca33c5",
@@ -101,20 +101,20 @@ window.MANIFEST = {
 ],
 "6-music": [
 "data/c6-music.js?v=a264743c",
-"pron/6-music.js?v=d115dba7"
+"pron/6-music.js?v=9832eb00"
 ],
 "6-pali": [
 "data/c6-pali-1.js?v=27cbe1f8",
 "data/c6-pali-2.js?v=d4d4bec8",
 "data/c6-pali-3.js?v=70a79652",
-"pron/6-pali.js?v=8344e809"
+"pron/6-pali.js?v=95b29784"
 ],
 "6-sanskrit": [
 "data/c6-sanskrit-1.js?v=7c4e6c99",
 "data/c6-sanskrit-2.js?v=12315a56",
 "data/c6-sanskrit-3.js?v=1702d426",
 "data/c6-sanskrit-4.js?v=0ce67c35",
-"pron/6-sanskrit.js?v=344c1c36"
+"pron/6-sanskrit.js?v=c7214862"
 ],
 "6-science": [
 "data/c6-science-1.js?v=df8e498c",
@@ -137,11 +137,11 @@ window.MANIFEST = {
 "data/c6-science-px14.js?v=213a83a1",
 "data/c6-science-terms.js?v=5501feb1",
 "data/c6-science-video.js?v=39272543",
-"pron/6-science.js?v=a58eb7d9"
+"pron/6-science.js?v=6b54cd58"
 ],
 "6-work": [
 "data/c6-work.js?v=c9966374",
-"pron/6-work.js?v=d282ecb2"
+"pron/6-work.js?v=9b765d08"
 ],
 "_video": [
 "data/vidaudio.js?v=d0766e44",

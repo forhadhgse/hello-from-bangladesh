@@ -28,6 +28,23 @@ KEEP_FOREIGN = {'ঈদ', 'আল-ঈদ'}
 def foreign(v):
     return _re.sub(r'[\u0980-\u09FF-]+', lambda m: m.group(0) if m.group(0) in KEEP_FOREIGN else m.group(0).replace('ী', 'ি').replace('ঈ', 'ই').replace('ূ', 'ু').replace('ঊ', 'উ'), v)
 en = {k: foreign(v) for k, v in en.items()}
+# South Asian / British spelling of common sound groups (the dictionary's split vowels read badly in Bangla)
+def sound_fix(k, v):
+    for a, b in (('str', ('স্টর', 'স্ট্র')), ('ntr', ('ন্টর', 'ন্ট্র')), ('ctr', ('ক্টর', 'ক্ট্র')), ('spr', ('স্পর', 'স্প্র')), ('scr', ('স্কর', 'স্ক্র')), ('spl', ('স্পল', 'স্প্ল'))):
+        if a in k and not _re.search(a + '$', k): v = v.replace(*b)
+    for a, b in (('াউআর', 'াওয়ার'), ('আউআর', 'আওয়ার'), ('াইআর', 'ায়ার'), ('আইআর', 'আয়ার'), ('িআ', 'িয়া'), ('ইআ', 'ইয়া'), ('োআ', 'োয়া'), ('ুআ', 'ুয়া'), ('আইআ', 'আইয়া'), ('াইআ', 'াইয়া'), ('াইএ', 'ায়ে'), ('য়ন্ট', 'য়েন্ট'), ('ইংগ', 'ইঙ্গ'), ('্যাংগ', '্যাঙ্গ'), ('িংগ', 'িঙ্গ')):
+        v = v.replace(a, b)
+    for a, b in (('ncl', ('নকল', 'নক্ল')), ('ncr', ('নকর', 'নক্র')), ('ngr', ('নগর', 'নগ্র')), ('ngr', ('ংগর', 'ংগ্র')), ('mbr', ('ম্বর', 'ম্ব্র')), ('ergr', ('ারগর', 'ারগ্র')), ('btr', ('বটর', 'বট্র'))):
+        if a in k: v = v.replace(*b)
+    for a, b in (('ইক্স্প', 'এক্সপ'), ('ক্স্ট', 'ক্সট'), ('ক্স্প', 'ক্সপ'), ('কউই', 'কুই'), ('সউই', 'সুই'), ('গিয়াল', 'গুল'), ('কিয়াল', 'কুল'), ('িংই', 'িঙ্গি'), ('েল্ফ', 'েলফ'), ('স্ফের', 'স্ফিয়ার'), ('়িয়', '়ি')):
+        v = v.replace(a, b)
+    if k.endswith('ted'): v = _re.sub('টিড$', 'টেড', v)
+    if k.endswith('ded'): v = _re.sub('ডিড$', 'ডেড', v)
+    if k.endswith('s'): v = _re.sub('ারজ$', 'ারস', v)
+    if _re.search('(ear|eer|ere|ier)s?$', k): v = _re.sub('([ক-হড়ঢ়য়]|্[ক-হ])ির(স|জ)?$', lambda m: m.group(1) + 'িয়ার' + (m.group(2) or ''), v)
+    if _re.search('(are|air|ear|ares|airs)$', k): v = _re.sub('ের(স|জ)?$', lambda m: 'েয়ার' + (m.group(1) or ''), v)
+    return v
+en = {k: sound_fix(k, v) for k, v in en.items()}
 manual = json.load(open('tools/en_manual.json', encoding='utf-8'))
 ARABIC_IN_MANUAL = {'ismi', 'jazilan', 'masrur', 'masrura', 'hazin', 'marid', 'urid', 'tabiban', 'surah', 'surahs', "surah's"}
 en.update({k: (foreign(v) if k in ARABIC_IN_MANUAL else v) for k, v in manual.items()})
