@@ -60,6 +60,7 @@
 
   function enWord(w) {
     const lw = w.toLowerCase();
+    if (lw === 'readd') return 'রেড';   // read (past): set by pronEn from the words before it
     if (w.length >= 2 && w.length <= 3 && /^[A-Z]+$/.test(w)) return lw.split('').map(c => LETTER[c]).join('-');
     if (NAMES[lw] && /^[A-Z]/.test(w)) return NAMES[lw];
     if (EN[lw]) return EN[lw];
@@ -71,7 +72,7 @@
   }
   window.pronEnKnown = w => !!EN[String(w).toLowerCase()];
   window.pronEn = text => {
-    let s = String(text).replace(/\*\*/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, ' $1 over $2 ');
+    let s = String(text).replace(/\b(is|are|was|were|been|have|has|had|he|she|it|father|mother|Sadia)\s+read\b/gi, '$1 readd').replace(/\*\*/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, ' $1 over $2 ');
     const out = [];
     const re = /(\d+)(st|nd|rd|th)\b|(\d+(?:,\d{3})*(?:\.\d+)?)|([A-Za-z]+(?:'[a-z]+)?)|([=+−×÷%°²³<>⟂∠])|(-)(?=\s*\d)|([.,!?;:()"])/g;
     let m, prevNum = false;

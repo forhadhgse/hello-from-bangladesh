@@ -332,7 +332,7 @@
       if (!parts.length) { if (me()) { history.replaceState({ i: idx }, '', '#/home'); return render(); } pageStart(); }
       else if (parts[0] === 'shelf') pageShelf();
       else if (parts[0] === 'how' || parts[0] === 'teachers') pageWelcome(parts[0] === 'teachers' ? 'teachers' : '');
-      else if (parts[0] === 'languages') pageLanguages();
+      else if (parts[0] === 'languages') pageLanguages(parts[1], parts[2], parts[3]);
       else if (parts[0] === 'signup') pageSignup(ROLES.includes(parts[1]) ? parts[1] : 'student', parts[2]);
       else if (parts[0] === 'privacy') pagePrivacy();
       else if (parts[0] === 'signin') pageSignin(parts[1]);
@@ -1248,87 +1248,165 @@
     wireShelf();
   }
 
-  // ---------- language learning: word cards and a quick check, from the word banks of the lessons ----------
-  function pageLanguages() {
-    WHERE = 'ভাষা শিখি';
-    const en = MEDIUM === 'en', X = (b, e) => en ? e : b;
-    let lang = LS.get('aal.l2', 'both'); if (!['both', 'bn', 'en', 'ar'].includes(lang)) lang = 'both';
-    const cls = 6, C = CLASSES.find(c => c.id === cls);
-    const srcs = C.subjects.filter(s => subjectStatus(cls, s.id) === 'live' && (MS(`${cls}-${s.id}`)[3] || 0) > 0);
-    let src = LS.get('aal.l2src', '6-science'); if (src !== 'all' && !srcs.some(s => `${cls}-${s.id}` === src)) src = srcs.length ? `${cls}-${srcs[0].id}` : '';
-    const allN = srcs.reduce((t, s) => t + (MS(`${cls}-${s.id}`)[3] || 0), 0);
-    const mode = 'cards';
-    const cBn = [['📖', 'charupath', 'চারুপাঠ', X('ষষ্ঠ শ্রেণির বাংলা পাঠ্যবই', 'Class 6 Bangla textbook')], ['📗', 'anandapath', 'আনন্দপাঠ', X('গল্প পড়ে বাংলা শেখা', 'Bangla through stories')], ['✍️', 'bangla2', 'বাংলা ব্যাকরণ ও নির্মিতি', X('ব্যাকরণ ও লেখা', 'Grammar and writing')]];
-    const cEn = [['🔤', 'english', 'English For Today', X('ষষ্ঠ শ্রেণির ইংরেজি পাঠ্যবই', 'Class 6 English textbook')], ['📝', 'english2', 'English Grammar and Composition', X('ব্যাকরণ ও লেখা', 'Grammar and writing')]];
-    const cAr = [['🌙', 'arabic', 'সচিত্র আরবি পাঠ', X('ষষ্ঠ শ্রেণির আরবি পাঠ্যবই', 'Class 6 Arabic textbook')]];
-    const course = ([ic, id, nm, sub]) => `<a class="card course" href="#/c/6/${id}"><span class="ic">${ic}</span><span><b>${esc(nm)}</b><small>${esc(sub)} · ${X(bn(MS('6-' + id)[0]), MS('6-' + id)[0])} ${X('অধ্যায়', 'chapters')}</small></span></a>`;
-    const title = { bn: X('বাংলা শিখি', 'Learn Bangla'), en: X('ইংরেজি শিখি', 'Learn English'), ar: X('আরবি শিখি', 'Learn Arabic') }[lang] || X('বাংলা, ইংরেজি ও আরবি শিখি', 'Learn English, Bangla and Arabic');
-    app.innerHTML = `<section class="lhero"><div class="wrap">
-        <p class="eyebrow">🌐 ${X('ভাষা শিক্ষা', 'Language learning')}</p>
-        <h1>${title}</h1>
-        <p>${X('পাঠ্যবইয়ের প্রতিটি পাঠের শব্দ দিয়ে শেখো: শোনো, বলো, মনে রাখো।', 'Learn with the words of every lesson: listen, say, remember.')}</p>
-        <div class="tabs" role="radiogroup" aria-label="ভাষা">${[['both', X('তিন ভাষা একসাথে', 'All three together')], ...(en ? ['en', 'bn', 'ar'] : ['bn', 'en', 'ar']).map(k => [k, { bn: 'বাংলা', en: '<span lang="en">English</span>', ar: '<span lang="ar">العربية</span>' }[k]])].map(([k, t]) => `<button type="button" data-l2="${k}" aria-pressed="${lang === k}">${t}</button>`).join('')}</div>
-      </div></section>
-    <div class="wrap">
-      <div class="sec-head" style="margin-top:1.2rem"><h2>${lang === 'both' ? X('একই শব্দ তিন ভাষায়', 'The same word in three languages') : X('শব্দ-কার্ডে একটার পর একটা শব্দ', 'Word cards, one word after another')}</h2></div>
-      <div class="src-pick"><label for="l2src">${X('কোন বইয়ের শব্দ?', 'Words from which book?')}</label>
-        <select id="l2src">${srcs.map(s => `<option value="${cls}-${s.id}"${`${cls}-${s.id}` === src ? ' selected' : ''}>${esc(en ? s.name.en : s.name.bn)} (${bn(MS(`${cls}-${s.id}`)[3])})</option>`).join('')}<option value="all"${src === 'all' ? ' selected' : ''}>${X('সব বই', 'All books')} (${bn(allN)})</option></select>
-</div>
-      <div id="l2box"><div class="card flash"><p class="muted">${X('শব্দ লোড হচ্ছে…', 'Loading words…')}</p></div></div>
-      <p class="muted" style="text-align:center;font-size:.92rem;margin-top:.8rem">${X('🔊 শুনতে ফোনের নিজস্ব কণ্ঠ ব্যবহার হয়; কোনো ফোনে বাংলা বা আরবি কণ্ঠ না থাকলে উচ্চারণ লেখা দেখে বলো।', '🔊 Uses the phone\'s own voice; if a phone has no Bangla or Arabic voice, read the written pronunciation.')}</p>
-      <div class="sec-head" style="margin-top:2rem"><h2>${{ bn: X('বাংলা পাঠ্যবইয়ের কোর্স', 'Bangla textbook courses'), en: X('ইংরেজি পাঠ্যবইয়ের কোর্স', 'English textbook courses'), ar: X('আরবি পাঠ্যবইয়ের কোর্স', 'Arabic textbook course') }[lang] || X('তিন ভাষার পাঠ্যবইয়ের কোর্স', 'Textbook courses in the three languages')}</h2></div>
-      <div class="${lang === 'both' ? 'lcols' : ''}">${(lang !== 'both' ? [lang] : en ? ['en', 'bn', 'ar'] : ['bn', 'en', 'ar']).map(l => `<section class="lcol ${l}">${lang === 'both' ? `<h3>${{ bn: 'বাংলা', en: '<span lang="en">English</span>', ar: '<span lang="ar">العربية</span>' }[l]}</h3>` : ''}<div class="courses">${{ bn: cBn, en: cEn, ar: cAr }[l].map(course).join('')}</div></section>`).join('')}</div>
-    </div>${siteFoot()}`;
-    app.querySelectorAll('[data-l2]').forEach(b => b.addEventListener('click', () => { LS.set('aal.l2', b.dataset.l2); render(true); }));
-    const sel = $('l2src'); if (sel) sel.addEventListener('change', () => { LS.set('aal.l2src', sel.value); render(true); });
-    NEXT = { href: '/shelf', label: 'কোর্স নির্বাচন' };
-    if (!src) return;
-    const here = path();
-    const keys = src === 'all' ? srcs.map(s => `${cls}-${s.id}`) : [src];
-    Promise.all(keys.map(k => LOADED[k] ? Promise.resolve() : loadSubj(k))).then(() => {
-      if (path() !== here) return;
-      // each word: Bangla meaning with its English and Arabic forms and their pronunciations (in Bangla letters)
-      const words = [], seen = new Set();
-      keys.forEach(key => (window.CHAPTERS[key] || []).forEach((c, ci) => (c.gloss || []).forEach(g => {
-        const e = String(g[1] || '').trim(), a = String(g[2] || '').trim();
-        const b0 = String(g[0] || '').trim();
-        if (!b0 || lang !== 'ar' && !e || (lang === 'ar' || lang === 'both') && !a) return;
-        const id = lang === 'ar' ? a : lang === 'bn' ? b0 : e; if (seen.has(id)) return; seen.add(id);
-        const S = C.subjects.find(x => `${cls}-${x.id}` === key);
-        words.push({ bn: g[0], en: e, ar: a, enPr: window.pronEn ? window.pronEn(e) : '', arPr: g[3] || (window.pronAr ? window.pronAr(a) : ''),
-          from: `${src === 'all' && S ? (en ? S.name.en : S.name.bn) + ' · ' : ''}${X('অধ্যায়', 'Chapter')} ${bn(ci + 1)}: ${en ? (c.title.en || c.title.bn) : c.title.bn}` });
-      })));
-      const known = new Set(LS.get('aal.words', []));
-      const kids = w => lang === 'both' ? [`en:${w.en}`, `ar:${w.ar}`] : [`${lang}:${w[lang]}`];
-      const isKnown = w => kids(w).every(k => known.has(k));
-      const mark = (w, on) => { kids(w).forEach(k => on ? known.add(k) : known.delete(k)); LS.set('aal.words', [...known]); };
-      const box = $('l2box'); if (!box) return;
-      if (!words.length) { box.innerHTML = `<div class="card flash"><p class="muted">${X('এই বইয়ে এখনো শব্দ নেই।', 'No words in this book yet.')}</p></div>`; return; }
-      const TAG = { bn: 'বাংলা', en: 'English', ar: '<span lang="ar">العربية</span>' }, SAY = { bn: 'বাংলা শোনো', en: 'English শোনো', ar: 'আরবি শোনো' };
-      const one = (w, l) => { const t = w[l], pr = l === 'en' ? w.enPr : l === 'ar' ? w.arPr : ''; return `<div class="wl ${l}"><span class="wtag">${TAG[l]}</span><div class="word" lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${esc(t)}</div>${pr ? `<div class="pr">(${esc(pr)})</div>` : ''}<button class="bigsay" type="button" data-say="${esc(t)}" data-lang="${l}" aria-label="${SAY[l]}">🔊</button></div>`; };
-      const wordHTML = w => lang === 'both' ? `<div class="wpair w3">${(en ? ['en', 'bn', 'ar'] : ['bn', 'en', 'ar']).map(l => one(w, l)).join('')}</div>` : one(w, lang);
-      // the meaning: Bangla for an English or Arabic word, English for a Bangla word (all three together need none)
-      const mean = w => lang === 'bn' ? `English: <span lang="en">${esc(w.en)}</span>${w.enPr ? ` (${esc(w.enPr)})` : ''}` : en && lang === 'ar' && w.en ? `English: ${esc(w.en)} · বাংলা: ${esc(w.bn)}` : `${X('বাংলা', 'Bangla')}: ${esc(w.bn)}`;
-      // one word after another, in chapter order; the place is remembered for each book
-      const posKey = `aal.l2pos.${lang}.${src}`; let i = Math.min(LS.get(posKey, 0), words.length - 1), shown = false;
+  // ---------- language learning: every Class 6 subject, chapter by chapter, in Bangla > English > Arabic ----------
+  // Three steps in each chapter: the texts with pronunciation in Bangla letters, the word cards, then a quiz.
+  const LCLS = 6, LTAG = { bn: 'বাংলা', en: 'English', ar: 'العربية' };
+  const lOrder = () => (MEDIUM === 'en' ? ['en', 'bn', 'ar'] : ['bn', 'en', 'ar']);
+  const lSubs = () => CLASSES.find(c => c.id === LCLS).subjects.filter(s => subjectStatus(LCLS, s.id) === 'live');
+  const lPron = (t, l) => { const s = l === 'en' ? (window.pronEn ? window.pronEn(t) : '') : l === 'ar' ? (window.pronAr ? window.pronAr(t) : '') : ''; return s && /[\u0980-\u09FF]/.test(s) ? s : ''; };
+  const lClean = s => String(s || '').replace(/\*\*/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1/$2').trim();
+  const lWordsN = s => String(s || '').split(/\s+/).filter(Boolean).length;
+  const lShort = t => lWordsN(t.en) >= 12 && lWordsN(t.ar) < lWordsN(t.en) * .55;   // the Arabic is a short version, not a full translation
+  let lSay = [], lNow = -1;
+  function lSpeak(i) {
+    const x = lSay[i]; if (!x) return;
+    if (!window.speechSynthesis) return;
+    const busy = lNow === i && speechSynthesis.speaking; speechSynthesis.cancel(); if (arAud) arAud.pause();
+    if (busy) { lNow = -1; return; }
+    lNow = i;
+    if (x.l === 'ar' && arFind(x.t)) { sayWord(x.t, 'ar'); return; }
+    const pref = { bn: ['bn-BD', 'bn'], en: ['en-GB', 'en-IN', 'en'], ar: ['ar-SA', 'ar'] }[x.l], vs = speechSynthesis.getVoices(); let v = null;
+    for (const p of pref) { v = vs.find(y => y.lang && y.lang.replace('_', '-').startsWith(p)); if (v) break; }
+    x.t.split(/(?<=[।.?!؟;])\s+|\n/).filter(Boolean).forEach(p => { const u = new SpeechSynthesisUtterance(p); u.lang = pref[0]; if (v) u.voice = v; u.rate = .85; speechSynthesis.speak(u); });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lsay]'); if (b) { e.preventDefault(); lSpeak(+b.dataset.lsay); } });
+  const lCell = (t, l, short) => { const s = lClean(t[l]); if (!s) return ''; lSay.push({ t: s, l }); const pr = lPron(s, l);
+    return `<div class="lx ${l}"><div class="lx-h"><span class="wtag">${LTAG[l]}</span>${short && l === 'ar' ? `<small class="lx-s">${EB('সংক্ষেপে', 'short version')}</small>` : ''}<button class="say-s" type="button" data-lsay="${lSay.length - 1}" aria-label="${EB('শোনো', 'Listen')}: ${LTAG[l]}">🔊</button></div><div class="lx-t" lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${fmt(t[l], l)}</div>${pr ? `<div class="lx-p" lang="bn">${esc(pr)}</div>` : ''}</div>`; };
+  // one text in three languages: short ones side by side, long ones one under another
+  const lOne = (t, short) => { if (lClean(t.bn) === lClean(t.en) && lClean(t.en) === lClean(t.ar)) return `<div class="lrow down">${lCell(t, 'bn')}</div>`;   // Sanskrit, Pali or musical notes: the same in every version
+    const long = Math.max(lClean(t.bn).length, lClean(t.en).length) > 110; return `<div class="lrow ${long ? 'down' : 'side'}">${lOrder().map(l => lCell(t, l, short)).join('')}</div>`; };
+  // a long text is cut into matching sentences when all three languages have the same number of them
+  const lCut = (s, l) => String(s || '').split(l === 'bn' ? /(?<=[।?!])\s+/ : /(?<=[.?!؟])\s+(?![a-z])/).map(x => x.trim()).filter(Boolean);
+  function lText(t) {
+    if (!t) return ''; if (typeof t === 'string') t = { bn: t, en: '', ar: '' };
+    const short = lShort(t);
+    const by = f => { const a = ['bn', 'en', 'ar'].map(f); return a[0].length > 1 && a[0].length === a[1].length && a[1].length === a[2].length ? a[0].map((_, i) => ({ bn: a[0][i], en: a[1][i], ar: a[2][i] })) : null; };
+    const lines = by(l => String(t[l] || '').split('\n').map(x => x.trim()).filter(Boolean));
+    const parts = (lines || [t]).flatMap(x => (!short && lClean(x.bn).length > 110 && by(l => lCut(x[l], l))) || [x]);
+    return parts.map(x => lOne(x, short && lShort(x) || short && !lines)).join('');
+  }
+  const lSections = (key, n) => {
+    const c = window.CHAPTERS[key][n - 1], BP = (window.BOOKPARTS || {})[`${key}-${n}`], PX = (window.PARTX || {})[`${key}-${n}`], S = [];
+    S.push({ h: EB('অধ্যায়ের নাম ও পরিচয়', 'Chapter name and introduction'), t: [c.title, c.why] });
+    if (BP && PX) BP.slice(0, PX.length).forEach(x => S.push({ h: L1(x.t), t: [x.t, x.sum, x.act] }));
+    else c.concepts.forEach(p => S.push({ h: L1(p.title), t: [p.title, p.story, ...(p.scenes || []).map(s => s.t), p.apply, p.rule] }));
+    if ((c.outcomes || []).length) S.push({ h: EB('এই অধ্যায়ে যা শিখলে', 'What you learned in this chapter'), t: c.outcomes });
+    return S.map(s => ({ ...s, t: s.t.filter(Boolean) }));
+  };
+  function lWords(key, n) {
+    const c = window.CHAPTERS[key][n - 1], out = [], seen = new Set();
+    const add = (b, e, a, p) => { b = lClean(b); e = lClean(e); a = lClean(a); if (!b || !e || !a || !/[A-Za-z]/.test(e) || !/[\u0600-\u06FF]/.test(a)) return; const k = e.toLowerCase(); if (seen.has(k) || seen.has(b)) return; seen.add(k); seen.add(b); out.push({ bn: b, en: e, ar: a, enPr: lPron(e, 'en'), arPr: p || lPron(a, 'ar') }); };
+    (c.gloss || []).forEach(g => add(g[0], g[1], g[2], g[3]));
+    ((window.TERMS || {})[`${key}-${n}`] || []).filter(t => t[1] !== '(spelling)').forEach(t => add(t[0], t[1], t[2]));
+    return out;
+  }
+  const lKnown = () => new Set(LS.get('aal.words', []));
+  const lDone = (w, K0) => K0.has(`en:${w.en}`) && K0.has(`ar:${w.ar}`);
+  const lStar = (key, n, x) => prog()[`${key}-${n}-${x}`] || 0;
+  const lMark = (key, n, x, v) => { const u = me(); if (u && u.role !== 'student') return; if (lStar(key, n, x) < v) setStars(`${key}-${n}-${x}`, v); };
+  const lHero = (title, sub, crumb) => `<section class="lhero"><div class="wrap">${crumb ? `<p class="lcrumb">${crumb}</p>` : `<p class="eyebrow">🌐 ${EB('ভাষা শিক্ষা', 'Language learning')}</p>`}<h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></section>`;
+  function pageLanguages(sid, n, step) {
+    const X = EB; lSay = []; lNow = -1; if (window.speechSynthesis) speechSynthesis.cancel();
+    const subs = lSubs(), S = subs.find(s => s.id === sid), nm = s => esc(X(s.name.bn, s.name.en));
+    if (!S) {
+      if (sid) return go('/languages', true);
+      WHERE = X('ভাষা শিখি', 'Languages'); const P = prog();
+      app.innerHTML = `${lHero(X('বাংলা, ইংরেজি ও আরবি শিখি', 'Learn English, Bangla and Arabic'), X('ষষ্ঠ শ্রেণির প্রতিটি বিষয়ের পাঠ তিন ভাষায়; ইংরেজি ও আরবির উচ্চারণ বাংলায় লেখা।', 'The lessons of every Class 6 subject in three languages, with English and Arabic pronunciation in Bangla letters.'))}
+      <div class="wrap">
+        <div class="lrow side lsample">${lOrder().map(l => lCell({ bn: 'বই আমার বন্ধু।', en: 'The book is my friend.', ar: 'الكِتَابُ صَدِيقِي.' }, l)).join('')}</div>
+        <ol class="lsteps"><li><b>📖 ${X('পড়ো ও শোনো', 'Read and listen')}</b><span>${X('একই লেখা তিন ভাষায়', 'The same text in three languages')}</span></li><li><b>🃏 ${X('শব্দ-কার্ড', 'Word cards')}</b><span>${X('দরকারি শব্দ মনে রাখো', 'Remember the key words')}</span></li><li><b>🎯 ${X('কুইজ', 'Quiz')}</b><span>${X('কতটা শিখলে দেখো', 'See how much you learned')}</span></li></ol>
+        <div class="sec-head" style="margin-top:1.4rem"><h2>${X('ষষ্ঠ শ্রেণি: একটি বিষয় বেছে নাও', 'Class 6: choose a subject')}</h2></div>
+        <div class="courses lsubs">${subs.map(s => { const k = `${LCLS}-${s.id}`, N = MS(k)[0]; let d = 0; for (let i = 1; i <= N; i++) if (P[`${k}-${i}-lq`]) d++;
+          return `<a class="card course" href="#/languages/${s.id}"><span class="ic">${s.ic}</span><span><b>${nm(s)}</b><small>${X(`${bn(N)}টি অধ্যায়`, `${N} chapters`)}${d ? X(` · কুইজ শেষ ${bn(d)}টি`, ` · ${d} quizzes done`) : ''}</small></span></a>`; }).join('')}</div>
+      </div>${siteFoot()}`;
+      NEXT = null; return;
+    }
+    const key = `${LCLS}-${S.id}`, here = path();
+    if (!LOADED[key]) {
+      app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:1.4rem"><p class="muted">${X('পাঠ লোড হচ্ছে…', 'Loading the lessons…')}</p></div></div>`;
+      loadSubj(key).then(() => { if (path() === here) render(true); }).catch(() => { if (path() === here) app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:1.4rem"><p class="err">${X('ইন্টারনেট সংযোগ নেই, তাই পাঠ লোড হয়নি।', 'No internet, so the lessons did not load.')}</p></div></div>`; });
+      return;
+    }
+    const chs = window.CHAPTERS[key], base = `/languages/${S.id}`, home = `<a href="#/languages">${X('ভাষা শিখি', 'Languages')}</a>`;
+    n = +n || 0;
+    if (!n || !chs[n - 1]) {
+      WHERE = `${X('ভাষা শিখি', 'Languages')} · ${X(S.name.bn, S.name.en)}`;
+      const KN = lKnown(), R = LS.get('aal.lquiz', {}); let rd = 0, wk = 0, wt = 0, qd = 0; const sum = { en: [0, 0], ar: [0, 0], s: [0, 0] };
+      const rows = chs.map((c, i) => { const m = i + 1, W = lWords(key, m), k = W.filter(w => lDone(w, KN)).length, r = lStar(key, m, 'lr'), q = lStar(key, m, 'lq'); wk += k; wt += W.length; if (r) rd++; if (q) qd++;
+        const z = R[`${key}-${m}`]; if (z) Object.keys(sum).forEach(t => { if (z[t]) { sum[t][0] += z[t][0]; sum[t][1] += z[t][1]; } });
+        return `<div class="card lch"><div><small class="muted">${X(`অধ্যায় ${bn(m)}`, `Chapter ${m}`)}</small><b>${esc(L1(c.title))}</b></div><div class="lch-s"><a class="pill" href="#${base}/${m}">📖 ${X('পড়ো', 'Read')}${r ? ' ✓' : ''}</a><a class="pill" href="#${base}/${m}/words">🃏 ${X(`শব্দ ${bn(k)}/${bn(W.length)}`, `Words ${k}/${W.length}`)}</a><a class="pill" href="#${base}/${m}/quiz">🎯 ${X('কুইজ', 'Quiz')}${q ? ' ' + '★'.repeat(q) : ''}</a></div></div>`; }).join('');
+      const bar = (lab, a, b) => `<div class="lpr"><span>${lab}</span><span class="meter"><i style="width:${b ? Math.round(100 * a / b) : 0}%"></i></span><b>${X(`${bn(a)}/${bn(b)}`, `${a}/${b}`)}</b></div>`;
+      app.innerHTML = `${lHero(`${S.ic} ${nm(S)}`, X('প্রতিটি অধ্যায়: পড়ো, শব্দ শেখো, কুইজ দাও।', 'In each chapter: read, learn the words, take the quiz.'), home)}
+      <div class="wrap"><div class="card lprog"><b>📊 ${X('তোমার শিখন অগ্রগতি', 'Your learning progress')}</b>${bar(X('অধ্যায় পড়া', 'Chapters read'), rd, chs.length)}${bar(X('শব্দ শেখা', 'Words learned'), wk, wt)}${bar(X('কুইজ শেষ', 'Quizzes done'), qd, chs.length)}${sum.en[1] ? bar(X('কুইজে ইংরেজি', 'English in quizzes'), ...sum.en) + bar(X('কুইজে আরবি', 'Arabic in quizzes'), ...sum.ar) + bar(X('কুইজে বাক্য', 'Sentences in quizzes'), ...sum.s) : ''}</div>${rows}</div>${siteFoot()}`;
+      NEXT = { href: `${base}/1`, label: X('অধ্যায় ১', 'Chapter 1') }; return;
+    }
+    const c = chs[n - 1], W = lWords(key, n); step = ['words', 'quiz'].includes(step) ? step : 'read';
+    WHERE = `${X(S.name.bn, S.name.en)} · ${X(`অধ্যায় ${bn(n)}`, `Chapter ${n}`)}`;
+    const tab = (id, href, t) => `<a href="#${href}" class="ltab" ${step === id ? 'aria-current="step"' : ''}>${t}</a>`;
+    const head = `${lHero(esc(L1(c.title)), '', `${home} › <a href="#${base}">${nm(S)}</a> › ${X(`অধ্যায় ${bn(n)}`, `Chapter ${n}`)}`)}<div class="wrap"><nav class="ltabs" aria-label="${X('ধাপ', 'Steps')}">${tab('read', `${base}/${n}`, X('১. 📖 পড়ো', '1. 📖 Read'))}${tab('words', `${base}/${n}/words`, X('২. 🃏 শব্দ-কার্ড', '2. 🃏 Word cards'))}${tab('quiz', `${base}/${n}/quiz`, X('৩. 🎯 কুইজ', '3. 🎯 Quiz'))}</nav>`;
+    if (step === 'read') {
+      const hide = new Set(LS.get('aal.lhide', [])), secs = lSections(key, n);
+      const body = secs.map((s, i) => `<details class="card lsec"${i < 2 ? ' open' : ''}><summary>${esc(s.h)}</summary>${s.t.map(lText).join('')}</details>`).join('');
+      app.innerHTML = `${head}<div class="ltog" role="group" aria-label="${X('কী কী দেখাবে', 'What to show')}"><span class="muted">${X('দেখাও:', 'Show:')}</span>${[...lOrder(), 'pr'].map(l => `<button type="button" class="chip-b${hide.has(l) ? '' : ' on'}" data-lt="${l}" aria-pressed="${!hide.has(l)}">${l === 'pr' ? X('উচ্চারণ', 'Pronunciation') : LTAG[l]}</button>`).join('')}</div>
+        <div id="lbody" class="${[...hide].map(l => 'no-' + l).join(' ')}">${body}</div>
+        ${body.includes('lx-s') ? `<p class="muted" style="font-size:.9rem">${X('"সংক্ষেপে" লেখা থাকলে আরবি অংশে মূল কথা সংক্ষেপে বলা, প্রতিটি বাক্যের অনুবাদ নয়।', 'Where it says "short version", the Arabic gives the main point, not every sentence.')}</p>` : ''}
+        <p class="muted" style="font-size:.9rem">${X('🔊 চাপলে ফোনের নিজস্ব কণ্ঠে শোনা যাবে। বাংলায় লেখা উচ্চারণ কাছাকাছি ধারণা দেয়; শুদ্ধ উচ্চারণ শুনে বা শিক্ষকের কাছে শিখবে।', '🔊 plays in the phone\'s own voice. Pronunciation in Bangla letters is a close guide; learn the exact sound by listening or from a teacher.')}</p></div>`;
+      app.querySelectorAll('[data-lt]').forEach(b => b.addEventListener('click', () => {
+        const l = b.dataset.lt; hide.has(l) ? hide.delete(l) : hide.add(l);
+        if (['bn', 'en', 'ar'].every(x => hide.has(x))) { hide.delete(l); return; }
+        LS.set('aal.lhide', [...hide]); b.classList.toggle('on', !hide.has(l)); b.setAttribute('aria-pressed', !hide.has(l)); $('lbody').classList.toggle('no-' + l, hide.has(l)); }));
+      const seenAll = () => { if (path() !== here) { window.removeEventListener('scroll', seenAll); return; } if (window.scrollY > 200 && window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 260) { lMark(key, n, 'lr', 1); window.removeEventListener('scroll', seenAll); } };
+      window.addEventListener('scroll', seenAll, { passive: true });
+      NEXT = { href: `${base}/${n}/words`, label: X('শব্দ-কার্ড', 'Word cards') }; return;
+    }
+    if (step === 'words') {
+      app.innerHTML = `${head}<div id="l2box"></div></div>`;
+      let i = 0; const box = $('l2box');
+      const one = (w, l) => { const pr = l === 'en' ? w.enPr : l === 'ar' ? w.arPr : ''; return `<div class="wl ${l}"><span class="wtag">${LTAG[l]}</span><div class="word" lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${esc(w[l])}</div>${pr ? `<div class="pr" lang="bn">(${esc(pr)})</div>` : ''}<button class="bigsay" type="button" data-say="${esc(w[l])}" data-lang="${l}" aria-label="${X('শোনো', 'Listen')}: ${LTAG[l]}">🔊</button></div>`; };
       const draw = () => {
-        const w = words[i], k = words.filter(isKnown).length; LS.set(posKey, i);
-        box.innerHTML = `<div class="card flash${lang === 'both' ? ' wide' : ''}">${wrapped ? `<p class="guest-note" style="margin-top:0">🎉 ${X('এই বইয়ের সব শব্দ একবার দেখা হলো! আবার প্রথম শব্দ থেকে।', 'You have seen every word in this book! Back to the first word.')}</p>` : ''}<p class="wfrom">📖 ${esc(w.from)}</p>${wordHTML(w)}
-          ${lang === 'both' ? '' : `<div class="mean">${shown ? mean(w) : ''}</div>`}
-          <div class="row3">${shown || lang === 'both' ? '' : `<button class="pill" type="button" id="wk-show">${X('অর্থ দেখো', 'Show the meaning')}</button>`}<button class="pill ${isKnown(w) ? 'teal' : ''}" type="button" id="wk-yes">${isKnown(w) ? '✓ ' + X('শেখা হয়েছে', 'Learned') : '✓ ' + X('জানি', 'I know it')}</button><button class="pill navy" type="button" id="wk-next2">${X('পরবর্তী শব্দ', 'Next word')} →</button></div>
-          <div class="count">${X(`শব্দ ${bn(i + 1)}/${bn(words.length)} · শেখা হয়েছে ${bn(k)}টি`, `Word ${i + 1} of ${words.length} · ${k} learned`)}${lang === 'both' ? X(' (তিন ভাষাতেই)', ' (in all three languages)') : ''}</div>
-          <div class="wbar" aria-hidden="true"><i style="width:${Math.round(100 * (i + 1) / words.length)}%"></i></div>
-          ${i > 0 ? `<p style="margin-top:.6rem"><button class="linkbtn" type="button" id="wk-prev">← ${X('আগের শব্দ', 'Previous word')}</button></p>` : ''}</div>`;
-        wrapped = false;
-        const s = $('wk-show'); if (s) s.onclick = () => { shown = true; draw(); };
-        $('wk-yes').onclick = () => { mark(w, !isKnown(w)); draw(); };
-        $('wk-next2').onclick = next;
-        const p = $('wk-prev'); if (p) p.onclick = () => { i = Math.max(0, i - 1); shown = false; draw(); };
+        const KN = lKnown(), k = W.filter(w => lDone(w, KN)).length, N = W.length;
+        if (k === N) lMark(key, n, 'lw', 1);
+        if (i >= N) { box.innerHTML = `<div class="card flash wide"><p style="font-size:1.3rem"><b>🎉 ${X('সব শব্দ দেখা হলো!', 'You have seen every word!')}</b></p><p class="muted">${X(`শেখা হয়েছে ${bn(k)}/${bn(N)}`, `${k} of ${N} learned`)}</p><div class="row3"><button class="pill" type="button" id="wk-again">↺ ${X('আবার দেখি', 'Go again')}</button><a class="pill navy" href="#${base}/${n}/quiz">🎯 ${X('কুইজ দাও', 'Take the quiz')} →</a></div></div>`; $('wk-again').onclick = () => { i = 0; draw(); }; return; }
+        const w = W[i], on = lDone(w, KN);
+        box.innerHTML = `<div class="card flash wide"><div class="wpair w3">${lOrder().map(l => one(w, l)).join('')}</div>
+          <div class="row3">${i ? `<button class="pill" type="button" id="wk-prev">← ${X('আগের', 'Back')}</button>` : ''}<button class="pill ${on ? 'teal' : ''}" type="button" id="wk-yes">✓ ${on ? X('শেখা হয়েছে', 'Learned') : X('শিখেছি', 'I learned it')}</button><button class="pill navy" type="button" id="wk-next2">${X('পরের শব্দ', 'Next word')} →</button></div>
+          <div class="count">${X(`শব্দ ${bn(i + 1)}/${bn(N)} · শেখা হয়েছে ${bn(k)}টি`, `Word ${i + 1} of ${N} · ${k} learned`)}</div><div class="wbar" aria-hidden="true"><i style="width:${Math.round(100 * (i + 1) / N)}%"></i></div></div>`;
+        $('wk-yes').onclick = () => { const s = lKnown(); ['en', 'ar', 'bn'].forEach(l => on ? s.delete(`${l}:${w[l]}`) : s.add(`${l}:${w[l]}`)); LS.set('aal.words', [...s]); draw(); };
+        $('wk-next2').onclick = () => { i++; draw(); }; const p = $('wk-prev'); if (p) p.onclick = () => { i--; draw(); };
       };
-      let wrapped = false;
-      const next = () => { shown = false; wrapped = i + 1 >= words.length; i = wrapped ? 0 : i + 1; draw(); };
-      draw();
-    }).catch(() => { const box = $('l2box'); if (box) box.innerHTML = `<div class="card flash"><p class="err">${X('ইন্টারনেট সংযোগ নেই, তাই শব্দ লোড হয়নি।', 'No internet, so the words did not load.')}</p></div>`; });
+      draw(); NEXT = { href: `${base}/${n}/quiz`, label: X('কুইজ', 'Quiz') }; return;
+    }
+    // quiz: words both ways in English and Arabic, then whole sentences
+    const rnd = a => shuf(a, Math.random), Q = [];
+    const mk = (kind, pool, x, from, to, ask) => { const bad = rnd(pool.filter(y => y !== x && y[to] !== x[to] && y[from] !== x[from])).filter((y, i2, a) => a.findIndex(z => z[to] === y[to]) === i2).slice(0, 3); if (bad.length < 2) return; const o = rnd([x, ...bad]); Q.push({ kind, x, from, to, ask, o, k: o.indexOf(x) }); };
+    const NM = { bn: X('বাংলা', 'Bangla'), en: X('ইংরেজি', 'English'), ar: X('আরবি', 'Arabic') };
+    const w4 = [...rnd(W), ...rnd(W), ...rnd(W)];
+    w4.slice(0, 3).forEach(x => mk('en', W, x, 'bn', 'en', X('শব্দটির ইংরেজি কোনটি?', 'Which is the English word?')));
+    w4.slice(3, 5).forEach(x => mk('en', W, x, 'en', 'bn', X('ইংরেজি শব্দটির বাংলা কোনটি?', 'Which is the Bangla for this English word?')));
+    w4.slice(5, 8).forEach(x => mk('ar', W, x, 'bn', 'ar', X('শব্দটির আরবি কোনটি?', 'Which is the Arabic word?')));
+    rnd(W).slice(0, 2).forEach(x => mk('ar', W, x, 'ar', 'bn', X('আরবি শব্দটির বাংলা কোনটি?', 'Which is the Bangla for this Arabic word?')));
+    const sen = [], sb = new Set(); lSections(key, n).slice(1).forEach(s => s.t.forEach(t => { const ok = t.bn && t.en && t.ar && !/\n/.test(t.bn) && lWordsN(t.en) >= 3 && lWordsN(t.en) <= 16 && lWordsN(t.ar) >= 3 && lWordsN(t.ar) >= lWordsN(t.en) * .5 && /[A-Za-z]{2}/.test(t.en) && !sb.has(t.bn); if (ok) { sb.add(t.bn); sen.push({ bn: lClean(t.bn), en: lClean(t.en), ar: lClean(t.ar) }); } }));
+    const s4 = rnd(sen); s4.slice(0, 2).forEach(x => mk('s', sen, x, 'bn', 'en', X('লেখাটির ইংরেজি কোনটি?', 'Which is the English for this text?'))); s4.slice(2, 4).forEach(x => mk('s', sen, x, 'ar', 'bn', X('আরবি লেখাটির বাংলা কোনটি?', 'Which is the Bangla for this Arabic text?')));
+    const show = (t, l) => `<span lang="${l}"${l === 'ar' ? ' dir="rtl" class="lq-ar"' : ''}>${esc(l === 'en' ? t : digits(t, l))}</span>`;
+    const withP = (x, l, cls) => { const p = l === 'bn' ? '' : x[l + 'Pr'] || lPron(x[l], l); return `${show(x[l], l)}${p ? `<small class="lx-p ${cls || ''}" lang="bn">${esc(p)}</small>` : ''}`; };
+    app.innerHTML = `${head}<p class="muted">${X(`${bn(Q.length)}টি প্রশ্ন। একটি উত্তরে চাপ দিলেই ঠিক না ভুল দেখাবে।`, `${Q.length} questions. Tap an answer to see at once if it is right.`)}</p>
+      ${Q.map((q, i) => `<div class="card lq" id="lq${i}"><p class="muted">${X(bn(i + 1), i + 1)}. ${q.ask}</p><div class="lq-q">${withP(q.x, q.from)}</div><div class="lq-o">${q.o.map((o, j) => `<button type="button" class="opt" data-q="${i}" data-o="${j}">${withP(o, q.to)}</button>`).join('')}</div></div>`).join('')}<div id="lq-res" aria-live="polite"></div></div>`;
+    const ans = Q.map(() => null);
+    app.querySelectorAll('.lq .opt').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.q, j = +b.dataset.o, q = Q[i]; if (ans[i] !== null) return; ans[i] = j;
+      b.parentNode.querySelectorAll('.opt').forEach((o, z) => { o.disabled = true; if (z === q.k) o.classList.add('right'); else if (z === j) o.classList.add('wrong'); });
+      if (window.AalSound) AalSound.chime(j === q.k ? 'right' : 'wrong');
+      if (ans.includes(null)) return;
+      const T0 = { en: [0, 0], ar: [0, 0], s: [0, 0] }; Q.forEach((z, a) => { T0[z.kind][1]++; if (ans[a] === z.k) T0[z.kind][0]++; });
+      const ok = T0.en[0] + T0.ar[0] + T0.s[0], p = pct(ok, Q.length), st = p >= 80 ? 3 : p >= 50 ? 2 : 1;
+      lMark(key, n, 'lq', st); const R = LS.get('aal.lquiz', {}); R[`${key}-${n}`] = { ...T0, at: new Date().toISOString() }; LS.set('aal.lquiz', R);
+      const lab = { en: X('ইংরেজি শব্দ', 'English words'), ar: X('আরবি শব্দ', 'Arabic words'), s: X('বাক্য ও লেখা', 'Sentences and texts') }, weak = Object.keys(T0).filter(t => T0[t][1] && T0[t][0] / T0[t][1] < .7);
+      $('lq-res').innerHTML = `<div class="card lprog"><b style="font-size:1.25rem">${'★'.repeat(st)}${'☆'.repeat(3 - st)} ${X(`${bn(ok)}/${bn(Q.length)} সঠিক (${bn(p)}%)`, `${ok}/${Q.length} right (${p}%)`)}</b>${Object.keys(T0).filter(t => T0[t][1]).map(t => `<div class="lpr"><span>${lab[t]}</span><span class="meter"><i style="width:${pct(...T0[t])}%"></i></span><b>${X(`${bn(T0[t][0])}/${bn(T0[t][1])}`, `${T0[t][0]}/${T0[t][1]}`)}</b></div>`).join('')}
+        <p>${weak.length ? X(`আরও অনুশীলন দরকার: ${weak.map(t => lab[t]).join(', ')}।`, `Needs more practice: ${weak.map(t => lab[t]).join(', ')}.`) : X('চমৎকার! এই অধ্যায়ের ভাষা ভালো শিখেছ।', 'Excellent! You have learned the language of this chapter well.')}</p>
+        <div class="row3" style="display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" class="pill" id="lq-again">↺ ${X('নতুন প্রশ্নে আবার', 'Again with new questions')}</button><a class="pill" href="#${base}/${n}${weak.length && !weak.includes('s') ? '/words' : ''}">${X('আবার পড়ি', 'Study again')}</a><a class="pill navy" href="#${base}">${X('সব অধ্যায় ও অগ্রগতি', 'All chapters and progress')} →</a></div></div>`;
+      $('lq-again').onclick = () => { render(true); window.scrollTo(0, 0); }; $('lq-res').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    NEXT = chs[n] ? { href: `${base}/${n + 1}`, label: X('পরের অধ্যায়', 'Next chapter') } : { href: base, label: X('অগ্রগতি দেখো', 'See progress') };
   }
 
 

@@ -3,7 +3,7 @@ window.MANIFEST = {
 "6-agri": [
 "data/c6-agri-1.js?v=f2e1dbe3",
 "data/c6-agri-2.js?v=3d73170a",
-"pron/6-agri.js?v=12d128a6"
+"pron/6-agri.js?v=7400f2c6"
 ],
 "6-anandapath": [
 "data/c6-anandapath-1.js?v=7de37a13",
@@ -45,8 +45,8 @@ window.MANIFEST = {
 ],
 "6-christian": [
 "data/c6-christian-1.js?v=4db87a02",
-"data/c6-christian-2.js?v=abb48290",
-"pron/6-christian.js?v=176eebe7"
+"data/c6-christian-2.js?v=b11b4a12",
+"pron/6-christian.js?v=77522494"
 ],
 "6-english2": [
 "data/c6-english2-1.js?v=0c612f9c",
@@ -60,7 +60,7 @@ window.MANIFEST = {
 "data/c6-english-4.js?v=22897e80",
 "data/c6-english-5.js?v=bb315715",
 "data/c6-english-6.js?v=d3293d8d",
-"pron/6-english.js?v=42e0bb95"
+"pron/6-english.js?v=2a8738b2"
 ],
 "6-health": [
 "data/c6-health.js?v=328c5551",

@@ -26,6 +26,7 @@
   body.gridbg { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
   a { color: var(--green); text-underline-offset: 3px; }
   button { font-family: inherit; }
+  #app:focus, #app:focus-visible { outline: none; }
   :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; border-radius: 6px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
   .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .92em; margin: 0 .12em; }
@@ -839,7 +840,20 @@
   .wpair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .wl { border-radius: 18px; padding: 1rem .8rem 1.1rem; background: #F5F8FF; border: 1px solid #DCE6F7; }
   .wpair.w3 { grid-template-columns: repeat(3, 1fr); } .wpair.w3 .word { font-size: clamp(1.4rem, 3vw, 2.1rem); overflow-wrap: anywhere; }
-  .lcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; } .lcol h3 { text-align: center; margin: 0 0 .6rem; font-size: 1.25rem; } .lcols .lcol { border-radius: 18px; padding: 1rem; background: #F5F8FF; border: 1px solid #DCE6F7; } .lcols .lcol.bn { background: #FFF9EC; border-color: #F3E3BD; } .lcols .lcol.ar { background: #F0FAF6; border-color: #CDEBDD; } .lcols .courses { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+  .lcrumb, .lcrumb a { color: #D9F5EC; font-size: .95rem; }
+  .lrow { display: grid; gap: .55rem; margin: .7rem 0; } .lrow.side { grid-template-columns: repeat(3, 1fr); }
+  .lx { border-radius: 14px; padding: .55rem .8rem .65rem; border: 1px solid #DCE6F7; background: #F5F8FF; min-width: 0; } .lx.bn { background: #FFF9EC; border-color: #F3E3BD; } .lx.ar { background: #F0FAF6; border-color: #CDEBDD; }
+  .lx-h { display: flex; align-items: center; gap: .5rem; } .lx-h .wtag { margin: 0; } .lx.bn .wtag { background: #FBEBC8; color: #7A5200; } .lx.ar .wtag { background: #DDF2E9; color: #0B7F6C; } .lx-h .say-s { margin-left: auto; } .lx-s { color: var(--muted); }
+  .lx-t { margin-top: .25rem; line-height: 1.75; overflow-wrap: anywhere; } .lx.ar .lx-t, .lq-ar { font-family: var(--arabic); font-size: 1.22em; line-height: 2; } .lx.ar .lx-t { text-align: right; }
+  .lx-p { color: #6B4E9B; font-size: .92em; line-height: 1.65; margin-top: .2rem; } small.lx-p { display: block; }
+  #lbody.no-bn .lx.bn, #lbody.no-en .lx.en, #lbody.no-ar .lx.ar, #lbody.no-pr .lx-p { display: none; } #lbody .lrow.side { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .ltog { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .9rem 0; } .lsec { margin-bottom: .9rem; } .lsec summary { font-weight: 700; font-size: 1.12rem; cursor: pointer; }
+  .ltabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 .4rem; } .ltab { padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--navy-2); font-weight: 700; text-decoration: none; } .ltab[aria-current] { background: #0B7F6C; border-color: #0B7F6C; color: #fff; }
+  .lsteps { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; } .lsteps li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .6rem .9rem; } .lsteps span { display: block; color: var(--muted); font-size: .92rem; } .lsample { margin-top: 1.2rem; }
+  .lch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; margin-top: .7rem; } .lch small { display: block; } .lch-s { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .lprog { margin-top: 1.1rem; display: grid; gap: .5rem; } .lpr { display: grid; grid-template-columns: 9rem 1fr 3.6rem; gap: .7rem; align-items: center; } .lpr .meter { width: 100%; }
+  .lq { margin-top: .9rem; } .lq-q { font-size: 1.35rem; font-weight: 700; margin: .2rem 0 .7rem; } .lq-q small { font-size: .95rem; font-weight: 400; } .lq-o { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; } .lq-o .opt { width: 100%; }
+  @media (max-width: 640px) { .lrow.side:not(.lsample), #lbody .lrow.side { grid-template-columns: 1fr; } .lsample { gap: .35rem; } .lsample .lx { padding: .45rem .4rem; } .lsteps { grid-template-columns: 1fr; gap: .4rem; } .lq-o { grid-template-columns: 1fr; } .lpr { grid-template-columns: 7rem 1fr 3.2rem; } }
   @media (max-width: 760px) { .lcols { grid-template-columns: 1fr; } .wpair.w3 { grid-template-columns: repeat(3, 1fr) !important; gap: .4rem !important; } .wpair.w3 .word { font-size: 1.15rem; } .wpair.w3 .wl { padding: .6rem .3rem; } .wpair.w3 .bigsay { width: 2.6rem; height: 2.6rem; font-size: 1.1rem; } }
   .wl.bn { background: #FFF9EC; border-color: #F3E3BD; } .wl.bn .wtag { background: #FBEBC8; color: #7A5200; }
   .wl.ar { background: #F0FAF6; border-color: #CDEBDD; }
@@ -967,11 +981,11 @@
 <!--SCRIPTS-->
 <script src="data/subjects.js?v=86ad9401"></script>
 <script src="data/build.js?v=f691ca1a"></script>
-<script src="data/manifest.js?v=9e2c8beb"></script>
-<script src="pron.js?v=32dd8a2d"></script>
+<script src="data/manifest.js?v=56aaba6b"></script>
+<script src="pron.js?v=1f44b5c1"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=312fd1ea"></script>
-<script src="app.js?v=57235b00"></script>
+<script src="app.js?v=1423f054"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>
