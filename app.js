@@ -209,6 +209,19 @@
     const r = await api('me');
     if (r.ok) { LS.set('aal.user', r.user); LS.set(progKey(), mergeProg(prog(), r.progress)); LS.set(quizKey(), mergeQuiz(quizzes(), r.quizzes)); syncPending(); syncQuiz(); }
   }
+  const EB = (b, e) => MEDIUM === 'en' ? e : b;   // the site's own words in the chosen version
+  const ERR_EN = {
+    offline: 'No internet connection. Check your connection and try again.',
+    taken: 'This username is already taken. Choose another one.',
+    username: 'A username is 3 to 20 characters: lower-case letters (a-z), numbers (0-9), _ or .',
+    password: 'The password must be at least 6 characters.',
+    consent: 'Tick the consent box.',
+    wrong: 'The username or password is not right.',
+    too_many: 'Too many wrong tries. Try again after 15 minutes.',
+    db_not_configured: 'The server is not ready yet. Try again a little later.',
+    server: 'There is a problem on the server. Try again a little later.',
+    name: 'Type your name.', school: 'Type the name of the school.', location: 'Fill in the address boxes.',
+  };
   const ERR = {
     offline: 'ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করো।',
     taken: 'এই ইউজারনেম আগেই কেউ নিয়েছে। অন্য একটি বেছে নাও।',
@@ -221,7 +234,7 @@
     server: 'সার্ভারে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করো।',
     name: 'নাম লেখো।', school: 'বিদ্যালয়ের নাম লেখো।', location: 'ঠিকানার ঘরগুলো পূরণ করো।',
   };
-  const errText = e => ERR[e] || ERR.server;
+  const errText = e => MEDIUM === 'en' ? ERR_EN[e] || ERR_EN.server : ERR[e] || ERR.server;
 
   // ---------- routing with our own Back / Forward ----------
   let idx = 0, maxIdx = Number(sessionStorage.getItem('aal.max') || 0);
@@ -283,7 +296,7 @@
       back.disabled = false;
       pageNo = i0 < 0 && path().split('/').filter(Boolean)[4] ? '' : MEDIUM === 'en' ? `Lesson ${i + 1}/${ps.length}` : `পাঠ ${bn(i + 1)}/${bn(ps.length)}`;
     }
-    const EN = { 'অধ্যায়ের পাতা': 'Chapter page', 'পেছনে': 'Back', 'আগের অধ্যায়': 'Previous chapter', 'সূচিপত্র': 'Contents', 'সামনে': 'Next', 'পরের অধ্যায়': 'Next chapter', 'সমাপনী মূল্যায়ন': 'Final assessment', 'কোর্স নির্বাচন': 'Choose a course' };
+    const EN = { 'অধ্যায়ের পাতা': 'Chapter page', 'পেছনে': 'Back', 'আগের অধ্যায়': 'Previous chapter', 'সূচিপত্র': 'Contents', 'সামনে': 'Next', 'পরের অধ্যায়': 'Next chapter', 'সমাপনী মূল্যায়ন': 'Final assessment', 'কোর্স নির্বাচন': 'Choose a course', 'চালিয়ে যাও': 'Carry on', 'সব বিষয়': 'All subjects', 'আমার ফলাফল': 'My results' };
     if (MEDIUM === 'en') { backLbl = EN[backLbl] || backLbl; if (NEXT && EN[NEXT.label]) NEXT = { ...NEXT, label: EN[NEXT.label] }; }
     back.innerHTML = `← <span class="lbl">${backLbl}</span>`;
     $('nav-page').textContent = pageNo;
@@ -293,7 +306,7 @@
     const TN = en2 ? { shelf: 'Textbooks', languages: 'Languages', how: 'How it works' } : { shelf: 'পাঠ্যবই', languages: 'ভাষা শিখি', how: 'কীভাবে শিখবে' };
     const TT = en2 ? { shelf: 'All books of your class', languages: 'Learn Bangla, English and Arabic', how: 'How Aalonova works, for students, teachers and parents' } : { shelf: 'তোমার শ্রেণির সব বই', languages: 'বাংলা, ইংরেজি ও আরবি শেখো', how: 'Aalonova কীভাবে কাজ করে: শিক্ষার্থী, শিক্ষক ও অভিভাবকের জন্য' };
     document.querySelectorAll('.topnav a').forEach(a => { if (TN[a.dataset.nav]) { a.textContent = TN[a.dataset.nav]; a.title = TT[a.dataset.nav]; } });
-    if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || 'এরপর') + ' →'; } else nb.hidden = true;
+    if (NEXT) { nb.hidden = false; nb.setAttribute('href', '#' + NEXT.href); nb.textContent = (NEXT.label || EB('এরপর', 'Next')) + ' →'; } else nb.hidden = true;
     // (u is set above)
     const top = path().split('/')[1] || 'home';
     document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.dataset.nav === top || (a.dataset.nav === 'how' && top === 'teachers')));
@@ -825,8 +838,8 @@
   function homeWorkBox() {
     const u = me(); if (!u) return '';
     if (u.role === 'parent') return `<a class="card home-work" href="#/groups"><span class="ic">👪</span><span><b>${L(T('সন্তানের অগ্রগতি', 'My child\'s progress', 'تقدّم ابني'), true)}</b><br><span class="muted">${MEDIUM === 'en' ? 'Open a group, give the code to your child, then see lessons, quizzes and homework' : 'গ্রুপ খুলে কোডটি সন্তানকে দিন; তারপর তার পাঠ, কুইজ ও বাড়ির কাজ দেখুন'}</span></span><span class="go">→</span></a>`;
-    if (isGuide(u)) return `<a class="card home-work" href="#/groups"><span class="ic">👩‍🏫</span><span><b>${L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'), true)}</b><br><span class="muted">শিক্ষার্থীদের অগ্রগতি দেখুন, কাজ দিন, বাড়ির কাজ মূল্যায়ন করুন</span></span><span class="go">→</span></a>`;
-    return `<a class="card home-work" href="#/groups" id="hw-box"><span class="ic">📝</span><span><b>${L(T('শিক্ষকের দেওয়া কাজ', 'Work from my teacher', 'واجبات من معلّمي'), true)}</b><br><span class="muted" id="hw-box-t">শিক্ষকের গ্রুপে যুক্ত হও, দেওয়া কাজ দেখো ও বাড়ির কাজ জমা দাও</span></span><span class="go">→</span></a>`;
+    if (isGuide(u)) return `<a class="card home-work" href="#/groups"><span class="ic">👩‍🏫</span><span><b>${L(T('আমার শিক্ষার্থী গ্রুপ', 'My student groups', 'مجموعات طلابي'), true)}</b><br><span class="muted">${EB('শিক্ষার্থীদের অগ্রগতি দেখুন, কাজ দিন, বাড়ির কাজ মূল্যায়ন করুন', 'See students\' progress, set work and mark homework')}</span></span><span class="go">→</span></a>`;
+    return `<a class="card home-work" href="#/groups" id="hw-box"><span class="ic">📝</span><span><b>${L(T('শিক্ষকের দেওয়া কাজ', 'Work from my teacher', 'واجبات من معلّمي'), true)}</b><br><span class="muted" id="hw-box-t">${EB('শিক্ষকের গ্রুপে যুক্ত হও, দেওয়া কাজ দেখো ও বাড়ির কাজ জমা দাও', 'Join your teacher\'s group, see the work set and hand in homework')}</span></span><span class="go">→</span></a>`;
   }
   function fillHomeWorkBox() {
     if (!$('hw-box')) return;
@@ -835,7 +848,7 @@
       const P = prog(), Q = quizzes(), gm = {}; r.groups.forEach(g => { gm[g.id] = g; });
       if (workKeys(r.assignments, a => gm[a.group].cls).some(k => !LOADED[k])) { ensure(workKeys(r.assignments, a => gm[a.group].cls)).then(fillHomeWorkBox).catch(() => {}); return; }
       const left = r.assignments.filter(a => { const s = workStatus(a, gm[a.group].cls, P, Q, r.submissions.find(x => x.assignment === a.id)); return s.done < s.total; }).length;
-      t.innerHTML = left ? `<b style="color:#B3122A">${bn(left)}টি কাজ বাকি আছে</b>` : 'সব কাজ শেষ! 🎉';
+      t.innerHTML = left ? `<b style="color:#B3122A">${EB(`${bn(left)}টি কাজ বাকি আছে`, `${left} task${left === 1 ? '' : 's'} left`)}</b>` : EB('সব কাজ শেষ! 🎉', 'All work done! 🎉');
     });
   }
 
@@ -1322,12 +1335,12 @@
   // signed-in start page: carry on, homework, then the shelf
   function pageHome() {
     const u = me(); if (!u) return pageWelcome();
-    WHERE = 'আমার পাতা';
+    WHERE = EB('আমার পাতা', 'My page');
     const last = LS.get('aal.last', null);
     let lastC = null; if (last) { const C = CLASSES.find(c => c.id === last.cls), s = C && C.subjects.find(x => x.id === last.sid); if (s) lastC = { C, s }; }
     app.innerHTML = `<div class="wrap">
       <h1 class="pt" style="margin-top:1.4rem">${LM(T(`স্বাগতম, ${u.name}!`, `Welcome, ${u.name}!`, `مرحبًا، \u2068${u.name}\u2069!`))}</h1>
-      ${lastC ? `<a class="card now-ch" href="#${last.href}" style="margin-top:.8rem"><span class="now-n"><small>${MEDIUM === 'en' ? 'Carry on' : 'যেখানে ছিলে'}</small>${lastC.s.ic}</span><span class="now-t">${LM(lastC.s.name, true)}<span class="muted now-p">${esc(last.label || '')}</span></span><span class="go" aria-hidden="true">▶</span></a>` : ''}
+      ${lastC ? `<a class="card now-ch" href="#${last.href}" style="margin-top:.8rem"><span class="now-n"><small>${MEDIUM === 'en' ? 'Carry on' : 'যেখানে ছিলে'}</small>${lastC.s.ic}</span><span class="now-t">${LM(lastC.s.name, true)}<span class="muted now-p">${esc(EB(last.label || '', (String(last.href).match(/^\/c\/\d+\/[a-z0-9]+\/(\d+)/) || [])[1] ? 'Chapter ' + String(last.href).split('/')[4] : ''))}</span></span><span class="go" aria-hidden="true">▶</span></a>` : ''}
       ${homeWorkBox()}
       ${u.role === 'teacher' ? `<div class="teacher-box"><b class="h">${MEDIUM === 'en' ? 'For teachers:' : 'শিক্ষকের জন্য:'}</b> ${MEDIUM === 'en' ? 'Every chapter has a "For the teacher" section with teaching tips.' : 'প্রতিটি অধ্যায়ে "শিক্ষকের জন্য" অংশে পাঠদানের পরামর্শ আছে।'}</div>` : ''}
       ${lastC ? '' : `<a class="card home-work" href="#/shelf" style="margin-top:.8rem"><span class="ic">📚</span><span><b>${MEDIUM === 'en' ? 'Start with a textbook' : 'একটি পাঠ্যবই দিয়ে শুরু করো'}</b><br><span class="muted">${MEDIUM === 'en' ? 'All books of ' + clsOf(LS.get('aal.cls', u.cls || 6)).name.en : clsOf(LS.get('aal.cls', u.cls || 6)).name.bn + 'র সব বই'}</span></span><span class="go">→</span></a>`}
@@ -1350,21 +1363,24 @@
     'সিলেট': ['হবিগঞ্জ', 'মৌলভীবাজার', 'সুনামগঞ্জ', 'সিলেট'],
   };
   const COUNTRIES = ['বাংলাদেশ', 'সৌদি আরব', 'সংযুক্ত আরব আমিরাত', 'কাতার', 'কুয়েত', 'ওমান', 'বাহরাইন', 'মালয়েশিয়া', 'সিঙ্গাপুর', 'ভারত', 'যুক্তরাজ্য', 'যুক্তরাষ্ট্র', 'কানাডা', 'ইতালি', 'অস্ট্রেলিয়া', 'জাপান'];
-  const opt = (v, sel) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(v)}</option>`;
+  // places are saved with their Bangla names in both versions; the English version only shows them in English
+  const PLACE_EN = {"বাংলাদেশ": "Bangladesh", "সৌদি আরব": "Saudi Arabia", "সংযুক্ত আরব আমিরাত": "United Arab Emirates", "কাতার": "Qatar", "কুয়েত": "Kuwait", "ওমান": "Oman", "বাহরাইন": "Bahrain", "মালয়েশিয়া": "Malaysia", "সিঙ্গাপুর": "Singapore", "ভারত": "India", "যুক্তরাজ্য": "United Kingdom", "যুক্তরাষ্ট্র": "United States", "কানাডা": "Canada", "ইতালি": "Italy", "অস্ট্রেলিয়া": "Australia", "জাপান": "Japan", "বরিশাল": "Barishal", "বরগুনা": "Barguna", "ভোলা": "Bhola", "ঝালকাঠি": "Jhalokati", "পটুয়াখালী": "Patuakhali", "পিরোজপুর": "Pirojpur", "চট্টগ্রাম": "Chattogram", "বান্দরবান": "Bandarban", "ব্রাহ্মণবাড়িয়া": "Brahmanbaria", "চাঁদপুর": "Chandpur", "কক্সবাজার": "Cox's Bazar", "কুমিল্লা": "Cumilla", "ফেনী": "Feni", "খাগড়াছড়ি": "Khagrachhari", "লক্ষ্মীপুর": "Lakshmipur", "নোয়াখালী": "Noakhali", "রাঙ্গামাটি": "Rangamati", "ঢাকা": "Dhaka", "ফরিদপুর": "Faridpur", "গাজীপুর": "Gazipur", "গোপালগঞ্জ": "Gopalganj", "কিশোরগঞ্জ": "Kishoreganj", "মাদারীপুর": "Madaripur", "মানিকগঞ্জ": "Manikganj", "মুন্সীগঞ্জ": "Munshiganj", "নারায়ণগঞ্জ": "Narayanganj", "নরসিংদী": "Narsingdi", "রাজবাড়ী": "Rajbari", "শরীয়তপুর": "Shariatpur", "টাঙ্গাইল": "Tangail", "খুলনা": "Khulna", "বাগেরহাট": "Bagerhat", "চুয়াডাঙ্গা": "Chuadanga", "যশোর": "Jashore", "ঝিনাইদহ": "Jhenaidah", "কুষ্টিয়া": "Kushtia", "মাগুরা": "Magura", "মেহেরপুর": "Meherpur", "নড়াইল": "Narail", "সাতক্ষীরা": "Satkhira", "ময়মনসিংহ": "Mymensingh", "জামালপুর": "Jamalpur", "নেত্রকোনা": "Netrokona", "শেরপুর": "Sherpur", "রাজশাহী": "Rajshahi", "বগুড়া": "Bogura", "চাঁপাইনবাবগঞ্জ": "Chapainawabganj", "জয়পুরহাট": "Joypurhat", "নওগাঁ": "Naogaon", "নাটোর": "Natore", "পাবনা": "Pabna", "সিরাজগঞ্জ": "Sirajganj", "রংপুর": "Rangpur", "দিনাজপুর": "Dinajpur", "গাইবান্ধা": "Gaibandha", "কুড়িগ্রাম": "Kurigram", "লালমনিরহাট": "Lalmonirhat", "নীলফামারী": "Nilphamari", "পঞ্চগড়": "Panchagarh", "ঠাকুরগাঁও": "Thakurgaon", "সিলেট": "Sylhet", "হবিগঞ্জ": "Habiganj", "মৌলভীবাজার": "Moulvibazar", "সুনামগঞ্জ": "Sunamganj"};
+  const placeName = v => EB(v, PLACE_EN[String(v || '').normalize('NFC')] || v);
+  const opt = (v, sel) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(placeName(v))}</option>`;
   function locFields(acc = {}) {
     const l = acc.loc || {};
     const country = l.country || 'বাংলাদেশ', known = COUNTRIES.includes(country);
     const div = l.region && BD[l.region] ? l.region : '';
     return `<fieldset class="locset"><legend>${L(T('বিদ্যালয় ও ঠিকানা', 'School and address', 'المدرسة والعنوان'), true)}</legend>
-      <div><label for="su-school">বিদ্যালয়ের নাম</label><input class="in" id="su-school" maxlength="100" value="${esc(acc.school || '')}" placeholder="যেমন: আদর্শ উচ্চ বিদ্যালয়"></div>
-      <div><label for="su-country">দেশ</label><select class="in" id="su-country">${COUNTRIES.map(c => opt(c, known ? country : '')).join('')}<option value="__other"${known ? '' : ' selected'}>অন্য দেশ…</option></select>
-        <input class="in" id="su-country2" maxlength="60" placeholder="দেশের নাম লেখো" value="${known ? '' : esc(country)}" style="margin-top:.4rem" ${known ? 'hidden' : ''}></div>
-      <div class="bd-only"><label for="su-div">বিভাগ</label><select class="in" id="su-div"><option value="">বিভাগ বেছে নাও</option>${Object.keys(BD).map(d => opt(d, div)).join('')}</select></div>
-      <div class="bd-only"><label for="su-dist">জেলা</label><select class="in" id="su-dist"><option value="">আগে বিভাগ বেছে নাও</option>${div ? BD[div].map(d => opt(d, l.district)).join('') : ''}</select></div>
-      <div class="bd-only"><label for="su-upz">উপজেলা / থানা</label><input class="in" id="su-upz" maxlength="60" value="${esc(l.upazila || '')}" placeholder="যেমন: সাভার"></div>
-      <div class="intl-only"><label for="su-region">অঞ্চল / প্রদেশ / কাউন্টি</label><input class="in" id="su-region" maxlength="60" value="${esc(div ? '' : l.region || '')}" placeholder="যেমন: Riyadh Province, Middlesex County"></div>
-      <div class="intl-only"><label for="su-city">শহর / জেলা</label><input class="in" id="su-city" maxlength="60" value="${esc(div ? '' : l.district || '')}" placeholder="যেমন: Riyadh, Boston"></div>
-      <div class="intl-only"><label for="su-area">এলাকা / উপজেলা (থাকলে)</label><input class="in" id="su-area" maxlength="60" value="${esc(div ? '' : l.upazila || '')}"></div>
+      <div><label for="su-school">${EB('বিদ্যালয়ের নাম', 'Name of the school')}</label><input class="in" id="su-school" maxlength="100" value="${esc(acc.school || '')}" placeholder="${EB('যেমন: আদর্শ উচ্চ বিদ্যালয়', 'e.g. Adarsha High School')}"></div>
+      <div><label for="su-country"${EB('>দেশ</label>', '>Country</label>')}<select class="in" id="su-country">${COUNTRIES.map(c => opt(c, known ? country : '')).join('')}<option value="__other"${known ? '' : ' selected'}>${EB('অন্য দেশ…', 'Another country…')}</option></select>
+        <input class="in" id="su-country2" maxlength="60" placeholder="${EB('দেশের নাম লেখো', 'Type the name of the country')}" value="${known ? '' : esc(country)}" style="margin-top:.4rem" ${known ? 'hidden' : ''}></div>
+      <div class="bd-only"><label for="su-div"${EB('>বিভাগ</label>', '>Division</label>')}<select class="in" id="su-div"><option value="${EB('">বিভাগ বেছে নাও', '">Choose a division')}</option>${Object.keys(BD).map(d => opt(d, div)).join('')}</select></div>
+      <div class="bd-only"><label for="su-dist"${EB('>জেলা</label>', '>District</label>')}<select class="in" id="su-dist"><option value="">${EB('আগে বিভাগ বেছে নাও', 'Choose a division first')}</option>${div ? BD[div].map(d => opt(d, l.district)).join('') : ''}</select></div>
+      <div class="bd-only"><label for="su-upz">${EB('উপজেলা / থানা', 'Upazila / Thana')}</label><input class="in" id="su-upz" maxlength="60" value="${esc(l.upazila || '')}" placeholder="${EB('যেমন: সাভার', 'e.g. Savar')}"></div>
+      <div class="intl-only"><label for="su-region">${EB('অঞ্চল / প্রদেশ / কাউন্টি', 'Region / Province / County')}</label><input class="in" id="su-region" maxlength="60" value="${esc(div ? '' : l.region || '')}" placeholder="${EB('যেমন: Riyadh Province, Middlesex County', 'e.g. Riyadh Province, Middlesex County')}"></div>
+      <div class="intl-only"><label for="su-city">${EB('শহর / জেলা', 'City / District')}</label><input class="in" id="su-city" maxlength="60" value="${esc(div ? '' : l.district || '')}" placeholder="${EB('যেমন: Riyadh, Boston', 'e.g. Riyadh, Boston')}"></div>
+      <div class="intl-only"><label for="su-area">${EB('এলাকা / উপজেলা (থাকলে)', 'Area (if any)')}</label><input class="in" id="su-area" maxlength="60" value="${esc(div ? '' : l.upazila || '')}"></div>
     </fieldset>`;
   }
   function wireLoc() {
@@ -1372,56 +1388,56 @@
     const isBD = () => c.value === 'বাংলাদেশ';
     const sync = () => { c2.hidden = c.value !== '__other'; app.querySelectorAll('.bd-only').forEach(e => { e.hidden = !isBD(); }); app.querySelectorAll('.intl-only').forEach(e => { e.hidden = isBD(); }); };
     c.addEventListener('change', sync);
-    dv.addEventListener('change', () => { ds.innerHTML = dv.value ? '<option value="">জেলা বেছে নাও</option>' + BD[dv.value].map(d => opt(d)).join('') : '<option value="">আগে বিভাগ বেছে নাও</option>'; });
+    dv.addEventListener('change', () => { ds.innerHTML = dv.value ? `<option value="">${EB('জেলা বেছে নাও', 'Choose a district')}</option>` + BD[dv.value].map(d => opt(d)).join('') : `<option value="">${EB('আগে বিভাগ বেছে নাও', 'Choose a division first')}</option>`; });
     sync();
   }
   function readLoc(err) {
     const school = $('su-school').value.trim();
     const country = $('su-country').value === '__other' ? $('su-country2').value.trim() : $('su-country').value;
-    if (!school) return err('বিদ্যালয়ের নাম লেখো।');
-    if (!country) return err('দেশের নাম লেখো।');
+    if (!school) return err(EB('বিদ্যালয়ের নাম লেখো।', 'Type the name of the school.'));
+    if (!country) return err(EB('দেশের নাম লেখো।', 'Type the name of the country.'));
     let loc;
     if (country === 'বাংলাদেশ') {
       loc = { country, region: $('su-div').value, district: $('su-dist').value, upazila: $('su-upz').value.trim() };
-      if (!loc.region) return err('বিভাগ বেছে নাও।');
-      if (!loc.district) return err('জেলা বেছে নাও।');
-      if (!loc.upazila) return err('উপজেলা বা থানার নাম লেখো।');
+      if (!loc.region) return err(EB('বিভাগ বেছে নাও।', 'Choose a division.'));
+      if (!loc.district) return err(EB('জেলা বেছে নাও।', 'Choose a district.'));
+      if (!loc.upazila) return err(EB('উপজেলা বা থানার নাম লেখো।', 'Type the name of the upazila or thana.'));
     } else {
       loc = { country, region: $('su-region').value.trim(), district: $('su-city').value.trim(), upazila: $('su-area').value.trim() };
-      if (!loc.region) return err('অঞ্চল, প্রদেশ বা কাউন্টির নাম লেখো।');
-      if (!loc.district) return err('শহর বা জেলার নাম লেখো।');
+      if (!loc.region) return err(EB('অঞ্চল, প্রদেশ বা কাউন্টির নাম লেখো।', 'Type the name of the region, province or county.'));
+      if (!loc.district) return err(EB('শহর বা জেলার নাম লেখো।', 'Type the name of the city or district.'));
     }
     return { school, loc };
   }
-  const locText = a => a.loc ? [a.school, a.loc.upazila, a.loc.district, a.loc.region, a.loc.country].filter(Boolean).map(esc).join(', ') : esc(a.school || '');
+  const locText = a => a.loc ? [a.school, a.loc.upazila, placeName(a.loc.district), placeName(a.loc.region), placeName(a.loc.country)].filter(Boolean).map(esc).join(', ') : esc(a.school || '');
 
   const credFields = () => `
-          <div><label for="su-user">ইউজারনেম (ইংরেজি ছোট হাতের অক্ষর ও সংখ্যা)</label><input class="in" id="su-user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="যেমন: rafi2014" lang="en"></div>
-          <div><label for="su-pass">পাসওয়ার্ড (অন্তত ৬ অক্ষর)</label><input class="in" id="su-pass" type="password" maxlength="100" autocomplete="new-password"></div>
-          <div><label for="su-pass2">পাসওয়ার্ডটি আবার লেখো</label><input class="in" id="su-pass2" type="password" maxlength="100" autocomplete="new-password"></div>`;
+          <div><label for="su-user">${EB('ইউজারনেম (ইংরেজি ছোট হাতের অক্ষর ও সংখ্যা)', 'Username (lower-case English letters and numbers)')}</label><input class="in" id="su-user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${EB('যেমন: rafi2014', 'e.g. rafi2014')}" lang="en"></div>
+          <div><label for="su-pass">${EB('পাসওয়ার্ড (অন্তত ৬ অক্ষর)', 'Password (at least 6 characters)')}</label><input class="in" id="su-pass" type="password" maxlength="100" autocomplete="new-password"></div>
+          <div><label for="su-pass2">${EB('পাসওয়ার্ডটি আবার লেখো', 'Type the password again')}</label><input class="in" id="su-pass2" type="password" maxlength="100" autocomplete="new-password"></div>`;
 
   function pageSignup(role, fromId) {
-    WHERE = { teacher: 'শিক্ষকের অ্যাকাউন্ট', parent: 'অভিভাবকের অ্যাকাউন্ট' }[role] || 'শিক্ষার্থীর অ্যাকাউন্ট';
+    WHERE = { teacher: EB('শিক্ষকের অ্যাকাউন্ট', 'Teacher account'), parent: EB('অভিভাবকের অ্যাকাউন্ট', 'Parent account') }[role] || EB('শিক্ষার্থীর অ্যাকাউন্ট', 'Student account');
     const isT = role === 'teacher', isP = role === 'parent', pickCls = LS.get('aal.cls', 6);
     const old = fromId ? legacy().find(a => a.id === fromId && sessionStorage.getItem('aal.unlocked') === a.id) : null;
     app.innerHTML = `<div class="wrap">
-      ${crumbs([['শুরু', '/'], [WHERE]])}
+      ${crumbs([[EB('শুরু', 'Start'), '/'], [WHERE]])}
       <h1 class="pt">${isT ? L(T('শিক্ষকের অ্যাকাউন্ট খুলুন', 'Create a teacher account', 'أنشئ حساب معلّم')) : isP ? L(T('অভিভাবকের অ্যাকাউন্ট খুলুন', 'Create a parent account', 'أنشئ حساب وليّ أمر')) : L(T('তোমার অ্যাকাউন্ট খোলো', 'Create your account', 'أنشئ حسابك'))}</h1>
-      ${old ? `<p class="note" style="margin-top:.6rem">এই ডিভাইসের পুরনো অ্যাকাউন্ট "<b>${esc(old.name)}</b>" অনলাইনে নেওয়া হচ্ছে। তারাগুলোও সাথে যাবে। শুধু একটি ইউজারনেম ও পাসওয়ার্ড বেছে নাও।</p>` : ''}
+      ${old ? `<p class="note" style="margin-top:.6rem">${EB(`এই ডিভাইসের পুরনো অ্যাকাউন্ট "<b>${esc(old.name)}</b>" অনলাইনে নেওয়া হচ্ছে। তারাগুলোও সাথে যাবে। শুধু একটি ইউজারনেম ও পাসওয়ার্ড বেছে নাও।`, `Your old account on this device, "<b>${esc(old.name)}</b>", is being moved online. Your stars come along too. Just choose a username and a password.`)}</p>` : ''}
       <div class="grid2" style="align-items:start;margin-top:1rem">
         <form class="card form" id="su" novalidate>
-          <div><label for="su-name">${isT || isP ? 'আপনার নাম' : 'তোমার নাম'}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name" value="${esc(old ? old.name : '')}"></div>
-          ${isT ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" placeholder="যেমন: গণিত" value="${esc(old && old.subject || '')}"></div>`
-                 : `<div><label for="su-cls">${isP ? 'সন্তানের শ্রেণি' : 'তোমার শ্রেণি'}</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${(old ? old.cls : pickCls) === c.id ? ' selected' : ''}>${c.name.bn}</option>`).join('')}</select></div>`}
+          <div><label for="su-name">${isT || isP ? EB('আপনার নাম', 'Your name') : EB('তোমার নাম', 'Your name')}</label><input class="in" id="su-name" required maxlength="40" autocomplete="name" value="${esc(old ? old.name : '')}"></div>
+          ${isT ? `<div><label for="su-sub">${EB('কোন বিষয় পড়ান', 'Subject you teach')}</label><input class="in" id="su-sub" maxlength="60" placeholder="${EB('যেমন: গণিত', 'e.g. Mathematics')}" value="${esc(old && old.subject || '')}"></div>`
+                 : `<div><label for="su-cls">${isP ? EB('সন্তানের শ্রেণি', 'Your child\'s class') : EB('তোমার শ্রেণি', 'Your class')}</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${(old ? old.cls : pickCls) === c.id ? ' selected' : ''}>${EB(c.name.bn, c.name.en)}</option>`).join('')}</select></div>`}
           ${locFields(old || {})}
           ${credFields()}
-          <label class="consent"><input type="checkbox" id="su-ok"> <span>${isT ? 'আমি <a href="#/privacy">গোপনীয়তা নীতি</a> পড়েছি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।' : 'আমি ও আমার মা-বাবা/অভিভাবক <a href="#/privacy">গোপনীয়তা নীতি</a> জানি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।'}</span></label>
+          <label class="consent"><input type="checkbox" id="su-ok"> <span>${isT || isP ? EB('আমি <a href="#/privacy">গোপনীয়তা নীতি</a> পড়েছি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।', 'I have read the <a href="#/privacy">privacy policy</a> and I agree to my information being stored.') : EB('আমি ও আমার মা-বাবা/অভিভাবক <a href="#/privacy">গোপনীয়তা নীতি</a> জানি এবং আমার তথ্য সংরক্ষণে সম্মতি দিচ্ছি।', 'My parent/guardian and I know the <a href="#/privacy">privacy policy</a>, and we agree to my information being stored.')}</span></label>
           <p class="err" id="su-err" role="alert"></p>
-          <button class="btn btn-solid btn-lg" type="submit" id="su-go">অ্যাকাউন্ট খুলে শুরু করো →</button>
+          <button class="btn btn-solid btn-lg" type="submit" id="su-go">${EB('অ্যাকাউন্ট খুলে শুরু করো →', 'Create the account and start →')}</button>
         </form>
         <div>
           <p class="note">🌐 ${L(T('অ্যাকাউন্টটি অনলাইনে সংরক্ষিত থাকে। যেকোনো ফোন বা কম্পিউটার থেকে ইউজারনেম আর পাসওয়ার্ড দিয়ে ঢুকলে তোমার সব তারা ও অগ্রগতি পাবে। পাসওয়ার্ড কাউকে বলবে না।', 'Your account is saved online. Sign in with your username and password on any phone or computer to get all your stars and progress. Never tell anyone your password.', 'يُحفَظ حسابك على الإنترنت. سجّل الدخول باسم المستخدم وكلمة المرور من أي هاتف أو حاسوب لتجد كل نجومك وتقدّمك. لا تُخبر أحدًا بكلمة المرور.'))}</p>
-          <p style="margin-top:1rem">আগেই অ্যাকাউন্ট আছে? <a href="#/">ঢোকো</a></p>
+          <p style="margin-top:1rem">${EB('আগেই অ্যাকাউন্ট আছে?', 'Already have an account?')} <a href="#/">${EB('ঢোকো', 'Sign in')}</a></p>
         </div>
       </div>
     </div>`;
@@ -1430,18 +1446,18 @@
       const err = $('su-err'); err.textContent = '';
       const name = $('su-name').value.trim();
       const username = $('su-user').value.trim().toLowerCase(), pass = $('su-pass').value, pass2 = $('su-pass2').value;
-      if (!name) { err.textContent = ERR.name; return; }
+      if (!name) { err.textContent = errText('name'); return; }
       const where = readLoc(m => { err.textContent = m; return null; }); if (!where) return;
-      if (!/^[a-z0-9_.]{3,20}$/.test(username)) { err.textContent = ERR.username; return; }
-      if (pass.length < 6) { err.textContent = ERR.password; return; }
-      if (pass !== pass2) { err.textContent = 'দুটি পাসওয়ার্ড মেলেনি।'; return; }
-      if (!$('su-ok').checked) { err.textContent = ERR.consent; return; }
+      if (!/^[a-z0-9_.]{3,20}$/.test(username)) { err.textContent = errText('username'); return; }
+      if (pass.length < 6) { err.textContent = errText('password'); return; }
+      if (pass !== pass2) { err.textContent = EB('দুটি পাসওয়ার্ড মেলেনি।', 'The two passwords do not match.'); return; }
+      if (!$('su-ok').checked) { err.textContent = errText('consent'); return; }
       const body = { username, password: pass, consent: true, role, name, school: where.school, loc: where.loc };
       if (isT) body.subject = $('su-sub').value.trim(); else body.cls = +$('su-cls').value;
       if (old) body.progress = LS.get('aal.prog.' + old.id, {});
-      $('su-go').disabled = true; $('su-go').textContent = 'অপেক্ষা করো…';
+      $('su-go').disabled = true; $('su-go').textContent = EB('অপেক্ষা করো…', 'Please wait…');
       const r = await api('signup', 'POST', body);
-      $('su-go').disabled = false; $('su-go').textContent = 'অ্যাকাউন্ট খুলে শুরু করো →';
+      $('su-go').disabled = false; $('su-go').textContent = EB('অ্যাকাউন্ট খুলে শুরু করো →', 'Create the account and start →');
       if (!r.ok) { err.textContent = errText(r.error); return; }
       signedIn(r);
       if (old) { LS.set('aal.accounts', legacy().filter(a => a.id !== old.id)); LS.del('aal.prog.' + old.id); sessionStorage.removeItem('aal.unlocked'); }
@@ -1451,42 +1467,42 @@
   }
 
   function pageSignin(uid) {
-    WHERE = 'অ্যাকাউন্টে ঢোকো';
+    WHERE = EB('অ্যাকাউন্টে ঢোকো', 'Sign in');
     const olds = legacy(); const sel = olds.find(a => a.id === uid);
     if (sel) {
-      app.innerHTML = `<div class="wrap">${crumbs([['শুরু', '/'], ['অ্যাকাউন্টে ঢোকো', '/signin'], ['পুরনো অ্যাকাউন্ট']])}
+      app.innerHTML = `<div class="wrap">${crumbs([[EB('শুরু', 'Start'), '/'], [EB('অ্যাকাউন্টে ঢোকো', 'Sign in'), '/signin'], [EB('পুরনো অ্যাকাউন্ট', 'Old account')]])}
         <h1 class="pt">${L(T('পুরনো অ্যাকাউন্ট অনলাইনে নাও', 'Move your old account online', 'انقل حسابك القديم إلى الإنترنت'))}</h1>
-        <form class="card form" id="si" style="margin-top:1rem"><p><b>${esc(sel.name)}</b> (${sel.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'})</p>
-          <div><label for="si-pin">পুরনো ৪ অঙ্কের পিন</label><input class="in" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="off"></div>
-          <p class="err" id="si-err" role="alert"></p><button class="btn btn-solid" type="submit">পরের ধাপ →</button></form></div>`;
+        <form class="card form" id="si" style="margin-top:1rem"><p><b>${esc(sel.name)}</b> (${sel.role === 'teacher' ? EB('শিক্ষক', 'Teacher') : EB('শিক্ষার্থী', 'Student')})</p>
+          <div><label for="si-pin">${EB('পুরনো ৪ অঙ্কের পিন', 'Old 4-digit PIN')}</label><input class="in" id="si-pin" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+          <p class="err" id="si-err" role="alert"></p><button class="btn btn-solid" type="submit">${EB('পরের ধাপ →', 'Next step →')}</button></form></div>`;
       $('si').addEventListener('submit', async e => {
         e.preventDefault();
         const v = $('si-pin').value.trim().replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
         if (await hashPin(v) === sel.pin) { try { sessionStorage.setItem('aal.unlocked', sel.id); } catch (x) {} go(`/signup/${sel.role}/${sel.id}`); }
-        else $('si-err').textContent = 'পিন মেলেনি, আবার চেষ্টা করো।';
+        else $('si-err').textContent = EB('পিন মেলেনি, আবার চেষ্টা করো।', 'The PIN does not match. Try again.');
       });
       return;
     }
     app.innerHTML = `<div class="wrap">
-      ${crumbs([['শুরু', '/'], [WHERE]])}
+      ${crumbs([[EB('শুরু', 'Start'), '/'], [WHERE]])}
       <h1 class="pt">${L(T('অ্যাকাউন্টে ঢোকো', 'Sign in', 'تسجيل الدخول'))}</h1>
       <div class="grid2" style="align-items:start;margin-top:1rem">
         <form class="card form" id="si" novalidate>
-          <div><label for="si-user">ইউজারনেম</label><input class="in" id="si-user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" lang="en"></div>
-          <div><label for="si-pass">পাসওয়ার্ড</label><input class="in" id="si-pass" type="password" maxlength="100" autocomplete="current-password"></div>
+          <div><label for="si-user">${EB('ইউজারনেম', 'Username')}</label><input class="in" id="si-user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" lang="en"></div>
+          <div><label for="si-pass">${EB('পাসওয়ার্ড', 'Password')}</label><input class="in" id="si-pass" type="password" maxlength="100" autocomplete="current-password"></div>
           <p class="err" id="si-err" role="alert"></p>
-          <button class="btn btn-solid btn-lg" type="submit" id="si-go">ঢোকো →</button>
-          <p>নতুন? <a href="#/${LS.get('aal.role', '') ? 'signup/' + LS.get('aal.role') : ''}">অ্যাকাউন্ট খোলো</a></p>
+          <button class="btn btn-solid btn-lg" type="submit" id="si-go">${EB('ঢোকো', 'Sign in')} →</button>
+          <p>${EB('নতুন?', 'New here?')} <a href="#/${LS.get('aal.role', '') ? 'signup/' + LS.get('aal.role') : ''}">${EB('অ্যাকাউন্ট খোলো', 'Create an account')}</a></p>
         </form>
-        ${olds.length ? `<div class="card"><p><b>এই ডিভাইসের পুরনো অ্যাকাউন্ট</b></p><p class="muted" style="font-size:.95rem">আগে পিন দিয়ে খোলা অ্যাকাউন্ট একবার অনলাইনে নিয়ে নাও, তারাগুলো হারাবে না।</p>
-          <div class="acct-list" style="margin-top:.6rem">${olds.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? 'শিক্ষক' : 'শিক্ষার্থী'}${a.school ? ' · ' + esc(a.school) : ''}</span></span></a>`).join('')}</div></div>` : ''}
+        ${olds.length ? `<div class="card"><p><b>${EB('এই ডিভাইসের পুরনো অ্যাকাউন্ট', 'Old accounts on this device')}</b></p><p class="muted" style="font-size:.95rem">${EB('আগে পিন দিয়ে খোলা অ্যাকাউন্ট একবার অনলাইনে নিয়ে নাও, তারাগুলো হারাবে না।', 'Move an account opened earlier with a PIN online once, and its stars will not be lost.')}</p>
+          <div class="acct-list" style="margin-top:.6rem">${olds.map(a => `<a class="acct" href="#/signin/${a.id}"><span class="avatar" style="background:${a.role === 'teacher' ? 'var(--blue)' : 'var(--green)'}">${esc(a.name.slice(0, 1))}</span><span><b>${esc(a.name)}</b><br><span class="muted">${a.role === 'teacher' ? EB('শিক্ষক', 'Teacher') : EB('শিক্ষার্থী', 'Student')}${a.school ? ' · ' + esc(a.school) : ''}</span></span></a>`).join('')}</div></div>` : ''}
       </div>
     </div>`;
     $('si').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('si-err'); err.textContent = '';
       const username = $('si-user').value.trim().toLowerCase(), password = $('si-pass').value;
-      if (!username || !password) { err.textContent = 'ইউজারনেম ও পাসওয়ার্ড লেখো।'; return; }
+      if (!username || !password) { err.textContent = EB('ইউজারনেম ও পাসওয়ার্ড লেখো।', 'Type your username and password.'); return; }
       $('si-go').disabled = true;
       const r = await api('login', 'POST', { username, password });
       $('si-go').disabled = false;
@@ -1496,22 +1512,22 @@
   }
 
   function pageAccount() {
-    const u = me(); WHERE = 'আমার অ্যাকাউন্ট';
+    const u = me(); WHERE = EB('আমার অ্যাকাউন্ট', 'My account');
     const p = prog(); const total = Object.values(p).reduce((a, b) => a + b, 0);
-    app.innerHTML = `<div class="wrap">${crumbs([['আমার পাতা', '/home'], [WHERE]])}
+    app.innerHTML = `<div class="wrap">${crumbs([[EB('আমার পাতা', 'My page'), '/home'], [WHERE]])}
       <h1 class="pt">${esc(u.name)}</h1>
-      <div class="card" style="max-width:600px"><p>${ROLE_N[u.role] ? ROLE_N[u.role][0] : 'শিক্ষার্থী'}${u.cls ? ' · ' + CLASSES.find(c => c.id === u.cls).name.bn : ''} · ইউজারনেম: <b lang="en">${esc(u.username || '')}</b></p>
-      <p class="muted" style="margin-top:.3rem">🏫 ${locText(u) || 'বিদ্যালয় ও ঠিকানা দেওয়া হয়নি'}</p>
-      <p style="margin-top:.4rem">মোট তারা: <span class="stars">★ ${bn(total)}</span> <span class="muted" style="font-size:.9rem">· অনলাইনে সংরক্ষিত</span></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#${B}/results">📊 আমার মূল্যায়ন</a><a class="btn btn-quiet" href="#/groups">${u.role === 'teacher' ? '👩‍🏫 শিক্ষার্থী গ্রুপ' : u.role === 'parent' ? '👪 সন্তানের অগ্রগতি' : '📝 শিক্ষকের দেওয়া কাজ'}</a><a class="btn btn-quiet" href="#/account/edit">তথ্য সম্পাদনা</a><button class="btn btn-quiet" id="lo">লগ আউট</button></div>
-      <details style="margin-top:1.2rem"><summary class="muted">অ্যাকাউন্ট মুছে ফেলো</summary>
-        <p class="muted" style="margin-top:.5rem">অ্যাকাউন্ট মুছলে তোমার নাম, ঠিকানা, সব তারা ও কুইজের ফলাফল সার্ভার থেকে চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</p>
-        <p style="margin-top:.5rem"><label><input type="checkbox" id="del-ok"> আমি বুঝেছি, মুছে ফেলতে চাই</label></p>
-        <p style="margin-top:.5rem"><button class="btn btn-quiet" id="del" style="border-color:var(--red);color:#B3122A">চিরতরে মুছে ফেলো</button></p><p class="err" id="del-err"></p></details>
+      <div class="card" style="max-width:600px"><p>${(ROLE_N[u.role] || ROLE_N.student)[EB(0, 1)]}${u.cls ? ' · ' + L1(CLASSES.find(c => c.id === u.cls).name) : ''} · ${EB('ইউজারনেম', 'Username')}: <b lang="en">${esc(u.username || '')}</b></p>
+      <p class="muted" style="margin-top:.3rem">🏫 ${locText(u) || EB('বিদ্যালয় ও ঠিকানা দেওয়া হয়নি', 'No school or address given')}</p>
+      <p style="margin-top:.4rem">${EB('মোট তারা', 'Total stars')}: <span class="stars">★ ${EB(bn(total), total)}</span> <span class="muted" style="font-size:.9rem">· ${EB('অনলাইনে সংরক্ষিত', 'saved online')}</span></p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-quiet" href="#${B}/results">${EB('📊 আমার মূল্যায়ন', '📊 My results')}</a><a class="btn btn-quiet" href="#/groups">${u.role === 'teacher' ? EB('👩‍🏫 শিক্ষার্থী গ্রুপ', '👩‍🏫 Student groups') : u.role === 'parent' ? EB('👪 সন্তানের অগ্রগতি', '👪 My child\'s progress') : EB('📝 শিক্ষকের দেওয়া কাজ', '📝 Work from my teacher')}</a><a class="btn btn-quiet" href="#/account/edit">${EB('তথ্য সম্পাদনা', 'Edit details')}</a><button class="btn btn-quiet" id="lo">${EB('লগ আউট', 'Sign out')}</button></div>
+      <details style="margin-top:1.2rem"><summary class="muted">${EB('অ্যাকাউন্ট মুছে ফেলো', 'Delete the account')}</summary>
+        <p class="muted" style="margin-top:.5rem">${EB('অ্যাকাউন্ট মুছলে তোমার নাম, ঠিকানা, সব তারা ও কুইজের ফলাফল সার্ভার থেকে চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।', 'Deleting the account permanently removes your name, address, all stars and quiz results from the server. This cannot be undone.')}</p>
+        <p style="margin-top:.5rem"><label><input type="checkbox" id="del-ok"> ${EB('আমি বুঝেছি, মুছে ফেলতে চাই', 'I understand and want to delete it')}</label></p>
+        <p style="margin-top:.5rem"><button class="btn btn-quiet" id="del" style="border-color:var(--red);color:#B3122A">${EB('চিরতরে মুছে ফেলো', 'Delete permanently')}</button></p><p class="err" id="del-err"></p></details>
       </div></div>`;
     $('lo').addEventListener('click', async () => { await api('logout', 'POST'); LS.del('aal.token'); LS.del('aal.user'); go('/', true); });
     $('del').addEventListener('click', async () => {
-      if (!$('del-ok').checked) { $('del-err').textContent = 'আগে টিক দাও।'; return; }
+      if (!$('del-ok').checked) { $('del-err').textContent = EB('আগে টিক দাও।', 'Tick the box first.'); return; }
       const r = await api('me', 'DELETE');
       if (!r.ok) { $('del-err').textContent = errText(r.error); return; }
       LS.del(progKey()); LS.del(quizKey()); LS.del('aal.qpending'); LS.del('aal.token'); LS.del('aal.user'); go('/', true);
@@ -1519,22 +1535,22 @@
   }
 
   function pageAccountEdit() {
-    const u = me(); WHERE = 'তথ্য সম্পাদনা';
-    app.innerHTML = `<div class="wrap">${crumbs([['হোম', '/home'], ['আমার অ্যাকাউন্ট', '/account'], [WHERE]])}
+    const u = me(); WHERE = EB('তথ্য সম্পাদনা', 'Edit details');
+    app.innerHTML = `<div class="wrap">${crumbs([[EB('আমার পাতা', 'My page'), '/home'], [EB('আমার অ্যাকাউন্ট', 'My account'), '/account'], [WHERE]])}
       <h1 class="pt">${L(T('তথ্য সম্পাদনা', 'Edit details', 'تعديل البيانات'))}</h1>
       <form class="card form" id="su" novalidate style="margin-top:1rem">
-        <div><label for="su-name">নাম</label><input class="in" id="su-name" maxlength="40" value="${esc(u.name)}"></div>
-        ${u.role === 'teacher' ? `<div><label for="su-sub">কোন বিষয় পড়ান</label><input class="in" id="su-sub" maxlength="60" value="${esc(u.subject || '')}"></div>`
-          : `<div><label for="su-cls">শ্রেণি</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${c.id === u.cls ? ' selected' : ''}>${c.name.bn}</option>`).join('')}</select></div>`}
+        <div><label for="su-name">${EB('নাম', 'Name')}</label><input class="in" id="su-name" maxlength="40" value="${esc(u.name)}"></div>
+        ${u.role === 'teacher' ? `<div><label for="su-sub">${EB('কোন বিষয় পড়ান', 'Subject you teach')}</label><input class="in" id="su-sub" maxlength="60" value="${esc(u.subject || '')}"></div>`
+          : `<div><label for="su-cls">${u.role === 'parent' ? EB('সন্তানের শ্রেণি', 'Your child\'s class') : EB('শ্রেণি', 'Class')}</label><select class="in" id="su-cls">${CLASSES.map(c => `<option value="${c.id}"${c.id === u.cls ? ' selected' : ''}>${EB(c.name.bn, c.name.en)}</option>`).join('')}</select></div>`}
         ${locFields(u)}
         <p class="err" id="su-err" role="alert"></p>
-        <button class="btn btn-solid" type="submit">সংরক্ষণ করো</button>
+        <button class="btn btn-solid" type="submit">${EB('সংরক্ষণ করো', 'Save')}</button>
       </form></div>`;
     wireLoc();
     $('su').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('su-err'); const name = $('su-name').value.trim();
-      if (!name) { err.textContent = ERR.name; return; }
+      if (!name) { err.textContent = errText('name'); return; }
       const where = readLoc(m => { err.textContent = m; return null; }); if (!where) return;
       const body = { name, school: where.school, loc: where.loc };
       if (u.role === 'teacher') body.subject = $('su-sub').value.trim(); else body.cls = +$('su-cls').value;
@@ -1546,16 +1562,21 @@
   }
 
   function pagePrivacy() {
-    WHERE = 'গোপনীয়তা নীতি';
-    app.innerHTML = `<div class="wrap">${crumbs([['শুরু', '/'], [WHERE]])}
+    WHERE = EB('গোপনীয়তা নীতি', 'Privacy policy');
+    app.innerHTML = `<div class="wrap">${crumbs([[EB('শুরু', 'Start'), '/'], [WHERE]])}
       <h1 class="pt">${L(T('গোপনীয়তা নীতি', 'Privacy policy', 'سياسة الخصوصية'))}</h1>
       <div class="card" style="max-width:760px;display:grid;gap:.8rem">
-        <p><b>কী সংরক্ষণ করি:</b> নাম, ইউজারনেম, শ্রেণি (শিক্ষকের ক্ষেত্রে বিষয়), বিদ্যালয়ের নাম ও ঠিকানা (দেশ, বিভাগ/অঞ্চল, জেলা/শহর, উপজেলা), কোন অঙ্কে কয়টি তারা পেয়েছ, কোন পাঠ দেখেছ, শিক্ষকের দেওয়া কাজে যা জমা দাও, আর কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল (নম্বর, সময়, কোন শিখনফলে কত পেয়েছ)। পাসওয়ার্ড সরাসরি রাখা হয় না, শুধু তার নিরাপদ এনক্রিপ্ট করা রূপ (hash) রাখা হয়।</p>
+        ${EB(`<p><b>কী সংরক্ষণ করি:</b> নাম, ইউজারনেম, শ্রেণি (শিক্ষকের ক্ষেত্রে বিষয়), বিদ্যালয়ের নাম ও ঠিকানা (দেশ, বিভাগ/অঞ্চল, জেলা/শহর, উপজেলা), কোন অঙ্কে কয়টি তারা পেয়েছ, কোন পাঠ দেখেছ, শিক্ষকের দেওয়া কাজে যা জমা দাও, আর কুইজ ও মূল্যায়ন পরীক্ষার ফলাফল (নম্বর, সময়, কোন শিখনফলে কত পেয়েছ)। পাসওয়ার্ড সরাসরি রাখা হয় না, শুধু তার নিরাপদ এনক্রিপ্ট করা রূপ (hash) রাখা হয়।</p>
         <p><b>কেন:</b> যেকোনো ডিভাইস থেকে তোমার অগ্রগতি দেখাতে, আর কোন এলাকায় কতজন শিখছে তা বুঝে প্ল্যাটফর্ম উন্নত করতে।</p>
         <p><b>কে দেখতে পারে:</b> তুমি নিজে, আর প্ল্যাটফর্ম পরিচালনাকারী। তুমি নিজে কোনো শিক্ষকের গ্রুপে কোড দিয়ে যুক্ত হলে সেই শিক্ষক তোমার ওই শ্রেণির পাঠের অগ্রগতি, কুইজের ফল আর তাঁর দেওয়া কাজে তুমি যা জমা দাও (লেখা, ছবি, লিংক) দেখতে পারবেন। গ্রুপ ছাড়লে তিনি আর দেখতে পারবেন না। তোমার তথ্য বিক্রি করা হয় না, বিজ্ঞাপনে ব্যবহার করা হয় না। তথ্য রাখা হয় Neon (সিঙ্গাপুর সার্ভার) ডেটাবেসে, ওয়েবসাইট চলে Vercel-এ।</p>
         <p><b>অভিভাবকের সম্মতি:</b> ১৮ বছরের কম বয়সী শিক্ষার্থীরা মা-বাবা বা অভিভাবককে জানিয়ে তাদের সম্মতি নিয়ে অ্যাকাউন্ট খুলবে।</p>
         <p><b>মুছে ফেলা:</b> "আমার অ্যাকাউন্ট" পাতা থেকে যেকোনো সময় অ্যাকাউন্ট ও সব তথ্য চিরতরে মুছে ফেলা যায়।</p>
-        <p class="muted">Aalonova একটি স্বাধীন, অবাণিজ্যিক শিক্ষা-উদ্যোগ।</p>
+        <p class="muted">Aalonova একটি স্বাধীন, অবাণিজ্যিক শিক্ষা-উদ্যোগ।</p>`, `<p><b>What we store:</b> your name, username, class (for teachers, the subject), the name and address of the school (country, division/region, district/city, upazila), how many stars you earned on each problem, which lessons you have seen, what you hand in for work set by a teacher, and the results of quizzes and tests (marks, time, and how you did on each learning outcome). The password itself is never kept, only a secure encrypted form of it (a hash).</p>
+        <p><b>Why:</b> to show your progress on any device, and to improve the platform by understanding how many people are learning in which areas.</p>
+        <p><b>Who can see it:</b> you, and the people who run the platform. If you join a teacher's group with a code, that teacher can see your lesson progress and quiz results for that class, and whatever you hand in for the work they set (text, pictures, links). If you leave the group, they can no longer see it. Your information is not sold and is not used for advertising. It is kept in a Neon database (Singapore server), and the website runs on Vercel.</p>
+        <p><b>Parental consent:</b> students under 18 should tell a parent or guardian and have their consent before opening an account.</p>
+        <p><b>Deletion:</b> you can permanently delete your account and all its information at any time from the "My account" page.</p>
+        <p class="muted">Aalonova is an independent, non-commercial education initiative.</p>`)}
       </div></div>`;
   }
 
