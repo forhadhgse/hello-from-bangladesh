@@ -816,7 +816,7 @@
 
   /* language page */
   .lhero { border-radius: 0 0 28px 28px; background: linear-gradient(135deg, #0B7F6C, #0E9F87 60%, #3BB89F); color: #EFFFFA; }
-  .lhero .wrap { padding-top: 2.2rem; padding-bottom: 2.2rem; }
+  .lhero .wrap { padding-top: 1.3rem; padding-bottom: 1.4rem; }
   .lhero h1 { font-family: var(--display); color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.25; margin: .3rem 0 .4rem; }
   .lhero .eyebrow { color: #FFE3A3; }
   .lhero .tabs { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.3); margin-top: 1rem; }
@@ -839,6 +839,8 @@
   .wpair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .wl { border-radius: 18px; padding: 1rem .8rem 1.1rem; background: #F5F8FF; border: 1px solid #DCE6F7; }
   .wpair.w3 { grid-template-columns: repeat(3, 1fr); } .wpair.w3 .word { font-size: clamp(1.4rem, 3vw, 2.1rem); overflow-wrap: anywhere; }
+  .lcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; } .lcol h3 { text-align: center; margin: 0 0 .6rem; font-size: 1.25rem; } .lcols .lcol { border-radius: 18px; padding: 1rem; background: #F5F8FF; border: 1px solid #DCE6F7; } .lcols .lcol.bn { background: #FFF9EC; border-color: #F3E3BD; } .lcols .lcol.ar { background: #F0FAF6; border-color: #CDEBDD; } .lcols .courses { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+  @media (max-width: 760px) { .lcols { grid-template-columns: 1fr; } .wpair.w3 { grid-template-columns: repeat(3, 1fr) !important; gap: .4rem !important; } .wpair.w3 .word { font-size: 1.15rem; } .wpair.w3 .wl { padding: .6rem .3rem; } .wpair.w3 .bigsay { width: 2.6rem; height: 2.6rem; font-size: 1.1rem; } }
   .wl.bn { background: #FFF9EC; border-color: #F3E3BD; } .wl.bn .wtag { background: #FBEBC8; color: #7A5200; }
   .wl.ar { background: #F0FAF6; border-color: #CDEBDD; }
   .wtag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 0 .6rem; background: #E6ECFA; color: var(--navy-2); margin-bottom: .3rem; }
@@ -969,7 +971,7 @@
 <script src="pron.js?v=32dd8a2d"></script>
 <script src="sound.js?v=0b1619d1"></script>
 <script src="data/voices.js?v=312fd1ea"></script>
-<script src="app.js?v=00c9488f"></script>
+<script src="app.js?v=57235b00"></script>
 <!--/SCRIPTS-->
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js?v=98556dce').catch(() => {}));</script>
 </body>

@@ -1261,23 +1261,23 @@
     const cBn = [['📖', 'charupath', 'চারুপাঠ', X('ষষ্ঠ শ্রেণির বাংলা পাঠ্যবই', 'Class 6 Bangla textbook')], ['📗', 'anandapath', 'আনন্দপাঠ', X('গল্প পড়ে বাংলা শেখা', 'Bangla through stories')], ['✍️', 'bangla2', 'বাংলা ব্যাকরণ ও নির্মিতি', X('ব্যাকরণ ও লেখা', 'Grammar and writing')]];
     const cEn = [['🔤', 'english', 'English For Today', X('ষষ্ঠ শ্রেণির ইংরেজি পাঠ্যবই', 'Class 6 English textbook')], ['📝', 'english2', 'English Grammar and Composition', X('ব্যাকরণ ও লেখা', 'Grammar and writing')]];
     const cAr = [['🌙', 'arabic', 'সচিত্র আরবি পাঠ', X('ষষ্ঠ শ্রেণির আরবি পাঠ্যবই', 'Class 6 Arabic textbook')]];
-    const courses = { bn: cBn, en: cEn, ar: cAr }[lang] || (en ? [...cEn, ...cBn, ...cAr] : [...cBn, ...cEn, ...cAr]);
+    const course = ([ic, id, nm, sub]) => `<a class="card course" href="#/c/6/${id}"><span class="ic">${ic}</span><span><b>${esc(nm)}</b><small>${esc(sub)} · ${X(bn(MS('6-' + id)[0]), MS('6-' + id)[0])} ${X('অধ্যায়', 'chapters')}</small></span></a>`;
     const title = { bn: X('বাংলা শিখি', 'Learn Bangla'), en: X('ইংরেজি শিখি', 'Learn English'), ar: X('আরবি শিখি', 'Learn Arabic') }[lang] || X('বাংলা, ইংরেজি ও আরবি শিখি', 'Learn English, Bangla and Arabic');
     app.innerHTML = `<section class="lhero"><div class="wrap">
         <p class="eyebrow">🌐 ${X('ভাষা শিক্ষা', 'Language learning')}</p>
         <h1>${title}</h1>
-        <p>${X('পাঠ্যবইয়ের প্রতিটি পাঠের শব্দ দিয়ে শেখো: শোনো, বলো, মনে রাখো, যাচাই করো।', 'Learn with the words of every lesson: listen, say, remember, check.')}</p>
+        <p>${X('পাঠ্যবইয়ের প্রতিটি পাঠের শব্দ দিয়ে শেখো: শোনো, বলো, মনে রাখো।', 'Learn with the words of every lesson: listen, say, remember.')}</p>
         <div class="tabs" role="radiogroup" aria-label="ভাষা">${[['both', X('তিন ভাষা একসাথে', 'All three together')], ...(en ? ['en', 'bn', 'ar'] : ['bn', 'en', 'ar']).map(k => [k, { bn: 'বাংলা', en: '<span lang="en">English</span>', ar: '<span lang="ar">العربية</span>' }[k]])].map(([k, t]) => `<button type="button" data-l2="${k}" aria-pressed="${lang === k}">${t}</button>`).join('')}</div>
       </div></section>
     <div class="wrap">
-      <div class="sec-head" style="margin-top:2rem"><p class="eyebrow">${X('পূর্ণ কোর্স', 'Full courses')}</p><h2>${{ bn: X('বাংলা পাঠ্যবইয়ের কোর্স', 'Bangla textbook courses'), en: X('ইংরেজি পাঠ্যবইয়ের কোর্স', 'English textbook courses'), ar: X('আরবি পাঠ্যবইয়ের কোর্স', 'Arabic textbook course') }[lang] || X('বাংলা, ইংরেজি ও আরবি পাঠ্যবইয়ের কোর্স', 'English, Bangla and Arabic textbook courses')}</h2></div>
-      <div class="courses">${courses.map(([ic, id, nm, sub]) => `<a class="card course" href="#/c/6/${id}"><span class="ic">${ic}</span><span><b>${esc(nm)}</b><small>${esc(sub)} · ${bn(MS('6-' + id)[0])} ${X('অধ্যায়', 'chapters')}</small></span></a>`).join('')}</div>
-      <div class="sec-head"><p class="eyebrow">${X('শব্দ শিখি', 'Learn words')}</p><h2>${X('শব্দ-কার্ডে একটার পর একটা শব্দ', 'Word cards, one word after another')}</h2></div>
+      <div class="sec-head" style="margin-top:1.2rem"><h2>${lang === 'both' ? X('একই শব্দ তিন ভাষায়', 'The same word in three languages') : X('শব্দ-কার্ডে একটার পর একটা শব্দ', 'Word cards, one word after another')}</h2></div>
       <div class="src-pick"><label for="l2src">${X('কোন বইয়ের শব্দ?', 'Words from which book?')}</label>
         <select id="l2src">${srcs.map(s => `<option value="${cls}-${s.id}"${`${cls}-${s.id}` === src ? ' selected' : ''}>${esc(en ? s.name.en : s.name.bn)} (${bn(MS(`${cls}-${s.id}`)[3])})</option>`).join('')}<option value="all"${src === 'all' ? ' selected' : ''}>${X('সব বই', 'All books')} (${bn(allN)})</option></select>
 </div>
       <div id="l2box"><div class="card flash"><p class="muted">${X('শব্দ লোড হচ্ছে…', 'Loading words…')}</p></div></div>
       <p class="muted" style="text-align:center;font-size:.92rem;margin-top:.8rem">${X('🔊 শুনতে ফোনের নিজস্ব কণ্ঠ ব্যবহার হয়; কোনো ফোনে বাংলা বা আরবি কণ্ঠ না থাকলে উচ্চারণ লেখা দেখে বলো।', '🔊 Uses the phone\'s own voice; if a phone has no Bangla or Arabic voice, read the written pronunciation.')}</p>
+      <div class="sec-head" style="margin-top:2rem"><h2>${{ bn: X('বাংলা পাঠ্যবইয়ের কোর্স', 'Bangla textbook courses'), en: X('ইংরেজি পাঠ্যবইয়ের কোর্স', 'English textbook courses'), ar: X('আরবি পাঠ্যবইয়ের কোর্স', 'Arabic textbook course') }[lang] || X('তিন ভাষার পাঠ্যবইয়ের কোর্স', 'Textbook courses in the three languages')}</h2></div>
+      <div class="${lang === 'both' ? 'lcols' : ''}">${(lang !== 'both' ? [lang] : en ? ['en', 'bn', 'ar'] : ['bn', 'en', 'ar']).map(l => `<section class="lcol ${l}">${lang === 'both' ? `<h3>${{ bn: 'বাংলা', en: '<span lang="en">English</span>', ar: '<span lang="ar">العربية</span>' }[l]}</h3>` : ''}<div class="courses">${{ bn: cBn, en: cEn, ar: cAr }[l].map(course).join('')}</div></section>`).join('')}</div>
     </div>${siteFoot()}`;
     app.querySelectorAll('[data-l2]').forEach(b => b.addEventListener('click', () => { LS.set('aal.l2', b.dataset.l2); render(true); }));
     const sel = $('l2src'); if (sel) sel.addEventListener('change', () => { LS.set('aal.l2src', sel.value); render(true); });
